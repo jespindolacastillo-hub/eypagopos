@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<!--INICIA WRAPPER-->
+<div class="wrapper">
+
+	<div class="menu_contenido" id = "menu_contenido_id">
+		<div class="container">
+			<div class="row">
+				<a href="javascript:void(0)" data-mostrar="misOfertas" class="tituloOfertas activa" id"ofertasDisponiblesTab">
+					<div class="col-xs-6 hvr-push">
+						<p class="txt_menu_cont" style="margin: 12px 0 0 0;">
+							Disponibles
+						</p>
+					</div>
+				</a>
+				<a href="javascript:void(0)" data-mostrar="ofertasUtilizadas" class="tituloOfertas">
+					<div class="col-xs-6 hvr-push">
+						<p class="txt_menu_cont" style="margin: 12px 0 0 0;">
+							Utilizadas
+						</p>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="contenido wow fadeInUp contenidoCoupons" id="ofertasUtilizadas">
+
+		<div class="container coupons_container">
+			<div class="">
+				<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" id = "cuponera_table_container">
+					<div class="buscador">
+
+					</div>
+					<div class="spacio spacioCoupons"></div>
+					<!--pepsi-->
+
+
+					<!--Espacio entre contenido y footer-->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="contenido wow fadeInUp contenidoCoupons" id="ofertasDisponibles">
+        <div class="contenido wow fadeInUp">
+
+            <div class="container coupons_container">
+                <div class="">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"  id = "cuponera_table_container_dos">
+                        <div class="buscador">
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+	</div>
+	<div class="contenido wow fadeInUp contenidoCoupons" id="ofertasDetalle">
+		<div class="detalleContainer">
+			<div class="contenedor_cupon">
+					<div class="cont_cupone">
+							<div class="container">
+									<div class="row">
+											<div class="col-xs-12">
+													<img class="img-responsive center-block" id="imagen_det" alt=""  >
+													<h3 class="titulo1" id = "titulo_det">
+													</h3>
+													<p class="promocion " id = "prom_det">
+													</p>
+													<p class="vigencia" id = "vig_det">
+													</p>
+											</div>
+									</div>
+							</div>
+					</div>
+					<div class="footer_cupon_2" id="detalleTiendasCupon" onclick="mostrarTiendasCercanas()">
+													<div class="container">
+															<div class="row">
+																	<div class="col-xs-12">
+																			<p class="txt_white" style="font-size: 13px;">
+																					<i class="fa fa-map-marker fa-2x" aria-hidden="true"></i>  Ver dirección
+																			</p>
+																	</div>
+
+															</div>
+													</div>
+											</div>
+			</div>
+		</div>
+
+		<br>
+		<div class="back_instrucciones">
+
+				<h4 style="font-size: 20px; color: #fff; text-align: center;">
+						INSTRUCCIONES
+				</h4>
+
+				<div class="container">
+						<div class="col-xs-1">
+								<br>
+						</div>
+						<div class="col-xs-10">
+								<p class="txt_white_a" id="instruccionesTxt">
+								</p>
+
+						</div>
+
+				</div>
+				<hr class="line2">
+				<div class="container">
+
+					<h4 style="font-size: 20px; color: #fff; text-align: center;">
+							TERMINOS Y CONDICIONES
+					</h4>
+					<div class="col-xs-1">
+					</div>
+							<br>
+					<div class="col-xs-10">
+							<p class="txt_white_a" id="terminosCondicionesTXT">
+							</p>
+					</div>
+				</div>
+		</div>
+	</div>
+
+
+	<div class="contenido wow fadeInUp contenidoCoupons" id="misOfertas">
+		<div class="contenido wow fadeInUp">
+
+				<div class="container coupons_container">
+						<div class="">
+								<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"  id = "cuponera_table_container_misCupones">
+										<div class="buscador">
+
+										</div>
+
+								</div>
+						</div>
+				</div>
+		</div>
+	</div>
+
+	<div class="contenido wow fadeInUp contenidoCoupons" id="topOfertas">
+		<div class="contenido wow fadeInUp">
+
+				<div class="container coupons_container">
+						<div class="">
+								<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"  id = "cuponera_table_container_topCupones">
+										<div class="buscador">
+
+										</div>
+
+								</div>
+						</div>
+				</div>
+		</div>
+	</div>
+
+	<div class="contenido wow fadeInUp contenidoCoupons" id="nearOfertas">
+		<div class="contenido wow fadeInUp">
+
+				<div class="container coupons_container">
+
+						<div class="">
+								<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"  id = "cuponera_table_container_nearCupones">
+										<div class="buscador">
+
+										</div>
+
+								</div>
+						</div>
+				</div>
+		</div>
+	</div>
+
+	<div class="contenido wow fadeInUp contenidoCoupons" id="redemCouponDetail">
+			<div class="row">
+				<div class="col-xs-12">
+					<p id="instruccionesTxt_red">
+
+					</p>
+
+				</div>
+			</div>
+			<div class="detalleContainer">
+				<div class="contenedor_cupon">
+						<div class="cont_cupone">
+								<div class="container">
+										<div class="row">
+												<div class="col-xs-12">
+														<div class="col-xs-4">
+															<img class="img-responsive center-block" id="imagen_red" alt=""  >
+														</div>
+													<div class="col-xs-8">
+														<div  id="codigo_barras_red">
+															<img width="65%" class="img-responsive center-block codigo-barras" src="" alt="">
+														</div>
+													</div>
+													<hr class="line2">
+													<p style="font-weight: bold; color: #727273; text-align: center; font-size: 22px;">
+															Código <span class="promo_code" id = "cod_red"></span>
+													</p>
+										  </div>
+										</div>
+								</div>
+						</div>
+				</div>
+			</div>
+			<div class="buttonBackContainer">
+				<center>
+					<div style = "width:25%">
+						<button type="button" class="btn btn_cup btn-primary" id="backButton"> <b><</b> Atrás</button>
+					</div>
+				</center>
+			</div>
+	</div>
+
+	<!--TERMINA CONTENIDO-->
+
+	<!--COMIENZA FOOTER-->
+	<div class="footer">
+		<div class="container">
+			<div class="row">
+					<div class="col-xs-4 hvr-push footerButton" id = "topCuponesIcon">
+						<P class="iconos_txt" id="topActive">G</P>
+						<p class="txt">Top</p>
+					</div>
+					<div class="col-xs-4 hvr-push footerButton"  id = "nearCuponesIcon">
+						<P class="iconos_txt "id="nearActive">H</P>
+						<p class="txt">Tiendas cercanas</p>
+					</div>
+					<div class="col-xs-4 hvr-push footerButton" id="misCuponesIcon">
+						<P class="iconos_txt" id="myActive">I</P>
+						<p class="txt">Mis cupones</p>
+					</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="snackbar">Cupon agregado correctamente</div>
+
+	<!--TERMINA FOOTER-->
+</div>
+<!--TERMINA WRAPPER-->
+
+<script>
+
+$(document).ready(function(){
+
+ 	$("#ofertasDetalle").hide();
+ 	$("#redemCouponDetail").hide();
+	$("#misOfertas").hide();
+	$("#topOfertas").hide();
+	$("#nearOfertas").show();
+	$("#ofertasDisponibles").hide();
+	$('#modalLoading').modal({backdrop: 'static', keyboard: false}).on('hidden.bs.modal', function () {});
+	var hideToast = document.getElementById("snackbar");
+	hideToast.className = hideToast.className.replace("show", "");
+
+
+});
+	wow = new WOW(
+			{
+				animateClass: 'animated',
+				offset:       100,
+				callback:     function(box) {
+					console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
+				}
+			}
+	);
+	wow.init();
+
+	function showDetail(data){
+
+		console.log("data detalle ",data.imgPromocion);
+		console.log("data condiciones ",data.condiciones);
+	$(".contenidoCoupons").hide();
+	$("#redemCouponDetail").hide();
+	$("#ofertasDetalle").show();
+	$("#menu_contenido_id").css("display","none");
+	$("#ofertasDetalle").css("margin","0");
+
+	var titulo = document.getElementById('titulo_det');
+	var promo = document.getElementById('prom_det');
+	var vigencia = document.getElementById('vig_det');
+	var codigo = document.getElementById('cod_det');
+	var instrucciones = document.getElementById('instruccionesTxt');
+	var terminos = document.getElementById('terminosCondicionesTXT');
+	var imagen = document.getElementById('imagen_det');
+	imagen.setAttribute("src",data.imgPromocion);
+	titulo.innerHTML = data.titleCoupon;
+	promo.innerHTML = data.promoCoupon;
+	vigencia.innerHTML = data.vigencia;
+//	codigo.innerHTML = data.numeroCodigo;
+	instrucciones.innerHTML = data.instrucciones;
+	terminos.innerHTML = data.condiciones;
+
+	$('#codigo_barras').empty();
+	$('#codigo_barras').append('<img width="65%" class="img-responsive center-block codigo-barras" src="" alt="">');
+	$("#codigo_barras img").JsBarcode(data.numeroCodigo);
+	getLatLongByAddress(data);
+	}
+
+	function addCoupon(data){
+		console.log("actualizar ",data.id);
+		var toastSuccess = document.getElementById("snackbar");
+		toastSuccess.className = "show";
+		setTimeout(function(){ toastSuccess.className = toastSuccess.className.replace("show", ""); }, 3000);
+		var actualiza = {}
+		 actualiza.agregada = true;
+		 //couchBaseVM.updateDocument(data.id,actualiza);
+		 firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).once("value",function(snapshot){
+		 var toUpdate = snapshot.val();
+		 toUpdate.agregada = true;
+ 		 firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).set(toUpdate);
+		 });
+		 $("#reloadAux").trigger('click');
+	}
+
+function getLatLongByAddress(data){
+	var address = data.ubicaciones;
+	console.log("arreglo",address);
+
+	var stroreLocations = [];
+	var total = 0;
+	for (var i = 0; i < address.length; i++) {
+		geocoder = new google.maps.Geocoder();
+		if (geocoder) {
+				geocoder.geocode({
+						'address': address[i].direccion
+				}, function (results, status) {
+						total = total+1;
+							if (status == google.maps.GeocoderStatus.OK) {
+								data.ubicaciones[total-1].lat = results[0].geometry.location.lat();
+								data.ubicaciones[total-1].lng = results[0].geometry.location.lng();
+							}
+							if (i == total ) {
+								$('#detalleTiendasCupon').data("tiendas",JSON.stringify(data));
+							}
+				});
+		}
+	}
+}
+	// function redeemCoupon(data){
+	// 	console.log(" necvesario para actualizar ", data);
+	// 	var actualiza = {}
+	// 	actualiza.redimida = true;
+	// 	couchBaseVM.updateDocument(data.id,actualiza);
+	// 	$("#reloadAux").trigger('click');
+	// }
+	function redeemCoupon(data){
+		console.log("data detalle redem",data.imgPromocion);
+	$(".contenidoCoupons").hide();
+	$("#ofertasDetalle").hide();
+	$("#redemCouponDetail").show();
+
+	var codigo = document.getElementById('cod_red');
+	var imagen = document.getElementById('imagen_red');
+	var instrucciones = document.getElementById('instruccionesTxt_red');
+
+
+	imagen.setAttribute("src",data.imgFabricante);
+	codigo.innerHTML = data.numeroCodigo;
+	instrucciones.innerHTML = data.instrucciones;
+
+
+	$('#codigo_barras_red').empty();
+	$('#codigo_barras_red').append('<img width="65%" class="img-responsive center-block codigo-barras" src="" alt="">');
+	$("#codigo_barras_red img").JsBarcode(data.numeroCodigo);
+	}
+
+	function showAlert(data){
+		console.log("data show alert", data);
+				$('#redmeAlert').modal('show');
+				$('#redmeAlert').data("document",data);
+	}
+
+
+	function redemCoupon(){
+		var data = $("#redmeAlert").data("document");
+		var redimidasCont = parseInt(data.redimidasContador);
+		var limite = parseInt(data.limite);
+			redimidasCont = redimidasCont + 1;
+			console.log("redimidas",redimidasCont);
+			console.log("limitº",limite);
+			console.log("limit data",data);
+			console.log("limit data",data.id);
+			if (limite != 0) {
+				if (redimidasCont == limite) {
+
+					firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).once("value",function(snapshot){
+					var toUpdate = snapshot.val();
+					var aux=$("#aceptRedem").data("target");
+					$(aux).show();
+					console.log("a redimir", redimidasCont);
+ 					toUpdate.redimida = true;
+					toUpdate.redimidasContador = redimidasCont;
+					firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).set(toUpdate);
+					});
+
+					// var actualiza = {}
+					//  actualiza.redimida = true;
+					//  actualiza.redimidasContador = redimidasCont;
+					//  couchBaseVM.updateDocument(data.id,actualiza);
+						//$("#reloadAux").trigger('click');
+				 }else if((redimidasCont+"") != 'NaN'){
+					 var aux=$("#aceptRedem").data("target");
+ 					$(aux+"").show();
+					firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).once("value",function(snapshot){
+						var toUpdate = snapshot.val();
+						toUpdate.redimidasContador = redimidasCont;
+						firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).set(toUpdate);
+					});
+
+					//  console.log("a actualizar", redimidasCont);
+					//  var actualiza = {}
+					// 	actualiza.redimidasContador = redimidasCont;
+					// 	couchBaseVM.updateDocument(data.id,actualiza);
+				 }
+			}else if((redimidasCont+"")!= 'NaN'){
+				var toUpdate = snapshot.val();
+				var aux=$("#aceptRedem").data("target");
+				$(aux+"").show();
+				firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).once("value",function(snapshot){
+					toUpdate.redimidasContador = redimidasCont;
+					firebase.database().ref("Tiendas/"+idTienda+"/cupones/"+data.id).set(toUpdate);
+				});
+				//
+				// var actualiza = {}
+				//  actualiza.redimidasContador = redimidasCont;
+				//  couchBaseVM.updateDocument(data.id,actualiza);
+			}
+
+
+	}
+
+</script>
+<button style="display:none" id="reloadAux" ng-click="ofertasReady()"></button>
+<button style="display:none" id="updateCoupon" ng-click="ofertasReady()"></button>
+</body>
+</html>

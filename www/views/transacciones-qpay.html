@@ -1,0 +1,257 @@
+<style>
+	.detalle-actividad{
+		padding: 20px;
+		display:none;
+	}
+	.detalle-bolsaElectronica{
+		padding: 20px 40px;
+	}
+	#lista_edoCuenta{
+		list-style: none;
+	    padding: 0;
+	    margin: 0;
+	    width: 100%;
+	    text-align: left;
+	}
+	#lista_edoCuenta li.list{
+		width: 100%;
+	    background: #fff;
+	    padding: 20px;
+	    margin: 0 0 5px 0;
+	    -webkit-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    -moz-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	}
+	span.cant_venta.green{
+		color:#00E570;
+	}
+	span.cant_venta.red{
+		color:#EF3732;
+		background: transparent;
+	}
+	span.cant_venta.saldoBolsa{
+		font-size:15px;
+		color:#5B5B5E;
+	}
+	span.vent_desc.nombreBolsa{
+		font-size:12px;
+	}
+	.c{
+		clear:both;
+	}
+	li.slider_menu{
+		width:33%;
+	}
+	li.option{
+		width:33%;
+	}
+</style>
+
+<!--*******************************************************************
+* Modales
+********************************************************************-->
+<div class="modal fade" id="modalFirmaClienteCancelaciones" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content" style="color: #262c65;">
+			<div class="modal-header text-center">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				<h4 class="modal-title" id="myModalLabel" style="font-weight:bold;margin-top:5px;">{{"Favor de firmar su vaucher electrónico"|translate}}</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div id="signature-pad-cancelaciones" class="m-signature-pad">
+						<div class="m-signature-pad--body">
+							<div class="col-md-12 text-center">
+								<canvas>
+								</canvas>
+								<hr style="max-width: 300px; margin-top:0px;">
+								Firma
+							</div>
+						</div>
+						<div class="m-signature-pad-cancelaciones-footer">
+
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer"  style="border-top:0;">
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" style="border:0;border-radius:0;text-transform:uppercase;" ng-click="borrarFirma()">{{"Limpiar"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" style="background-color: #147bbb; border:0;border-radius:0;text-transform:uppercase;" ng-click="guardarFirma()">{{"Aceptar"|translate}}</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<!--*******************************************************************
+* Vista
+********************************************************************-->
+
+<div class="modal fade" id="modalValidacionCancelacion" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header text-center" >
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				<h4 class="modal-title" id="myModalLabel" style="font-weight:bold;">{{"Atención"|translate}}</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<p>{{"Seguro deseas cancelar la transacción:"|translate}} {{ view.referenciaTransaccionACancelar }} </p>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer"  style="border-top:0;">
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" data-dismiss="modal" aria-label="Close">{{"No"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" style="background-color: #147bbb; border-color: #147bbb;" ng-click="cancelarTransaccion()">{{"Si"|translate}}</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div class="panel-body general-container_negocio scroller" id="general-container_negocio_panel-body">
+	<div class="active_sec">
+		<div class="row row-centered">
+			<div>
+				<div id="wrapper" >
+					<div id="scroller" >
+						<ul id="thelist">
+							<li class="list" ng-repeat="transaccion in view.arrTransacciones" ng-hide="transaccion.CodigoTransaccion == '10000'" style="min-height: 150px;">
+								<div class="col-xs-12 head_graficas">
+									<div class="row">
+										<div class="col-md-3 col-xs-6">
+											<ul class="list-inline">
+												<li>
+													<img src="img/minegocio/tc/hora.svg" style="height:20px;margin-bottom:5px;" />
+												</li>
+												<li>
+													<p class="ing" style="color:#a5a7aa;">&nbsp;{{ transaccion.HoraTransaccion }}</p>
+												</li>
+											</ul>
+										</div>
+
+										<div class="col-md-3 col-xs-6">
+											<ul class="list-inline">
+												<li>
+													<img src="img/minegocio/tc/fecha.svg" style="height:20px;margin-bottom:5px;" />
+												</li>
+												<li>
+													<p class="ing" style="color:#a5a7aa;">&nbsp;{{ transaccion.FechaTransaccion }}</p>
+												</li>
+											</ul>
+										</div>
+
+										<div class="col-md-4 col-xs-6">
+											<ul class="list-inline">
+												<li>
+													<img src="img/minegocio/tc/identificador.svg" style="height:20px;margin-bottom:5px;" />
+												</li>
+												<li>
+													<p class="ing" style="color:#a5a7aa;font-size:.8em;">{{ transaccion.Referencia }}</p>
+												</li>
+											</ul>
+										</div>
+
+										<div class="col-md-6 col-xs-6">
+											<ul class="list-inline">
+												<li>
+													<span class="cant_venta" style="color:#c42360;">${{ transaccion.Monto }}</span>
+												</li>
+											</ul>
+										</div>
+										<div class="col-md-6 col-xs-12" ng-show="transaccion.TipoMovimiento == 'Venta' && transaccion.MovimientoContrarioTipo != 'Reversa'">
+											<span class="vent_desc">**** **** **** {{ transaccion.DigitosTarjeta }}</span>
+										</div>
+										<div class="col-md-6 col-xs-12" ng-show="transaccion.TipoMovimiento == 'Cancelación'||transaccion.TipoMovimiento == 'Reversa' || transaccion.MovimientoContrarioTipo == 'Reversa' ">
+											<span class="vent_desc">**** **** **** ****</span>
+										</div>
+
+										<div class="col-md-6 col-xs-6">
+											<button style="margin-top: 5px;background-color:#bc1e2d;border:0;border-radius:0;" class="btn btn-danger btn-block" ng-click="validacionCancelacion(transaccion)"  ng-show="transaccion.TipoMovimiento == 'Venta' && transaccion.MovimientoContrarioTipo != 'Reversa'">
+												<!-- <i class="fa-2x fa fa-times" aria-hidden="true"> -->
+												{{"Cancelar"|translate}}
+												<!-- </i> -->
+											</button>
+											<button class="btn btn-danger btn-block" style="margin-bottom: 5px; background-color: #A4A4A4; border:0;border-radius:0;" ng-click="borrarFirma()" ng-show="transaccion.TipoMovimiento == 'Cancelación'||transaccion.TipoMovimiento == 'Reversa' || transaccion.MovimientoContrarioTipo == 'Reversa'" disabled>
+												<!-- <i class="fa-2x fa fa-times" aria-hidden="true"> -->
+												{{"Cancelado"|translate}}
+												<!-- </i> -->
+											</button>
+										</div>
+
+										<div class="col-md-6 col-xs-6">
+											<button style="margin-top: 5px; background-color: #0268ab; border:0;border-radius:0;" class="btn btn-success btn-block" ng-click="abrirFirmaDigitalCancelaciones(transaccion);" ng-show="transaccion.Firmado == 'N' && (transaccion.TipoMovimiento == 'Venta' && transaccion.MovimientoContrarioTipo != 'Reversa')" ng-click="guardarFirma()">
+												<!-- <i class="fa-2x fa fa-pencil" aria-hidden="true" > -->
+												{{"Firmar"|translate}}
+												<!-- </i> -->
+											</button>
+											<button class="btn btn-success btn-block" style="margin-bottom: 5px; background-color: #A4A4A4; border:0;border-radius:0;" ng-show="transaccion.Firmado == 'S' || transaccion.TipoMovimiento == 'Cancelación'||transaccion.TipoMovimiento == 'Reversa' || transaccion.MovimientoContrarioTipo == 'Reversa'" ng-click="guardarFirma()" disabled>
+												<!-- <i class="fa-2x fa fa-pencil" aria-hidden="true"> -->
+												{{"Firmado"|translate}}
+												<!-- </i> -->
+											</button>
+										</div>
+
+									</div>
+								</div>
+							</li>
+						</ul>
+						<button class="btn btn-primary btn-xs" ng-show="view.mostrarCargando" disabled>Cargando ...</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="cancelacionVoucherModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <br>
+      <div class="modal-body">
+        <div class="row text-center">
+            <div class="col-xs-12">
+                <h3 style="color:#262c65;">{{"¿Envio de voucher de cancelación electrónico?"|translate}}</h3>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="form-group text-left" style="margin-top: 15px;">
+              <input type="email" id="correoClienteEnvioVoucher" class="form-control intpuGeneralPlaceholder" style="text-align: left;background-color: #b0dbcd;border:0;border-radius:15px;" placeholder="Email" ng-model="correoClienteEnvioVoucher">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="border: 0;">
+        <div class="row">
+          <div class="col-xs-6">
+            <button class="btn btn-danger btn-block btnCancelarRojo" data-dismiss="modal" aria-label="Close">{{"NO"|translate}}</button>
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btn-success btn-block btnAceptarAzul" ng-click="enviarCancelacionEmail()">{{"SI"|translate}}</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

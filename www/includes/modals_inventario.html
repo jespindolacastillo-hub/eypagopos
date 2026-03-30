@@ -1,0 +1,958 @@
+
+<style type="text/css">
+@media only screen and (min-width: 1010px) {
+	#contenin{
+    width: 44% !important;
+    margin-top: 18% !important;
+    border-radius: 10px  !important;
+
+	}
+
+#conteninp{
+	 width: 44% !important;
+    margin-top: 18% !important;
+    border-radius: 10px  !important;
+
+}
+.mod_header {
+    border-radius: 4px !important;
+}
+}
+
+
+
+</style>
+
+
+
+<!-- Modal Nuevo Producto a Granel -->
+<div class="modal fade" id="modal-nuevo-producto-granel" style="overflow-y: auto;">
+	<div id="contenin" class="modal-dialog">
+		<div class="modal-content">
+			<div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+			<br>
+			<br>
+			<div class="modal-body colorGeneral">
+				<h4 class="modal-title" style="font-size:1.875rem;text-align:center">{{"Agregar producto"|translate}}</h4>
+				<div class="row text-center">
+                    <div class="col-xs-4">
+                        <p id="product_detail_id" style="display:none"></p>
+                        <img ng-src="{{bulkProductNew.pathSmallBitmap}}"  class="img-responsive center-block modal-product" id="img_product_modal" onerror="this.src='img/general/inventory/productos_1.png'">
+                    </div>
+
+                    <div class="col-xs-8" style="padding: 6% 5% 0 0px;">
+                        <br/>
+                        <label rows="3" class="nombre_producto inhabilitado" id="product_detail_name">
+                          <h4  style="font-size:1.7rem;"><strong> {{bulkProductNew.nombre}} </strong></h4>
+                        </label>
+                    </div>
+                </div>
+				</br>
+				</br>
+
+				<div class="row">
+					<div class="col-xs-6">
+						<label style="font-size:1.5rem;"><strong>{{"Precio de compra por"|translate}} {{bulkProductNewMeasurementUnits}}</strong></label>
+						<div class="input-group">
+							<div class="input-group-addon editProductIconInputBG" style="color:#fff;font-size:1.46875rem;border-top-left-radius: 15px;border-bottom-left-radius: 15px;">$</div><input type="number" class="form-control" placeholder="" ng-model="bulkProductNew.precioCompra" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 " style="font-size:1.46875rem;border-top-right-radius: 15px;border-bottom-right-radius: 15px;">
+						</div>
+					</div>
+					<div class="col-xs-6">
+						<label style="font-size:1.5rem;"><strong>{{"Precio de venta por"|translate}} {{bulkProductNewMeasurementUnits}}</strong></label>
+						<div class="input-group">
+							<div class="input-group-addon editProductIconInputBG" style="color:#fff;font-size:1.46875rem;border-top-left-radius: 15px;border-bottom-left-radius: 15px;">$</div><input type="number" class="form-control" placeholder="" ng-model="bulkProductNew.precioVenta" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 " style="font-size:1.46875rem;border-top-right-radius: 15px;border-bottom-right-radius: 15px;">
+						</div>
+					</div>
+				</div>
+
+				</br>
+
+				</br>
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block btnCancelarRojo" ng-click="modalBulkProductNewClose();">{{"Cancelar"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block btnAceptarAzul" ng-click="saveBulkProductNew();$event.stopPropagation();$event.preventDefault();">{{"Aceptar"|translate}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Nuevo Producto a Granel -->
+
+<!-- Modal Nuevo Producto -->
+<div class="modal fade" id="modal-editar-producto">
+	<div id="conteninp" class="modal-dialog">
+		<div class="TPVC modal-content">
+			<!-- <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+            </div> -->
+			<div class="">
+			  <div class="modal-header text-center">
+			    <button ng-if ="!journeyActive"type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+			    <button ng-if ="journeyActive" type="button" class="close"   aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+			  </div>
+			</div>
+			<br>
+			<div class="modal-body colorGeneral" id="modalNewProdJourney">
+				<h4 style="font-size: 1.84375rem;letter-spacing: 2px;text-align:center;margin-bottom:25px;">{{"Editar producto"|translate}}</h4>
+
+				<div class="row">
+					<div class="col-xs-12">
+						<input ng-if="editNameProduct" id="new_product_name" type="text" class="form-control" placeholder="Nombre del producto" ng-model="prodEdit.nombre" ng-change="changeValueByButtomActive();">
+						<p ng-if="!editNameProduct" style="text-align: center; line-height: 13px; font-size: 1.64375rem;">
+                <strong>
+                    {{prodEdit.nombre}}
+                </strong>
+            </p>
+					</div>
+				</div>
+				</br>
+
+				<div class="row">
+					<div class="col-xs-6">
+						<label style="font-size:1.28125rem;border-top-left-radius: 10px;border-bottom-left-radius: 10px;"><strong>{{"Precio de compra"|translate}}</strong></label>
+						<div class="input-group">
+							<div class="input-group-addon editProductIconInputBG" style="color:#fff;border-top-left-radius: 10px;border-bottom-left-radius: 10px;border: 0;">$</div><input style="border-top-right-radius: 10px;border-bottom-right-radius: 10px;border: 0;" ng-disabled="productEditPriceBloqued" id="new_product_buy_price" type="number" class="form-control" placeholder="" ng-model="prodEdit.precioCompra" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 " ng-change="changeValueByButtomActive();">
+						</div>
+					</div>
+					<div class="col-xs-6">
+						<label  style="font-size:1.28125rem;border-top-left-radius: 10px;border-bottom-left-radius: 10px;"><strong>{{"Precio de venta"|translate}}</strong></label>
+						<div class="input-group">
+							<div class="input-group-addon editProductIconInputBG" style="color:#fff;border-top-left-radius: 10px;border-bottom-left-radius: 10px;border: 0;">$</div><input style="border-top-right-radius: 10px;border-bottom-right-radius: 10px;border: 0;" ng-disabled="productEditPriceBloqued" id="new_product_sell_price" type="number" class="form-control" placeholder="" ng-model="prodEdit.precioVenta" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 " ng-change="changeValueByButtomActive();">
+						</div>
+					</div>
+				</div>
+
+				</br>
+				<ng-include src="'includes/sales/inventorySection.html'"></ng-include>
+                <br>
+				<div class="">
+
+					<div class="row">
+						<div class="col-xs-6">
+							<button ng-if ="!journeyActive"  class="btn btn-danger btn-block btnCancelarRojo" ng-click="modalEditProductoClose();">{{"Cancelar"|translate}}</button>
+							<button ng-if ="journeyActive"  class="btn btn-danger btn-block btnCancelarRojo"  >{{"Cancelar"|translate}}</button>
+						</div>
+						<div class="col-xs-6" id="guardarProductoJourney">
+							<button ng-if="bndActiveButtomSave == true" ng-disabled="!$root.edicionInventarioPermiso || !$root.suscripcionVigente" class="btn btn-success btn-block btnAceptarAzul" ng-click="saveEditProduct();$event.stopPropagation();$event.preventDefault();">Guardar</button>
+							<button  ng-if="bndActiveButtomSave == false" class="btn btn-success btn-block btnAceptarAzul" disabled="disabled">Guardar</button>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Nuevo Producto-->
+
+<div class="modal fade" id="modal-nuevo-producto" data-backdrop="static" style="z-index: 9999;color:#262c65;">
+	 <div class="modal-dialog">
+		  <div class="modal-content">
+			   <div style="width: 100%;height: 55px;margin-top: 10px;">
+					 <center>
+					  <div style="padding: 10px;">
+							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							  <img width="20" height="20" src="img/{{$root.proyect}}/header/closeModal.svg">
+						</button>
+					</div>
+            <div class="col-xs-12" style="padding: 5px;">
+              <h4 class="modal-title ta_text ng-binding colorGeneral" id="myModalLabel" style="text-align:center;">{{"NUEVO PRODUCTO"|translate}}</h4>
+			      </div>
+					</center>
+			    </div>
+			    <div class="modal-body colorGeneral" data-producto="{{ prodNuevo }}">
+				    <div class="row text-center">
+					    <div class="col-xs-8" style="text-align: left;">
+						    <div>Código de Barras
+						      <input disabled style="padding-left: 5px;border-radius: 6px;box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);width: 80%;" ng-model="prodNuevo.SKU"></input>
+						      <img src="img/{{$root.proyect}}/Inventory/scan_mod_icon.svg" style="padding-left: 5px;margin-top: -5px;" width="30" height="30"  ng-click="scanCode(true);" ng-if="!$root.isTPV">
+						    </div>
+					      <div id="sinCodigoJourney" style="margin-top: 2px;"><input type="checkbox" ng-checked="expression" ng-model="prodNuevo.codigo" ng-disabled="prodNuevo.blockSKUgenerator" ng-change="generateCode();"></input><small> Sin código de barras</small></div>
+					    </div>
+					    <div ng-if="previewPhoto === ''" class="col-xs-3 backgroundGeneralTerciario" style="padding:20px;border-radius: 20px;"><img style="max-height: 30px;" src="img/inventario/cam_mod_icon.svg" ng-click="abrirCamara();"></div>
+					    <div ng-if="previewPhoto !== ''" class="col-xs-3" style="border-radius: 20px;"><img style="max-height: 60px;" ng-src="{{previewPhoto}}" ng-click="abrirCamara();"></div>
+			        <div class="col-xs-8" style="text-align: left;">
+                <div >Producto<br><input maxlength="20" style="padding-left: 5px;border-radius: 6px;box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);width: 80%;" ng-model="prodNuevo.nombre" ng-disabled="prodNuevo.blockName"></input></div>
+				        <div style="margin-top: 5px">Distribuidor
+                  <select ng-model="prodNuevo.idDistribuidorExterno" style="padding-left: 5px;border-radius: 6px;box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);background-color: #cccccc;width: 80%;" ng-model="editDistribuidor">
+				            <option value="">-Seleccionar-</option>
+				            <option ng-repeat="option in selec_distribuidores | orderBy : 'nombre'"  value="{{option.id}}">{{option.nombre}}</option>
+						      </select><img ng-click="modalNuevoDistribuidor();" style="padding-left: 5px;" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" width="30" height="30">
+						     </div>
+						   </div>
+						   <div class="col-xs-6" style="text-align: left;">
+				         <div style="margin-top: 10px;">Se vende por:</div>
+				         <div><input ng-disabled="prodNuevo.blockGranel" type="radio" ng-model="prodNuevo.isAgranel" value="false"></input> Unidad / Pieza</div>
+				         <div><input ng-disabled="prodNuevo.blockGranel" type="radio" ng-model="prodNuevo.isAgranel" value="true"></input> Granel</div>
+			         </div>
+			         <div class="col-xs-6">
+				         <div ng-if="prodNuevo.isAgranel == 'true'" style="margin-top: 10%;">Unidad de Medida
+					         <select name="filtroInventario-unidadmedida" style="padding-left: 5px;box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);background-color: #cccccc;width: 100%;" ng-model="prodNuevo.unidadMedida">
+						         <option value="">-Seleccionar-</option>
+						         <option ng-repeat="unit in units" value="{{ unit.id }}" >{{ unit.descripcion }}</option>
+                   </select>
+				          </div>
+						    </div>
+						    <div class="col-xs-12" style="padding: 0px;">
+			            <div class="col-xs-6" style="text-align: center;margin-top: 10px;">
+				             <div>Precio Compra<div class="iconos_modal">[</div><input type="number" ng-model="prodNuevo.precioCompra" style="border-radius: 6px;box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);width: 100%;padding-left: 15px;"></input></div>
+			            </div>
+			            <div class="col-xs-6" style="text-align: center;    margin-top: 10px;">
+				             <div>Precio Venta<div class="iconos_modal">[</div><input type="number" ng-disabled="prodNuevo.forzarPrecio" ng-model="prodNuevo.precioVenta" style="border-radius: 6px;box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);width: 100%;padding-left: 15px;"></input></div>
+			            </div>
+						    </div>
+						    <div class="col-xs-12" style="margin-top: 5%;">
+				            <div><span style="font-size:0.9em">Cantidad en Inventario</span>
+					              <div class="row" style="margin-right: 0px">
+                           <div class="col-xs-2 col-xs-offset-1" style="padding: 0px;">
+                               <img style="padding-left: 5px;" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" width="35" ng-click="cambiarExistenciaProdNuevo(-1);">
+                           </div>
+                           <div class="col-xs-6" style="padding: 0px;">
+                               <input style="padding: 0px;position: absolute;background-color: #cccccc;" type="number" class="form-control ng-pristine ng-untouched ng-valid ng-valid-min" ng-model="prodNuevo.numProdExistencia" step="1" min="0">
+                           </div>
+                           <div class="col-xs-2" style="padding-left: 5px;">
+                             <img style="padding-left: 5px;" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" width="35" ng-click="cambiarExistenciaProdNuevo(1);">
+                           </div>
+                       </div>
+			               </div>
+			           </div>
+								 <br>
+								 <div  class="row" style="text-align: center;">
+											 <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+															 <div class="col-xs-6">
+																		 <button class="btn btnCancelarRojo" ng-click="modalNuevoProductoClose();">Cancelar</button>
+																 </div>
+																 <div class="col-xs-6">
+																	 <button class="btn btnAceptarAzul" ng-click="aceptarAgregarAlInventario();$event.stopPropagation();$event.preventDefault();">Guardar</button>
+																	 <!-- <button ng-if="bndActiveButtomSave == false"disabled="disabled"  class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" >GUARDAR</button> -->
+																 </div>
+											 </div>
+								 </div>
+				      </div>
+			     </div>
+		     </div>
+	    </div>
+    </div>
+
+<!-- modal agregar distribudor para ventas -->
+<div class="modal fade" id="modal-distribuidor">
+	<div class="modal-dialog">
+		<div class="modal-content" style="padding: 15px;">
+			<div class="modal-header text-center">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+			</div>
+			<div class="modal-body" style="margin-top:10px;">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<input id="new_distribudor" type="text" class="form-control" placeholder="Nombre del distribuidor" ng-model="distribuidor.nombre" style="background-color: #cccccc;border: 1px solid #cccccc;color: #262c65;">
+					</div>
+				</div>
+				<br/>
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" style="background-color: #be1e2d;border-radius: 0px;" ng-click="modalNuevoDistribuidorClose();">{{"Cancelar"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" style="background-color: #006fb9;border-radius: 0px;" ng-click="Add_distributor();$event.stopPropagation();$event.preventDefault();" > {{"Agregar"|translate}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- Modal Nuevo Producto -->
+<div class="modal fade" style="overflow-y: auto;">
+	<div class="modal-dialog">
+		<div class="TPVC modal-content">
+			<div class="modal-header" style="background-color:#FF680B;">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="modalNuevoProductoClose(); cleanFields();"><span aria-hidden="true">×</span></button>
+				<h4 class="modal-title" id="" style="color:white;font-weight:bold;">{{"Agregar nuevo producto"|translate}}</h4>
+			</div>
+			<div class="modal-body">
+
+				<div class="row" style="padding-bottom: 5px;">
+					<div class="col-xs-9">
+						<label><strong>{{"C&oacute;digo de barras"|translate}}</strong></label>
+						<input id="new_product_sku" type="text" class="form-control" placeholder="00000 00000"  ng-model="prodNuevo.SKU" ng-blur="processCode(null,true)" >
+					</div>
+					<div class="col-xs-3">
+						<button ng-if="!isTPV" class="btn submit-search-button vm-btn-blue bm_scanner barcode-search hvr-push" ng-click="scanCode(true);" style="background-color:#147bbb;width:100%;margin-top:10px;position:initial;">
+							<img width="80%" src="img/codigo_header.svg" alt="" height="40px">
+						</button>
+					</div>
+				</div>
+
+
+				<div class="row">
+					<div class="col-xs-12">
+						<input ng-if="blockName" id="new_product_name" type="text" class="form-control" placeholder="Nombre del producto" ng-model="prodNuevo.nombre" disabled="disabled">
+						<input ng-if="!blockName" id="new_product_name" type="text" class="form-control" placeholder="Nombre del producto" ng-model="prodNuevo.nombre" >
+					</div>
+				</div>
+
+
+
+				<div class="container">
+					<div class="row">
+						<div class="row" ng-if="$root.direccion != '/sales'" ><!-- style="display: none;" -->
+
+
+							<div class="col-xs-12" >
+								<div class="col-xs-6">
+
+									<input type="checkbox" id="prod_granel" class="gran_pro" style="width: 25px;height: 25px;" ng-model="prodNuevo.isAgranel" ng-change="changeProductgranel();">
+									<label><strong>{{"Producto granel "|translate}} </strong> </label>
+
+								</div>
+								<div class="col-xs-12" id="U_medida" style="display: none;">
+									<label><strong>{{"U. de medida"|translate}}</strong></label>
+									<select id="new_product_unit" class="form-control" ng-model="prodNuevo.unidadMedida" ng-change="changeUnit();">
+										<option value="0">{{"Unidad de medida"|translate}}</option>
+										<option ng-repeat="unit in units" value="{{ unit.id }}" object="{{unit}}" relationalId="{{unit.id}}">{{ unit.descripcion }}</option>
+									</select>
+								</div>
+
+							</div>
+						</div>
+						<div class="row" style="padding-right: 15px;padding-left: 15px;">
+							<div class="col-xs-12">
+								<div class="row">
+									<div class="col-xs-9" >
+										<label><strong>{{"Distribuidor"|translate}}</strong></label>
+									</div>
+								</div>
+
+
+
+								<div class="row" style="padding-right: 15px;">
+									<div class="col-xs-9">
+										<select id="idDistribuidorExterno" placeholder="--Seleccione--" class="form-control ng-pristine ng-untouched ng-valid" 
+											ng-model="prodNuevo.distribudor" ng-options="dist.id as dist.nombre for dist in selec_distributor">
+											<option ng-selectes="true" value="" class="" selected="selected">-- Seleccione --</option>
+										</select>
+									</div>
+
+									<div class="col-xs-3">
+
+										<button class="btn" style="background-color:#147bbb;width: 100%;margin-left:30%;">
+
+											<i class="fa fa-plus fa-2x" aria-hidden="true" style="color: white;width: 100%;/* padding-top: 25%; */" ng-click="modal_distribudor();"></i>
+										</button>
+
+									</div>
+
+								</div>
+							</div>
+
+
+							<div class="row"  style="padding-right: 15px;padding-left: 15px;">
+								<div class="col-xs-6" style="padding-right: 0px;">
+									<label><strong>{{"Precio de compra"|translate}}{{unit_gran}}</strong></label>
+									<div class="input-group">
+										<div class="input-group-addon">$</div><input id="new_product_buy_price" type="number"  min="0" class="form-control"  step="0.01" placeholder="" ng-model="prodNuevo.preciocompra" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 ">
+									</div>
+								</div>
+								<div class="col-xs-6">
+									<label><strong>{{"Precio de venta"|translate}} {{unit_gran}}</strong></label>
+									<div class="input-group">
+										<div class="input-group-addon">$</div><input id="new_product_sell_price" type="number"  min="0" class="form-control"  step="0.01" placeholder="" ng-model="prodNuevo.precioventa"  onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 ">
+									</div>
+								</div>
+							</div>
+
+
+
+							<div class="row" style="padding-right: 15px;padding-left: 15px;">
+								<div class="col-xs-12">
+									<label><strong>{{"Existencia"|translate}} {{unit_gran}} </strong></label>
+									<input id="new_product_quantity" type="number" min="0" class="form-control"  step="1" placeholder="" ng-model="prodNuevo.cantidad"  onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 0 " placeholder="Existancia">
+								</div>
+							</div>
+
+							<div id="granel_alt"  style="display: none;">
+								<div class="row" id="alta_granel" style="padding-right: 15px;">
+									<div class="col-xs-12" style="background-color: #eee;">
+										<label style="margin-left: 6%;"><strong>{{"Agregar unidad de medida en venta"|translate}}</strong></label>
+
+										<div class="col-xs-6">
+
+
+											<select class="form-control"  id="granel_select" ng-model="prodNuevo.unidadMedida_granel">
+												<option value="">{{"seleccione"|translate}}  </option>
+
+												<option ng-repeat="unit in units_Granel" value="{{unit.id }}">{{ unit.descripcion }}</option>
+
+											</select>
+
+										</div>
+
+
+										<div class="col-xs-3" style="padding-left: 0px;padding-right: 0px;">
+
+
+
+											<input type="number" id="cantidad" ng-model="prodNuevo.cantidad_granel" class="form-control" placeholder="Cantidad {{unit_gran}}" >
+										</div>
+
+
+
+
+										<div style="height: 32px;border-radius: 4px;" class="col-xs-3 add-row" ng-click="addRow()" >
+											<button class="btn" style="background-color:#147bbb;width: 100%;margin-left:30%;">
+
+												<i class="fa fa-plus fa-2x" aria-hidden="true" style="color: white;width: 100%;" ></i>
+											</button>
+
+
+										</div>
+
+									</div>
+
+								</div>
+
+								<div class="row" style="padding-right: 15px;padding-left: 15px;">
+									<div class="col-xs-12">
+
+										<table class="table table-bordered " cellspacing="0" width="100%" ng-model="prodNuevo.table">
+											<tbody>
+											<tr ng-repeat="rowContent in rows_granel">
+
+												<td >{{rowContent.nombre}}    {{rowContent.cantidad}} {{unit_gran}}</td>
+												<td style="width:3%;background-color:#eee;" class="delete-row" ng-click="Delete_unit(rowContent.nombre)"><span class="glyphicon glyphicon-trash" style="color: #147bbb;"> </span></td>
+											</tr>
+
+											</tbody>
+										</table>
+
+									</div>
+
+								</div>
+							</div>
+
+						</div>
+
+
+
+						<!-- <div class="row">
+                            <div class="col-xs-12">
+                                <label><strong>U. de medida</strong></label>
+                                <select id="new_product_unit" class="form-control" ng-model="prodNuevo.unidadMedida">
+                                    <option value="0">Unidad de medida</option>
+                                    <option ng-repeat="unit in units" value="{{ unit.id }}" object="{{unit}}" relationalId="{{unit.id}}">{{ unit.descripcion }}</option>
+                                </select>
+                            </div>
+                        </div> -->
+						<!-- <div class="col-xs-6">
+                            <label><strong>Categoría</strong></label>
+                            <select id="new_product_category" class="form-control" ng-model="prodNuevo.categoria">
+                                <option value="0">Selecciona la categoría</option>
+                                <option ng-repeat="category in categories" value = "{{ category.relationalId }}" object="{{category}}" relationalId = "{{category.relationalId}}">{{ category.name }}</option>
+                            </select>
+                        </div> -->
+
+						<p id="new_product_id" style="display:none"></p>
+						<p id="new_product_rev" style="display:none"></p>
+
+						<br/>
+
+					</div>
+
+
+
+				</div>
+
+
+
+			</div>
+
+			<div class="modal-footer" style="background-color: #E1E1E1;">
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" ng-click="modalNuevoProductoClose(); cleanFields();">{{"Cancelar"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" style="background-color: #147bbb;" ng-click="aceptarAgregarAlInventario();$event.stopPropagation();$event.preventDefault();">{{"Aceptar"|translate}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal Nuevo Producto -->
+
+<!-- Modal Entrada -->
+<div class="modal fade" id="modal-entrada">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Ingreso a inventario</h3>
+						<h4>{{ entrada.nombre }}</h4>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-6">
+						<label><strong>Precio de compra</strong></label>
+					</div>
+					<div class="col-xs-6">
+						<label><strong>Precio de venta</strong></label>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-6">
+						<div class="form-group">
+							<div class="input-group">
+								<div class="input-group-addon">$</div><input type="number" class="form-control" placeholder="$0.00" ng-model="entrada.preciocompra">
+							</div>
+						</div>
+					</div>
+					<div class="col-xs-6">
+						<div class="form-group">
+							<div class="input-group">
+								<div class="input-group-addon">$</div><input type="number" class="form-control" placeholder="$0.00" ng-model="entrada.precioventa">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<label><strong>Cantidad en existencia</strong></label>
+
+						<div class="row text-center">
+							<div class="col-xs-2"></div>
+
+							<div class="col-xs-2" style="padding-left: 0px; padding-right: 10px;">
+								<i class="fa fa-minus-square" style="color: #8AE62E; font-size: 200%; padding-top: 20%;" ng-click="entrada.existencia = entrada.existencia - 1"></i>
+							</div>
+
+							<div class="col-xs-4" style="padding-left: 0px; padding-right: 0px;">
+								<input type="number" class="form-control" ng-model="entrada.existencia">
+							</div>
+
+							<div class="col-xs-2" style="padding-left: 10px; padding-right: 0px;">
+								<i class="fa fa-plus-square" style="color: #8AE62E; font-size: 200%; padding-top: 20%;" ng-click="entrada.existencia = entrada.existencia + 1"></i>
+							</div>
+
+							<div class="col-xs-2"></div>
+						</div>
+					</div>
+				</div>
+				<br>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<label><strong>Cantidad a agregar</strong></label>
+
+						<div class="row text-center">
+							<div class="col-xs-2"></div>
+
+							<div class="col-xs-2" style="padding-left: 0px; padding-right: 10px;">
+								<i class="fa fa-minus-square" style="color: #8AE62E; font-size: 200%; padding-top: 20%;" ng-click="cantidadAgregar = cantidadAgregar - 1"></i>
+							</div>
+
+							<div class="col-xs-4" style="padding-left: 0px; padding-right: 0px;">
+								<input type="number" class="form-control" ng-model="cantidadAgregar">
+							</div>
+
+							<div class="col-xs-2 col-cantidad" style="padding-left: 10px; padding-right: 0px;">
+								<i class="fa fa-plus-square" style="color: #8AE62E; font-size: 200%; padding-top: 20%;" ng-click="cantidadAgregar = cantidadAgregar + 1"></i>
+							</div>
+
+							<div class="col-xs-2"></div>
+						</div>
+					</div>
+				</div>
+				<br>
+				<div class="row text-center">
+					<div class="col-xs-6">
+						<label><strong>Inventario Final</strong></label>
+					</div>
+					<div class="col-xs-6">
+						<label><strong>Días de Inventario</strong></label>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-6">
+						{{ entrada.existencia + cantidadAgregar }}
+					</div>
+					<div class="col-xs-6">
+						5
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<div class="checkbox">
+							<label>
+								<input type="checkbox">
+								Pagar al proveedor
+							</label>
+						</div>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h4>Total </h4>
+						<h4 style="color: red;">{{ cantidadAgregar * entrada.preciocompra | currency }}</h4>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<button class="btn btn-danger" ng-click="modalEntradaClose();">Cancelar</button>
+						<button class="btn btn-success" ng-click="aceptarEntrada(entrada);">Aceptar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Entrada -->
+
+
+<!-- Modal Entrada Aceptar -->
+<div class="modal fade" id="modal-entrada-aceptar">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Agregar a inventario</h3>
+						<img src="" alt="img">
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Los productos se van a agregar al inventario</h3>
+						<p>Si deseas registrar la salida de dinero para pagar este pedido selecciona la opción "Pagar a proveedor"</p>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<div class="checkbox">
+							<label>
+								<input type="checkbox">
+								Pagar a proveedor
+							</label>
+						</div>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						Total <br>
+						<span style="color: red;">$500.00</span>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<button class="btn btn-danger" ng-click="modalEntradaAceptarClose();">Cancelar</button>
+						<button class="btn btn-success" ng-click="modalTransferenciaExitosa(); modalEntradaAceptarClose();">Aceptar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Entrada Aceptar -->
+
+<!-- Modal Transferencia Exitosa -->
+<div class="modal fade" id="modal-transferencia-exitosa" ng-click="modalTransferenciaExitosaClose();">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Transferencia Exitosa</h3>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<i class="fa fa-check-circle" style="color: #66FF33; font-size: 300%"></i>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<p>Se ha registrado la compra y salida de caja por la compra.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Transferencia Exitosa -->
+
+<!-- Modal Lista -->
+<div class="modal fade" id="modal-lista">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Agrega a una lista de compra</h3>
+						<h4>Escoge una de las opciones:</h4>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h4>Selecciona una lista existente</h4>
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th class="text-center">Nombre de lista</th>
+									<th class="text-center">Fecha de creación</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="row text-center" style="margin-top: 10px;">
+					<div class="col-xs-12">
+						<h4>Crea una nueva lista</h4>
+						<input type="text" class="form-control" placeholder="Nombre de la nueva lista">
+					</div>
+				</div>
+				<div class="row" style="margin-top: 10px;">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" ng-click="modalDetalleClose(); modalListaClose();">Cancelar</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" ng-click="modalListaClose();">Continuar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Lista -->
+
+
+<!-- Modal Entrada Lista -->
+<div class="modal fade" id="modal-entrada-lista">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h4>Seleccionar lista de compra para ver los productos</h4>
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th class="text-center">Nombre de lista</th>
+									<th class="text-center">Fecha de creación</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="row text-center" style="margin-top: 10px;">
+					<div class="col-xs-12">
+						<h4>Crea una nueva lista</h4>
+						<input type="text" class="form-control" placeholder="Nombre de la nueva lista">
+					</div>
+				</div>
+				<div class="row" style="margin-top: 10px;">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" ng-click="modalEntradaListaClose();">Cancelar</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" ng-click="modalEntradaListaClose();">Continuar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Entrada Lista -->
+
+
+<!-- Modal Entrada Proveedor -->
+<div class="modal fade" id="modal-entrada-proveedor">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h4>Selecciona un pedido a fabricante para agregarlo al inventario</h4>
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th class="text-center">Número del pedido</th>
+									<th class="text-center">Proveedor</th>
+									<th class="text-center">Fecha de envío</th>
+								</tr>
+							</thead>
+							<tbody class="text-center">
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+								<tr>
+									<td>1234567890</td>
+									<td>Más Bodega</td>
+									<td>dd/mm/aaaa</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="row" style="margin-top: 10px;">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" ng-click="modalEntradaProveedorClose();">Cancelar</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" ng-click="modalEntradaProveedorClose();">Continuar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Entrada Proveedor -->
+
+<!-- Modal Nuevo Producto Exito -->
+<div class="modal fade" id="modal-nuevo-producto-exito" ng-click="agregarNuevoProducto();">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Transacción Exitosa</h3>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<i class="fa fa-check-circle" style="color: #66FF33; font-size: 300%"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- modal agregar distribudor -->
+
+<div class="modal fade" id="modal-distributdor">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<input id="new_distribudor" type="text" class="form-control" placeholder="Nombre del distribuidor" ng-model="distribudor.nombre">
+					</div>
+				</div>
+				<br/>
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-danger btn-block" ng-click="modal_distribudorclose();">{{"Cancelar"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success btn-block" ng-click="Add_distributor();$event.stopPropagation();$event.preventDefault();" > {{"Agregar"|translate}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

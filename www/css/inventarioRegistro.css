@@ -1,0 +1,50 @@
+	.aux-porFecha label{
+		color: var(--css-inventario-historialHeaderColor);
+		width: 10%;
+		text-align: center;
+    	vertical-align: super;
+	}
+	.aux-porFecha input{
+		width: 30%;
+		display:inline;
+		font-size: .8em;
+		border-radius: 0px;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+	}
+	.aux-porFecha button,.aux-porFecha button:hover,.aux-porFecha button:focus{
+		color: var(--css-inventario-historialHeaderColor);
+		width: 15%;
+		background-color:transparent;
+		margin-bottom: 15px;
+	}
+
+	.aux-porFecha{
+		background-color:var(--css-inventario-historialHeaderBG);
+		color:#fff;
+		padding: 10px;
+		margin-top: 0px;
+		width: 100%;
+	}
+
+	.aux-porFechaTPV{
+		background-color:var(--css-inventario-historialHeaderBG);
+		color:#fff;
+		padding: 10px;
+		margin-top: 0px;
+		width: 100%;
+	}
+
+.tpv-input-historial{
+	width: 40%;
+display: inline;
+}
+.tpv-button-historial{
+
+display: inline;
+    width: 6%;
+    margin-top: -2%;
+}
+		.registro-date{
+			padding-top: 3px;
+
+		}

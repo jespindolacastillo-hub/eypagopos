@@ -1,0 +1,134 @@
+
+<link rel="stylesheet" href="components/usuarios/usuarios.css">
+
+<style type="text/css">
+    
+    body{
+        background-color: #ecedef !important;
+    }
+
+</style>
+
+<div class="row">
+    <div class="col-xs-12">
+        <div class="row title-vm">
+            <h1 class="text-center">Registro</h1>
+        </div>
+        <br>
+        <div class="row"> 
+            <div class="col-xs-12">
+                <form name="registerForm" ng-submit="registro(registerForm.$valid)">
+
+                    <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-user form-control-feedback color-vm"></i>
+                        <input type="text" class="form-control" placeholder="Nombre" 
+                        ng-model="user.nombre" required/>
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-user form-control-feedback color-vm"></i>
+                        <input type="text" class="form-control" placeholder="Apellido Paterno" 
+                        ng-model="user.ap_paterno" required/>
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-user form-control-feedback color-vm"></i>
+                        <input type="text" class="form-control" placeholder="Apellido Materno" 
+                        ng-model="user.ap_materno" required/>
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-user form-control-feedback color-vm"></i>
+                        <input type="email" class="form-control" placeholder="Correo Electronico" 
+                        ng-model="user.email" />
+                    </div>
+
+                     <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-option-horizontal form-control-feedback color-vm"></i>
+                        <input type="password" id="password" class="form-control ng-pristine ng-untouched ng-valid"
+                        placeholder="Contraseña" ng-model="user.pass" ng-trim="true" required />
+                    </div>
+
+                    <div class="well well-sm checkbox">
+                        <label>
+                            <input ng-model="user.sexo" value="masculino" type="radio"> Hombre
+                        </label>
+
+                        <label>
+                            <input ng-model="user.sexo" value="femenino" type="radio"> Mujer
+                        </label>
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-calendar form-control-feedback color-vm"></i>
+                        <input type="date" id="password" class="form-control ng-pristine ng-untouched ng-valid"
+                        placeholder="Fecha de Nacimiento" ng-model="user.fechaNacimiento" ng-trim="true" required/>
+                    </div>
+
+                    <div class="well well-sm checkbox">
+                        <label>
+                            <input type="checkbox" ng-model="user.terminosCondiciones" ng-true-value="1" required> Acepto terminos y condiciones
+                        </label>
+                    </div>
+
+                    <div class="form-group has-feedback">
+                        <i class="glyphicon glyphicon-phone form-control-feedback color-vm"></i>
+                        <input type="number" id="password" class="form-control ng-pristine ng-untouched ng-valid"
+                            placeholder="Celular" ng-model="user.celular" ng-trim="true" required/>
+                    </div>  
+
+                     <div class="form-group has-feedback">
+                        <button type="submit" class="btn btn-vm btn-lg btn-block">Aceptar</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación token sms -->
+    <div class="modal fade" id="modal-confirma-token-sms">
+        <div class="modal-dialog">
+            <div class="modal-content no-radius">
+                <form name="activeForm" ng-submit="activarUsuario(activeForm.$valid)">
+                    <div class="mod_header">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                            <h4 class="modal-title ta_text" id="myModalLabel" style="font-weight: bold;">Confirmar Registro</h4>
+                        </div>
+                    </div>
+
+                    <div class="modal-body">
+                        <div clas="col-xs-12 col-md-12 col-sm-12">
+                            <p>Ingresar el codigo de activación.</p>
+                            <div class="form-group has-feedback">
+                                <i class="glyphicon glyphicon glyphicon-option-horizontal form-control-feedback color-vm"></i>
+                                <input type="text" name="token" class="form-control ng-pristine ng-untouched ng-valid"
+                                placeholder="Ingresar Codigo" ng-model="user.token" ng-trim="true" required/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer" style="background-color: #E1E1E1;">
+                        <div class="row">
+                            				
+                            <div class="col-xs-6 text-center">
+                                <button type="button" class="btn btn-success" data-dismiss="modal" ng-click="registro(true)">Volver a enviar Codigo</button>
+                            </div>
+
+                            <div class="col-xs-6 text-center">
+                                <button type="submit" class="btn btn-primary" >Aceptar</button>
+                            </div>	
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de confirmación token sms-->	
+
+    <div dialog dialog-visible="dialog.visible" dialog-title="dialog.title" 
+		dialog-text="dialog.text" on-sown="modalOneShown()" on-hide="modalOneHide()"></div>
+
+    <div load-dialog load-dialog-visible="loadDialog.visible"></div>
+</div>

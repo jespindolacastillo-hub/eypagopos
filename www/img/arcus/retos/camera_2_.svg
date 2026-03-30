@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8818.853 6288.9 82 59.8">
+    <defs>
+        <style>
+            .cls-1{fill:url(#linear-gradient)}
+        </style>
+        <linearGradient id="linear-gradient" x2="1" y1=".501" y2=".501" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#006fb9"/>
+            <stop offset="1" stop-color="#562e90"/>
+        </linearGradient>
+    </defs>
+    <path id="camera_2_" d="M568 1566.7h-63.2a9.389 9.389 0 0 1-9.4-9.4v-32.6a9.389 9.389 0 0 1 9.4-9.4h15.1l3.1-5.8a4.931 4.931 0 0 1 4.3-2.6h18a4.815 4.815 0 0 1 4.3 2.6l3.1 5.8H568a9.389 9.389 0 0 1 9.4 9.4v32.6a9.389 9.389 0 0 1-9.4 9.4zm-63.2-46.3a4.439 4.439 0 0 0-4.4 4.4v32.6a4.439 4.439 0 0 0 4.4 4.4H568a4.439 4.439 0 0 0 4.4-4.4v-32.6a4.439 4.439 0 0 0-4.4-4.4h-18.1l-4.5-8.3h-17.9l-4.5 8.3zm31.6 37.9a17.3 17.3 0 1 1 17.2-17.3 17.221 17.221 0 0 1-17.2 17.3zm0-29.5a12.2 12.2 0 1 0 12.2 12.2 12.249 12.249 0 0 0-12.2-12.2z" class="cls-1" transform="translate(8323.452 4782)"/>
+</svg>

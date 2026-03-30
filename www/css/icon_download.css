@@ -1,0 +1,178 @@
+
+/*animacion_download*/
+
+.icono_download{
+    width: 25%;
+    height: 25%;
+    position: absolute;
+    z-index: 20000;
+}
+
+.circulo_download{
+    width: 25%;
+    height: 25%;
+    -webkit-animation: circulo_download 5s 25 linear;
+    -moz-animation: circulo_download 5s 25 linear;
+    -ms-animation: circulo_download 5s 25 linear;
+    animation: circulo_download 5s 25 linear;
+    margin:auto;
+}
+
+.download_text, .text_loadingPS{
+    text-align: center;
+    color: white;
+    font-weight: bolder;
+}
+
+.loading_retos_text
+{
+  text-align: center;
+  color: white;
+  font-weight: bolder;
+}
+.modalCenter{
+    margin-top: 50%;
+}
+
+@-webkit-keyframes circulo_download {
+  /* line 33, ../sass/components/_snake.scss */
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+
+  /* line 34, ../sass/components/_snake.scss */
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@-moz-keyframes circulo_download {
+  /* line 33, ../sass/components/_snake.scss */
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+
+  /* line 34, ../sass/components/_snake.scss */
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@-ms-keyframes circulo_download {
+  /* line 33, ../sass/components/_snake.scss */
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+
+  /* line 34, ../sass/components/_snake.scss */
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes circulo_download {
+  /* line 33, ../sass/components/_snake.scss */
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+
+  /* line 34, ../sass/components/_snake.scss */
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+
+.arrow_download{
+    position: absolute;
+    /*top: 10px;
+    left: 12px;*/
+    top: 1px;
+    left: 5px;
+    -webkit-animation: 2.8s infinite;
+    -webkit-animation-iteration-count: infinite;
+    -webkit-animation-fill-mode: both;
+    -webkit-animation-name: first;
+    -moz-animation: 2.8s infinite;
+    -moz-animation-iteration-count: infinite;
+    -moz-animation-fill-mode: both;
+    -moz-animation-name: first;
+    -ms-animation: 2.8s infinite;
+    -ms-animation-iteration-count: infinite;
+    -ms-animation-fill-mode: both;
+    -ms-animation-name: first;
+    animation: 2.8s infinite;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-name: first;
+
+}
+
+@-webkit-keyframes first
+{
+  0% {-webkit-transform: translate(000px,000px); opacity:0;}
+  20% {-webkit-transform: translate(000px,000px); opacity:1;}
+  75% {-webkit-transform: translate(000px,30px); opacity:0;}
+ 100% {transform: scale(0.8); opacity:0;}
+
+
+}
+@-moz-keyframes first
+{
+  0% {-moz-transform: translate(000px,000px); opacity:0;}
+  20% {-moz-transform: translate(000px,000px); opacity:1;}
+  75% {-moz-transform: translate(000px,30px); opacity:0;}
+  100% {transform: scale(0.8); opacity:0;}
+
+
+}
+@-ms-keyframes first
+{
+  0% {-ms-transform: translate(000px,000px); opacity:0;}
+  20% {-ms-transform: translate(000px,000px); opacity:1;}
+  75% {-ms-transform: translate(000px,30px); opacity:0;}
+  100% {transform: scale(0.8); opacity:0;}
+
+
+}
+@keyframes first
+{
+  0% {transform: translate(000px,000px); opacity:0;}
+  20% {transform: translate(000px,000px); opacity:1;}
+  75% {transform: translate(000px,30px);  opacity:0;}
+  100% {transform: scale(0.8); opacity:0;}
+}
+
+/*animacion_download*/

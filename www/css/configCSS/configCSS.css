@@ -1,0 +1,338 @@
+/*
+* COLORES
+* Paleta de colores principal
+*/
+:root{
+    --css-color-princilarUno: #242C61;
+    --css-color-princilarDos: #4C5793;
+    --css-color-princilarTres: #C33353;
+    --css-color-secundarioUno: #ffffff;
+    --css-color-secundarioDos: #77777a;
+    --css-color-secundarioTres: #8cf4a0;
+    --css-color-secundarioCuatro: #cccccc;
+    --css-color-secundarioQuinto: #bc1e2d;
+    --css-color-secundarioSexto: #f5f5f5;
+    --css-color-secundarioSeptimo: #231f20;
+}
+
+/*
+* APARTADO PARA CONFIGURAR DEPENDIENDO LA PALETA DE COLORES GENERALES
+*/
+
+/*
+* GENERAL
+*/
+:root {
+    /* Color general de texto */
+    --css-general-color:var(--css-color-princilarUno, #262c65);
+    --css-general-colorSecundario:var(--css-color-princilarDos, #262c65);
+    /* header dynamic */
+    --css-headerDynamic-iconBG1: var(--css-color-princilarDos,#f05c30);
+    --css-headerDynamic-iconBG2: var(--css-color-princilarDos,#c62360);
+    --css-headerDynamic-iconColor: var(--css-color-secundarioUno,#b2ddcf);
+    /* header */
+    --css-header: var(--css-color-princilarUno,#1e2867);  
+    --css-header-sale-btnScanBG1: var(--css-color-princilarTres,#d65b37);
+    --css-header-sale-btnScanBG2: var(--css-color-princilarTres,#af2a57);
+    --css-header-sale-inputSeachProductColor: var(--css-color-princilarUno,#262c65);
+    --css-header-sale-inputSearchProductIcon: url('../img/arcus/header/lupa_icon.svg');
+    --css-header-sale-resultNoteSearchProdcut: var(--css-color-princilarUno,#5688c3);
+    /* Mosaicos */
+    --css-general-botonesMosaico-color : var(--css-color-secundarioDos,#1e2867);
+    --css-general-botonesMosaicoActive1 : var(--css-color-princilarUno,#f05c30);
+    --css-general-botonesMosaicoActive2 : var(--css-color-princilarUno,#c62360);
+    /* Botones modales */
+    --css-general-botonesModalCancelarBG : var(--css-color-princilarDos,#be1e2d);
+    --css-general-botonesModalAceptarBG : var(--css-color-princilarTres,#006fb9);
+}
+
+/*
+* Login
+*/
+:root {
+    --css-login-bgLogin: var(--css-color-secundarioUno,#00235f);
+    --css-login-btnBG1: var(--css-color-princilarDos,#ee5c30);
+    --css-login-btnBG2: var(--css-color-princilarDos,#c42360);
+}
+
+/*
+* MENÚ IZQ
+*/
+:root {
+    --css-menuIZQ-headerBG: var(--css-color-princilarUno,#a9d1c4);
+    --css-menuIZQ-headerColor: var(--css-color-secundarioUno,#262c65);
+    --css-menuIZQ-OptionsColor: var(--css-color-secundarioDos,#262c65);
+}
+
+/*
+* Home
+*/
+:root {
+    --css-home-header: var(--css-color-princilarDos,#9dddcf);
+    --css-home-header-color: var(--css-color-secundarioUno,#1e2867);
+    --css-home-borderMosaico: #E4E4E4;
+    /* imagenes mosaico */
+    --css-home-imgVenta: url('../../img/arcus/home/ventas.svg');
+    --css-home-imgVentaActive: url('../../img/arcus/home/ventas_active.svg');
+    --css-home-imgInventario: url('../../img/arcus/home/inventario.svg');
+    --css-home-imgInventarioActive: url('../../img/arcus/home/inventario_active.svg');
+    --css-home-imgNegocio: url('../../img/arcus/home/negocio_mosaico.svg');
+    --css-home-imgNegocioActive: url('../../img/arcus/home/negocio_mosaico_active.svg');
+    --css-home-imgRetos: url('../../img/arcus/home/retos.svg');
+    --css-home-imgRetosActive: url('../../img/arcus/home/retos_active.svg');
+    --css-home-imgTA: url('../../img/arcus/home/tiempo_aire.svg');
+    --css-home-imgTAActive: url('../../img/arcus/home/tiempo_aire_active.svg');
+    --css-home-imgTelepeaje: url('../../img/arcus/home/telepeajes.svg');
+    --css-home-imgTelepeajeActive: url('../../img/arcus/home/telepeajes_active.svg');
+    --css-home-imgps: url('../../img/arcus/home/pagoServicios.svg');
+    --css-home-imgpsActive: url('../../img/arcus/home/pagoServicios_active.svg');
+    --css-home-imgte: url('../../img/arcus/home/tarjetasElectronicas.svg');
+    --css-home-imgteActive: url('../../img/arcus/home/tarjetasElectronicas_active.svg');
+    --css-home-imgpd: url('../../img/arcus/home/pedidos.svg');
+    --css-home-imgpdActive: url('../../img/arcus/home/pedidos_active.svg');
+    --css-home-imgpdn: url('../../img/arcus/home/nuevoPedido.svg');
+    --css-home-imgpdnActive: url('../../img/arcus/home/nuevoPedido_active.svg');
+
+    /* botón completa tu perfil Gradiente*/
+    --css-home-btnCompletaPerfil1: var(--css-color-princilarUno,#0070bc);
+    --css-home-btnCompletaPerfil2: var(--css-color-princilarUno,#1c5cb0);
+    --css-home-btnCompletaPerfil3: var(--css-color-princilarUno,#4141a0);
+    --css-home-btnCompletaPerfil4: var(--css-color-princilarUno,#583097);
+    --css-home-btnCompletaPerfil5: var(--css-color-princilarUno,#612a93);
+    --css-home-btnCompletaPerfilColor: var(--css-color-secundarioUno,#efeff0);
+
+    /* Globos saldos*/
+    --css-home-sadosMosaicoColor: var(--css-color-princilarUno,#1e2867);
+    --css-home-sadosMosaicoBGmovil: var(--css-color-secundarioTres,#00e258);
+    --css-home-sadosMosaicoBGtpv: var(--css-color-secundarioTres,#7ce063);
+}
+
+/*
+* Ventas
+*/
+:root {
+    --css-sales-colorText: var(--css-color-secundarioSeptimo,#262c65);
+    --css-sales-textInactive: var(--css-color-princilarUno,#262c65);
+    --css-sales-globoVenta: var(--css-color-princilarDos,#7de263);
+    --css-sales-btnPagosBG: var(--css-color-princilarTres,#0268ab);
+    /* Venta rapida */
+    --css-sales-ventaRapidaColor: var(--css-color-princilarUno, #262c65);
+    --css-sales-ventaRapidaBotonAddBG1: var(--css-color-princilarUno,#006fb9);
+    --css-sales-ventaRapidaBotonAddBG2: var(--css-color-princilarUno,#562e90);
+    --css-sales-ventaRapidaBotonAddColor: var(--css-color-secundarioUno,#ffffff);
+    --css-sales-ventaRapidaBotonAceptarBG: var(--css-color-princilarUno,#006fb9);
+    /* Venta exitosa, fiados */
+    --css-sales-ventaExitosaTituloColor: var(--css-color-princilarUno,#262c65);
+    --css-sales-ventaExitosaInputColor: var(--css-color-princilarUno,#262c65);
+    --css-sales-ventaExitosaEnvioBtnBG1: var(--css-color-princilarTres,#f05c30);
+    --css-sales-ventaExitosaEnvioBtnBG2: var(--css-color-princilarTres,#c62360);
+    /* Formas de pago */
+    --css-sales-formasPagoBG1: var(--css-color-princilarTres,#f05c30);
+    --css-sales-formasPagoBG2: var(--css-color-princilarTres,#c62360);
+    /* Botones activo footer */
+    --css-sales-footerColorText: var(--css-color-secundarioSeptimo,#b2ddcf);
+    --css-sales-footerColorTextActive: var(--css-color-secundarioUno,#b2ddcf);
+    --css-sales-footerColorBGActive: var(--css-color-secundarioUno,#b2ddcf);
+    --css-sales-footerActiveBG1: var(--css-color-princilarTres,#f05c30);
+    --css-sales-footerActiveBG2: var(--css-color-princilarTres,#c62360);
+    --css-sales-footerBG: var(--css-color-secundarioCuatro,#a9d1c4);
+    /* Nuevo producto */
+    --css-sales-nuevoProductocolorText: var(--css-color-princilarUno,#0C2340);
+    /* Editar producto */
+    --css-sales-editarProductoIconInputBG1: var(--css-color-princilarUno,#ee5c30);
+    --css-sales-editarProductoIconInputBG2: var(--css-color-princilarUno,#c42360);
+    /* TA */
+    --css-sales-taCarriersBG: var(--css-color-secundarioCuatro,#b2ddcf);
+    /* TE */
+    --css-sales-teGloboNicanorBG: var(--css-color-secundarioCuatro,#b2ddcf);
+    /* Calculadora */
+    --css-sales-calculadoraTotalPagoColor: var(--css-color-secundarioDos,#006fb9);
+    --css-sales-calculadoraTotalPagoNegativoColor: var(--css-color-secundarioQuinto,red);
+    --css-sales-calculadoraTotalPagoPositivoColor: var(--css-color-secundarioTres,#7de263);
+}
+
+/*
+* Negocio
+*/
+:root {
+    /* Mosaico */
+    --css-negocio-corteCajaImage: url('../../img/arcus/iconos_header/corte_caja_icono.svg');
+    --css-negocio-corteCajaImageActive: url('../../img/arcus/iconos_header/corte_caja_icono_selected.svg');
+    --css-negocio-reportesImage: url('../../img/arcus/iconos_header/reportes_icono.svg');
+    --css-negocio-reportesImageActive: url('../../img/arcus/iconos_header/reportes_icono_selected.svg');
+    --css-negocio-tcImage: url('../../img/arcus/iconos_header/transacciones_tc_icono.svg');
+    --css-negocio-tcImageActive: url('../../img/arcus/iconos_header/transacciones_tc_icono_selected.svg');
+    --css-negocio-cajerosImage: url('../../img/arcus/iconos_header/cajeros_icono.svg');
+    --css-negocio-cajerosImageActive: url('../../img/arcus/iconos_header/cajeros_icono_selected.svg');
+    --css-negocio-clientImage: url('../../img/arcus/iconos_header/clientes_icono.svg');
+    --css-negocio-clientImageActive: url('../../img/arcus/iconos_header/clientes_icono_selected.svg');
+    /* Corte de caja */
+    --css-negocio-corteCajaSectionBG: var(--css-color-princilarUno,#0268ab);
+    --css-negocio-corteCajaSectionActiveBG1: var(--css-color-princilarTres,#e15b33);
+    --css-negocio-corteCajaSectionActiveBG2: var(--css-color-princilarTres,#b8255b);
+    --css-negocio-corteCajaDescriptionBG: var(--css-color-princilarUno,#1064a0);
+    --css-negocio-corteCajaDescriptionColor: var(--css-color-secundarioUno,#f1eff0);
+    --css-negocio-corteCajaSectionAmountBG1: var(--css-color-princilarUno,#1064a0);
+    --css-negocio-corteCajaSectionAmountBG2: var(--css-color-princilarUno,#325294);
+    --css-negocio-corteCajaSectionAmountBG3: var(--css-color-princilarUno,#423f88);
+    --css-negocio-corteCajaSectionAmountBG4: var(--css-color-princilarUno,#493281);
+    --css-negocio-corteCajaSectionAmountBG5: var(--css-color-princilarUno,#4c2c7f);
+    --css-negocio-corteCajaSectionIcon: url('../img/arcus/negocio/selector.svg');
+    --css-negocio-corteCajaSectionDescriptionColor: var(--css-color-secundarioDos,#147bbb);
+    --css-negocio-corteCajaSectionDescriptionTitleColor: var(--css-color-princilarUno,#147bbb);
+    --css-negocio-corteCajaSectionDescriptionAuxBG: var(--css-color-princilarUno,rgba(20,123,187,.5));
+    --css-negocio-corteCajaSectionDescriptionSubMenuBG: var(--css-color-princilarDos,#147cbb);
+    --css-negocio-ccEntradaSalidaText: var(--css-color-princilarUno,#272c59);
+    --css-negocio-ccEntradaSalidaBtnRegistrarBG1: var(--css-color-secundarioDos,#1064a0);
+    --css-negocio-ccEntradaSalidaBtnRegistrarBG2: var(--css-color-secundarioDos,#325294);
+    --css-negocio-ccEntradaSalidaBtnRegistrarBG3: var(--css-color-secundarioDos,#423f88);
+    --css-negocio-ccEntradaSalidaBtnRegistrarBG4: var(--css-color-secundarioDos,#493281);
+    --css-negocio-ccEntradaSalidaBtnRegistrarBG5: var(--css-color-secundarioDos,#4c2c7f);
+    --css-negocio-ccEntradaSalidaBtnEntradasBG1: var(--css-color-princilarTres,#d55a36);
+    --css-negocio-ccEntradaSalidaBtnEntradasBG2: var(--css-color-princilarTres,#af2a57);
+    --css-negocio-ccEntradaSalidaBtnSalidasBG: var(--css-color-princilarDos,#1064a0);
+    --css-negocio-ccHistorialTextoGrisColor: var(--css-color-princilarUno,#bebebe);
+    --css-negocio-ccHistorialTextoRojoColor: var(--css-color-princilarUno,#b7255b);
+    --css-negocio-ccBarraInferiorBG1: var(--css-color-princilarDos,#1064a0);
+    --css-negocio-ccBarraInferiorBG2: var(--css-color-princilarDos,#325294);
+    --css-negocio-ccBarraInferiorBG3: var(--css-color-princilarDos,#423f88);
+    --css-negocio-ccBarraInferiorBG4: var(--css-color-princilarDos,#493281);
+    --css-negocio-ccBarraInferiorBG5: var(--css-color-princilarDos,#4c2c7f);
+    /* Reportes */
+    --css-reportes-actividadColor: var(--css-color-princilarUno,#222a61);
+    --css-reportes-actividadBtnBG1: var(--css-color-princilarDos,#1064a0);
+    --css-reportes-actividadBtnBG2: var(--css-color-princilarDos,#325294);
+    --css-reportes-actividadBtnBG3: var(--css-color-princilarDos,#423f88);
+    --css-reportes-actividadBtnBG4: var(--css-color-princilarDos,#493281);
+    --css-reportes-actividadBtnBG5: var(--css-color-princilarDos,#4c2c7f);
+    --css-reportes-actividadBtnColor: var(--css-color-secundarioUno,#aad2c5);
+    --css-reportes-actividadDetalleTotalColor: var(--css-color-princilarDos,#717175);
+    /* Inventario */
+    --css-inventario-menuTPVBG1: var(--css-color-princilarUno,#d65b37);
+    --css-inventario-menuTPVBG2: var(--css-color-princilarUno,#af2a57);
+    --css-inventario-textoResumentColor: var(--css-color-secundarioDos,#006fb9);
+    --css-inventario-btnPrincipalBG1: var(--css-color-princilarUno,#f05c30);
+    --css-inventario-btnPrincipalBG1: var(--css-color-princilarUno,#c62360);
+    --css-inventario-btnPrincipalColor: var(--css-color-secundarioUno,#b2ddcf);
+    --css-inventario-globoBG: var(--css-color-secundarioTres,#7de263);
+    --css-inventario-totalesytituloProduct: var(--css-color-princilarDos,#006fb9);
+    --css-inventario-filtrosInventarioBG: var(--css-color-princilarUno,#b2ddcf);
+    --css-inventario-inventarioTextoColor: var(--css-color-secundarioUno,#262c65);
+    --css-inventario-inventarioComboTextoColor: var(--css-color-secundarioUno,#b2ddcf);
+    /* Entradas y salida */
+    --css-inventario-entradasTextColor: var(--css-color-princilarUno,#282b58);
+    --css-inventario-entradasTotalColor: var(--css-color-princilarDos,#337ab7);
+    --css-inventario-entradasUrlCloseSelected: url('../../img/arcus/header/closeModal.svg');
+    --css-inventario-entradasInputTextColor: var(--css-color-princilarUno,gray);
+    --css-inventario-salidasMenuMotivoBtnBG1: var(--css-color-princilarUno,#0e639f);
+    --css-inventario-salidasMenuMotivoBtnBG2: var(--css-color-princilarUno,#1e2867);
+    --css-inventario-salidasMenuMotivoBtnBG3: var(--css-color-princilarUno,#282b58);
+    /* Ajustes */
+    --css-inventario-ajustesBGColumn: var(--css-color-princilarUno,#337ab7);
+    --css-inventario-ajustesProductoTextColor: var(--css-color-princilarTres,#1064a0);
+    /* Hostorial */
+    --css-inventario-historialHeaderBG: var(--css-color-princilarDos,#a9d1c4);
+    --css-inventario-historialHeaderColor: var(--css-color-secundarioUno,#262c65);
+    --css-inventario-historialColorTotales: var(--css-color-secundarioUno,#147bbb);
+    --css-inventario-historialColorTotalesDetalle: var(--css-color-princilarUno,#147bbb);
+}
+
+/*
+* Recarga TA
+*/
+:root {
+    /* Tiempo Aire */
+    --css-recargaTA-headerBG: var(--css-color-princilarDos,#b2ddcf);
+    --css-recargaTA-headerColor: var(--css-color-secundarioUno,#262c65);
+    --css-recargaTA-btnsPrincipalesColor: var(--css-color-princilarUno,#262c65);
+    --css-recargaTA-btnsPrincipalesTotalesColor: var(--css-color-princilarTres,#1cc9c2);
+    --css-recargaTA-btnRecargarMonederoBG1: var(--css-color-princilarTres,#f05c30);
+    --css-recargaTA-btnMonederoBG: var(--css-color-secundarioSexto);
+    --css-recargaTA-btnRecargarMonederoBG2: var(--css-color-princilarTres,#c62360);
+    --css-recargaTA-checkedMonedero: url('../img/arcus/ta/checked.svg');
+    --css-recargaTA-textoBotonesColor: var(--css-color-princilarUno,#262c65);
+    --css-recargaTA-textoColor: var(--css-color-princilarUno,#262c65);
+    --css-recargaTA-inputSelectedBoderColor: var(--css-color-princilarUno,#66afe9);
+    /* Transacciones */
+    --css-recargaTA-transaccionesColor: var(--css-color-princilarUno,#262c65);
+    --css-recargaTA-companiasComboBG: var(--css-color-secundarioCuatro,#b2ddcf);
+    --css-recargaTA-companiasComboColor: var(--css-color-secundarioUno,#262c65);
+    --css-recargaTA-cabeceraTablaBG: var(--css-color-princilarUno,#006fb9);
+    --css-recargaTA-calendarioText: var(--css-color-princilarDos,#000000);
+    --css-recargaTA-calendarioBtnBG1: var(--css-color-princilarDos,#006eb7);
+    --css-recargaTA-calendarioBtnBG2: var(--css-color-princilarDos,#1162af);
+    --css-recargaTA-calendarioBtnBG3: var(--css-color-princilarDos,#36469d);
+    --css-recargaTA-calendarioBtnBG4: var(--css-color-princilarDos,#4d3492);
+    --css-recargaTA-calendarioBtnBG5: var(--css-color-princilarDos,#562e8e);
+    --css-recargaTA-calendarioSelectedBG: var(--css-color-princilarUno,#929292);
+    --css-recargaTA-calendarioSelectedInfoBG1: var(--css-color-secundarioCuatro,#5bc0de);
+    --css-recargaTA-calendarioSelectedInfoBG2: var(--css-color-secundarioCuatro,#46b8da);
+    --css-recargaTA-calendarioSelectedColor: var(--css-color-secundarioUno,#31708f);
+    /*  Desempeño*/
+    --css-recargaTA-desempenioActiveSectionBG: var(--css-color-princilarTres,#262c65);
+    --css-recargaTA-desempenioSectionColor: var(--css-color-princilarTres,#262c65);
+    --css-recargaTA-desempenioTextColor: var(--css-color-princilarUno,#01405D);
+    --css-recargaTA-desempenioTextTotalesColor: var(--css-color-princilarDos,#1cc9c2);
+}
+
+/*
+* Monedero
+*/
+:root {
+    /* Tarjetas */
+    --css-monedero-textoColor: var(--css-color-princilarUno,#222a60);
+    --css-monedero-textoTotalesColor: var(--css-color-princilarDos,#01405D);
+    /* Recarga - Bolsa Fabricante */
+    --css-monedero-recargatextoTituloColor: var(--css-color-princilarUno,#006eb7);
+    --css-monedero-recargatextoSubTituloColor: var(--css-color-princilarDos,#006eb7);
+    --css-monedero-recargatextoColor: var(--css-color-secundarioDos,#262c65);
+    --css-monedero-recargatextoTJVColor: var(--css-color-secundarioTres,#7de263);
+    --css-monedero-recargatextoTJNoVColor: var(--css-color-princilarDos,#006eb7);
+    --css-monedero-recargatextoTJNoAprovColor: var(--css-color-secundarioQuinto,#c42360);
+    --css-monedero-recargaPaynettextoColor: var(--css-color-secundarioDos,#8A8A8A);
+    --css-monedero-recargaPaynetNumeroColor: var(--css-color-princilarUno,#0268aa);
+    --css-monedero-recargaPaynetNumeroImprimirColor: var(--css-color-princilarDos,#FF680B);
+    --css-monedero-recargaMonederoBTNTJColor: var(--css-color-secundarioDos,#0268aa);
+    --css-monedero-recargaMonederoModalTextoColor: var(--css-color-princilarUno,#262c65);
+    --css-monedero-recargaMonederoModalTotalTextoColor: var(--css-color-princilarDos,#93c3b3);
+}
+
+/*
+* Suscripción
+*/
+:root {
+    --css-suscripcion-textoYearColor: var(--css-color-princilarDos,#ca285d);
+}
+/*
+* Notificaciones
+*/
+:root {
+    --css-notificaciones-textoTitleColor: var(--css-color-princilarUno,#727273);
+    --css-notificaciones-textoDateColor: var(--css-color-princilarUno,#006eb7);
+    --css-notificaciones-textoNotificationColor: var(--css-color-princilarDos,#4a4a4b);
+    --css-notificaciones-btnNotificationBG: var(--css-color-princilarUno,#006eb7);
+    --css-notificaciones-btnNotificationActiveBG1: var(--css-color-princilarDos,#e15b33);
+    --css-notificaciones-btnNotificationActiveBG2: var(--css-color-princilarDos,#b8255b);
+}
+
+/*
+* Cajeros
+*/
+:root {
+    --css-cajeros-textoUserColor: var(--css-color-princilarDos,#5e5e5f);
+    --css-cajeros-btnNuevoUserBG1: var(--css-color-princilarUno,#ee5c30);
+    --css-cajeros-btnNuevoUserBG2: var(--css-color-princilarUno,#c42360);
+    --css-cajeros-btnNuevoUserColor: var(--css-color-secundarioUno,#b0dbcd);
+    --css-cajeros-urlImgDetalleUsuario: url('../img/arcus/usuarios/selctor_detalle.svg');
+    --css-cajeros-switchUserBG: var(--css-color-secundarioTres,#00e469);
+    --css-cajeros-switchUserFocusBG: var(--css-color-secundarioTres,#71E374);
+    --css-cajeros-switchUserDisabledBG: var(--css-color-secundarioDos,#666666);
+    --css-cajeros-switchUserCancelBG: var(--css-color-secundarioQuinto,#ea2828);
+    --css-cajeros-listOptionUserTextColor: var(--css-color-secundarioDos,#727273);
+    --css-cajeros-detalleTitleTextColor: var(--css-color-princilarUno,#777);
+    --css-cajeros-detalleTableTextColor: var(--css-color-princilarDos,#777);
+    --css-cajeros-lineaContenedorColor: var(--css-color-secundarioCuatro,#006eb7);
+
+
+
+}

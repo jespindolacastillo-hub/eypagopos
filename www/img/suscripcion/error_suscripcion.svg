@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185.235 185.235">
+    <defs>
+        <style>
+            .cls-1{fill:#c33353}.cls-2{fill:#fff}.cls-3{fill:#c33353}
+        </style>
+    </defs>
+    <g id="Group_14418" data-name="Group 14418" transform="translate(-437.383 -157.383)">
+        <circle id="Ellipse_118" cx="92.617" cy="92.617" r="92.617" class="cls-1" data-name="Ellipse 118" transform="translate(437.383 157.383)"/>
+        <circle id="Ellipse_119" cx="80.087" cy="80.087" r="80.087" class="cls-2" data-name="Ellipse 119" transform="translate(449.913 169.913)"/>
+        <g id="Group_14051" data-name="Group 14051" transform="translate(-21.675 2.754)">
+            <g id="Group_945" data-name="Group 945" transform="translate(511.45 207)">
+                <g id="Group_943" data-name="Group 943">
+                    <path id="Path_420" d="M584.354 207a7.291 7.291 0 0 1 5.113 2.169 7.025 7.025 0 0 1 0 10.227l-65.7 65.854a7.3 7.3 0 0 1-10.227 0 7.487 7.487 0 0 1 0-10.382l65.7-65.7a7.291 7.291 0 0 1 5.114-2.168z" class="cls-3" data-name="Path 420" transform="translate(-511.45 -207)"/>
+                </g>
+                <g id="Group_944" data-name="Group 944">
+                    <path id="Path_421" d="M518.655 207a7.291 7.291 0 0 1 5.113 2.169l65.7 65.7a7.205 7.205 0 0 1 0 10.382 7.3 7.3 0 0 1-10.227 0l-65.7-65.854a7.283 7.283 0 0 1 5.113-12.4z" class="cls-3" data-name="Path 421" transform="translate(-511.45 -207)"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

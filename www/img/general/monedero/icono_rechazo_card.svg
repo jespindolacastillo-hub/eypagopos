@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10187 15779 96 96">
+    <defs>
+        <style>
+            .cls-1{fill:#fff}.cls-2,.cls-3{fill:#bc1e2d}.cls-3{fill-rule:evenodd}
+        </style>
+    </defs>
+    <g id="Group_2096" data-name="Group 2096" transform="translate(9825 14664)">
+        <circle id="Ellipse_64" cx="48" cy="48" r="48" class="cls-1" data-name="Ellipse 64" transform="translate(362 1115)"/>
+        <g id="Group_247" data-name="Group 247" transform="translate(370 1123)">
+            <path id="Path_249" d="M477.642 345.784a39.642 39.642 0 1 1 39.642-39.642 39.709 39.709 0 0 1-39.642 39.642zm0-73.843a34.2 34.2 0 1 0 34.2 34.2 34.251 34.251 0 0 0-34.2-34.2z" class="cls-2" data-name="Path 249" transform="translate(-438 -266.5)"/>
+        </g>
+        <g id="cancel-music" transform="translate(395 1148.001)">
+            <path id="Path_1196" d="M18.947 15.307L29.863 4.392A2.573 2.573 0 0 0 26.224.753L15.308 11.669 4.392.753A2.573 2.573 0 0 0 .754 4.392L11.67 15.307.754 26.223a2.573 2.573 0 1 0 3.639 3.639l10.915-10.916 10.916 10.916a2.573 2.573 0 1 0 3.639-3.639z" class="cls-3" data-name="Path 1196"/>
+        </g>
+    </g>
+</svg>

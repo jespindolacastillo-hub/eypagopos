@@ -1,0 +1,46 @@
+<style>
+	.modal-banner .frame-banner {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+	.modal-banner .modal-dialog {
+		height: 100%;
+	}
+	.modal-banner .modal-content {
+		height: 100%;
+	}
+	.modal-banner .modal-body {
+		height: 100%;
+	}
+	.modal-banner  .btn-circle {
+	    width: 40px;
+	    height: 40px;
+	    text-align: center;
+	    padding: 0px 0;
+	    font-size: 35px;
+	    line-height: 1;
+	    border-radius: 30px;
+	    z-index: 1;
+	    color: #E60000;
+	    background-color: #B8B894;
+	}
+</style>
+
+
+
+
+<div class="modal-banner">
+	<div class="modal fade" id="modal-banner" data-backdrop="static">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-body">
+					<button style="position:absolute; right: -2%; top: -4%;" class="btn btn-circle" ng-click="modalBannerClose();"><i class="fa fa-times"></i></button>
+					<iframe ng-src="{{accion2}}" class="frame-banner" frameborder="0" ></iframe>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

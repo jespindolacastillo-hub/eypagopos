@@ -1,0 +1,115 @@
+
+
+{
+	
+		"Ventas" :"Vente",
+		"Negocio" :"Affaire",
+		"Inventario" :"Inventaire",
+		"Pedidos" :"Perdu",
+		"Red Social" :"Res Social",
+		"Ofertas":"Offres",
+		"Saldo bolsa electrónica":"Solde de sac electronique",
+		"Saldo bolsa comisiones":"Solde de sac de commission", 
+
+
+
+		"Sal_favorit":"Favoris",
+		"Sal_libre":"livre de vente",
+		"Granel":"masse",
+		"Time_Aire":"Compagnie",
+		"Granel":"masse",
+		"Libreta de":"Livre de",
+		"Servicios":"Services",
+		"Tarjetas":"Carte",
+		"Electrónicas":"Electronique",
+		"Pago Exacto":"Paiement Direct",
+		"Cobrar venta":"Paiement",
+		"Cobro Rápido":"Paiement rapide",
+		"Forma de Pago":"Forme de paiement",
+		"Consumo Personal":"Consommation perso",
+		"Efectivo":"Cash",
+		"Fiado":"Prêt",
+		"Cargo a Tarjeta de Crédito o Débito":"Chargement de la carte de credit",
+		"Subtotal":"Sous-total",
+		"Comision":"Commission",
+		"Total":"Total",
+		"Deslice Tarjeta":"Glisser votre carte",
+		"Saldo de Bolsa  Electronica":"Solde de sac electronique",
+		"Pagar y enviar":"Payer et envoyer",
+		"Cargando":"Chargement",
+		"Tarjeta electronica":"Carte Electronique",
+
+
+		"Agregar producto":"Ajouter produit",
+		"Precio de compra por":"Prix d'achat par",
+		"Precio de venta por":"Prix de vente par",
+		"Cancelar":"Annuler",
+		"Continuar":"Continuer",
+		"Editar producto":"Editer produit",
+		"Precio de compra":"Prix d'achat",
+		"Precio de venta":"Prix de vente",
+		"Cantidad en inventario":"quantité inventaire",
+		"Agregar nuevo producto":"Ajouter nouveau produit",
+		"C&oacute;digo de barras":"Code-barres",
+		"Producto granel ":"Produit detaillé",
+		"U. de medida":"U. de mesure",
+		"Unidad de medida":"Unité de mesure",
+		"Distributdor":"Distributeur",
+		"Existancia":"Existance",
+		"Agregar unidad de medida en venta":"Ajouter unité de mesure en vente",
+		"selectione":"sélection",
+		"Aceptar":"Accepter",
+		"Agregar":"Ajouter",
+		"Ganancias":"Profit",
+		"Ascendente":"Croissant",
+		"Descendente":"Decroissant",
+		"Ordenar productos por":"Ordonner produits par ordre",
+		"Detalle del Producto":"Detail du Produit",
+		"Editar":"Editer",
+		"Nombre de Producto":"Nom du Produit",
+		"Cantidad en existencia":"Quantité existente",
+
+
+
+
+
+
+
+
+		"Mi negocio":"Mon Affaire",
+		"Aprendiendo VM":"Apprendre VM",
+		"Clientes":"Clients",
+		"Notificaciones":"Notifications",
+		"Configuración":"Configuration",
+		"Cerrar sesión":"Se deconnecter",
+		"Bolsa Electrónica":"Sac Electronique",
+
+
+	
+	
+	      
+		"Bolsa Electronica": "Sac Electronic",
+	    "Sal_BE": "Solde de BE",
+	    "Sal_CO": "Solde de CO",
+	    "Recar_BE": "Recharger  mon sac electronique",
+	    "x_gen":"Generer une reference",
+	    "Ref": "Reference",
+	    "Ref": "Reference",
+	    "Imp_tick":"Imprime ton Ticket",
+	    "Acud_banort":"Rapproche toi de ta banque",
+	    "Ent_tick":"Rapporte ton Ticket",
+	    "Real_pago":"Realise ton paiement en effectif",
+	    "Report_deposit":"Reporte ton depôt comme avec le terminal",
+	    "vigencia_deposit":"Ton depot sera visible dans 2 heures",
+	    "comis_bank":"Il y aura une commission",
+	    "Con_comprobante":"Conserve ton reçu",
+	    "Nota":"Note",
+	    "deposito_txtTicket":"La reference est valide pour un seul Ticket",
+	    "Consult_hours":"Consulte l'horaire de ton agence",
+	    "Reporte_deposit":"Rapport de depôt",
+	    "Imprimir Referencia":"Imprime reference",
+	    "deposito_BtnImprimir":"Imprime reference"
+  
+
+	
+}

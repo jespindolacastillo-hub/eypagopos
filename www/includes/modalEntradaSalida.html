@@ -1,0 +1,99 @@
+ <style type="text/css">
+   div#salidasmodal {
+    position: absolute;
+    top: 8%;
+    width: 80%;
+    left: 10%;
+}
+
+
+ </style>
+ <div class="modal fade" id="modalGuardar-Entradas" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+     <div class="modal-dialog colorGeneral" role="document">
+         <div id="impreTPV" class="modal-content">
+           <div class="">
+             <div class="modal-header text-center">
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+             </div>
+           </div>
+             <div class="fuente_modelo">
+                 <div style="padding: 15px;">
+                   <h6 class="modal-title textoTitulo " id="myModalLabel">Guardar entradas</h6>
+                     <br>
+                     <h6 class="modal-title " id="myModalLabel" style="text-align: center;font-size:1.8125rem;">¿Desea guardar sus ajustes?</h6>
+                 </div>
+             </div>
+             <br>
+             <div  class="row" style="text-align: center;">
+                   <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                           <div class="col-xs-6">
+                                 <button id="cancelRedem" class="btn btnCancelarRojo" data-dismiss="modal">Cancelar</button>
+                             </div>
+                             <div class="col-xs-6">
+                                 <button id="aceptRedem" class="btn btnAceptarAzul" onclick="validateFormatEntradas();" data-dismiss="modal">Guardar</button>
+                             </div>
+                   </div>
+             </div>
+         </div>
+     </div>
+ </div>
+
+ <div class="modal fade" id="modalGuardar-Salidas" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+     <div class="modal-dialog" role="document">
+         <div id="impreTPV" class="modal-content">
+           <div class="">
+             <div class="modal-header text-center">
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+             </div>
+           </div>
+             <div class="fuente_modelo">
+                 <div style="padding: 15px;">
+                   <h6 class="modal-title textoTitulo " id="myModalLabel">GUARDAR SALIDAS</h6>
+                     <br>
+                     <h6 class="modal-title ta_text colorGeneral" id="myModalLabel" style="text-align: center;font-size:1.8125rem;">¿Desea guardar sus ajustes?</h6>
+                 </div>
+             </div>
+             <br>
+             <div  class="row" style="text-align: center;">
+                   <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                           <div class="col-xs-6">
+                                 <button id="cancelRedem" class="btn btn-primary blue btn-cancel-modal" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;">CANCELAR</button>
+                             </div>
+                             <div class="col-xs-6">
+                                 <button id="aceptRedem" class="btn btn-primary blue btn-success-modal" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" onclick="validateFormat();" data-dismiss="modal">GUARDAR</button>
+                             </div>
+                   </div>
+             </div>
+         </div>
+     </div>
+ </div>
+
+ <div class="modal fade" id="modalDescartar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+     <div class="modal-dialog" role="document">
+         <div id="impreTPV" class="modal-content">
+           <div class="">
+             <div class="modal-header text-center">
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+             </div>
+           </div>
+             <div class="fuente_modelo">
+                 <div style="padding: 15px;">
+                   <h6 class="modal-title textoTitulo " id="myModalLabel">DESCARTAR CAMBIOS</h6>
+                     <br>
+                     <h6 class="modal-title ta_text colorGeneral" id="myModalLabel" style="text-align: center;font-size:1.8125rem;">¿Desea limpiar sus ajustes?</h6>
+                 </div>
+             </div>
+             <br>
+             <div  class="row" style="text-align: center;">
+                   <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                           <div class="col-xs-6">
+                                 <button id="cancelRedem" class="btn btn-primary blue btn-cancel-modal" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;">CANCELAR</button>
+                             </div>
+                             <div class="col-xs-6">
+                                 <button id="aceptRedem" class="btn btn-primary blue btn-success-modal" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" onclick="clearScreenEntradas();clearScreen();" data-dismiss="modal">ACEPTAR</button>
+                             </div>
+                   </div>
+             </div>
+         </div>
+     </div>
+ </div>

@@ -1,0 +1,59 @@
+<div style="margin:5px 5px 8px 5px;background-color:#fff;box-shadow: 2px 4px 5px #888888;">
+    <div class="datosCorteCaja col-xs-11" data-corte='{data}' >
+        <div style="padding:5px;">
+        	<div class="col-xs-6 textoGris" style="text-align:left;">
+        		<img src="img/{proyect}/negocio/reloj_icon.svg" style="height:15px;margin-bottom:5px;">
+        		{hora}
+        	</div>
+        	<div class="col-xs-6 textoGris">
+            <img src="img/{proyect}/negocio/calendario_icon.svg" style="height:15px;margin-bottom:5px;">
+            {fecha}
+          </div>
+            <!--div class="col-xs-2"></div-->
+        </div>
+        <div style="clear: both"></div>
+        <div style="padding:10px 5px;">
+        	<div class="col-xs-2  " style="padding:0;">
+                <img src="img/{proyect}/negocio/alcancia.svg" style="width:40px;">
+            </div>
+            <div class="col-xs-4 colorGeneral" style="padding: 0;font-weight:bolder; font-size:1.2em;text-transform:uppercase;">
+                <center>
+                  	Venta Total
+                </center>
+            </div>
+            <div class="col-xs-6 textoRojo" style="padding: 0;font-weight:bolder; font-size:1.4em; text-align: right;">
+                ${total}
+            </div>
+        </div>
+        <div style="clear: both"></div>
+    </div>
+    <div style="clear: both"></div>
+    <div class="col-xs-12 dropdown fondoGris" style="display: inline;text-align: right;">
+        <img src="img/minegocio/caja/compartirCorte.svg" style="height: 20px;margin:10px 5px 15px 20px;"  data-toggle="dropdown"/>
+        <ul class="dropdown-menu  dropdown-menu-right" style="padding-right: 10px;">
+
+            <h3 style="border-bottom: solid 1px lightgray;padding-bottom: 10%;"><center>
+              <li  onclick="mensajeWhats(mensajeParaWhats)" class="colorGeneral" style="font-size: .8em;"><img src="img/{proyect}/negocio/whats.svg" style="height: 30px;margin-left: 15px;padding: 0px;" /> &nbsp; Whatsapp</li>
+            </center></h3>
+          <h3> <li  onclick="window.plugins.socialsharing.shareViaEmail(
+  mensajeParaEmail,
+  'Corte de caja',
+  [],
+  [],
+  [],
+  null,
+  function(success){console.log('enviado correctamente',success)},
+  function(error){console.log('error',error);}
+);" class="colorGeneral" style="font-size: .8em;">&nbsp;<img src="img/{proyect}/negocio/correo.svg" style="height: 19px;margin-left: 15px;padding: 0px;" /> &nbsp; Correo</li> </h3>
+        </ul>
+    </div>
+    <div style="clear: both"></div>
+</div>
+
+
+<script>
+function mensajeWhats(mensajeParaWhats){
+    window.open("https://api.whatsapp.com/send?l=pt_br&text="+mensajeParaWhats,"_system");
+}
+
+</script>

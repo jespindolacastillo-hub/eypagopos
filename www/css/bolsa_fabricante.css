@@ -1,0 +1,694 @@
+.container-general-bolsa{
+  margin-top: 1vh;
+}
+
+.tarjeta-fabricante{
+  margin-left: 4%;
+  margin-right: 4%;
+  margin-bottom: 4%;
+  background: white;
+  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+  color: var(--css-general-color);
+}
+
+.logo-container{
+  margin: 0;
+  padding: 6px 2px 0px 6px;
+}
+
+.img-fab {
+  max-height: 8vh;
+  margin-bottom: 6%;
+  margin-left: 12%;
+}
+
+.saldo-fab-title {
+  padding: 4%;
+  color: var(--css-monedero-textoColor);
+  font-size: 0.8em;
+}
+
+.saldo-fab {
+  font-size: 1.45em;
+  color:var(--css-monedero-textoTotalesColor);
+}
+
+.saldo-container{
+  border-left: 1px solid lightgray;
+  margin-top: 5%;
+}
+
+.movimientos{
+  background: #FF751A;
+/*width: 41.5%;*/
+border-radius: 6px 6px 6px 6px;
+/*float: right;*/
+margin-right: 4%;
+text-align: center;
+color: white;
+margin-bottom: 2%;
+margin-top: 2%;
+}
+
+.movimientos-container{
+    width: 100%
+}
+
+.footer-movimientos{
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0px 0px 10px 10px;
+}
+
+.movimientos-text{
+      margin-top: 4%;
+          display: inline-block;
+}
+
+.bolsa-img-container{
+      margin-top: 3%;
+}
+
+.text-color-bf{
+  color: var(--css-recargaTA-desempenioTextColor);
+  font-size: 1.10em;
+}
+
+.text-color-prec{
+  color: var(--css-recargaTA-desempenioTextColor);
+  font-size: 2em;
+}
+.ayuda-circle{
+    font-weight: bolder;
+    color: #FF751A;
+    border-radius: 20px;
+    border: solid 1px #FF751A;
+    background: white;
+    text-align: center;
+    font-size: 1.3em;
+    margin-top: 2%;
+}
+#div-tabBolsa .tabBolsa {
+    color: white;
+    width: 49%;
+    display: inline-block;
+    padding: 1%;
+    text-align: center;
+     font-weight: bolder;
+     margin: 0%;
+
+}
+
+div#div-tabBolsa {
+  background: linear-gradient(132.5deg, rgb(46, 125, 50)  24%, rgb(27, 94, 32) 47%);
+}
+
+/*"#2E7D32","#1B5E20"*/
+.bolsas-container{
+  /*margin-top: 15%;*/
+  position: fixed;
+  width: 100%;
+  background: #F1F1F2;
+}
+
+.bolsas-containerJourney
+{
+  margin-top: 35%;
+  position: static;
+  width: 100%;
+  background: #F1F1F2;
+}
+
+.hrActiveBolsa{
+  padding: 0;
+  margin: 0;
+  width: 85%;
+  display:block;
+}
+
+.hrActiveRecargas{
+  padding: 0;
+  margin: 0;
+  width: 85%;
+  display:none;
+}
+
+.texto-modal-bolsa{
+  text-align: justify;
+    margin: 1%;
+}
+.img-bolsa-modal{
+  display: inline-block;
+    max-width: 50%;
+    float: right;
+}
+
+.saldo-bolsa-modal{
+  display: inline-block;
+}
+
+.bolsa-title-modal{
+  font-weight: bold;
+  font-size: 1.5em;
+  color: var(--css-monedero-textoTotalesColor);
+}
+
+.informacion-modal-bolsa{
+  font-weight: normal;
+  font-size: 1em;
+  color: var(--css-monedero-textoTotalesColor);
+
+}
+
+.cant-stile-modal{
+  font-size: 2.2em;
+  color: var(--css-monedero-textoTotalesColor);
+}
+
+#tab-bolsa{
+  overflow-y:auto;
+  overflow-x: hidden;
+}
+
+#tab-recargas{
+  overflow-y:scroll;
+}
+
+.font-titel-info-recargas{
+  font-weight: bold;
+  font-size: 1.5em;
+  color: var(--css-monedero-textoTotalesColor);
+}
+
+.gen-ref-button{
+  padding: 1px;
+  background: #FF751A;
+  color: white;
+  border-radius: 7px 7px 7px 7px;
+  font-size: 1.1em;
+ }
+
+ .gen-ref-inp{
+   padding: 1px;
+   background: white;
+   color: lightgray;
+   border-radius: 7px 7px 7px 7px;
+   border: solid 1px lightgray;
+   font-size: 1.1em;
+   width:80%;
+ }
+
+ .ayuda-circle-recargas{
+font-weight: bolder;
+color: var(--css-sales-formasPagoBG1);
+border-radius: 50%;
+border: solid 1px white;
+background: white;
+text-align: center;
+width: 135%;
+font-size: 1.5em;
+margin-top: 0%;
+height: auto;
+}
+
+.saldo-container-usar{
+  color: white ;
+  background: var(--css-monedero-textoTotalesColor);
+  margin-top: 5%;
+  border-radius: 10px;
+}
+
+.badge-vm {
+  color:var(--css-monedero-recargaPaynetNumeroColor);
+}
+
+.background-vm {
+  background-image: linear-gradient(to right, var(--css-sales-formasPagoBG1), var(--css-sales-formasPagoBG2)) !important;
+}
+
+.font_color_2_vm {
+  color: var(--css-sales-formasPagoBG2) !important;
+}
+
+.modal-max-height {
+    max-height: 630px !important;
+}
+
+.margin-bottom-0 {
+    margin-bottom: 0 !important;
+}
+
+.btn-degradadoVM{
+  background-image: linear-gradient(to right, var(--css-negocio-corteCajaSectionActiveBG1), var(--css-negocio-corteCajaSectionActiveBG2));
+  height: 5.4vh;
+  font-size: 1.3em;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: #efeeef;
+  border-radius: 0;
+}
+
+.title-recargas{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTituloColor);
+}
+
+.content-title-recarga{
+  padding: 1.5vh 0;
+}
+
+.tarjeta-recarga{
+  height: auto;
+  padding: 0.5vh 0 1vh;
+  border-radius: 4.5px;
+  box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+  background-color: #ffffff;
+  border: solid 0.5px #cccccc;
+  margin-top: 1vh;
+}
+
+.btn-referenciaBBVA{
+  height: 7vh;
+  background-image: linear-gradient(to right, var(--css-color-princilarTres), var(--css-color-princilarTres) 14%, var(--css-color-princilarTres) 51%, var(--css-color-princilarTres) 81%, var(--css-color-princilarTres));
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #eeeef0;
+  margin-top: 3vh;
+  border-radius: 27px;
+}
+
+.num-ref{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #939599;
+  padding-top: 6vh;
+}
+
+.refBBVA{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJNoAprovColor);
+}
+
+.content-tarjetas{
+  overflow-y: scroll;
+  height: 70vh;
+}
+
+.title-addTarjetas
+{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoSubTituloColor);
+  padding-top: 1.5vh;
+}
+
+.text-addTarjeta{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #939599;
+  padding-left: 10px;
+  vertical-align: bottom;
+}
+
+.text-sinTarjeta{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoColor);
+}
+
+.btn-recargaTarjeta
+{
+  height: 7vh;
+  background-image: linear-gradient(to right, var(--css-color-princilarTres), var(--css-color-princilarTres) 14%, var(--css-color-princilarTres) 51%, var(--css-color-princilarTres) 81%, var(--css-color-princilarTres));
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #eeeef0;
+  margin-top: 5vh;
+  border-radius: 27px;
+}
+
+.acude-payNet{
+  font-size: 1.3em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJNoVColor);
+}
+
+.refPaynet{
+  font-size: 1em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTituloColor);
+}
+
+.title-refBanorte{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTituloColor);
+}
+
+.text-refBanorte{
+  font-size: 0.8em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJNoAprovColor);
+}
+
+.btn-modal-monedero
+{
+  height: 7vh;
+  background-image: linear-gradient(to right, var(--css-color-princilarTres), var(--css-color-princilarTres) 14%, var(--css-color-princilarTres) 51%, var(--css-color-princilarTres) 81%, var(--css-color-princilarTres));
+  margin-top: 6vh;
+  font-size: 1em;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #eeeef0;
+  border-radius: 27px;
+}
+
+.title-modal-monedero
+{
+  font-size: 1.3em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.19;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTituloColor);
+  margin: 5% 0 0 0;
+}
+
+.title-confirm-card
+{
+  font-size: 1.5em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJNoVColor);
+}
+
+.text-confirm-card
+{
+  font-size: 1.3em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: #b5b7b9;
+}
+
+.expiry-card
+{
+  font-size: 1.3em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJNoVColor);
+}
+
+.confirm-card-button
+{
+  font-size: 1.3em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTituloColor);
+}
+
+.text-modal-monedero
+{
+  font-size: 1.1em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJNoVColor);
+}
+
+.input-tokenMonedero{
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid;
+  width: 100%;
+  border-radius: 0;
+  text-align: center;
+  font-size: 1.3em;
+  outline: none;
+  letter-spacing: 13px;
+  text-decoration: none;
+  margin-top: 3vh;
+}
+
+.title-reenviartoken-monedero{
+  font-size: 1.3em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.19;
+  letter-spacing: normal;
+  border-bottom: 2px solid var(--css-color-princilarTres);
+  color: var(--css-color-princilarTres);
+}
+
+.text-alias-monedero{
+  font-size: 1em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.19;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTituloColor);
+  margin: 5% 0 0 0;
+}
+
+.text-status1Tarjeta{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargatextoTJVColor);
+  padding-left: 10px;
+  vertical-align: bottom;
+}
+
+.text-status2Tarjeta{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color:var(--css-monedero-recargatextoTJNoVColor);
+  padding-left: 10px;
+  vertical-align: bottom;
+}
+
+.text-status3Tarjeta{
+  font-size: 0.9em;
+  font-weight: bold;
+  font-stretch: normal;
+  line-height: 1.24;
+  letter-spacing: normal;
+  color:var(--css-monedero-recargatextoTJNoAprovColor);
+  padding-left: 10px;
+  vertical-align: bottom;
+}
+
+.tarjeta-Addrecarga {
+    height: auto;
+    padding: 0.5vh 0 1vh;
+    border-radius: 4.5px;
+    box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+    background-color: #ffffff;
+    border: solid 0.5px #cccccc;
+    margin-top: 1vh;
+}
+.payNetOption {
+  border-radius: 4.5px;
+  box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+  background-color: #ffffff;
+  background-color: var(--white);
+  border: solid 0.5px #f3f3f3;
+  padding:0px;
+}
+.containerReferenciasPaynet {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+.seven{
+  height: 50px;
+  margin-left:0px;
+  margin-right:.5%;
+  width: 24.5%;
+}
+.extra,.ahorro{
+  height: 50px;
+  margin-left:.5%;
+  margin-right:.5%;
+  width: 24%;
+}
+.benavides{
+  height: 50px;
+  margin-left:.5%;
+  margin-right:0px;
+  width: 24.5%;
+}
+
+@media only screen and (min-width: 1010px) {
+
+  .container-general-bolsa{
+    margin-top: 0.5vh;
+  }
+
+  .content-title-recarga{
+    padding: 0vh 0;
+  }
+
+  .title-recargas{
+    font-size: 1.5em;
+    font-weight: bold;
+    font-stretch: normal;
+    line-height: 1.24;
+    letter-spacing: normal;
+    color: var(--css-monedero-recargatextoTituloColor);
+  }
+
+  .content-tarjetas{
+    overflow-y: scroll;
+    height: 76vh;
+  }
+
+  .bolsas-container{
+      margin-top: 0% !important;
+  }
+
+  .ayuda-circle {
+    font-weight: bolder;
+    color: #FF751A;
+    border-radius: 20px 20px 20px 20px;
+    border: solid 1px white;
+    background: white;
+    text-align: center;
+    width: 8%;
+    font-size: 1.7em;
+    margin-top: 2%;
+  }
+
+  .ayuda-circle-recargas {
+    font-weight: bolder;
+    color: #FF751A;
+    border-radius: 50%;
+    border: solid 1px white;
+    background: white;
+    text-align: center;
+    width: 26%;
+    font-size: 1.5em;
+    margin-top: 0%;
+    height: auto;
+}
+
+.gen-ref-button {
+    width: 73%;
+    background: #FF751A;
+    color: white;
+    border-radius: 7px 7px 7px 7px;
+    font-size: 1.1em;
+    height: 49px;
+    margin-bottom: 2%;
+  }
+
+  .gen-ref-button p{
+    line-height:50px;
+  }
+
+  .fabricante-container{
+
+    float: left;
+    width:47%;
+  }
+
+  div#div-tabBolsa {
+    background: linear-gradient(132.5deg, rgb(46, 125, 50) 37%, rgb(27, 94, 32) 52%);
+  }
+  .recargas-img {
+    width: 50%;
+  }
+
+  .saldo-fab-title {
+    padding: 4%;
+    color:var(--css-monedero-textoColor);
+    font-size: 1.5em;
+  }
+
+  .saldo-fab {
+    font-size: 1.5em;
+    color: var(--css-monedero-textoTotalesColor);
+  }
+
+}
+.modalPayNet {
+  color: var(--css-monedero-recargaPaynettextoColor);
+}
+.modalPayNetImprimirNumero
+{
+  background-color:var(--css-monedero-recargaPaynetNumeroImprimirColor);
+}
+.btnActiveRecargaMonederoTJ
+{
+  color: var(--css-monedero-recargaMonederoBTNTJColor);
+}
+.textoModalRecargaMonedero
+{
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+.textoModalRecargaMonederoTotal
+{
+  color: var(--css-monedero-recargaMonederoModalTotalTextoColor);
+}
+.textoEliminarTarjetaRecarga
+{
+  color: var(--css-monedero-recargatextoSubTituloColor);
+}
+.btnOkErrorRecaraMonedero{
+  background-image: linear-gradient(to right, var(--css-home-btnCompletaPerfil1), var(--css-home-btnCompletaPerfil2) 22%, var(--css-home-btnCompletaPerfil3) 56%, var(--css-home-btnCompletaPerfil4) 83%, var(--css-home-btnCompletaPerfil5));
+}

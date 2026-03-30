@@ -1,0 +1,93 @@
+<style type="text/css">
+	.icon_sales {
+		background: #FFF no-repeat center center url("images/icon_device_sales.svg");
+	}
+
+	.icon_Orange {
+		background: #FFF no-repeat center center url("images/icon_box_sales.svg") !important;
+	}
+
+	.mini-icon-reportes {
+		width: 4vw;
+	}
+
+	.device-icon-reporte {
+		height: 5vh;
+	}
+
+	@media only screen and (min-width: 1010px) {
+		.mini-icon-reportes {
+			width: 2vw;
+		}
+
+		.device-icon-reporte {
+			height: 5vh;
+		}
+	}
+
+	#scroller .list{
+		height: auto !important;
+	}
+
+	.list .row {
+		margin-right: 0px !important;
+    	margin-left: 0px !important;
+	}
+
+</style>
+
+<li class="list" id="list-{id}" data-tiempo="{tiempo}">
+	<!-- <div class="col-xs-12 head_graficas"> -->
+		<div class="row">
+			<div class="col-xs-3 col-md-3">
+				<ul class="list-inline">
+					<li>
+						<img src="img/{proyect}/negocio/reloj_icon.svg" class="mini-icon-reportes"
+							style="margin-bottom:8px;">
+					</li>
+					<li>
+						<p class="ing" style="font-size: 0.8em;">{hora}</p>
+					</li>
+				</ul>
+			</div>
+			<div class="col-xs-4 col-md-4">
+				<ul class="list-inline">
+					<li>
+						<img src="img/{proyect}/negocio/calendario_icon.svg" class="mini-icon-reportes"
+							style="margin-bottom:8px;">
+					</li>
+					<li>
+						<p class="ing" style="font-size: 0.8em;">{fecha}</p>
+					</li>
+				</ul>
+			</div>
+			<div class="col-xs-3 col-md-3 text-center" Style="padding-left:1px" ng-show="{isTPV}">
+				<button type="button" class="imprimir-ticket {reenvio_disabled} btn btn-xs btn-success btnActividad"
+					data-idVenta="{idReenvio}" style="font-size: 1em;font-weight: bold;">Imprimir</button>
+			</div>
+			<div class="col-xs-2 col-md-2 text-center" Style="padding-left:1px">
+				<button type="button" class="reenvioCom {reenvio_disabled} btn btn-xs btn-success btnActividad"
+					data-tipoReenvio="{tipoReenvio}" data-idVenta="{idReenvio}"
+					style="font-size: 1em;font-weight: bold;">Enviar</button>
+			</div>
+		</div>
+	<!-- </div> -->
+	<div class="row">
+		<div class="col-xs-2 icon_{nombreDevice}"><img src="img/{proyect}/negocio/celular_icon.svg"
+				class="device-icon-reporte">
+			<div class="hide">{nombreDevice}</div>
+		</div>
+		<div class="col-xs-3" style="padding-top: 5px;">
+			<span class="vent_desc">${total}</span>
+		</div>
+		<div class="col-xs-5" style="padding-top: 5px;">
+			<span class="vent_desc">{tipoPago}</span>
+		</div>
+		<div class="col-xs-1 text-center" Style="padding-left:5px; padding-top:5px;">
+			<img class="verDetalle" style="padding: 5px;" id="verDetalle{id}" data-comision="{comision}" data-id="{id}"
+				data-tiempo="{tiempo}" src="img/{proyect}/Inventory/plus_mod_icon.svg" width="30" height="30">
+		</div>
+	</div>
+	{tarjetaExterna}
+</li>
+<div id="detalle{id}" class="detalle-actividad"></div>

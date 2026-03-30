@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10200 15484 96 96">
+    <defs>
+        <style>
+            .cls-1{fill:#fff}.cls-2{fill:#bc1e2d}
+        </style>
+    </defs>
+    <g id="Group_2097" data-name="Group 2097" transform="translate(9825 14664)">
+        <circle id="Ellipse_67" cx="48" cy="48" r="48" class="cls-1" data-name="Ellipse 67" transform="translate(375 820)"/>
+        <g id="Group_2094" data-name="Group 2094" transform="translate(383 828)">
+            <path id="Path_249" d="M477.642 345.784a39.642 39.642 0 1 1 39.642-39.642 39.709 39.709 0 0 1-39.642 39.642zm0-73.843a34.2 34.2 0 1 0 34.2 34.2 34.251 34.251 0 0 0-34.2-34.2z" class="cls-2" data-name="Path 249" transform="translate(-438 -266.5)"/>
+        </g>
+        <g id="Group_2095" data-name="Group 2095" transform="translate(409 845.19)">
+            <path id="Path_1194" d="M57.657 9.077a6.42 6.42 0 0 1 12.84 0v5.092h2.657V9.077a9.077 9.077 0 1 0-18.154 0v5.092h2.657z" class="cls-2" data-name="Path 1194" transform="translate(-50.13)"/>
+            <path id="Path_1195" d="M0 190v24.794h27.894V190z" class="cls-2" data-name="Path 1195" transform="translate(0 -173.175)"/>
+        </g>
+    </g>
+</svg>

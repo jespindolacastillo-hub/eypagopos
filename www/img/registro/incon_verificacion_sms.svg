@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-18601 -24625.963 204 204">
+    <defs>
+        <style>
+            .cls-1{fill:url(#linear-gradient)}.cls-2{fill:url(#linear-gradient-2)}
+        </style>
+        <linearGradient id="linear-gradient" x2="1" y1=".5" y2=".5" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#242c61"/>
+            <stop offset="1" stop-color="#242c61"/>
+        </linearGradient>
+        <linearGradient id="linear-gradient-2" x1=".001" y1=".501" y2=".501" xlink:href="#linear-gradient"/>
+    </defs>
+    <g id="Group_249" data-name="Group 249" transform="translate(-19039 -24892.463)">
+        <g id="Group_247" data-name="Group 247">
+            <path id="Path_249" d="M540 470.5a102 102 0 1 1 102-102 102.171 102.171 0 0 1-102 102zm0-190a88 88 0 1 0 88 88 88.13 88.13 0 0 0-88-88z" class="cls-1" data-name="Path 249"/>
+        </g>
+        <g id="Group_248" data-name="Group 248">
+            <path id="Path_250" d="M521.9 424.5a12.156 12.156 0 0 1-8.3-3.3l-44-41.7a12.026 12.026 0 0 1 16.5-17.5l35.7 33.8 65.9-63.8a12.023 12.023 0 0 1 16.7 17.3l-74.1 71.8a11.71 11.71 0 0 1-8.4 3.4z" class="cls-2" data-name="Path 250"/>
+        </g>
+    </g>
+</svg>

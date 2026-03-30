@@ -1,0 +1,394 @@
+/*:::::::::: INICIO - GRAL STYLES::::::::::::::*/
+.color-vm {
+    color : #FF6B0B !important;
+}
+
+.cont-users {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+.title-vm {
+    background-color: #FF6B0B;
+    color: #FFF;
+}
+
+.color-title-cajeros
+{
+    background: url(../usuarios/img/back_cajeros.png);
+    background-size: cover;
+    padding: 3% 0 0 0;
+    z-index: 90;
+    -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    -moz-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+}
+
+.nuevo_cajero_title
+{
+    color: #400500 !important;
+    /*background-image: -webkit-linear-gradient(30deg,#8B0000 50%,#580000 50%); */
+}
+
+.font_cajero{
+    font-family: vm_iconos;
+    font-size: 110%;
+    color: #FF6B00;
+    margin: 0 0 0 2%;
+}
+.back_selector_detalle{
+    margin: 0px;
+    background-image: var(--css-cajeros-urlImgDetalleUsuario);
+    background-repeat: no-repeat;
+    background-size: initial;
+    height: 5vh;
+    background-position: right;
+}
+.title-cajeros {
+    font-size: 50px;
+    color: #ffffff;
+    padding-top: 8px;
+}
+.align-left {
+    text-align:left;
+}
+.btn-vm {
+    background-image: -webkit-linear-gradient(#FF6B0B 0%, #eb9316 100%);
+    background-image: -o-linear-gradient(#FF6B0B 0%, #eb9316 100%);
+    background-image: linear-gradient(#FF6B0B 0%, #eb9316 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fff0ad4e', endColorstr='#ffeb9316', GradientType=0);
+    filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
+    background-repeat: repeat-x;
+    border-color: #F76E0B;
+    color: #FFF;
+}
+
+.border-solid-left {
+    border-left: 1px solid black;
+}
+
+.style-content  {
+    animation-name: fadeInUp;
+    position: inherit;
+    visibility: visible;
+}
+
+.sub-modulo {
+    padding-left: 30px;
+}
+
+.txt-cut {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding-top: 4%;
+}
+
+.no-ppadding {
+   padding: 0 !important;
+   margin: 0 !important;
+}
+
+.padding-user{
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 20px !important;
+}
+
+.no-margin {
+   padding: 0 !important;
+}
+
+.padding-5 {
+   padding: 5px !important;
+   margin: 0 !important;
+}
+
+.btn-link {
+    background:none!important;
+     border:none;
+     padding:0!important;
+     font: inherit;
+     /*border is optional*/
+     border-bottom:1px solid #444;
+     cursor: pointer;
+}
+
+.color-cajeros-gradiante
+{
+    background: rgba(212,103,84,1);
+    background: -moz-linear-gradient(left, rgba(212,103,84,1) 0%, rgba(205,73,55,1) 47%, rgba(202,79,63,1) 63%, rgba(197,83,73,1) 100%);
+    background: -webkit-gradient(left top, right top, color-stop(0%, rgba(212,103,84,1)), color-stop(47%, rgba(205,73,55,1)), color-stop(63%, rgba(202,79,63,1)), color-stop(100%, rgba(197,83,73,1)));
+    background: -webkit-linear-gradient(left, rgba(212,103,84,1) 0%, rgba(205,73,55,1) 47%, rgba(202,79,63,1) 63%, rgba(197,83,73,1) 100%);
+    background: -o-linear-gradient(left, rgba(212,103,84,1) 0%, rgba(205,73,55,1) 47%, rgba(202,79,63,1) 63%, rgba(197,83,73,1) 100%);
+    background: -ms-linear-gradient(left, rgba(212,103,84,1) 0%, rgba(205,73,55,1) 47%, rgba(202,79,63,1) 63%, rgba(197,83,73,1) 100%);
+    background: linear-gradient(to right, rgba(212,103,84,1) 0%, rgba(205,73,55,1) 47%, rgba(202,79,63,1) 63%, rgba(197,83,73,1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#d46754', endColorstr='#c55349', GradientType=1 );
+}
+
+/*::::::::::FIN - GRAL STYLES::::::::::::::*/
+
+/*::::::::::INICIA WRAPPER::::::::::::::*/
+    .wrapper{
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: #fff;
+    }
+/*::::::::::TERMINA WRAPPER:::::::::::::*/
+
+
+/*::::::::::::INICIA CONTENIDO::::::::::*/
+    .contenido{
+        background: #ecedef;
+    }
+
+
+    .contenido .txt{
+        font-size: 0.813em;
+        text-align: center;
+        color:#9b9b9c;
+    }
+
+    .txt_menu_cont{
+        font-size: 1.400em;
+        text-align: center;
+        color:#9b9b9c;
+}
+
+
+    .txt_menu_cont_select{
+        font-size: 1.400em;
+        text-align: center;
+        color:#4a81bf;
+        font-weight: bold;
+    }
+
+
+    .txt_menu_cont:hover{
+       color:#4a81bf;
+    }
+
+
+
+    .spacio{
+        width: 100%;
+        padding: 25% 0 0 0;
+        background: transparent;
+    }
+
+    .menu_contenido{
+        width: 100%;
+        height: 8%;
+        margin: 16% 0 0 0;
+        background: #fff;
+        border-bottom: 2px solid #d6d6d7;
+        position: fixed;
+        z-index: 100;
+        -webkit-box-shadow: 0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+        -moz-box-shadow:    0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+        box-shadow:         0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+    }
+
+    .contenedor_cajero{
+        background: #fff;
+        border: 1px solid #d6d6d7;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+        border-radius: 3px;
+        -webkit-box-shadow: 0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+        -moz-box-shadow:    0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+        box-shadow:         0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+		padding: 10px;
+		margin-top: 10px;
+    }
+
+    .contenedor_cajero_disabled {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 100000;
+        width: 92%;
+        min-height: 391px;
+        margin-left: 16px;
+        background: #fff;
+        border: 1px solid #d6d6d7;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+        border-radius: 3px;
+        -webkit-box-shadow: 0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+        -moz-box-shadow:    0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+        box-shadow:         0px 2px 8px 0px rgba(50, 50, 50, 0.2);
+		padding: 10px;
+		margin-top: 10px;
+        opacity: 0.5;
+    }
+
+
+
+    .titulo1{
+        font-size: 1.000em;
+        font-weight: bold;
+        color: #4a4a4b;
+        margin: 5px 0 0 0;
+    }
+
+    .txt_white{
+        font-size: 0.813em;
+        text-align: center;
+        margin: 5px 0 5px 0 ;
+        color:#fff;
+        font-weight: bold;
+    }
+
+    .txt_white_a{
+    font-size: 0.813em;
+    text-align: left;
+    margin: 5px 0 5px 0 ;
+    color:#fff;
+}
+
+
+
+.back_instrucciones{
+        width: 100%;
+        background: #4a4a4b;
+        padding: 20px;
+        position: relative;
+        bottom: 20px;
+    }
+
+    .ico_buscar{
+        width: 85%;
+        position: absolute;
+        top: 5px;
+    }
+
+    .icon_search{
+        position: relative;
+        padding: 0 0 0 90%;
+        color:#ff6b0b;
+    }
+
+
+/*::::::::::::TERMINA CONTENIDO:::::::::*/
+
+
+
+/*:::::::::::::SWITCH:::::::::::*/
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 85px;
+  height: 37px;
+  z-index: 0;
+  width: 55px;
+}
+
+.switch input {display:none;}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 10px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--css-cajeros-switchUserCancelBG);
+  -webkit-transition: .4s;
+  transition: .4s;
+  width: 100%;
+    font-size: 13px;
+    line-height: 27px;
+    color: #fff;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+
+  background-color: var(--css-cajeros-switchUserBG);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--css-cajeros-switchUserFocusBG);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(27px);
+  -ms-transform: translateX(27px);
+  transform: translateX(27px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.switch-disabled {
+    background-color: var(--css-cajeros-switchUserDisabledBG);
+    opacity: 0.2;
+}
+/*:::::::::::::SWITCH:::::::::::*/
+
+/*:::::::::::::SWITCH-XS:::::::::::*/
+.switch-xs {
+  position: relative;
+  display: inline-block;
+  width: 85px;
+  height: 37px;
+  z-index: 0;
+  width: 60px;
+}
+
+.switch-xs input {display:none;}
+/*:::::::::::::SWITCH-XS:::::::::::*/
+
+
+/*:::::: Cambio look And Feel Segalmex :::::*/
+.colorTextUserClient
+{
+    color: var(--css-cajeros-textoUserColor);
+}
+.colorTextListOptionByClient
+{
+    color: var(--css-cajeros-listOptionUserTextColor);
+}
+.colorTituloDetalle
+{
+    color: var(--css-cajeros-detalleTitleTextColor);
+}
+.colorTableText
+{
+    color: var(--css-cajeros-detalleTableTextColor);
+}
+.lineaContenedorAcciones
+{
+    border: dashed 2px var(--css-cajeros-lineaContenedorColor);
+    border-radius:10px;
+}
+.btnNuevoProductoCajero
+{
+    background-image:linear-gradient(to right, var(--css-cajeros-btnNuevoUserBG1), var(--css-cajeros-btnNuevoUserBG2));
+    color:var(--css-cajeros-btnNuevoUserColor);
+}
+#registro.modal .modal-body {
+    max-height: none;
+}

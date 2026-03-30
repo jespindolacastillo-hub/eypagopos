@@ -1,0 +1,81 @@
+<div class="dinamic-theme h-100" style="overflow-y: auto;overflow-x: hidden;"> 
+  <!-- Configuración -->
+  <div class="row" style="padding-top:60px; height: 50% !important;">
+      <div class="row align-self-center text-center pt-5">
+        <img src="img/{{$root.proyect}}/order/iconOrder.svg" alt="logo" class="w-100">
+      </div>
+    
+      <div class="row align-self-center text-center pt-3">
+        <img src="img/{{$root.proyect}}/order/ganamas.svg" alt="logo" class="w-100">
+      </div>
+
+  <!-- </div>
+  <div class="row" style="height: 10% !important;"> -->
+    
+      <div class="row text-white mb-3 text-template pt-4">
+        <div class="col-12 px-5">
+          <p class="mb-3 text-center">Invita a todos tus clientes a pedir desde casa con O2GO</p>
+        </div>
+      </div>
+  </div>
+
+  <div class="row" style="height: 50% !important;">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mx-auto text-center px-5" ng-show="!showOptionSend" style="height: 50% !important;">
+      <br>
+      <h4 class="mt-5 text-center"><span class="font-weight-light text-mute">Ingresa el número de celular de tu cliente</span></h4>
+      <div class="form-group float-label pt-3" ng-class="(celphone)?'active':''">
+        <input type="tel" id="inputPassword" class="form-control" required="" ng-model="celphone" maxlength="10">
+        <!-- <label for="inputPassword" class="form-control-label">Celular</label> -->
+      </div>
+      <div class="row" style="margin-top: 10px;">
+          <div class="col-xs-3">
+            <!-- <button class="btn btn-danger btn-block btnCancelarRojo" data-dismiss="modal">CANCELAR</button> -->
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btn-default blue btnAceptarAzul" ng-click="invitarCliente();$event.stopPropagation();$event.preventDefault();">INVITAR</button>
+          </div>
+			</div>
+      <!-- <div class="row mt-4">
+        <div class="col">
+          <a class="btn btn-lg btn-default btn-block btn-rounded shadow" href="javascript:void(0)"
+            ng-click="invitarCliente();$event.stopPropagation();$event.preventDefault();"><span>Invitar</span><i
+              class="material-icons">arrow_forward</i></a>
+        </div>
+      </div> -->
+    </div>
+    <div class="ol-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mx-auto text-center px-5" ng-show="showOptionSend">
+        <div class="row title-share-container text-mute"  style="height: 30% !important;">
+          Envía el enlace de descarga en:
+          <div class="col-xs-12 buttons-share-container">
+            <!-- <div class="col-xs-3">
+              <img src="img/general/social-share/fbm.svg"
+                ng-click="shareFBM();$event.stopPropagation();$event.preventDefault();">
+              <span>Messenger</span>
+            </div> -->
+            <div class="col-xs-4">
+              <img src="img/general/social-share/whatsapp.svg"
+                ng-click="shareWA();$event.stopPropagation();$event.preventDefault();">
+              <span>Whatsapp</span>
+            </div>
+            <div class="col-xs-4">
+              <img src="img/general/social-share/telegram.svg"
+                ng-click="shareTelegram();$event.stopPropagation();$event.preventDefault();">
+              <span>Telegram</span>
+            </div>
+            <div class="col-xs-4">
+              <img src="img/general/social-share/sms.svg" style="width: 25px;"
+                ng-click="shareSMS();$event.stopPropagation();$event.preventDefault();">
+              <span>SMS</span>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="height: 20% !important;">
+          <div class="col-xs-3">
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btn-default blue btnAceptarAzul" ng-click="cerrarInvitarCliente();$event.stopPropagation();$event.preventDefault();">Cerrar</button>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>

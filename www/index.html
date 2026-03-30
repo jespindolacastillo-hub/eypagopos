@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html ng-app="App">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="msapplication-tap-highlight" content="no" />
+	<!-- WARNING: for iOS 7, remove the width=device-width and height=device-height attributes. See https://issues.apache.org/jira/browse/CB-4323 -->
+	<meta name="viewport"
+		content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height, target-densitydpi=device-dpi" />
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, target-densitydpi=medium-dpi, user-scalable=0" />
+
+	<title>Virtual Market</title>
+
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+	<!-- Configuración Paleta de colores -->
+	<link rel="stylesheet" type="text/css" href="css/configCSS/configCSS.css" />
+	<!-- New Look & feel -->
+	<link rel="stylesheet" type="text/css" href="css/general/general.css" />
+	<link rel="stylesheet" type="text/css" href="css/general/sidebar.css" />
+	<link rel="stylesheet" type="text/css" href="css/home/home.css" />
+	<link rel="stylesheet" type="text/css" href="css/sales/sales.css" />
+	<link rel="stylesheet" type="text/css" href="css/mi_negocio/mosaico.css" />
+	<link rel="stylesheet" type="text/css" href="css/ofertas/ofertas.css" />
+	<link rel="stylesheet" type="text/css" href="css/registro/recuperarTienda.css" />
+	<link rel="stylesheet" type="text/css" href="css/registro/crear_cuenta.css" />
+	<link rel="stylesheet" type="text/css" href="css/registro/perfiles.css" />
+	<link rel="stylesheet" type="text/css" href="css/notificaciones.css" />
+	<link rel="stylesheet" type="text/css" href="css/videotutoriales.css" />
+	<link rel="stylesheet" type="text/css" href="css/moneditas.css" />
+	<link rel="stylesheet" type="text/css" href="css/suscripcion.css" />
+	<link rel="stylesheet" type="text/css" href="css/telepeaje.css" />
+	<link rel="stylesheet" type="text/css" href="css/invitar.css" />
+	<!-- END New Look & feel -->
+	<link rel="stylesheet" type="text/css" href="css/virtual_style.css" />
+	<link rel="stylesheet" type="text/css" href="css/jquery.dataTables.css" />
+	<link rel="stylesheet" type="text/css" href="css/dataTables.responsive.css">
+	<link rel="stylesheet" type="text/css" href="css/bootstrap-datepicker.min.css">
+	<!-- icon download -->
+	<link rel="stylesheet" type="text/css" href="css/icon_download.css" />
+	<!-- spinnerTA -->
+	<link rel="stylesheet" type="text/css" href="css/spinnerTA.css" />
+	<!-- Shake -->
+	<link rel="stylesheet" type="text/css" href="js/shake/css/shake.css">
+	<!-- Swiper -->
+	<link rel="stylesheet" type="text/css" href="js/swiper/css/swiper.min.css">
+	<!-- Animate -->
+	<link href="css/animate.css" rel="stylesheet">
+	<!-- Font Gibson -->
+	<link href="fonts/gibson/gibsonregular.css" rel="stylesheet">
+	<!-- Font Awesome -->
+	<link href="css/guide_style_vm.css" rel="stylesheet">
+	<link href="css/folletera_ofertas.css" rel="stylesheet">
+	<link href="css/font-awesome.min.css" rel="stylesheet">
+	<!-- Cordova Lib -->
+	<script type="text/javascript" src="cordova.js"></script>
+	<!-- /sliderBar -->
+	<link rel="stylesheet" type="text/css" href="css/bootstrap-slider.min.css">
+	<!-- /Help -->
+	<link href="css/general/help.css" rel="stylesheet">
+
+	<!--Tipografia de VM-->
+
+	<!-- CSS Dinamic -->
+	<link rel="stylesheet" type="text/css" href="includes/materializeicon/material-icons.css" ng-if="($root.cssByModule != '')" />
+	<link rel="stylesheet" type="text/css" href="css/pedidos/style.css" ng-if="($root.cssByModule != '')" />
+	<link rel="stylesheet" parse-style ng-href="{{$root.cssByModule}}" ng-if="($root.cssByModule != '')">
+
+	
+
+	<!-- Angucomplete -->
+	<link rel="stylesheet" type="text/css" href="js/angucomplete-master/angucomplete.css">
+	<link rel="stylesheet" href="css/asSwitch.css">
+
+	<!-- TOGGLE -->
+	<link rel="stylesheet" href="css/bootstrap2-toggle.min.css">
+
+	<link href="css/switch_estilos.css" rel="stylesheet">
+
+	<!-- ng joyride css -->
+	<link rel="stylesheet" type="text/css" href="components/angular-ng-joyride/ng-joyride.css">
+	<!-- transacciones css -->
+	<link rel="stylesheet" type="text/css" href="css/ta_transacciones.css">
+
+	<!-- Cordova and Cordova plugins -->
+	<script src="js/servicesHelper.js"></script>
+
+	<script src="js/cbHelper.js"></script>
+
+	<!-- SQLite -->
+	<script src="js/cbHelperSQLite.js"></script>
+	<!---FireBase-->
+	<script src="js/dbFireBaseHelper.js"></script>
+
+	<!-- Angular Libs -->
+	<script src="js/jquery.min.js"></script>
+	<script src="js/jquery.dataTables.min.js"></script>
+	<script src="js/dataTables.responsive.min.js"></script>
+	<script src="js/angular.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/angular-local-storage.min.js"></script>
+	<script src="js/angular-route.min.js"></script>
+	<script src="js/bootstrap-datepicker.min.js"></script>
+	<script src="js/bootstrap-datepicker.es.min.js"></script>
+	<script src="js/ngMask.js"></script>
+	<script src="js/angular-touch.min.js"></script>
+	<script type="text/javascript" src="js/jquery-barcode.js"></script>
+	<script type="text/javascript" src="js/angularfire.min.js"></script>
+	<script type="text/javascript" src="js/jquery.rwdImageMaps.min.js"></script>
+	<script src="js/update-catalogs.js"></script>
+	<script src="js/ui-bootstrap-tpls.min.js"></script>
+	<script src="js/gm.datepickerMultiSelect.min.js"></script>
+	<script src="js/angular-locale_mx.js"></script>
+	<script src="js/angular-socialshare.js"></script>
+
+
+	<!-- Conekta -->
+	<!-- <script type="text/javascript" src="https://cdn.conekta.io/js/latest/conekta.js"></script> -->
+	<!-- <script src="js/conekta/conekta.js"></script> -->
+
+
+	<!-- Language -->
+	<script src="js/angular-translate.min.js"></script>
+	<script src="js/angular-translate-loader-static-files.min.js"></script>
+
+
+
+	<script src="js/aws-sdk.min.js"></script>
+	<script src="js/analytics.js"></script>
+	<script src="js/Utilities/urbanAirShipUtilities.js"></script>
+
+	<!-- Libreria de firma -->
+	<script src="js/signature_pad/signature_pad.js"></script>
+
+	<!-- Shake -->
+	<script src="js/shake/js/shake.js"></script>
+	<script src="js/searcher.js"></script>
+	<script src="js/underscore.js"></script>
+	<!-- Angucomplete -->
+	<script src="js/angucomplete-master/angucomplete.js"></script>
+
+	<script src="js/update-catalogs.js"></script>
+	<!-- Slider bar -->
+	<script src="js/bootstrap-slider.min.js"></script>
+
+	<!-- Impresora Bluetooth -->
+	<script type="text/javascript" src="js/datescprinter.service.js"></script>
+
+	<!-- Routing -->
+	<script src="controllers/routing.js"></script>
+
+	<!-- Controllers -->
+	<!-- Creditos -->
+	<script src="controllers/Creditos/credito_controller.js"></script>
+	<script src="controllers/Creditos/kubo/tabla_pagos_controller.js"></script>
+	<script src="controllers/Creditos/kubo/formulario_controller.js"></script>
+	<script src="controllers/Creditos/kubo/pago_consulta_controller.js"></script>
+	<script src="controllers/Creditos/fincaja/tabla_pagos_controller.js"></script>
+	<script src="controllers/Creditos/fincaja/formulario_controller.js"></script>
+	<script src="controllers/Creditos/fincaja/pago_consulta_controller.js"></script>
+	<!-- FIN Creditos -->
+	<!-- Planes Telcel-->
+	<script src="controllers/PlanesTelcel/planes_preferenciales_controller.js"></script>
+	<script src="controllers/PlanesTelcel/planes_telcel_controller.js"></script>
+	<!-- FIN Planes Telcel-->
+	<!-- Inventario-->
+	<script src="controllers/Inventario/inventario_controller.js"></script>
+	<script src="controllers/Inventario/inventario_ajustes_controller.js"></script>
+	<script src="controllers/Inventario/inventario_historial_controller.js"></script>
+	<script src="controllers/Inventario/inventario_menu_controller.js"></script>
+	<script src="controllers/Inventario/inventario_salidas_controller.js"></script>
+	<script src="controllers/Inventario/inventario_entradas_controller.js"></script>
+	<!-- FIN Inventario-->
+	<!-- Recarga TA-->
+	<script src="controllers/recargaTA_controller.js"></script>
+	<!-- FIN Recarga TA-->
+	<script src="controllers/negocio_controller.js"></script>
+	<script src="controllers/actividad_controller.js"></script>
+	<script src="controllers/movimientos_bolsa_controller.js"></script>
+	<script src="controllers/recarga_tarjetas_controller.js"></script>
+	<script src="controllers/edit_tienda_controller.js"></script>
+	<script src="controllers/home_controller.js"></script>
+	<script src="controllers/sales_controller.js"></script>
+	<script src="controllers/ofertas_controller.js"></script>
+	<script src="controllers/ofertas_new_controller.js"></script>
+	<script src="controllers/folletos_ofertas_controller.js"></script>
+	<script src="controllers/retos_controller.js"></script>
+	<script src="controllers/retos_controller_v2.js"></script>
+	<script src="controllers/negocio/negocio_menu_controller.js"></script>
+	<script src="controllers/minegocio_controller.js"></script>
+	<script src="controllers/perfilController.js"></script>
+	<script src="controllers/videoTutoriales.js"></script>
+	<!-- <script src="controllers/minegocio_mosaico_controller.js"></script> -->
+
+	<script src="controllers/bolsa_electronica_controller.js"></script>
+	<script src="controllers/movimientosBolsaRed_controller.js"></script>
+	<script src="controllers/academia_vm_controller.js"></script>
+	<script src="controllers/redVMController.js"></script>
+	<script src="controllers/registro_controller.js"></script>
+	<script src="controllers/compras_controller.js"></script>
+
+	<script src="controllers/splash_controller.js"></script>
+	<script src="controllers/configuracionController.js"></script>
+	<script src="controllers/deposit_oxxo_controller.js"></script>
+	<script src="controllers/deposit_controller.js"></script>
+	<script src="controllers/clientes_controller.js"></script>
+	<script src="controllers/compraLector.js"></script>
+	<script src="controllers/barabaras_controller.js"></script>
+	<script src="controllers/transacciones_qpay_controller.js"></script>
+	<script src="controllers/bolsa_fabricante_controller.js"></script>
+	<script src="controllers/chatbot_controller.js"></script>
+	<script src="controllers/suscripcion/suscripcion_vigencia_controller.js"></script>
+	<script src="controllers/suscripcion/suscripcion_compra_controller.js"></script>
+	<script src="controllers/chatbot_controller.js"></script>
+	<script src="controllers/telepeajes.js"></script>
+	<!-- Pago de servicios -->
+	<script src="controllers/PS/ps_controller.js"></script>
+	<!-- Pago de tarjetas electronicas -->
+	<script src="controllers/TE/tarjetas_electronicas_controller.js"></script>
+	<!-- Pedidos -->
+	<script src="controllers/pedidosController.js"></script>
+	<script src="controllers/invitacionPedido_controller.js"></script>
+	<!-- Invitación -->
+    <script src="controllers/invitar_controller.js"></script>
+	<!-- Transacciones de red -->
+    <script src="controllers/transaccionesRedes_controller.js"></script>
+
+	<script src="js/crypto/pbkdf2.js"></script>
+	<script src="js/crypto/aes.js"></script>
+	<script src="js/crypto/AesUtil.js"></script>
+
+	<script src="js/panzoom.js"></script>
+
+
+	<script src="js/json2xml/xml2json.js"></script>
+
+
+
+	<script src="js/classie.js"></script>
+	<script src="js/mlpushmenu.js"></script>
+
+	<!--script src="js/Concurrent.Thread.js"></script-->
+
+	<!-- Home -->
+	<link href="css/style.css" rel="stylesheet">
+	<link href="css/sales.css" rel="stylesheet">
+	<link href="css/style_tablet.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="css/component.css" />
+	<link href="css/animate_home.css" rel="stylesheet">
+	<link href="css/hover.css" rel="stylesheet">
+	<link href="css/switch.css" rel="stylesheet">
+	<link href="css/swiper.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="css/normalize.css" />
+	<link rel="stylesheet" type="text/css" href="css/effect1.css" />
+	<link href="css/rateit.css" rel="stylesheet">
+	<link href="css/bolsa_fabricante.css" rel="stylesheet">
+
+	<script src="js/modernizr.custom.js"></script>
+	<script src="js/swiper.js"></script>
+	<script src="js/iscroll.js"></script>
+
+	<script src="js/bannerCouch.js"></script>
+	<script src="js/jquery-asSwitch.min.js"></script>
+	<script src="js/jquery.rateit.min.js"></script>
+
+	<script src="js/moneditasVM.js"></script>
+	<script src="controllers/notificacionesController.js"></script>
+
+	<script src="js/JsBarcode.all.min.js"></script>
+</head>
+
+<script src="js/Utilities/productosUtilities.js"></script>
+
+<script src="js/Utilities/dateFormat.min.js"></script>
+
+<!--script src="https://maps.googleapis.com/maps/api/js?sensor=false "></script-->
+
+<!-- FIREBASE -->
+<script src="js/FB/firebase.js"></script>
+<link rel="stylesheet" href="css/corteCaja2.css">
+<link rel="stylesheet" href="css/reto.css">
+<link rel="stylesheet" href="css/retos_v2.css">
+<link rel="stylesheet" type="text/css" href="css/boton.css">
+<link rel="stylesheet" href="css/inventarioRegistro.css">
+<link rel="stylesheet" href="css/inventario/inventario.css">
+<link rel="stylesheet" href="css/inventario/ajustes_inventario.css">
+<link rel="stylesheet" href="css/recargaTA.css">
+<script src="controllers/corteCaja_controller.js"></script>
+<script src="js/bannersUtilities.js"></script>
+
+<script src="controllers/listaController.js"></script>
+<!-- dependencies for interceptors -->
+<script type="text/javascript" src="components/auth_interceptor/auth-interceptor.js"></script>
+<script type="text/javascript" src="components/auth_interceptor/auth-service.js"></script>
+
+<!-- dependencies for users -->
+<script type="text/javascript" src="components/usuarios/usuarios.config.js"></script>
+<script type="text/javascript" src="components/usuarios/usuarios.controller.js"></script>
+<script type="text/javascript" src="components/usuarios/usuarios.service.js"></script>
+
+<!-- dependecies for joyride-->
+<script src="components/angular-ng-joyride/ng-joyride.js"></script>
+
+<!-- dependencies for factory,service,constant AppD00-->
+<script type="text/javascript" src="components/recursosVM/factory.js"></script>
+<script type="text/javascript" src="components/recursosVM/service.js"></script>
+<script type="text/javascript" src="components/recursosVM/constant.js"></script>
+<script type="text/javascript" src="components/recursosVM/printService.js"></script>
+
+<!-- dependencies for Sync -->
+<script type="text/javascript" src="components/recursosVM/sync.js"></script>
+
+<!-- dependencies for dialog -->
+<script type="text/javascript" src="components/dialog/dialog.directive.js"></script>
+
+<!-- dependencies for header -->
+<link type="text/css" href="components/modulos/modulos.css" rel="stylesheet">
+<script type="text/javascript" src="components/modulos/header.directive.js"></script>
+
+<!--sanitize-->
+<script type="text/javascript" src="js/angular-sanitize.min.js"></script>
+
+<!-- TOGGLE -->
+<script type="text/javascript" src="js/bootstrap2-toggle.min.js"></script>
+
+<style type="text/css">
+	.imgblur2 {
+		-webkit-filter: blur(8px);
+	}
+
+	.remove-div-spin {
+		-webkit-animation-name: remove-div;
+		-webkit-animation-duration: 3s;
+	}
+
+	@-webkit-keyframes remove-div {
+		0% {
+			opacity: 1;
+		}
+
+		100% {
+			opacity: 0;
+		}
+	}
+
+	/*Moneditas*/
+	label.preguntaMoneditas {
+		display: inline;
+	}
+
+	h3.moneditasTitulo img.moneditasImg {
+		height: 6vw;
+	}
+
+	h3.moneditasTitulo {
+		font-family: Helvetica;
+		font-weight: bold;
+		text-align: center;
+		color: #5e5e5f;
+		line-height: .2em;
+		font-size: 1.2em;
+		padding: 0;
+		margin: 0;
+	}
+
+	div.moneditasInfo {
+		width: 33%;
+		float: left;
+	}
+
+	p.moneditasData {
+		font-weight: bold;
+		text-align: center;
+		color: #0968ab;
+		/*font-size: 2.3em;*/
+		font-size: 1.8em;
+		padding: 0;
+		margin: 0;
+	}
+
+	#sliderMoneditas {
+		margin-top: 10px;
+		margin-bottom: 10px;
+	}
+</style>
+
+<body ng-app="App" ng-controller="default" ng-keydown="keypress($event)" tabindex="0">
+
+	<div class="modal fade" id="modalLoading" data-backdrop="static" style="z-index:10001">
+		<div class="modal-dialog modalCenter">
+			<h1 class="download_text">Actualizando Información {{$root.porcentaje}}</h1>
+			<button id="reintar_descarga_inventario_button" type="button" ng-click="botonDescargaInventario();"
+				style="width: 100%;display:none;">Reintentar</button>
+			<div id="icon_download" class="" style="">
+				<div class="">
+					<div class="circulo_download">
+						<img width="100%" height="100%" src="img/arcus/home/circle_download.svg" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalLoadingPedidos" data-backdrop="static" style="z-index:10001">
+		<div class="modal-dialog modalCenter">
+			<h1 class="download_text">Actualizando Información {{$root.porcentaje}}</h1>
+			<button id="reintar_descarga_inventario_button" type="button" ng-click="botonDescargaInventario();"
+				style="width: 100%;display:none;">Reintentar</button>
+			<div id="icon_download" class="" style="">
+				<div class="">
+					<div class="circulo_download">
+						<img width="100%" height="100%" src="img/arcus/home/circle_download.svg" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalLoadingRetos" data-backdrop="static">
+		<div class="modal-dialog modalCenter">
+			<h1 class="loading_retos_text">Actualizando Información {{$root.porcentaje}}</h1>
+			<div id="icon_download" class="" style="">
+				<div class="">
+					<div class="circulo_download">
+						<img width="100%" height="100%" src="img/arcus/home/circle_download.svg" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalLoadingPrintPOS" data-backdrop="static">
+		<div class="modal-dialog modalCenter">
+			<h1 class="loading_retos_text">Imprimiendo ...</h1>
+			<div id="icon_download" class="" style="">
+				<div class="">
+					<div class="circulo_download">
+						<img width="100%" height="100%" src="img/arcus/home/circle_download.svg" alt="">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal precarga-->
+	<div class="modal fade" id="modalPrecarga" data-backdrop="static">
+		<div class="modal-dialog modalCenter">
+			<h1 class="download_text">Falló descarga, asegurate de tener conexión a internet estable</h1>
+			<div id="icon_precarga" class="" style="">
+				<div class="">
+					<div class="modal-footer">
+						<button type="button" ng-click="$root.reintentarDescarga()" class="btn btn-primary"
+							data-dismiss="modal" style="width: 90%;">Reintentar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="sinNetWorkRetos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="row" Style="margin:0; padding:17px">
+					<div class="col-xs-12 text-center" Style="margin-top:2vh">
+						<p Style="font-size: 1.4em; color:#01405D; display:inline-block">Verifica tu conexión a Internet
+						</p>
+					</div>
+					<div class="col-xs-6 col-xs-offset-3" Style="padding:2vh">
+						<button type="button" data-dismiss="modal" aria-label="Close"
+							class="btn btn-block btn-success-modal">ACEPTAR</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Div Download-->
+	<div class="row col-xs-12" style=" position: absolute;  z-index: 2000; top: 5%; margin: 0; opacity: .8;">
+		<div class="col-xs-12">
+			<div class="div_descarga alert  alert-dismissable text-center"
+				style="display: none; height: 100%;border-radius: 17px;color: #fff;background: -webkit-radial-gradient(center, ellipse cover, #544F4F 0%,#5A5A5A 100%);">
+				<div id="closeMessageDownload" class="col-xs-1 col-xs-offset-11"
+					style="margin-top: -15px;margin-left: 100%;">X</div>
+				<span class="messageDownload" style="opacity: 1;"></span>
+			</div>
+		</div>
+	</div><!-- Div Download End-->
+
+	<div ng-class="(direccion == '/perfilRegistro' || direccion == '/perfil')?'row':'container'"
+		Style="{{(direccion == '/registro')?'top:0px':''}}">
+		<div class="mp-pusher" id="mp-pusher">
+			<ng-include src="'includes/sidebar.html'"
+				ng-if="direccion != '/' && direccion != '/registro' && direccion != '/registro_nuevo' && direccion != '/splash' && direccion != '/loadApp' && direccion != '/perfilRegistro'">
+			</ng-include>
+			<div style=" height: 100%;">
+				<div class="scroller-inner" style="height: 100%">
+					<div id="div-spinner" ng-if="cargando"
+						style="position: fixed; width: 100%; height: 100%; margin-top: -60px; opacity: 1; background-color: #363636; z-index: 1040;">
+					</div>
+					<ng-include src="'includes/modalEntradaSalida.html'"></ng-include>
+
+					<ng-include src="'includes/loading-spinner.html'" ng-if="cargando"></ng-include>
+
+					<ng-include src="'includes/modal_banner.html'"></ng-include>
+					<ng-include src="'includes/navbar.html'"
+						ng-if="direccion != '/' && direccion != '/registro' && direccion != '/registro_nuevo' && direccion != '/splash' && direccion != '/loadApp' && direccion != '/perfilRegistro'">
+					</ng-include>
+					<ng-include src="'includes/navBarDynamic.html'"
+						ng-if="direccion != '/' && direccion != '/registro' && direccion != '/registro_nuevo' && direccion != '/splash' && direccion != '/loadApp' && direccion != '/perfilRegistro'">
+					</ng-include>
+					<ng-include src="'includes/modals_alert.html'"></ng-include>
+					<ng-include src="'includes/ayudaDropDownList.html'"></ng-include>
+
+					<div ng-if="direccion != '/registro' && direccion != '/registro_nuevo' && direccion != '/loadApp' && direccion != '/perfilRegistro' && direccion != '/perfil' && direccion != '/chat-bot'"
+						ng-class="(direccion == '/sales') ?'container-ng-view':(direccion != '/home')?'marginHome':''"
+						class="container">
+						<ng-view></ng-view>
+					</div>
+					<div
+						ng-if="direccion == '/registro' || direccion == '/registro_nuevo' || direccion == '/loadApp' || direccion == '/perfilRegistro' || direccion == '/perfil' || direccion == '/chat-bot'  ">
+						<ng-view></ng-view>
+					</div>
+				</div><!-- /scroller-inner -->
+			</div><!-- /scroller -->
+		</div><!-- mp-pusher -->
+	</div><!-- container -->
+
+	<ng-include src="'includes/ayuda/home.html'"></ng-include>
+	<ng-include src="'includes/ayuda/inventario.html'"></ng-include>
+	<ng-include src="'includes/ayuda/ventas.html'"></ng-include>
+	<ng-include src="'includes/ayuda/retos.html'"></ng-include>
+	<ng-include src="'includes/ayuda/miNegocio.html'"></ng-include>
+	<ng-include src="'includes/ayuda/ofertas.html'"></ng-include>
+
+	<!-- Div EXITO-->
+
+	<div class="row col-xs-12 div_exitoVenta"
+		style="display: none; position: absolute; z-index: 2000; top: 40%; margin: 0; opacity: .8;">
+		<div class="col-xs-10 col-xs-offset-1">
+			<img class="img-responsive center-block" src="img/exito.png" alt="">
+			<div class="alert alert-dismissable text-center"
+				style="height: 100%;border-radius: 17px;color: #fff;background: -webkit-radial-gradient(center, ellipse cover, #544F4F 0%,#5A5A5A 100%); font-weight: bolder; font-size: 20px;">
+				<p class="text_exito" style="z-index: 100;">¡Venta Exitosa!</p>
+			</div>
+		</div>
+	</div>
+
+	<!-- Div EXITO End-->
+	<!-- Div Error-->
+	<div class="row col-xs-12" style=" position: absolute;  z-index: 10001; top: 80%; margin: 0;">
+		<div class="div_error col-xs-10 col-xs-offset-1 content-message-error-app" style="display: none;">
+			<div class="div_error_message alert  alert-dismissable text-center message-error-app">
+				<!-- <span style="opacity: 1;"><strong>¡Error!</strong> Cliente o contrase&ntilde;a invalida.</span> -->
+			</div>
+		</div>
+	</div><!-- Div Error End-->
+
+	<!-- Modal Moneditas-->
+	<div class="modal fade" id="modalMoneditas" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+		data-backdrop="static">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<!--button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button-->
+					<h4 class="modal-title tituloModalMoneditas"
+						style="color:#262c65;font-size:1.875rem;text-align:center"></h4>
+				</div>
+				<div class="modal-body">
+					<div>
+						<img src="img/moneditas/VMquiereCrecerTuNegocio.svg" style="margin:15px auto;" />
+					</div>
+					<div>
+						<div class="moneditasInfo">
+							<h3 class="moneditasTitulo"><img class="moneditasImg" src="img/moneditas/ingresos.svg" />
+								&nbsp; Ingresos</h3>
+							<p class="moneditasData" id="ingresosMoneditas"></p>
+						</div>
+						<div class="moneditasInfo">
+							<h3 class="moneditasTitulo"><img class="moneditasImg" src="img/moneditas/clientes.svg" />
+								&nbsp; Clientes</h3>
+							<p class="moneditasData" id="clientesMoneditas"></p>
+						</div>
+						<div class="moneditasInfo">
+							<h3 class="moneditasTitulo"><img class="moneditasImg" src="img/moneditas/ticket.svg" />
+								&nbsp; Tickets</h3>
+							<p class="moneditasData" id="ticketsMoneditas"></p>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+					<!--div>
+		      		<div class="moneditasInfo">
+		      		<center>
+			      		<div style="width: 50%">
+			      			<h3 class="moneditasTitulo"><img class="moneditasImg" src="img/moneditas/ticket.svg" /> &nbsp; Tickets</h3>
+			      			<p class="moneditasData" id="ticketsMoneditas"></p>
+			      		</div>
+		      		</center>
+		      		<div class="moneditasInfo">
+		      			<h3 class="moneditasTitulo"><img class="moneditasImg" src="img/moneditas/logo_servicios.svg" /> &nbsp; Servicios VM</h3>
+		      			<p class="moneditasData">10</p>
+		      		</div>
+		      		<div style="clear:both;"></div>
+		      	</div-->
+					<div id="sliderMoneditas"></div>
+					<div id="seleccionMoneditas" style="margin:5px"></div>
+					<div id="otraCantidadInputMoneditas" style="display:none;text-align: center;">
+						<form name="myForm">
+							<input type="number" name="otraCantidadInputMoneditas" placeholder='Introduce la cantidad'
+								required /><br />
+							<input type="number" name='confirm_otraCantidadInputMoneditas'
+								placeholder='Confirma la cantidad' required><br />
+							<button onClick="otraCantidadMoneditas()">Enviar</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal Moneditas Cuestionario-->
+	<div class="modal fade" id="modalMoneditasCuestionario" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<!-- <div class="modal-header">
+		        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+		        <h4 class="modal-title tituloModalMoneditas" ></h4>
+		      </div> -->
+				<div class="">
+					<div class="modal-header text-center">
+						<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+								src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+					</div>
+				</div>
+				<br>
+				<br>
+				<div class="modal-body" id="cuestionarioMoneditas">
+				</div>
+				<br>
+			</div>
+		</div>
+	</div>
+
+	<!-- MODAL CRASH QPAY -->
+	<div class="modal fade" id="crashQpay" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-body" style="">
+					<center>
+						<img src="img/general/restriccion.svg" style="width:20%" /><br /><br />
+
+						Lo sentimos, la aplicación se cerró inesperadamente.<br />
+						Revisa que la transacción de pago con tarjeta se completó<br /><br />
+
+						<button type="button" class="btn btn-modal-monedero"
+							style="width: 30%;margin-bottom: 2vh;margin-top: 0;"
+							onclick="$('#crashQpay').modal('hide');"
+							ng-click="redirect('/transacciones-tc','TRANSACCIONES TDC', 4);$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+						<br />
+					</center>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--INICIO  Dialog msg version apk-->
+	<ng-include src="'includes/detalle_version.html'"></ng-include>
+	<!--FIN  Dialog msg version apk-->
+
+	<ng-include src="'includes/modalCupones.html'"></ng-include>
+	<ng-include src="'includes/update_version.html'"></ng-include>
+	<ng-include src="'includes/modal_agregar_monedero.html'"></ng-include>
+
+	<script src="js/jquery.easing.min.js"></script>
+	<script src="js/wow.min.js"></script>
+	<!-- Swiper -->
+	<script src="js/swiper/js/swiper.min.js"></script>
+	<!--Vistas Finales-->
+	<script src="js/wow.js"></script>
+	<script>
+		wow = new WOW(
+			{
+				animateClass: 'animated',
+				offset: 100,
+				callback: function (box) {
+					console.log("WOW: animating <" + box.tagName.toLowerCase() + ">")
+				}
+			}
+		);
+		wow.init();
+		$("#closeMessageDownload").click(function () {
+			$(".div_descarga").slideUp("slow");
+		});
+	</script>
+	<!--Vistas Finales-->
+</body>
+
+<div class="modal fade" id="modal-bigVid-sales" data-backdrop="static" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-generalContent" style="background: white;">
+			<div class="modal-header">
+			</div>
+
+			<div class="modal-body">
+				<center>
+					<video src="" autoplay controls id="videot" style="width: 100%;height: 100%;">
+
+					</video>
+				</center>
+
+			</div>
+			<div class="modal-footer">
+				<center>
+					<div class="col-xs-6 col-xs-offset-3">
+						<button class="btn btn-block btnAceptarAzul" style="display:none; margin-top:-5%;"
+							ng-click="closeVideoTut();" id="closeVideo">Cerrar</button>
+					</div>
+					<div style="clear:both;"></div>
+				</center>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class="modal fade" id="modal-moneditas-monto" tabindex="-1" role="dialog" aria-labelledby="modalMoneditasMonto"
+	data-backdrop="static" data-keyboard="false">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-body" id="montos-container">
+				<div class="row paddinFooter-modal">
+					<div class="col-xs-12">
+						<!--center>
+                  <img src="{{grupo.img_url}}" class="img-desc img-fluid">
+              </center-->
+					</div>
+					<div class="col-xs-12">
+						<div class="col-xs-12 monto-container" ng-repeat="monto in grupo.montos"
+							ng-click="pagoMoneda({{monto}});">
+							<div class="col-xs-3">
+								<img src="img/moneda.svg" class="img-fluid tpv-moneda">
+							</div>
+							<div class="col-xs-9">
+								<p ng-if="monto == 1" class="monto-monedas">$ {{monto}} peso</p>
+								<p ng-if="monto >  1" class="monto-monedas">$ {{monto}} pesos</p>
+							</div>
+						</div>
+
+						<div class="col-xs-12 monto-container" ng-if="grupo.otro">
+							<div class="col-xs-3">
+								<img src="img/moneda.svg" class="img-fluid tpv-moneda">
+							</div>
+							<div class="col-xs-9" ng-click="showOtraCantidad()">
+								<p class="monto-monedas">Otra Cantidad</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="text-right col-xs-12">
+						<p ng-click="pagoMoneda(0)" class="nogracias-monedas">No, ¡gracias!</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-body" id="otro-container" style="display:none;">
+				<div class="row paddinFooter-modal">
+					<div class="col-xs-12">
+						<center>
+							<img src="img/nicanor-otro-monedas.svg" class="img-fluid img-otro">
+						</center>
+					</div>
+					<center>
+						<h5 class="text-aporte">Otra cantidad</h5>
+					</center>
+					<div class="col-xs-12">
+						<input type="number" id="cantOtro" class="input-otro" placeholder="$0.00">
+					</div>
+
+					<div class="text-right col-xs-12">
+						<button class="btn btn-block btn-modal-monedero" style="margin-top: 2vh;"
+							ng-click="pagoOtro()">ENVIAR</button>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modal-moneditas-libre" tabindex="-1" role="dialog" aria-labelledby="modalMoneditasMonto"
+	data-backdrop="static" data-keyboard="false">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+
+
+			<div class="modal-body">
+				<div class="row paddinFooter-modal">
+					<div class="col-xs-12">
+						<center>
+							<img src="img/nicanor-otro-monedas.svg" class="img-fluid img-otro">
+						</center>
+					</div>
+					<center>
+						<h5 class="text-aporte">¿Quiéres hacer una aportación?</h5>
+					</center>
+					<center>
+						<h6 class="text-aporte-libre">Tu aportación hace posible el mantenimiento y desarrollo de la app
+							y que cada día te ayude más en tu negocio. </h6>
+					</center>
+					<center>
+						<h5 class="text-aporte">¿Cuánto deseas aportar?</h5>
+					</center>
+					<div class="col-xs-12">
+						<input type="number" id="cantOtro" class="input-otro" placeholder="$0.00">
+					</div>
+					<div class="text-right col-xs-12">
+						<p ng-click="pagoMoneda(0)" class="nogracias-monedas">No, ¡gracias!</p>
+					</div>
+
+					<div class="text-right col-xs-12">
+						<button class="btn btn-block btn-modal-monedero" style="margin-top: 2vh;"
+							ng-click="pagoOtro()">ENVIAR</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade" id="modal-gracias-aportacion" tabindex="-1" role="dialog" aria-labelledby="modalMoneditasMonto">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+
+
+			<div class="modal-body">
+				<div class="row paddinFooter-modal">
+					<div class="col-xs-12">
+						<center>
+							<img src="img/nicanor-aportacion.svg" class="img-fluid  ">
+						</center>
+					</div>
+
+
+
+
+					<div class="text-right col-xs-12">
+						<button class="btn btn-block btn-modal-monedero" style="margin-top: 2vh;" data-dismiss="modal"
+							aria-label="Close">CERRAR</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal cambio de password-->
+<div class="modal fade" id="passwordPeriodico" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-body" style="max-height: 96vh;">
+				<div class="row paddinFooter-modal">
+					<div class="col-xs-12">
+						<h3 class="text-center title-modal-general">CAMBIAR CONTRASEÑA</h3>
+					</div>
+					<div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:2vh;margin-bottom:2vh;">
+						<img ng-src="./img/perfil/icono_cambiar_password.svg" class="img-responsive" width="100%"
+							height="auto">
+					</div>
+					<div class="col-xs-12 text-center">
+						<label class="text-alias-monedero" style="margin: 0;">Te informamos que por seguridad es
+							necesario cambiar tu contraseña periodicamente, solo te toma un minuto.</label>
+					</div>
+					<div class="col-xs-10 col-xs-offset-1" Style="margin-top: 2vh;">
+						<div class="form-group" id="content-nombreTienda">
+							<label class="control-label label-modal-perfil" for="passwordActual">Actual</label>
+							<input type="password" ng-if="!$root.viewPassPeriodico"
+								ng-model="$root.servicePassPeriodico.actual" name="passwordActual"
+								class="form-control input-recuperaTienda" placeholder="Contraseña" />
+							<input type="text" ng-if="$root.viewPassPeriodico"
+								ng-model="$root.servicePassPeriodico.actual" name="passwordActual"
+								class="form-control input-recuperaTienda" placeholder="Contraseña" />
+						</div>
+					</div>
+					<div class="col-xs-10 col-xs-offset-1">
+						<div class="form-group" id="content-nombreTienda">
+							<label class="control-label label-modal-perfil" for="passwordNuevo">Nueva</label>
+							<input type="password" ng-if="!$root.viewPassPeriodico"
+								ng-model="$root.servicePassPeriodico.nuevo" ng-blur="checkPasswordReglas()"
+								name="passwordNuevo" class="form-control input-recuperaTienda"
+								placeholder="Contraseña" />
+							<input type="text" ng-if="$root.viewPassPeriodico"
+								ng-model="$root.servicePassPeriodico.nuevo" ng-blur="checkPasswordReglas()"
+								name="passwordNuevo" class="form-control input-recuperaTienda"
+								placeholder="Contraseña" />
+						</div>
+					</div>
+					<div class="col-xs-10 col-xs-offset-1">
+						<div class="form-group" id="content-nombreTienda">
+							<label class="control-label label-modal-perfil" for="passwordConfirm">Confirmar</label>
+							<input type="password" ng-if="!$root.viewPassPeriodico"
+								ng-model="$root.servicePassPeriodico.confirm" name="passwordConfirm"
+								class="form-control input-recuperaTienda" placeholder="Confirmar Contraseña" />
+							<input type="text" ng-if="$root.viewPassPeriodico"
+								ng-model="$root.servicePassPeriodico.confirm" name="passwordConfirm"
+								class="form-control input-recuperaTienda" placeholder="Confirmar Contraseña" />
+							<img ng-if="$root.viewPassPeriodico"
+								ng-click="$root.viewPassPeriodico = false; checkPasswordReglas();"
+								src="img/registro/hide_password.svg" class="view-passPeriodico" height="auto" />
+							<img ng-if="!$root.viewPassPeriodico"
+								ng-click="$root.viewPassPeriodico = true; checkPasswordReglas();"
+								src="img/registro/show_password.svg" class="view-passPeriodico" height="auto" />
+						</div>
+					</div>
+					<div ng-if="viewReglasPass" class="col-xs-10 col-xs-offset-1">
+						<label ng-class="(regla1)?'reglaSuccess':'reglaError'"><img ng-src="{{srcRegla1}}"
+								style="height:20px; width:auto"> No debe contener espacios en blanco</label>
+						<label ng-class="(regla2)?'reglaSuccess':'reglaError'"><img ng-src="{{srcRegla2}}"
+								style="height:20px; width:auto"> Minimo 6 caracteres</label>
+						<label ng-class="(regla3)?'reglaSuccess':'reglaError'"><img ng-src="{{srcRegla3}}"
+								style="height:20px; width:auto"> Minimo debe contener una letra y un numero</label>
+					</div>
+					<div ng-if="!viewReglasPass" class="col-xs-12">
+						<label class="reglasPass"><img src="img/general/home/reglaPass.svg" style="height:20px; width:auto"> No
+							debe contener espacios en blanco</label>
+						<label class="reglasPass"><img src="img/general/home/reglaPass.svg" style="height:20px; width:auto">
+							Minimo 6 caracteres</label>
+						<label class="reglasPass"><img src="img/general/home/reglaPass.svg" style="height:20px; width:auto">
+							Minimo debe contener una letra y un numero</label>
+					</div>
+					<div class="col-xs-6 col-xs-offset-3">
+						<button type="button" class="btn btn-block btnAceptarAzul" style="margin-bottom:0;"
+							ng-click="$root.sendservicePassPeriodico();$event.stopPropagation();$event.preventDefault();">GUARDAR</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal HELP-->
+<div class="modal fade" id="modalHelp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+	<div class="modal-dialog" role="document">
+		<div class="modal-content" style="height: 50vh;">
+			<div class="mod_header">
+				<div class="modal-header text-center" style="margin-bottom:2vh;">
+					<button type="button" class="close" ng-click="closeModalHelp()"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+				<div class="modal-header text-center" style="margin-bottom:2vh;">
+					<img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" width="20vw" height="auto" />
+				</div>
+				<div class="contactanos" style="margin-bottom:3vh;">
+					Contáctanos
+				</div>
+				<div class="centro-de-contacto" style="margin-bottom:1vh;">
+					Centro de contacto
+				</div>
+				<div class="telefono-ayuda" style="margin-bottom:3vh;">
+					55 2601 4464
+				</div>
+				<div class="col-xs-10 col-xs-offset-1" ng-show="(!$root.isTPV && !$root.isGhia)">
+					<div class="col-xs-6">
+						<button class="btn-cancel-arcus" ng-click="callFunction();$event.stopPropagation();$event.preventDefault();">
+							<img src="img/{{$root.proyect}}/header/phone.svg" width="20vw" height="auto" />
+						</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn-success-arcus" ng-click="whatsAppHelp();$event.stopPropagation();$event.preventDefault();">
+							<img src="img/{{$root.proyect}}/header/whatsapp.svg" width="20vw" height="auto" />
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal Portal-->
+<div class="modal fade" id="modalPortal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="mod_header">
+				<div class="modal-header text-center" style="margin-bottom:2vh;">
+					<button type="button" class="close" ng-click="closeModalPortal()"><img
+							src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+			</div>
+			<div class="modal-body" style="height: 92vh;padding-bottom:2vh;">
+				<iframe id="iframeModalPortal" src="{{$root.urlModalPortal}}" width="100%" height="100%"
+					style="border:0;">
+			</div>
+		</div>
+	</div>
+</div>
+
+
+</html>

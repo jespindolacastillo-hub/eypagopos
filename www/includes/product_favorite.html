@@ -1,0 +1,60 @@
+    <!-- Swiper -->
+    <div id="tpvp" class="swiper-container div_images" style="height: 75%">
+        <div class="swiper-wrapper">
+            <div id="contf" class="swiper-slide sin_margin productosFavoritos" style="display: table-column;" ng-repeat="list in $root.productosFavoritos" ng-init="listIndex = $index">
+
+            	 <div class="col-xs-4 productoFavorito" ng-repeat="prod in getProductosFavoritosByList($index)"  ng-init="prodIndex = $index">
+                    <div ng-if="prod.id != -1 && prod.id != -2" class="cont_log_producto textoProductosRecuadros">
+                        <div ng-if="getImageNotFund(prodIndex,listIndex)=='true'" ng-click="agregarProductoVenta(prod, true, true); cache($event.target.attributes.id.nodeValue, prod.path);"  ng-style="isTPV ? { 'font-size':'1.4vw'} : { 'font-size': '0.78125rem' }" class="textoNombreProductoSinImagen" style="background-image:url(img/arcus/sales/productos_imgdefault.svg);">{{prod.nombre}}</div>
+                        <img id="tam" ng-if="getImageNotFund(prodIndex,listIndex)!='true'" id="pr{{prodIndex}}" ng-click="agregarProductoVenta(prod, true, true); cache($event.target.attributes.id.nodeValue, prod.path);" ng-src="{{prod.path}}" class="img-responsive center-block image_{{prod.id}}" style="height: 100%;" alt="{{prod.nombre | limitTo: 20}}" onerror="this.src='img/general/inventory/productos_1.png'">
+			              </div>
+                    <div ng-if="prod.id == -1" class="cont_log_producto" style="overflow-y: scroll; overflow-x: hidden;">
+                        <div style="font-size: 0.400em padding: 4px 4px 4px 4px; line-height: initial; color:#FF6B0B; height: 100%;" ng-click="openQuickSale(); cache($event.target.attributes.id.nodeValue, prod.path);" class="">
+                            <img ng-if="!isTPV" src="img/{{$root.proyect}}/sales/venta_rapida.svg" class="img-responsive center-block " width="50vw;" style="padding-top:5%;padding-bottom:10%;max-width: 55%;max-height: 64%;">
+                            <img ng-if="isTPV" src="img/{{$root.proyect}}/sales/venta_rapida.svg" class="img-responsive center-block " width="50vw;" style="padding-top:5%;padding-bottom:10%;">
+                            <h6 class="modal-title textoProductosRecuadros" id="idIconoVentaRapida" ng-style="isTPV ? { 'font-size':'1.2vw'} : { 'font-size': '0.78125rem' }">VENTA<br>RÁPIDA</h6>
+                        </div>
+	                </div>
+                  <div ng-if="prod.id == -2" class="cont_log_producto" style="overflow-y: scroll; overflow-x: hidden;">
+                      <div style="font-size: 0.400em padding: 4px 4px 4px 4px; line-height: initial; color:#FF6B0B; height: 100%;" ng-click="addProductFavorite(); cache($event.target.attributes.id.nodeValue, prod.path);" class="">
+                          <img ng-if="!isTPV" src="img/{{$root.proyect}}/sales/nuevoProductoGranel.svg" class="img-responsive center-block " width="44vw;" style="padding-top:5%;padding-bottom:10%;max-width: 55%;max-height: 64%;">
+                          <img ng-if="isTPV" src="img/{{$root.proyect}}/sales/nuevoProductoGranel.svg" class="img-responsive center-block " width="35vw;" style="padding-top:5%;padding-bottom:10%;">
+                          <h6 class="modal-title textoProductosRecuadros" id="idIconoVentaRapida" ng-style="isTPV ? { 'font-size':'1.2vw'} : { 'font-size': '0.78125rem' }">PRODUCTO<br>FAVORITO</h6>
+                      </div>
+                </div>
+			    </div>
+            </div>
+        </div>
+        <!-- Add Pagination -->
+    </div>
+     <div class="swiper-pagination"  id="swiperp" style="position: initial;"></div>
+    <script>
+        $(document).ready(function(){
+            pintarProductosFavoritos();
+        });
+
+        function pintarProductosFavoritos(){
+            var auxProductosFavoritos=angular.element(document.getElementById("trigger")).scope().productosFavoritos;
+            if(auxProductosFavoritos.length==$(".productosFavoritos").length&&$(".productosFavoritos").length>1){
+
+                var contador=0;
+                for(var i=0;i<auxProductosFavoritos.length;i++){
+                    contador+=auxProductosFavoritos[i].length;
+                }
+
+                if(contador==$(".productoFavorito").length&&$(".productoFavorito").length>1){
+                    setTimeout(function(){
+                        swiper2 = new Swiper('.swiper-container', {
+                            pagination: '.swiper-pagination',
+                            slidesPerView: 'auto',
+                            paginationClickable: true
+                        });
+                    },250);
+                }else{
+                    setTimeout(pintarProductosFavoritos,250);
+                }
+            }else{
+                setTimeout(pintarProductosFavoritos,250);
+            }
+        }
+    </script>

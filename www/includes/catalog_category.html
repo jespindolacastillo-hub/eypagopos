@@ -1,0 +1,92 @@
+<style type="text/css">
+
+@media only screen and (min-width: 1010px) {
+    #banner2{
+        max-height: 537.8px !important;
+            width: 95%;
+    margin-left: 2.5%;
+
+    }
+    #comidagral{
+      left: 12% !important;
+      width: 80% !important;
+      border-radius: 10px !important;
+      position: absolute;
+      z-index: 100000;
+      background: #b1b1b3;
+      margin: 0 0 75px 0 !important;
+      bottom: 100%;
+      padding: 2% 0 6% 0;
+
+    }
+
+
+
+
+
+}
+#banner2{
+    max-height: {{$root.app_height(60)}}px ;
+}
+
+
+
+
+
+</style>
+
+
+
+<div id="comidagral"    ng-class="isTPV ? 'categorias_bar  wow' : 'categorias_bar  slideInLeft animated'"    style="display: none;">
+    <div class="row">
+            <span  aria-hidden="true" style="margin-left: 85%;color: #FFF;font-size: 1.650em;" ng-click='closePopTAButton();' >
+                <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 7%;">
+            </span>
+    </div>
+    <div id="banner2" class="row" style="overflow: auto; padding-left: 19px;padding-right: 17px; margin-top: 7px;">
+            <div ng-repeat="catalogCatego in $root.arrayCategory">
+                <div ng-class="isTPV ? 'col-xs-3' : 'col-xs-4'"  style="padding: 0 0 0 1%;">
+                    <a href="">
+                        <div class="cont_log_cel2 hvr-push" >
+                        <!-- style="height: 6.38em !important;" -->
+                            <img class="img-responsive center-block " src="images/{{catalogCatego.pathImagenGranel | lowercase }}" alt="" ng-click="changeSectionGranel(catalogCatego);$event.stopPropagation();$event.preventDefault();" style="height: 70px;">
+                            <div style="height: 32px;margin-bottom: 2px;">
+                                <div style="color:white;background:#FF680B;text-align:center;padding: 3px;line-height: initial;">
+                                <!-- class="ng-binding" -->
+                                {{catalogCatego.descripcion}} </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- <div class="col-xs-4 hidden-sm hidden-md hidden-lg" style="padding: 0 0 0 1%;">
+                    <a class="">
+                        <div class="cont_log_cel hvr-push" style="height: 6.38em !important;">
+                            <img class="img-responsive center-block " src="images/{{catalogCatego.pathImagenGranel | lowercase }}" alt="" ng-click="changeSectionGranel(catalogCatego);$event.stopPropagation();$event.preventDefault();" style="height: 100%;">
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-xs-4 visible-sm visible-md visible-lg" style="padding: 0 0 0 1%;">
+                    <a class="">
+                        <div class="cont_log_cel hvr-push" style="height: 6.38em !important;">
+                            <img class="img-responsive center-block " src="images/{{catalogCatego.pathImagenGranel | lowercase }}" alt="" ng-click="changeSectionGranel(catalogCatego);$event.stopPropagation();$event.preventDefault();" style="height: 100%;">
+                        </div>
+                    </a>
+                </div> -->
+            </div>
+    </div>
+</div>
+
+<!-- Initialize Swiper -->
+<script>
+    setTimeout(function(){
+        swiperCategory = new Swiper('.swiper-container', {
+            scrollbar: '.swiper-scrollbar',
+            scrollbarHide: true,
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            spaceBetween: 30,
+            grabCursor: true
+        });
+    }, 250);
+</script>

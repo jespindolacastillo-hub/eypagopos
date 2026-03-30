@@ -1,0 +1,627 @@
+
+@media only screen and (min-width: 1010px) {
+
+    .toggle-dist {
+        width: 17% !important;
+    }
+    .contenedor-info-fabricante {
+    width: 70% !important;
+    margin-top: 3% !important;
+    }
+
+.catologos-button p {
+    margin-top: 2% !important;
+}
+#impreTPV{
+    margin-top: 20%;
+    margin-left: 15%;
+}
+#inifin{
+    margin-left: 20% !important;
+    width: 60% !important;
+}
+#cambiouser{
+    width: 80%;
+    margin-left: 10%;
+    margin-top: 25%;
+    /* border-radius: 10px; */
+
+}
+.TPVC{
+    width: 70%;
+    margin-left: 15%;
+    margin-top: 19%;
+
+}
+    .contenedor_cupon {
+    border-radius: 10px !important;
+}
+    img#backFromFiados {
+    width: 33% !important;
+}
+    div#conc {
+    margin-top: -3%;
+   }
+    .cliente_deuda{
+        /*margin-top:9% !important;*/
+    }
+
+    div#cabeza {
+    /*margin-top: -3%;*/
+}
+
+    .left_cuatro{
+        margin-left: 25%;
+    }
+    .imgmitad{
+        width: 33%
+    }
+    #historial_abonos{
+    margin-top: 33%;
+    width: 80%;
+    margin-left: 10%;
+    }
+    #logo_bancomer{
+    width: 50%;
+    margin-left: 9%;
+    }
+    #logov{
+     width: 50%;
+    margin-left: 8%;
+    }
+    #header_bancomer{
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    }
+    #bancomer_slide{
+    width: 80%;
+    font-size: .8em;
+    margin-left: 10%;
+    border-radius: 10px;
+    }
+    div#fiadobar {
+    width: 90%;
+    margin-left: 5%;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .caja_contenido_fiados {
+    background: #fff;
+    border: solid 1px #ccc;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px !Important;
+    margin: 2% 0 0 0;
+    padding: 3% 0 1% 0;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13) !Important;
+    -moz-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    div#fiadoc {
+    width: 70%;
+    margin-left: 15%;
+    margin-top: 2%;
+    padding:  0 !important;
+}
+.back_selector_detalle {
+    padding: 3% 0px 2% 0px !important;
+        /* background-image: url(../img/selctor_detalle.svg); */
+    background-image: url(../img/selector.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-right: 0;
+    float: right;
+  }
+.item-usuarios {
+    background-color: #580000;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item-credito {
+    background-color: #00b12d;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item-pagos-tc {
+    background-color: #7ec069;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item.item-pedidos.push.disabled {
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item.item-inventario.push.disabled {
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item.item-corte.push {
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+.item-fiados {
+    background-color: #BA0000;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item.item-negocio.push {
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item.item-actividad.push {
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    .item.item-bolsa.push {
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    div#tabCaja-entrada {
+    width: 70%;
+    margin-top: 0%;
+    margin-left: 15%;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    height: 340px !important;
+}
+
+   div#tabCaja-salida {
+    width: 70%;
+    margin-top: 0%;
+    margin-left: 15%;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    height: 340px !important;
+}
+    div#aux-hoy {
+    margin-top: 5%;
+}
+    h2#titulo-corteCaja {
+    font-size: 3em;
+}
+    #aux-Historial {
+    padding: 15px 0;
+    width: 60%;
+    margin-left: 22.5%;
+    margin-top: 6%;
+}
+    div.logo_kubo {
+    width: 50%;
+    background-image: url(img/creditos/elemento_credito/logo_kubo.png);
+    background-size: 80%;
+    background-repeat: no-repeat;
+    background-position-x: 40%;
+    background-position-y: 40%;
+    border-right: 1px solid #ccc;
+}
+    .credito_contenido {
+    background: #fff;
+    border: solid 1px #ccc;
+    width: 70% !important;
+    margin-left: 15% !important;
+    /* margin-left: 15%; */
+    border-radius: 10px !important;
+    height: 100%;
+    /* margin: 2% 0 0 0; */
+    padding: 1% 1% 2% 1%;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    -moz-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+    #imgfonc{
+     width: 1039px;
+    height: 102px;
+    }
+    #barraf{
+
+    height: 63px !important;
+    /*width: 80%;
+    margin-top: 12% !important;
+    margin-left: 10% !important;
+    * border-radius: 10px; *
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;*/
+        }
+
+        #internof{
+            width: 90%;
+            margin-left: 5%;
+            /* height: 55%; */
+            height: 50px;
+
+        }
+    .telcel, .movistar, .nextel, .iusacel, .att, .virgin, .unefon{
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: #fff;
+    padding: 2.5%;
+    position: fixed;
+    z-index: 3000;
+    width: 50%;
+    margin-left: 25%;
+    margin-top: 18%;
+
+}
+.cont_log_producto{
+ height: 96px !important;
+}
+
+.modalCenter {
+    position: absolute;
+    left: 22%;
+    top: -37%;
+    margin-top: 50%;
+}
+
+#menuss{
+
+    position: absolute;
+    width: 60%;
+    left: 21%;
+    top: -6%
+
+}
+.footer-elements {
+  width: 49% !important;
+
+}
+
+.buttons-footer {
+    color: white;
+    height: 6vh;
+    padding:5px;
+}
+#indicador_entrada p {
+margin-top: 1%;
+font-size: 2.6em !important
+}
+
+#indicador_entrada{
+      left: 5% !important;
+    width: 92% !important;
+   /* margin-top: 5% !important */
+}
+
+
+#lista_edoCuenta{
+    position: absolute;
+    width: 70% !important;
+    left: 15%;
+
+}
+#thelist{
+    position: absolute;
+    width: 70% !important;
+    left: 15%;
+
+
+}
+#grafica1 {
+    position: absolute;
+    width: 45%;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+#grafica2 {
+    position: absolute;
+    width: 45%;
+    left: 54%;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+#grafica3 {
+    position: absolute;
+    width: 46%;
+    left: 28%;
+    top: 46vh;
+    border-radius: 10px;
+    box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+}
+
+#content-corteCaja {
+    margin-top: 0%;
+    position: absolute;
+    width: 80%;
+    left: 10%;
+    /* height: 140%; */
+}
+#head-corteCaja {
+    margin-top: 7px !important;
+    position: absolute;
+    width: 100%;
+    left: 0%;
+    top: 0%;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    }
+ #corteCaja-aux {
+    background-size: 150%;
+        height: 70px;
+}
+ #cuponesc {
+    position: absolute;
+    width: 90% !important;
+    left: 5%;
+}
+#notificacionesDiv {
+    position: absolute;
+    width: 70% !important;
+    left: 15%;
+}
+#back1 {
+    width: 3% !important;
+}
+div#mosaicoc {
+    position: absolute;
+    left: 11%;
+    width: 80%;
+}
+table#tableti {
+    width: 80% !important;
+    font-size: .8em !important;
+}
+.titulo-salida {
+font-size: 1.5em;
+
+}
+
+.img-arrow-inv{
+  display: none;
+}
+
+.center-middle-menu {
+    vertical-align: middle;
+    line-height: 41px;
+    width: 17%;
+}
+#salidatitulo{
+    height: 5vh !important;
+    background-size: 150% !important;
+}
+
+.subtitulo-salida {
+        font-size: 2em !important;
+        margin-top: -2% !important;
+
+    }
+#movimientosi {
+    background-size: 10% !important;
+}
+#indicador_entrada img{
+  width: 10% !important;
+  float:right;
+}
+.img-inventario {
+    max-height: 125px  !important;
+}
+
+button#corteCaja-guardar {
+    width: 50% !important;
+}
+div#lista-corteCaja {
+    position: absolute;
+    top: 26%;
+    width: 70%;
+    left: 15%;
+    height: 475px !important;
+ }
+
+#menu-aux {
+
+    margin-top: 6%;
+    background-size: 150%;
+}
+#inventario-costo-pieza{
+  background-size: 150%;
+
+}
+
+#contenidoin {
+    position: absolute;
+    width: 80%;
+    left: 10%;
+    top: 25%;
+}
+#encabezadoHistorial{
+    background-size: 150% !important;
+
+}
+
+
+div#circle {
+    position: absolute;
+    width: 31%;
+    left: 35%;
+    top: 21%;
+}
+h3#letra {
+    font-size: 14px;
+}
+
+div#formcallme {
+    position: absolute;
+    width: 70%;
+    left: 14%;
+    /* height: 23%; */
+}
+div#phone {
+    position: relative;
+    width: 80%;
+    left: 12%;
+    /* height: 93%; */
+}
+div#menu01 {
+    position: absolute;
+    width: 70%;
+    left: 15%;
+}
+div#bamcomer {
+    position: absolute;
+    width: 50%;
+    left: 25%;
+}
+div#playnet {
+    position: absolute;
+    width: 50%;
+    left: 25%;
+}
+div#minegocio {
+    position: absolute;
+    width: 70%;
+    height: 67%;
+    left: 15%;
+}
+div#actividad {
+    position: absolute;
+    width: 70%;
+    left: 15%;
+}
+div#graficas {
+    position: absolute;
+    width: 70%;
+    left: 15%;
+}
+
+div#corte {
+    position: absolute;
+    width: 80%;
+    left: 10%;
+}
+div#inventario {
+    position: absolute;
+    width: 100%;
+    top: -27%;
+}
+table#salidas {
+    position: absolute;
+    width: 90%;
+    left: 5%;
+}
+div#noofertas {
+    position: absolute;
+    width: 90%;
+    left: 3%;
+}
+div#cargar {
+    position: absolute;
+    left: 25%;
+    top: -50%;
+}
+table#contenidoentreda {
+    position: absolute;
+    width: 70%;
+    left: 15%;
+}
+
+
+div#cupones {
+    position: absolute;
+    width: 70%;
+    left: 15;
+    left: 15%;
+}
+
+div#notificacion {
+    position: absolute;
+    width: 80%;
+    left: 10%;
+}
+table#productos {
+    position: absolute;
+    width: 80%;
+    left: 10%;
+}
+
+.toast{
+    top: -20% !important;
+    margin-left: 28% !important;
+    z-index: 1000;
+}
+.carousel-inner{
+    font-size: 0.6em !important;
+}
+.contenedor_cupon {
+      width: 46% !important;
+    margin-top: 3%!important;
+    margin-left: 4% !important;
+    float: left;
+}
+#misOfertas {
+    margin-top: 6% !important;
+}
+.row.container-row.ng-scope {
+    height: 69vh;
+    margin-top: 5vh;
+}
+#aux-porFecha button, #aux-porFecha button:hover, #aux-porFecha button:focus {
+    color: #262c65;
+    width: 5.5% !important;
+    background-color: transparent;
+    margin-bottom: 5px;
+}
+
+#libretaV{
+        margin-top: 14%;
+    width: 63%;
+
+}
+#nextel{
+    margin-top: -57%;
+
+}
+#virgin{
+     margin-top: -58%;
+
+}
+#inventario-costo-pieza {
+    background-color: #337ab7;
+    color: #fff;
+    padding: 10px;
+    margin-bottom: 5px;
+    width: 100%;
+    background-image: url(./img/back_corte_caja.png);
+    background-size: 150% !important;
+}
+.opacity_page {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    background-color: #000;
+    opacity: 0.7;
+}
+li.list {
+    /* border-radius: 10px; */
+}
+
+    #modalMoneditas>div{
+        width: 500px;
+    }
+
+}
+
+/** Ajuste para pantalla Ghia **/
+@media only screen and (width: 1280px) {
+  .modalCenter {
+      position: absolute;
+      left: 27%;
+      top: -55%;
+      margin-top: 50%;
+  }
+
+  #impreTPV{
+      margin-top: 10%;
+      margin-left: 15%;
+  }
+}

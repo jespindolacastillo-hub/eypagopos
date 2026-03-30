@@ -1,0 +1,806 @@
+
+
+
+
+/*::::::::DISPOSITIVOS_MEDIOS::::::::::*/
+
+
+
+
+/*::::::::::HEADER_MINEGOCIO:::::::::*/
+
+.cont_header_negocio{
+    width: 100%;
+    height: 15%;
+    background: url("../img/back_fiados.jpg");
+    background-size: cover;
+    display: table;
+}
+
+.cont_header_negocio_admin{
+    width: 100%;
+    height: 15%;
+    background: url("../usuarios/img/back_admin.jpg");
+    background-size: cover;
+    display: table;
+}
+
+.cont_header_negocio_inv{
+    width: 100%;
+    height: 15%;
+    background: url("../img/back_inventario.jpg");
+    background-size: cover;
+    display: table;
+}
+
+.cont_header_negocio_caja{
+    width: 100%;
+    height: 15%;
+    background: url("../img/back_caja.jpg");
+    background-size: cover;
+    display: table;
+}
+
+.icono_header_negocio{
+    padding: 10% 0 0 0;
+}
+
+.header_vm_negocio {
+    position: fixed;
+    background: url("../img/back_fiados.jpg");
+    background-size: cover;
+    min-width: 100%;
+    min-height: 6%;
+    z-index: 100;
+    display: table;
+}
+
+.header_vm_negocio_admin {
+    position: fixed;
+    background: url("../usuarios/img/back_admin.jpg");
+    background-size: cover;
+    min-width: 100%;
+    min-height: 6%;
+    z-index: 100;
+    display: table;
+}
+
+.header_vm_negocio_caja {
+    position: fixed;
+    /*background: url("../img/back_caja.jpg");*/
+    background-size: cover;
+    min-width: 100%;
+    min-height: 6%;
+    z-index: 1;
+    display: table;
+}
+
+.header_vm_negocio_inv {
+    position: fixed;
+    background: url("../img/back_inventario.jpg");
+    background-size: cover;
+    min-width: 100%;
+    min-height: 6%;
+    z-index: 100;
+    display: table;
+}
+
+.header_menu_caja{
+    width: 100%;
+    height: 5%;
+    /*background: url("../img/back_caja.jpg");*/
+}
+
+.header_menu_inv{
+    width: 100%;
+    height: 5%;
+    background: url("../img/back_inventario.jpg");
+}
+
+
+
+.icono_s{
+    width: 24px;
+    height: 24px;
+    /*background-color: blue;*/
+    margin: 3px 0 0 0;
+    padding: 1px 0 0 4px;
+}
+
+
+
+/*::::::::::HEADER_MINEGOCIO:::::::::*/
+
+
+/*::::::::HEADER_VM_PHONE::::::::::*/
+.header_vm {
+    position: fixed;
+    background: #FF6B00;
+    min-width: 100%;
+    min-height: 9%;
+    -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    -moz-box-shadow:    0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    box-shadow:         0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    z-index: 100;
+    display: table;
+}
+
+.vertical-align{
+    position: relative;
+    top: 50%;
+}
+
+.titulos_header{
+    color: #fff;
+    font-size: 100%;
+    margin: 0% 0 0 0;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow: ellipsis;
+
+}
+
+.menu_vm_mobile{
+    padding: 0 0 0 2%;
+    /*background: orange;*/
+    width: 100%;
+    height: 30px;
+
+}
+
+.lista_menu{
+    padding-left: 0;
+    margin-left: -5px;
+    list-style: none;
+}
+
+.lista_menu li{
+    display: inline-block;
+    padding-right: 2.8%;
+    padding-left: 2.8%;
+
+}
+
+.titulos_nuevo_cajero{
+    color: #fff;
+    font-size: 100%;
+    margin: 4% 0 0 0;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow: ellipsis;
+
+}
+
+.informativo_header{
+    color: #fff;
+    font-size: 95%;
+    margin: 3% 0 0 0;
+}
+
+.content_bar{
+    width: 100vw;
+    height: 4vh;
+    position: relative;
+}
+
+
+
+/*::::::::HEADER_VM::::::::::*/
+
+
+
+
+
+
+/*:::::::ESTILOS DISPOSITIVOS PEQUEÑOS:::::::::::::*/
+    @media (max-width: 340px) {
+
+        /*::::::::HEADER_VM_PHONE::::::::::*/
+        .header_vm {
+            position: fixed;
+            background: #FF6B00;
+            min-width: 100%;
+            min-height: 10%;
+            -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+            -moz-box-shadow:    0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+            box-shadow:         0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+            z-index: 100;
+            display: table;
+        }
+
+        .vertical-align{
+            position: relative;
+            top: 50%;
+        }
+
+        .titulos_header{
+            color: #fff;
+            font-size: 100%;
+            margin: 0% 0 0 0;
+            overflow:hidden;
+            white-space:nowrap;
+            text-overflow: ellipsis;
+
+        }
+
+        .menu_vm_mobile{
+            padding: 0 0 0 2%;
+           /* background: red;*/
+            width: 100%;
+            /*height: 30px;*/
+
+        }
+
+        .lista_menu{
+            padding-left: 0;
+            margin-left: -5px;
+            list-style: none;
+        }
+
+        .lista_menu li{
+            display: inline-block;
+            padding-right: 2%;
+            padding-left: 2.8%;
+        }
+
+        .titulos_nuevo_cajero{
+            color: #fff;
+            font-size: 100%;
+            margin: 4% 0 0 0;
+            overflow:hidden;
+            white-space:nowrap;
+            text-overflow: ellipsis;
+
+        }
+
+        .informativo_header{
+            color: #fff;
+            font-size: 95%;
+            margin: 3% 0 0 0;
+        }
+
+        .content_bar{
+            width: 100vw;
+            height: 4vh;
+            position: relative;
+        }
+
+        .icono_menu{
+            font-family: 'vm_iconos';
+            font-size:145%;
+            color: #fff;
+            vertical-align: middle;
+            padding: 7% 0 0 0;
+        }
+
+        .lista_menu .barra_in_top{
+            padding-left: 42%;
+        }
+
+
+        /*::::::::HEADER_VM::::::::::*/
+
+    }
+
+/*:::::::ESTILOS DISPOSITIVOS PEQUEÑOS:::::::::::::*/
+
+
+
+
+
+
+/*::::::::LANDSCAPE::::::::::*/
+
+
+@media (min-width: 400px) and (orientation: landscape) {
+    /*::::::::HEADER_VM_PHONE::::::::::*/
+    .header_vm {
+        position: fixed;
+        background: #FF6B00;
+        /*background: #FF6B00;*/
+        min-width: 100%;
+        min-height: 15%;
+        -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        -moz-box-shadow:    0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        box-shadow:         0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        z-index: 100;
+        display: table;
+    }
+
+    .vertical-align{
+        position: relative;
+        top: 50%;
+    }
+
+    .titulos_header{
+        color: #fff;
+        font-size: 100%;
+        margin: 0% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .menu_vm_mobile{
+        padding: 0 0 0 2%;
+        /*background: orange;*/
+        width: 100%;
+        height: 30px;
+
+    }
+
+    .lista_menu{
+        padding-left: 0;
+        margin-left: -5px;
+        list-style: none;
+    }
+
+    .lista_menu li{
+        display: inline-block;
+        padding-right: 2.8%;
+        padding-left: 2.8%;
+
+    }
+
+    .titulos_nuevo_cajero{
+        color: #fff;
+        font-size: 100%;
+        margin: 4% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .informativo_header{
+        color: #fff;
+        font-size: 95%;
+        margin: 3% 0 0 0;
+    }
+
+    .content_bar{
+        width: 100vw;
+        height: 4vh;
+        position: relative;
+    }
+
+    .icono_menu{
+        font-family: 'vm_iconos';
+        font-size:150%;
+        color: #fff;
+        vertical-align: middle;
+        padding: 7% 0 0 0;
+    }
+
+    .lista_menu .barra_in_top{
+        padding-left: 50%;
+    }
+
+
+    /*::::::::LANDSCAPE::::::::::*/
+}
+
+
+@media (min-width: 550px) and (orientation: landscape) {
+    /*::::::::HEADER_VM_PHONE::::::::::*/
+    .header_vm {
+        position: fixed;
+        background: #FF6B00;
+        min-width: 100%;
+        min-height: 15%;
+        -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        -moz-box-shadow:    0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        box-shadow:         0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        z-index: 100;
+        display: table;
+    }
+
+    .vertical-align{
+        position: relative;
+        top: 50%;
+    }
+
+    .titulos_header{
+        color: #fff;
+        font-size: 100%;
+        margin: 0% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .menu_vm_mobile{
+        padding: 0 0 0 2%;
+        /*background: orange;*/
+        width: 100%;
+        height: 30px;
+
+    }
+
+    .lista_menu{
+        padding-left: 0;
+        margin-left: -5px;
+        list-style: none;
+    }
+
+    .lista_menu li{
+        display: inline-block;
+        padding-right: 2.8%;
+        padding-left: 2.8%;
+
+    }
+
+    .titulos_nuevo_cajero{
+        color: #fff;
+        font-size: 100%;
+        margin: 4% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .informativo_header{
+        color: #fff;
+        font-size: 95%;
+        margin: 3% 0 0 0;
+    }
+
+    .content_bar{
+        width: 100vw;
+        height: 4vh;
+        position: relative;
+    }
+
+    .icono_menu{
+        font-family: 'vm_iconos';
+        font-size:150%;
+        color: #fff;
+        vertical-align: middle;
+        padding: 7% 0 0 0;
+    }
+
+    .lista_menu .barra_in_top{
+        padding-left: 53.9%;
+    }
+}
+
+
+@media (min-width: 650px) and (orientation: landscape) {
+    /*::::::::HEADER_VM_PHONE::::::::::*/
+    .header_vm {
+        position: fixed;
+        background: #FF6B00;
+        min-width: 100%;
+        min-height: 15%;
+        -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        -moz-box-shadow:    0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        box-shadow:         0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        z-index: 100;
+        display: table;
+    }
+
+    .vertical-align{
+        position: relative;
+        top: 50%;
+    }
+
+    .titulos_header{
+        color: #fff;
+        font-size: 100%;
+        margin: 0% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .menu_vm_mobile{
+        padding: 0 0 0 2%;
+        /*background: orange;*/
+        width: 100%;
+        height: 30px;
+
+    }
+
+    .lista_menu{
+        padding-left: 0;
+        margin-left: -5px;
+        list-style: none;
+    }
+
+    .lista_menu li{
+        display: inline-block;
+        padding-right: 2.8%;
+        padding-left: 2.8%;
+
+    }
+
+    .titulos_nuevo_cajero{
+        color: #fff;
+        font-size: 100%;
+        margin: 4% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .informativo_header{
+        color: #fff;
+        font-size: 95%;
+        margin: 3% 0 0 0;
+    }
+
+    .content_bar{
+        width: 100vw;
+        height: 4vh;
+        position: relative;
+    }
+
+    .icono_menu{
+        font-family: 'vm_iconos';
+        font-size:150%;
+        color: #fff;
+        vertical-align: middle;
+        padding: 7% 0 0 0;
+    }
+
+    .lista_menu .barra_in_top{
+        padding-left: 57%;
+    }
+
+
+
+    /*::::::::LANDSCAPE::::::::::*/
+}
+
+
+
+
+/*::::::::TABLETS::::::::::*/
+
+@media (min-width: 750px) {
+    /*::::::::HEADER_VM_PHONE::::::::::*/
+    .header_vm {
+        position: fixed;
+        background: #FF6B00;
+        min-width: 100%;
+        min-height: 10%;
+        -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        -moz-box-shadow:    0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        box-shadow:         0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+        z-index: 100;
+        display: table;
+    }
+
+    .vertical-align{
+        position: relative;
+        top: 50%;
+    }
+
+    .titulos_header{
+        color: #fff;
+        font-size: 100%;
+        margin: 0% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .menu_vm_mobile{
+        padding: 0 0 0 2%;
+        /*background: orange;*/
+        width: 100%;
+        height: 30px;
+
+    }
+
+    .lista_menu{
+        padding-left: 0;
+        margin-left: -5px;
+        list-style: none;
+    }
+
+    .lista_menu li{
+        display: inline-block;
+        padding-right: 2.8%;
+        padding-left: 2.8%;
+
+    }
+
+    .titulos_nuevo_cajero{
+        color: #fff;
+        font-size: 100%;
+        margin: 4% 0 0 0;
+        overflow:hidden;
+        white-space:nowrap;
+        text-overflow: ellipsis;
+
+    }
+
+    .informativo_header{
+        color: #fff;
+        font-size: 95%;
+        margin: 3% 0 0 0;
+    }
+
+    .content_bar{
+        width: 100vw;
+        height: 4vh;
+        position: relative;
+    }
+
+    .icono_menu{
+        font-family: 'vm_iconos';
+        font-size:150%;
+        color: #fff;
+        vertical-align: middle;
+        padding: 7% 0 0 0;
+    }
+
+    .lista_menu .barra_in_top{
+        padding-left: 53.9%;
+    }
+}
+
+
+/*::::::::TABLETS::::::::::*/
+
+
+
+
+
+/*::::::::::::::ESTILOS_ICONO_BUSQUEQDA:::::::::::*/
+
+body {
+    background-color: #FF9800;
+    color: #fff;
+    margin: 0;
+}
+
+#content {
+    position: absolute;
+    height: 50px;
+    width: 300px;
+    margin-left: 170px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#content.on {
+    -webkit-animation-name: in-out;
+    animation-name: in-out;
+    -webkit-animation-duration: 0.7s;
+    animation-duration: 0.7s;
+    -webkit-animation-timing-function: linear;
+    animation-timing-function: linear;
+    -webkit-animation-iteration-count: 1;
+    animation-iteration-count: 1;
+}
+
+input {
+    box-sizing: border-box;
+    width: 17px;
+    height: 17px;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: #FF6B00;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    outline: 0;
+    -webkit-transition: width 0.4s ease-in-out, border-radius 0.8s ease-in-out, padding 0.2s;
+    transition: width 0.4s ease-in-out, border-radius 0.8s ease-in-out, padding 0.2s;
+    -webkit-transition-delay: 0.4s;
+    transition-delay: 0.4s;
+    -webkit-transform: translate(-100%, -50%);
+    -ms-transform: translate(-100%, -50%);
+    transform: translate(-100%, -50%);
+    position: relative;
+    left: 45px;
+    top: 18px;
+}
+
+.search {
+    background: none;
+    position: absolute;
+    top: 0px;
+    left: 0;
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 100%;
+    outline: 0;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    -webkit-transition: 0.2s ease-in-out;
+    transition: 0.2s ease-in-out;
+    -webkit-transform: translate(-100%, -50%);
+    -ms-transform: translate(-100%, -50%);
+    transform: translate(-100%, -50%);
+}
+
+.search:before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 2px;
+    background-color: #fff;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+    margin-top: 28px;
+    margin-left: 79px;
+    -webkit-transition: 0.2s ease-in-out;
+    transition: 0.2s ease-in-out;
+    left:10px;
+
+}
+
+.close {
+    -webkit-transition: 0.4s ease-in-out;
+    transition: 0.4s ease-in-out;
+    -webkit-transition-delay: 0.4s;
+    transition-delay: 0.4s;
+}
+
+.close:before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 3px;
+    margin-top: -1px;
+    margin-left: -13px;
+    background-color: #fff;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+    -webkit-transition: 0.2s ease-in-out;
+    transition: 0.2s ease-in-out;
+    left:85px;
+    top:48px;
+}
+
+.close:after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 3px;
+    background-color: #fff;
+    margin-top: -1px;
+    margin-left: -13px;
+    cursor: pointer;
+    -webkit-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    left:85px;
+    top:48px;
+}
+
+.square {
+    box-sizing: border-box;
+    padding: 0 40px 0 10px;
+    width: 78%;
+    height: 30px;
+    border: 2px solid #FFFFFF;
+    border-radius: 0;
+    background: #FF6B00;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 400;
+    outline: 0;
+    -webkit-transition: width 0.4s ease-in-out, border-radius 0.4s ease-in-out, padding 0.2s;
+    transition: width 0.4s ease-in-out, border-radius 0.4s ease-in-out, padding 0.2s;
+    -webkit-transition-delay: 0.4s, 0s, 0.4s;
+    transition-delay: 0.4s, 0s, 0.4s;
+    -webkit-transform: translate(-100%, -50%);
+    -ms-transform: translate(-100%, -50%);
+    transform: translate(-100%, -50%);
+    top: 24px;
+}

@@ -1,0 +1,100 @@
+<div ng-if="mostrarBrocheta() && (direccion != '/' && direccion != '/registro' && direccion != '/registro_nuevo' && direccion != '/splash' && direccion != '/loadApp' && direccion != '/perfilRegistro' && direccion != '/actualizar_informacion' && direccion != '/sales')" class="dropdown wow fadeInDown" style="position: absolute;top:0;right:0;z-index:1050;">
+    <div ng-show="(!isCashDrawerAvailable()) || (isTPV || isGhia)" class="header-txt dropdown-toggle" data-toggle="dropdown" style="font-family:vm_iconos;" id="dynamicToggle2">
+        <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" style="height:27px;margin-right:7px;" alt="">
+    </div>
+    <ul class="dropdown-menu  dropdown-menu-right  list-group" style="padding: 1px 0 0 0 !important; width: 71vw !important;" >
+        <li class="list-group-item" ng-show="direccion == '/sales'">
+            &nbsp; Envío de Ticket &nbsp;
+            <div style="width:30px;display:-webkit-inline-box;" >
+                <input class="cmn-toggle cmn-toggle-round" type="checkbox" id="cmn-toggle-EnvioTicket">
+                <label for="cmn-toggle-EnvioTicket"></label>
+            </div>
+        </li>
+        <li ng-show="mostrarAyuda()" class="list-group-item" ng-click="pintarAyuda();">
+            &nbsp; Pantallas de ayuda
+        </li>
+
+        <li ng-show="mostrarVideo()"  href="#tutoriales" class="list-group-item" data-toggle="collapse"  onclick="ddTS()" >
+            &nbsp; Video Tutoriales
+             <div id="tutoriales" class="panel-collapse collapse">
+                 <ul class="list-group"    >
+                     <li class="list-group-item" style="border-color: transparent;" ng-repeat="element in elementsVid" ng-click="showVidTut('{{element.url}}')">{{element.titulo}}
+                             <i class="fa fa-play-circle"></i>
+                     </li>
+                 </ul>
+             </div>
+        </li>
+        <li class="list-group-item" ng-click="modal_ayuda();$event.stopPropagation();$event.preventDefault();">
+            <div class="media">
+              <div class="media-body">
+                <h4><strong>¿Necesitas ayuda?</strong></h4>
+            </div>
+          </div>
+        </li>
+    </ul>
+</div>
+
+<div ng-if="mostrarBrocheta() && (direccion != '/' && direccion != '/registro' && direccion != '/registro_nuevo' && direccion != '/splash' && direccion != '/loadApp' && direccion != '/perfilRegistro')" class="dropdown wow fadeInDown" style="position: absolute;top:0;right:0;z-index:1050;">
+    <div ng-show="(!isCashDrawerAvailable()) || (isTPV || isGhia)" class="header-txt dropdown-toggle" data-toggle="dropdown" id="dynamicToggle" style="font-family:vm_iconos;" ><img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" style="height:27px;margin-right:7px;" alt=""  ></div>
+    <ul class="dropdown-menu  dropdown-menu-right  list-group" style="padding: 1px 0 0 0 !important; width: 71vw !important;" >
+        <li class="list-group-item" ng-if="direccion == '/sales'">
+            &nbsp; Envío de Ticket &nbsp;
+            <div style="width:30px;display:-webkit-inline-box;" >
+                <input class="cmn-toggle cmn-toggle-round" type="checkbox" id="cmn-toggle-EnvioTicket">
+                <label for="cmn-toggle-EnvioTicket"></label>
+            </div>
+        </li>
+        <li ng-if="mostrarAyuda()" class="list-group-item" ng-click="pintarAyuda();">
+            &nbsp; Pantallas de ayuda
+        </li>
+        <li ng-if="mostrarVideo()"  href="#tutorialesd" class="list-group-item" data-toggle="collapse"  onclick="ddTD()" >
+            &nbsp; Video Tutoriales
+             <div id="tutorialesd" class="panel-collapse collapse">
+                 <ul class="list-group"    >
+                     <li class="list-group-item" style="border-color: transparent;" ng-repeat="element in elementsVid" ng-click="showVidTut('{{element.url}}')">{{element.titulo}}
+         <i class="fa fa-play-circle"></i></li>
+                 </ul>
+             </div>
+        </li>
+        <li class="list-group-item" ng-click="modal_ayuda();$event.stopPropagation();$event.preventDefault();">
+          <div class="media">              
+              <div class="media-body">
+                <h4><strong>¿Necesitas ayuda?</strong></h4>
+            </div>
+          </div>
+        </li>
+    </ul>
+</div>
+
+<div ng-if="direccion == '/pedidos'" class="dropdown wow fadeInDown" style="position: absolute;top:0;right:0;z-index:1050;">
+    <div ng-show="(!isCashDrawerAvailable()) || (isTPV || isGhia)" class="header-txt dropdown-toggle pr-3 pt-2" data-toggle="dropdown" id="dynamicToggle3" style="font-family:vm_iconos;" ><img src="img/{{$root.proyect}}/order/configPedidos.svg" style="height:27px;margin-right:7px;" alt=""  ></div>
+    <ul class="dropdown-menu  dropdown-menu-right  list-group" style="padding: 1px 0 0 0 !important; width: 71vw !important;">
+        <li class="list-group-item" ng-click="openSettingsPedidos();">
+            <img src="img/{{$root.proyect}}/order/btnConfig.svg" alt="logo" class="mr-3">Configuración
+        </li>
+        <li class="list-group-item" ng-click="modal_ayuda();$event.stopPropagation();$event.preventDefault();">
+          <div class="media">              
+              <div class="media-body">
+                <h4><strong>¿Necesitas ayuda?</strong></h4>
+            </div>
+          </div>
+        </li>
+    </ul>
+</div>
+
+<script>
+    function ddTS()  {
+          setTimeout(function(){
+            if ($("#dynamicToggle2").attr('aria-expanded') == "false") {
+              $("#dynamicToggle2").dropdown("toggle");
+            }
+        },500);
+    }
+    function ddTD()  {
+          setTimeout(function(){
+            if ($("#dynamicToggle").attr('aria-expanded') == "false") {
+              $("#dynamicToggle").dropdown("toggle");
+            }
+        },500);
+      }
+</script>

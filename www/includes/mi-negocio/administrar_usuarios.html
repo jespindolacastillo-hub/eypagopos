@@ -1,0 +1,96 @@
+
+	<div class="configuracion-negocio-container center-block">
+		<div>
+			<div>
+				<h3 class="text-center">Selecciona un usuario para modificarlo</h3>
+			</div>
+		</div>
+		<div>
+			<div class="table-responsive">
+				<table class="table table-striped">
+					<thead>
+						<tr>
+							<th>Usuario</th>
+							<th>Rol</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Macario</td>
+							<td>Administador</td>
+						</tr>
+						<tr>
+							<td>Juan</td>
+							<td>Administrador</td>
+						</tr>
+						<tr>
+							<td>Pedro</td>
+							<td>Cajero</td>
+						</tr>
+						<tr>
+							<td>Doña Fede</td>
+							<td>Cajero</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div>
+			<div class="text-center">
+				<button class="btn btn-danger btn-sm btn-mi-negocio">Eliminar</button>
+				<button class="btn btn-primary btn-sm btn-mi-negocio" ng-click="modalNuevoUsuario();">Nuevo Usuario</button>
+				<button class="btn btn-success btn-sm btn-mi-negocio" ng-click="modalNuevoUsuario();">Editar</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="nuevo-usuario-modal">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<h3>Modifica o agrega la información del usuario</h3>
+				<div class="form-group">
+					<label>Nombre Completo</label>
+    				<input type="text" class="form-control" placeholder="Nombre Completo">
+				</div>
+				<div class="form-group">
+					<label>Tipo de usuario</label>
+    				<select class="form-control">
+    					<option disabled>Tipo de usuario</option>
+    				</select>
+				</div>
+				<div class="form-group">
+					<label>Contraseña</label>
+    				<input type="password" class="form-control" placeholder="Contraseña">
+				</div>
+				<div class="form-group">
+					<label>Contraseña</label>
+    				<input type="password" class="form-control" placeholder="Contraseña">
+				</div>
+				<div class="form-group">
+					<div class="checkbox">
+					  <label>
+					    <input type="checkbox"> Este usuario puede ver las entradas y salida de dinero
+					  </label>
+					  <br>
+					  <label>
+					    <input type="checkbox"> Este usuario puede modificar inventarios
+					  </label>
+					  <br>
+					  <label>
+					    <input type="checkbox"> Este usuario puede modificar precio
+					  </label>
+					</div>
+				</div>
+				<div class="form-group text-center">
+					<button class="btn btn-danger btn-sm btn-mi-negocio" ng-click="cerrarModalNuevo();">Cancelar</button>
+					<button class="btn btn-success btn-sm btn-mi-negocio">Agregar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<!-- Modal -->

@@ -1,0 +1,309 @@
+ <!-- Carritos de las ventas y totales -->
+    <div  id="libretaa" ng-if="activeSection == 'libV'" class="cont_datos libretaVentas">
+        <div id="libbb" class="libreta_cont">
+            <div class="tambook"  ng-if="venta == 1" ng-style="{'overflow': 'scroll', height: (ofertas1.totalDicount > 0 || ofertas1.totalOfferToApply > 0?78:100)+'%'}">
+                <div class="contenedor_concepto" ng-repeat="ven in venta1 | reverse">
+                <!--<div class="contenedor_concepto">    -->
+                    <div class="container" style="padding:0">
+                        <div class="row filas text-center">
+                            <div class="col-xs-1">
+                                <br>
+                            </div>
+                            <div class="col-xs-1 columnas" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;font-size: initial;">
+                                <div ng-if="!ven.productQuickSale && !ven.carrier && !ven.paymentServiceSale && !ven.electronicCardsSale && ven.id != '4713415'" style="padding: 0px 2px;background: white;" class="btn" id="detail_favorite" ng-click="changeFavorite(1,{{venta1.length -1 - $index}},ven);$event.stopPropagation();$event.preventDefault();">
+                                   <img id="btn_favorite_1_{{venta1.length -1 - $index}}" width="20" height="20"  ng-if=" (ven.favorito == true || ven.favorito == 'true')" src="img/{{$root.proyect}}/Inventory/fav_icon.svg"/>
+                                   <img id="btn_favorite_1_{{venta1.length -1 - $index}}" width="20" height="20"  ng-if=" (ven.favorito != true && ven.favorito != 'true')" src="img/{{$root.proyect}}/Inventory/no_fav_icon.svg"/>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 columnas txt1_libreta nombreProducto">
+                                {{ven.nombre | capitalize:true}}
+                            </div>
+                            <div id="poc" class="col-xs-2" style="left:-15px;">
+
+                             <img id="imgclose" ng-if="!ven.stockProcessing > 0" src="img/{{$root.proyect}}/sales/eliminarProducto.svg" style="z-index: 10000; top: 0px; left: -15px;  font-size: 160%; z-index: 900;max-width: 3vh;" class="img-responsive hvr-push" ng-click="eliminarProductoVenta(venta1.length -1 - $index);">
+
+                                <!-- <span ng-if="!ven.stockProcessing > 0" style="color: red; z-index: 10000; top: 0px; left: -15px;  font-size: 160%; z-index: 900;" class="glyphicon glyphicon-remove img-responsive hvr-push" ng-click="eliminarProductoVenta($index);"></span> -->
+                                <span ng-if="ven.stockProcessing > 0" style="color: #F0AD4E; z-index: 10000; top: 10px; font-size: 160%; z-index: 900;" class="glyphicon glyphicon-warning-sign" ng-click="warningrecharge(venta1.length -1 - $index);$event.stopPropagation();$event.preventDefault();"></span>
+                            </div>
+                        </div>
+
+                        <div class="row filas text-center" style="margin-top: 3px;">
+                            <div class="row-fluid">
+                                <div class="col-xs-1">
+                                    <br>
+                                </div>
+                                <div class="col-xs-1 columnas" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                    <img style="padding: 0px 2px; margin-bottom: 12px;" ng-if="ven.statusMultiproduct" class="operation-icon hvr-push" src="img/{{$root.proyect}}/sales/icono_paquete.svg">
+									                  <button ng-if="!ven.productQuickSale && !ven.carrier && !ven.paymentServiceSale && !ven.electronicCardsSale && ven.id != '4713415'" style="padding: 0px 2px;background: white;" class="btn " ng-click="editProduct(1,{{venta1.length -1 - $index}},ven);">
+                                        <img width="20" height="20" src="img/{{$root.proyect}}/menu/editarPerfil.svg">
+                                    </button>
+                                </div>
+                                <div class="col-xs-9">
+                                    <div class="row">
+                                        <div class="col-xs-2 columnas txt2_libreta precioProducto" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" >
+                                             {{ven.precioVenta | currency}}
+                                        </div>
+                                        <div class="col-xs-2 columnas txt2_libreta precioProducto" ng-if="ven.isAgranel == true">
+                                             {{ven.precioVentaUnidad | currency}}
+                                        </div>
+                                        <div class="col-xs-7  columnas" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            <img style="width: 30%; height: 25px;" ng-if="!(ven.numProdExistencia <= ven.stockProcessing) && !(ven.numProdExistencia<2)" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push" ng-click="sumaRestaCantidad(ven, false); totalRestar(ven);">
+                                            <img style="width: 30%; height: 25px;" ng-if="(ven.numProdExistencia <= ven.stockProcessing) || (ven.numProdExistencia<2)" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push" disabled="disabled">
+                                            <!--span style="height: 100%;" class="txt2_libreta">{{ ven.numProdExistencia }}</span-->
+
+                                            <input type="number"  min="0" step="1" class="txt2_libreta inputLibretaVenta" ng-class="String(ven.numProdExistencia).length>4 ? 'inputLibretaVentaPequeño' : 'inputLibretaVentaTexto'" ng-model="ven.numProdExistencia" ng-blur="sumaRestaCantidad(ven, true,'input'); totalInput(ven);" onfocus="$('.menu_footer').hide();angular.element(document.getElementById('back1')).scope().disableByInputTrue();" onblur="$('.menu_footer').show();" style="display:inline-block;vertical-align:middle;"/>
+
+                                            <img style="width: 30%; height: 25px;" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" class="operation-icon hvr-push" ng-click="sumaRestaCantidad(ven, true); totalSumar(ven);">
+                                        </div>
+
+                                        <div class="col-xs-7  columnas" ng-if="ven.isAgranel == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            <img style="width: 30%; height: 25px;" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push" ng-click="restaCantidadGranel(ven, false);">
+                                            <!--span style="height: 100%;" class="txt2_libreta">{{ ven.descriptionGranel }}</span-->
+
+                                            <input type="number" min="0" step="1" class="txt2_libreta inputLibretaVenta" ng-class="String(ven.numProdExistencia).length>4 ? 'inputLibretaVentaPequeño' : 'inputLibretaVentaTexto'" ng-model="ven.numProdExistencia" ng-blur="sumaRestaCantidadGranel(ven, true,'input'); totalInput(ven);" onfocus="$('.menu_footer').hide();angular.element(document.getElementById('back1')).scope().disableByInputTrue();" onblur="$('.menu_footer').show();" style="display:inline-block;vertical-align:middle;"/>
+
+                                            <img style="width: 30%; height: 25px;" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" class="operation-icon hvr-push"  ng-click="sumaRestaCantidadGranel(ven, true); totalSumar(ven);">
+                                        </div>
+
+                                        <!--div class="col-xs-2 columnas" ng-if="ven.isAgranel == false || ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;margin-top:2%;">
+            								                                <span style="height: 100%" class="txt2_libreta">
+                                                                            {{ ven.descriptionGranel}}</span>
+                                        </div-->
+                                        <div class="col-xs-2 columnas txt2_libreta precioProducto" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true">
+                                            {{ (ven.precioVenta * ven.numProdExistencia) | currency }}
+                                        </div>
+                                        <div class="col-xs-2 columnas txt2_libreta precioProducto" ng-if="ven.isAgranel == true || ven.paymentServiceSale == true">
+                                            {{ven.precioVenta | currency}}
+                                        </div>
+                                        <div class="col-xs-2" ng-if="!(ven.hasOffer === true || (ven.isOferta === 1 && ven.statusMultiproduct)) === (ven.retos === '1')"></div>
+                                        <div class="col-xs-2" ng-show="ven.hasOffer === true || (ven.isOferta === 1 && ven.statusMultiproduct)">
+                                            <i class="glyphicon icon-oferta"></i>
+                                        </div>
+                                        <div class="col-xs-12" ng-show="ven.retos === '1'" id="retoVenta_icono">
+                                            <img src="img/sales/retoVenta_icono.svg" style="width:30px"  ng-click="modalRetoVenta(ven.idReto);"/>
+                                            <!--i class="glyphicon icon-retoVenta" ng-click="modalRetoVenta(ven.idReto);"></i-->
+                                        </div>
+                                    </div>
+									<div class="row">
+                                        <div class="col-xs-3 columnas txt2_libreta" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;font-size: initial;">
+                                        </div>
+                                        <div class="col-xs-5  columnas" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                    						<div class="col-xs-12" ng-if="ven.viewPaquete" Style="padding:0px; text-align-last: center;">
+                                                <select class="form-control comboPaquetes" ng-model="ven.selectUnidadPaquete" data-id="{{venta1.length -1 - $index}}" onchange="angular.element(this).scope().cambioPaquete(this,1)" ng-options="option.nombrePaquete for option in ven.dataPaquete track by option.id">
+													<option value="">Individual</option>
+                                                </select>
+			                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row filas text-center" ng-if="ven.plugAndSell != undefined && ven.plugAndSell">
+                            <div class="col-xs-1">
+                                <br>
+                            </div>
+                            <div class="col-xs-5 columnas" style="margin-left: -13px;">
+                                <img style="height: 23px;" src="img/{{$root.proyect}}/sales/sugerido_precio.svg">
+                            </div>
+                            <div class="col-xs-6 columnas txt1_libreta">
+                            </div>
+                        </div>
+
+                        <div class="row filas text-center" ng-if="ven.id == ven.codigoBarras && ven.codigoBarras == ven.nombre">
+                            <div class="col-xs-1">
+                                <br>
+                            </div>
+                            <div class="col-xs-5 columnas" style="margin-left: -22px;">
+                                <img style="height: 23px;" src="img/sales/producto_nuevo.svg">
+                            </div>
+                            <div class="col-xs-6 columnas txt1_libreta">
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="tambook" ng-if="venta == 2"  ng-style="{'overflow': 'scroll', height: (ofertas2.totalDicount > 0 || ofertas2.totalOfferToApply > 0?78:100)+'%'}">
+                <div class="contenedor_concepto"  ng-repeat="ven in venta2 | reverse">
+
+                    <div class="container">
+                        <div class="row filas text-center">
+                            <div class="col-xs-1">
+                                <br>
+                            </div>
+                            <div class="col-xs-1 columnas" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                <div ng-if="!ven.productQuickSale && !ven.carrier && !ven.paymentServiceSale && !ven.electronicCardsSale" style="padding: 0px 2px;background: white;" class="btn" id="detail_favorite" ng-click="changeFavorite(2,{{venta2.length -1 - $index}},ven);$event.stopPropagation();$event.preventDefault();">
+                                  <img id="btn_favorite_2_{{venta2.length -1 - $index}}" width="20" height="20"  ng-if=" (ven.favorito == true || ven.favorito == 'true')" src="img/{{$root.proyect}}/Inventory/fav_icon.svg"/>
+                                  <img id="btn_favorite_2_{{venta2.length -1 - $index}}" width="20" height="20"  ng-if=" (ven.favorito != true && ven.favorito != 'true')" src="img/{{$root.proyect}}/Inventory/no_fav_icon.svg"/>
+                                </div>
+                            </div>
+                            <div class="col-xs-8 columnas txt1_libreta nombreProducto">
+                                {{ven.nombre | capitalize:true}}
+                            </div>
+                            <div id="poc" class="col-xs-2" style="left: -15px;">
+
+                                 <img ng-if="!ven.stockProcessing > 0" src="img/{{$root.proyect}}/sales/eliminarProducto.svg" style="z-index: 10000; top: 0px; left: -15px;  font-size: 160%; z-index: 900;max-width: 80%;" class="img-responsive hvr-push" ng-click="eliminarProductoVenta(venta2.length -1 - $index);">
+
+
+                                <!-- <span ng-if="!ven.stockProcessing > 0" style="color: red; z-index: 10000; top: 0px; left: -15px; font-size: 160%; z-index: 900;" class="glyphicon glyphicon-remove img-responsive hvr-push" ng-click="eliminarProductoVenta($index);"></span> -->
+                                <span ng-if="ven.stockProcessing > 0" style="color: #F0AD4E; z-index: 10000; top: 10px; left: -20px; font-size: 160%; z-index: 900;" class="glyphicon glyphicon-warning-sign" ng-click="warningrecharge(venta2.length -1 - $index);$event.stopPropagation();$event.preventDefault();"></span>
+                            </div>
+                        </div>
+
+                        <div class="row filas text-center" style="margin-top: 3px;">
+                            <div class="row-fluid">
+                                <div class="col-xs-1">
+                                    <br>
+                                </div>
+                                <div class="col-xs-1 columnas" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                    <img style="padding: 0px 2px;" ng-if="ven.statusMultiproduct" class="operation-icon hvr-push" src="img/{{$root.proyect}}/sales/icono_paquete.svg">
+									<button ng-if="!ven.productQuickSale && !ven.carrier && !ven.paymentServiceSale && !ven.electronicCardsSale" style="padding: 0px 2px;background: white;" class="btn" ng-click="editProduct(2,{{venta2.length -1 - $index}},ven);">
+                                        <img width="20" height="20" src="img/{{$root.proyect}}/menu/editarPerfil.svg">
+                                    </button>
+                                </div>
+                                <div class="col-xs-9">
+                                    <div class="row">
+                                        <div class="col-xs-3 columnas txt2_libreta precioProducto" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" >
+                                             {{ven.precioVenta | currency}}
+                                        </div>
+                                        <div class="col-xs-3 columnas txt2_libreta precioProducto" ng-if="ven.isAgranel == true" >
+                                             {{ven.precioVentaUnidad | currency}}
+                                        </div>
+                                        <div class="col-xs-5  columnas" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            <img style="width: 30%;" ng-if="!(ven.numProdExistencia <= ven.stockProcessing) && !(ven.numProdExistencia<2)" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push" ng-click="sumaRestaCantidad(ven, false); totalRestar(ven);">
+                                            <img style="width: 30%;" ng-if="(ven.numProdExistencia <= ven.stockProcessing) || (ven.numProdExistencia<2)" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push" disabled="disabled">
+                                            <!--span style="height: 100%;" class="txt2_libreta">{{ ven.numProdExistencia }}</span-->
+
+                                            <input type="number"  min="0" step="1" class="txt2_libreta inputLibretaVenta" ng-class="String(ven.numProdExistencia).length>4 ? 'inputLibretaVentaPequeño' : 'inputLibretaVentaTexto'" ng-model="ven.numProdExistencia" ng-blur="sumaRestaCantidad(ven, true,'input'); totalInput(ven);" onfocus="$('.menu_footer').hide();angular.element(document.getElementById('back1')).scope().disableByInputTrue();" onblur="$('.menu_footer').show();"/>
+
+
+                                            <img width="22" height="22" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" class="operation-icon hvr-push" ng-click="sumaRestaCantidad(ven, true); totalSumar(ven);">
+                                        </div>
+                                        <div class="col-xs-5  columnas" ng-if="ven.isAgranel == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            <img src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push" ng-click="restaCantidadGranel(ven, false);">
+                                            <!--span style="height: 100%;" class="txt2_libreta">{{ ven.descriptionGranel }}</span-->
+                                            <input type="number"  min="0" step="1" class="txt2_libreta inputLibretaVenta" ng-class="String(ven.numProdExistencia).length>4 ? 'inputLibretaVentaPequeño' : 'inputLibretaVentaTexto'" ng-model="ven.numProdExistencia" ng-blur="sumaRestaCantidadGranel(ven, true,'input'); totalInput(ven);" onfocus="$('.menu_footer').hide();angular.element(document.getElementById('back1')).scope().disableByInputTrue();" onblur="$('.menu_footer').show();"/>
+                                            <img width="22" height="22" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" class="operation-icon hvr-push" ng-click="sumaRestaCantidadGranel(ven, true); totalSumar(ven);">
+                                        </div>
+
+                                        <div class="col-xs-2 columnas" ng-if="ven.isAgranel == false || ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+            								                                <span style="height: 100%" class="txt2_libreta">
+                                                                            {{ ven.descriptionGranel}}</span>
+                                        </div>
+                                        <div class="col-xs-2 columnas txt2_libreta" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            {{ (ven.precioVenta * ven.numProdExistencia) | currency }}
+                                        </div>
+                                        <div class="col-xs-2 columnas txt2_libreta" ng-if="ven.isAgranel == true || ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            {{ven.precioVenta | currency}}
+                                        </div>
+                                        <div class="col-xs-2" ng-if="!(ven.hasOffer === true || (ven.isOferta === 1 && ven.statusMultiproduct)) === (ven.retos === '1')"></div>
+                                        <div class="col-xs-2" ng-show="ven.hasOffer === true">
+                                            <i class="glyphicon icon-oferta"></i>
+                                        </div>
+                                        <div class="col-xs-2" ng-show="ven.retos === '1'">
+                                            <i class="glyphicon icon-retoVenta" ng-click="modalRetoVenta(ven.idReto);"></i>
+                                        </div>
+                                    </div>
+									<div class="row">
+                                        <div class="col-xs-3 columnas txt2_libreta" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;font-size: initial;">
+                                        </div>
+                                        <div class="col-xs-5  columnas" ng-if="ven.isAgranel == false && !ven.paymentServiceSale == true" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                    						<div class="col-xs-12" ng-if="ven.viewPaquete" Style="padding:0px; text-align-last: center;">
+                                                <select class="form-control comboPaquetes" ng-model="ven.selectUnidadPaquete" data-id="{{venta2.length -1 - $index}}" onchange="angular.element(this).scope().cambioPaquete(this,2)" ng-options="option.nombrePaquete for option in ven.dataPaquete track by option.id">
+													<option value="">Individual</option>
+                                                </select>
+			                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row filas text-center" ng-if="ven.plugAndSell != undefined && ven.plugAndSell">
+                            <div class="col-xs-1">
+                                <br>
+                            </div>
+                            <div class="col-xs-5 columnas" style="margin-left: -13px;">
+                                <img style="height: 23px;" src="img/{{$root.proyect}}/sales/sugerido_precio.svg">
+                            </div>
+                            <div class="col-xs-6 columnas txt1_libreta">
+                            </div>
+                        </div>
+
+                        <div class="row filas text-center" ng-if="ven.id == ven.codigoBarras && ven.codigoBarras == ven.nombre">
+                            <div class="col-xs-1">
+                                <br>
+                            </div>
+                            <div class="col-xs-5 columnas" style="margin-left: -22px;">
+                                <img style="height: 23px;" src="img/sales/producto_nuevo.svg">
+                            </div>
+                            <div class="col-xs-6 columnas txt1_libreta">
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <!--Inicio venta 3-->
+            <div id="ventaa3" ng-if="venta == 3"  class="venta_srcoll listExistCero">
+                <div ng-repeat="stockZeroObject in stockZero track by $index" class="contenedor_concepto" id="{{$index}}" >
+
+                    <div class="container">
+                        <div class="row filas text-center">
+                            <div class="row-fluid">
+                                <div class="col-xs-1">
+                                    <br>
+                                </div>
+                                <div class="col-xs-10">
+                                    <div class="row">
+                                        <div class="col-xs-5 columnas nombreProducto" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;font-size:1.2;" >
+                                            {{stockZeroObject.nombre}}
+                                        </div>
+                                        <div class="col-xs-1 columnas" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            <span style="height: 100%" class="txt2_libreta"></span>
+                                        </div>
+                                        <div class="col-xs-3  columnas" style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                            <div class="row">
+                                                <div class="col-xs-3 columnas txt2_libreta"
+                                                     style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                                    <img src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" class="operation-icon hvr-push"
+                                                         ng-click="sumaRestaCantidadExistencia(stockZeroObject, false);">
+                                                </div>
+                                                <div class="col-xs-6 columnas txt2_libreta"
+                                                     style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0; margin-top: 6px;">
+                                                    <input type="number" name="numprodEx"
+                                                           style="text-align:center;width: 77%;" size="2"
+                                                           ng-model="stockZeroObject.numProdExistencia"
+                                                           min="0" max="9999" ng-step="0.01">
+                                                </div>
+                                                <div class="col-xs-3 columnas txt2_libreta"
+                                                     style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;">
+                                                    <img width="22" height="22" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" class="operation-icon hvr-push"
+                                                         ng-click="sumaRestaCantidadExistencia(stockZeroObject, true);">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-1 columnas txt2_libreta">
+                                        </div>
+                                        <div class="col-xs-1 columnas txt2_libreta"
+                                             style="margin-left: 0;padding-left: 0;margin-right: 0;padding-right: 0;margin-top: 3px;">
+                                            <input type="checkbox" value="" ng-click="hideDivExistCero($index);actualizarExistenciaCero(stockZeroObject);"
+                                                   ng-disabled="stockZeroObject.numProdExistencia==0 || !$root.edicionInventarioPermiso">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-1">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Fin Venta 3-->
+
+        </div>
+    </div>

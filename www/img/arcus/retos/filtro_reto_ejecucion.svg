@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15906 -22242.016 182 159.043">
+    <defs>
+        <style>
+            .cls-1,.cls-2{fill:#006fb9}.cls-2{font-size:41px;font-family:NexaBold,Nexa Bold}
+        </style>
+    </defs>
+    <g id="Group_10478" data-name="Group 10478" transform="translate(-16505 -22475)">
+        <g id="Group_10476" data-name="Group 10476" transform="translate(594 232.984)">
+            <g id="Group_10261" data-name="Group 10261" transform="translate(25)">
+                <path id="Path_10493" d="M57.192 54.07l16.76-18.9 23.179 31.559 6.062 12.837H64.146l2.14 4.636h44.039L74.13 7 52.2 53.892l2.5 5.349zM74.13 17.876l12.838 27.279-12.659-17.294L63.968 39.45z" class="cls-1" data-name="Path 10493" transform="translate(33.025 5.481)"/>
+                <path id="Path_10494" d="M94.261 84.869l-9.45-20.147-2.5-5.349L54.323 0 4.4 106.264h99.846L96.4 89.5zM54.323 14.8l17.651 37.62L54.5 28.527 40.237 44.574zm-39.938 85.224L30.788 64.9l23.178-26.21 23 31.558L80 74.528l5.884 7.845 1.248 2.5 2.14 4.636 4.992 10.519H14.385z" class="cls-1" data-name="Path 10494" transform="translate(-4.4)"/>
+            </g>
+            <text id="Ejecución" class="cls-2" transform="translate(5 146.043)">
+                <tspan x="0" y="0">Ejecución</tspan>
+            </text>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,38 @@
+<div class="col-xs-12 hidden" id="filtroOferta">
+  <div class="col-xs-12 text-center" Style="margin-bottom:1.6vh; margin-top:3.9vh; padding: 0 1vw 0 1vw;">
+    <label class="label-filtro-orden-oferta" ng-class="(filtro.estado == 0)?'selected':''">
+      <p class="title-oferta-orden">Todas</p>
+      <input type="radio" class="hidden" ng-model="filtro.estado" value="0" />
+    </label>
+  </div>
+  <div class="col-xs-6 text-center" Style="margin-bottom:2.6vh; padding: 0 1vw 0 1vw;">
+    <label class="label-filtro-orden-oferta" ng-class="(filtro.estado == 2)?'selected':''">
+      <p class="title-oferta-orden">Activadas</p>
+      <input type="radio" class="hidden" ng-model="filtro.estado" value="2" />
+    </label>
+  </div>
+  <div class="col-xs-6 text-center" Style="margin-bottom:2.6vh; padding: 0 1vw 0 1vw;">
+    <label class="label-filtro-orden-oferta" ng-class="(filtro.estado == 4)?'selected':''">
+      <p class="title-oferta-orden">Desactivadas</p>
+      <input type="radio" class="hidden" ng-model="filtro.estado" value="4" />
+    </label>
+  </div>
+
+  <div class="col-xs-12 text-center header-filtro-oferta">Fabricantes</div>
+
+  <div class="col-xs-6 text-center" Style="padding: 0 1vw 0 1vw; margin-bottom: 2vh;">
+    <label class="label-filtro-fab-oferta" ng-class="(filtro.fabricante[0])?'selected':''">
+      <img src="img/{{$root.proyect}}/retos/filtro_todos.svg" class="img-filtro-fab-oferta"/>
+      <input type="checkbox" class="hidden" ng-model="filtro.fabricante[0]" ng-change="selectAllFilter(2)"/>
+    </label>
+    <div style="clear:both;"></div>
+  </div>
+
+  <div class="col-xs-6 text-center" Style="padding: 0 1vw 0 1vw; margin-bottom: 2vh;" ng-repeat="fabricante in filtroFabricante">
+    <label class="label-filtro-fab-oferta" ng-class="(filtro.fabricante[fabricante.idFab])?'selected':''">
+      <img ng-src="{{fabricante.imgFab}}" class="img-filtro-fab-oferta"/>
+      <input type="checkbox" class="hidden" ng-model="filtro.fabricante[fabricante.idFab]" ng-change="checkFilterFab();" />
+    </label>
+    <div style="clear:both;"></div>
+  </div>
+</div>

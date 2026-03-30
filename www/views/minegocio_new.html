@@ -1,0 +1,205 @@
+<script src="js/Charts/Chart.bundle.js"></script>
+<script src="js/jquery.endless-scroll.js"></script>
+
+<div class="scroller" id="general-container_negocio_panel-body" ng-style="(isTPV || isGhia) ? { 'padding-top':'5vh'} : { 'padding-top': '8vh' }">
+  <div style="background-color:#2196F3;" ng-class="(isTPV || isGhia) ? 'topCorteCajaTpv' : ''">
+    <div style="position: fixed;width: 100%;z-index: 10000;top: 13vh;background-color: #ffffff;z-index: 3;">
+      <div>
+        <center>
+                <div class="menu-CorteCaja" data-show="content-corteCaja">
+                  <center>
+                    <a style="color: white !important;" href="#/mi-negocio-actividad">Actividad</a>
+                  </center>
+                </div>
+                <div class="menu-CorteCaja activo" data-show="content-corteCaja">
+                  <center>
+                    <span style="color: white !important;">Mí negocio</span>
+                  </center>
+                </div>
+        </center>
+      </div>
+    </div>
+  </div>
+
+    <div class="mineg" Style="overflow-x: hidden; height: 79vh; padding-bottom: 30px;">
+
+        <div class="head_calendario">
+
+            <div class="row">
+                <div>
+                    <div class="col-xs-4">
+                        <br>
+                    </div>
+                    <div class="col-xs-8">
+                        <ul class="list-inline listas">
+                            <img src="img/{{$root.proyect}}/negocio/calendario_icon.svg" style="width: 4vw;margin-top: -5px;">
+                            <li>
+                                <a href="javascript:void(0)" ng-click="infoMiNegocio('hoy')">
+                                    <span class="hoy">
+                                        <p class="fecha">
+                                            Hoy
+                                        </p>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="javascript:void(0)" ng-click="infoMiNegocio('semana')">
+                                    <span class="semana">
+                                        <p class="fecha">
+                                            Semana
+                                        </p>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="javascript:void(0)" ng-click="infoMiNegocio('mes')">
+                                        <span class="mes">
+                                            <p class="fecha">
+                                                Mes
+                                            </p>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="javascript:void(0)" ng-click="infoMiNegocio('anio')">
+                                        <span class="anio">
+                                            <p class="fecha">
+                                                A&ntilde;o
+                                            </p>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row row-centered general-container_negocio ">
+            <div>
+                <div class="col-xs-12 col-centered" style="margin:0;padding:0 5px 0 8px;">
+                    <div id="grafica1" class="cn_graficas">
+                        <div class="head_graficas">
+                            <div class="row" style="padding:10px;">
+                              <div class="col-xs-2">
+                                  <ul class="list-inline">
+                                      <li>
+                                          <img width="13px" height="20px" src="img/minegocio/ingresos_icon.svg" style="width: 4vw;">
+                                      </li>
+                                  </ul>
+                              </div>
+                                <div class="col-xs-6">
+                                    <ul class="list-inline">
+                                        <li>
+                                            <p class="ing">INGRESOS</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-xs-2">
+                                    <p class="ing">
+                                        $<span id="monto-ingresos"></span>
+                                    </p>
+                                </div>
+                                <div class="col-xs-2">
+                                    <ul class="list-inline">
+                                        <li>
+                                            <img class="subir" id="imagen-ingresos" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <canvas id="grafica-ingresos" style="padding-top: 10px;"></canvas>
+                        </div>
+
+                        <p id="vacio-ingresos" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+                    </div>
+
+                    <div id="grafica2" class="cn_graficas">
+                        <div class="head_graficas">
+                            <div class="row" style="padding:10px;">
+                              <div class="col-xs-2">
+                                  <ul class="list-inline">
+                                      <li>
+                                          <img width="13px" height="20px" src="img/minegocio/clientes_icon.svg" style="width: 9vw;">
+                                      </li>
+                                  </ul>
+                              </div>
+                                <div class="col-xs-6">
+                                    <ul class="list-inline">
+                                        <li>
+                                            <p class="ing">CLIENTES</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-xs-2">
+                                    <p class="ing">
+                                        <span id="monto-clientes"></span>
+                                    </p>
+                                </div>
+                                <div class="col-xs-2">
+                                    <ul class="list-inline">
+                                        <li>
+                                            <img class="subir" id="imagen-clientes" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <canvas id="grafica-clientes" style="padding-top: 10px;"></canvas>
+                        </div>
+
+                        <p id="vacio-clientes" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+                    </div>
+
+                    <div id="grafica3" class="cn_graficas">
+                        <div class="head_graficas">
+                            <div class="row" style="padding:10px;">
+                              <div class="col-xs-2">
+                                  <ul class="list-inline">
+                                      <li>
+                                          <img width="13px" height="20px" src="img/minegocio/ticket_icon.svg" style="width: 7vw;">
+                                      </li>
+                                  </ul>
+
+                              </div>
+                                <div class="col-xs-6">
+                                    <ul class="list-inline">
+                                        <li>
+                                            <p class="ing">TICKET PROMEDIO</p>
+                                        </li>
+                                    </ul>
+
+                                </div>
+                                <div class="col-xs-2">
+                                    <p class="ing">
+                                        $<span id="monto-ticketPromedio"></span>
+                                    </p>
+                                </div>
+                                <div class="col-xs-2">
+                                    <ul class="list-inline">
+                                        <li>
+                                            <img class="subir" id="imagen-ticketPromedio" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <canvas id="grafica-ticketPromedio" style="padding-top: 10px;"></canvas>
+                        </div>
+
+                        <p id="vacio-ticketPromedio" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

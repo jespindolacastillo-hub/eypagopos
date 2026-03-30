@@ -1,0 +1,64 @@
+<div class="tarjetaReto retoTipo-{tipoReto} {id}"  data-nombre='{nombre}' data-prodid='{prodId}' data-sku='{sku}'  >
+
+	<div class="tarjetaReto-container">
+		<div class="tarjetaReto-top">
+			<div>
+				<div class="retoTipo retoTipo-{tipoReto}"></div>
+				<div class="eliminarReto" onclick="alertRemoveReto('{id}')"></div>
+				<div style="clear:both;"></div>
+			</div>
+			<div>
+				<img class="imagenRetoFabricante" src="{logoFab}"/>
+				<img class="imagenRetoProducto" src="{imgMuestra}" />
+				<div style="clear:both;"></div>
+			</div>
+			<div class="vigenciaReto">
+				Vigencia: {vigencia}
+			</div>
+		</div>
+		<hr style="height: 0; margin: 2px 15px; border: solid 1px #e7e7e7;" />
+		<div class="tarjetaReto-bottom">
+			<div class="datosReto">
+				<p>{nombre}</p>
+				<p class = "descripcion-min-reto">OBT&Eacute;N ${montoPremio} PESOS AL CUMPLIR EL OBJETIVO</p>
+			</div>
+			<div class="infoReto iconos_txt"  data-retodata ='{data}'  onClick="showInfoInFab('{id}','Gen')" id="masinfoGen{id}">4</div>
+			<div class="accionesReto">
+				<span class="agregarReto {aceptado} iconos_txt" id="object{id}" data-reto='{data}' onclick='alertAcceptReto("{id}")'>+</span>
+			</div>
+			<div style="clear:both;"></div>
+		</div>
+	</div>
+
+	<div class="descripcionReto descripcionReto{id}" id="descripcionReto{id}">
+		<b>Descripci&oacute;n del Reto</b>
+		<br />
+		{descripcion}
+		<br /><br />
+		<hr style=" text-align: center;color: gray; border-top: 1px solid lightgray; "/>
+		<div class="contenedor-extras" style="display:{mostrarExtras};">
+			<b>Proveedor</b>
+			{removeExtra}
+		</div>
+		<hr style=" text-align: center;color: gray; border-bottom: 1px solid lightgray; display:{mostrarExtras}; "/>
+
+		<b>Terminos y Condiciones</b>
+		<br />
+		{terminos}
+	</div>
+</div>
+
+<div id="toastConfirmarEliminarReto{id}" class="toast toastConfirmarEliminarReto{id}"><img src="img/icono_exito.svg" style="width: 40%">
+	<br>¿Seguro que deseas eliminar el reto?
+	<br>
+	<div class = "button-modal-confirm iconos_txt	"style="margin-right: 46%; color:#c3392f;" onclick="closeAlertRemoveReto('{id}');">9</div>
+	<div class="button-modal-confirm iconos_txt" style="color: #00d196;"onclick="removeReto('{id}');">8</div>
+</div>
+
+<div id="toastConfirmarAceptarReto{id}" class="toast toastConfirmarAceptarReto{id}"><img src="img/icono_exito.svg" style="width: 40%">
+	<br>¿Seguro que deseas agregar el reto?
+	<br>
+	<div class = "button-modal-confirm iconos_txt	"style="margin-right: 46%; color:#c3392f;" onclick="closeAlertAcceptReto('{id}');">9</div>
+	<div class="button-modal-confirm iconos_txt" style="color: #00d196;"onclick="aceptarReto('{id}');">8</div>
+
+</div>

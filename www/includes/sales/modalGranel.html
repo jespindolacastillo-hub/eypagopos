@@ -1,0 +1,33 @@
+<!-- Modal Granel-->
+<div class="modal fade" id="modalGranel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <br>
+      <br>
+      <div class="container-retos" style="margin-top:10px;padding: 5px;height: 62vh;padding-bottom: 4vh;overflow-y: scroll;">
+
+        <div ng-repeat="catalogCatego in $root.arrayCategory">
+          <div ng-class="isTPV ? 'col-xs-3' : 'col-xs-4'"  style="padding: 0 0 0 1%;">
+            <a href="">
+              <div class="cont_log_cel2 hvr-push" >
+                <img class="img-responsive center-block " src="img/general/{{catalogCatego.pathImagenGranel | lowercase }}" alt="" onclick="$('#modalGranel').modal('hide');" ng-click="changeSectionGranel(catalogCatego);$event.stopPropagation();$event.preventDefault();" style="height: 70px;">
+                <div style="height: 32px;margin-bottom: 2px;">
+                  <div class="bgNameProductGranel" ng-style="isTPV ? {'font-size':'1.5rem'} : {'font-size':'1rem'}">
+                    {{catalogCatego.descripcion}}
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+      <br>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="prefix__Grupo_186" width="147.4" height="133.6" data-name="Grupo 186" viewBox="0 0 147.4 133.6">
+    <defs>
+        <style>
+            .prefix__cls-1{fill:#242c61}
+        </style>
+    </defs>
+    <path id="prefix__Trazado_81" d="M67.8 79A11.182 11.182 0 0079 67.8a10.3 10.3 0 00-.6-3.5l28.7-28.7-5.7-5.7L73.3 58a11.306 11.306 0 00-5.5-1.5 11 11 0 00-7.6 3L39.9 47.9l-4 6.9 20.7 11.9c0 .3-.1.7-.1 1A11.418 11.418 0 0067.8 79zm0-14.4a3.2 3.2 0 11-3.2 3.2 3.159 3.159 0 013.2-3.2z" class="prefix__cls-1" data-name="Trazado 81"/>
+    <path id="prefix__Trazado_82" d="M131 110.9V78.1l2.7 3.4 13.7-28.8-7.2-3.4-5.2 10.9a67.719 67.719 0 10-84.4 73.2l2-7.7A59.817 59.817 0 11127 60.1l-6.8-8.6-6.3 5 13.6 17.2-31.7 45.7 27.2-.4v10.4h8v-10.6l5.6-.1-.1-8zm-8 .1l-11.8.2 11.8-17z" class="prefix__cls-1" data-name="Trazado 82"/>
+    <path id="prefix__Rectángulo_147" d="M0 0H8V4.5H0z" class="prefix__cls-1" data-name="Rectángulo 147" transform="translate(63.8 19.3)"/>
+    <path id="prefix__Trazado_83" d="M88.7 114.3c6.8-6.1 10.2-13.3 9.4-20.1a17.3 17.3 0 00-9-13.2c-5.9-3.2-12.2-3-17.3.6-5.7 4-9.2 11.8-8.1 18.4l7.9-1.2c-.6-3.6 1.6-8.4 4.8-10.6 2.6-1.8 5.6-1.9 8.8-.1a9.069 9.069 0 014.9 7.1c.5 4.2-2 8.9-6.9 13.3l2.7 3-2.8-2.8-24.9 24.9H98v-8H77.5z" class="prefix__cls-1" data-name="Trazado 83"/>
+    <path id="prefix__Rectángulo_148" d="M0 0H4.5V8H0z" class="prefix__cls-1" data-name="Rectángulo 148" transform="translate(19.3 63.8)"/>
+</svg>

@@ -1,0 +1,703 @@
+<!--MODAL DETALLE DESCUENTO-->
+<div class="modal fade" id="modal-detalle-descuento" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div id="impreTPV" class="modal-content">
+          <div class="">
+            <div class="modal-header text-center">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+          </div>
+            <div class="fuente_modelo">
+                <div style="padding: 15px;">
+                  <h6 class="modal-title textoTitulo " id="myModalLabel">DETALLE DE OFERTA</h6>
+                    <br>
+                    <div class="col-xs-12" style="color: #262c65;font-size:1.8125rem;" ng-repeat="obj in ofertasObj.promotionBeanList">
+                        <div class="row">
+                            <div class="col-xs-5" style="color:#c42360"><strong>Aplicadas</strong></div>
+                            <div class="col-xs-7">{{obj.offerNumber}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-5" style="color:#c42360"><strong>Descripción</strong></div>
+                            <div class="col-xs-7">{{obj.offerDescription}}</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-5" style="color:#c42360"><strong>Descuento</strong></div>
+                            <div class="col-xs-7">{{obj.totalDiscount | currency}}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div  class="row" style="text-align: center;">
+                  <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                            <div class="col-xs-6 col-xs-offset-3">
+                                <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" data-dismiss="modal">ACEPTAR</button>
+                            </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!--MODAL DETALLE DESCUENTO-->
+<ng-include src="'includes/sales/modalGranel.html'"></ng-include>
+
+    <div ng-if="activeSection == 'fav'" class="cont_datos" style="position: fixed;">
+            <ng-include src="'includes/product_favorite.html'"></ng-include>
+    </div>
+
+    <div ng-if="activeSection == 'granel'" class="cont_datos" style="position: fixed;">
+            <ng-include src="'includes/product_bulk.html'"></ng-include>
+    </div>
+
+    
+
+    <div class="row menu_footer" ng-if="venta == 1" ng-show="(ofertas1.totalDicount > 0 || ofertas1.totalOfferToApply > 0) && isTPV ">
+    <!--<div class="row" style="border-top: 4px solid #D9D9DA;">-->
+        <div class="col-xs-12">
+            <div class="row" style="background-color: rgba(0, 0, 0, 0.05);">
+                <div class="col-xs-5"><h4 class="text-muted pull-right" style="color:#262c65"><strong>DESCUENTO </strong></h4></div>
+                <div class="col-xs-3"><h4 class="pull-left" style="color: #c62360;"><strong>{{ofertas1.totalDicount | currency}}</strong></h4></div>
+                <div class="col-xs-4 descuentos-det" ng-click="openModalDetalleDescuento(ofertas1)">
+                    <div class="row">
+                        <div class="col-xs-12 text-center"><i class="glyphicon icon-oferta2"></i></div>
+                        <div class="col-xs-12" style="margin-top: -10px;"><h6 class="text-center" style="margin-bottom: 2%;">Detalle Descuentos</h6></div>
+                    </div>
+<!--                        <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span>
+                    <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span>
+                    <span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span>-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row menu_footer" ng-if="venta == 2" ng-show="(ofertas2.totalDicount > 0 || ofertas2.totalOfferToApply > 0) && isTPV ">
+        <div class="col-xs-12">
+            <div class="row" style="background-color:rgba(0, 0, 0, 0.05);">
+                <div class="col-xs-5"><h4 class="text-muted pull-right" style="color:#262c65"><strong>DESCUENTO </strong></h4></div>
+                <div class="col-xs-3"><h4 class="pull-left" style="color: #c62360;"><strong>{{ofertas2.totalDicount | currency}}</strong></h4></div>
+                <div class="col-xs-4 descuentos-det" ng-click="openModalDetalleDescuento(ofertas2)">
+                    <div class="row">
+                        <div class="col-xs-12 text-center"><i class="glyphicon icon-oferta2"></i></div>
+                        <div class="col-xs-12" style="margin-top: -10px;"><h6 class="text-center" style="margin-bottom: 2%;">Detalle Descuentos</h6></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row menu_footer" ng-if="venta == 3" ng-show="(ofertas3.totalDicount > 0 || ofertas3.totalOfferToApply > 0) && isTPV ">
+        <div class="col-xs-12">
+            <div class="row" style="background-color: rgba(0, 0, 0, 0.05);">
+                <div class="col-xs-5"><h4 class="text-muted pull-right" style="color:#262c65"><strong>DESCUENTO </strong></h4></div>
+                <div class="col-xs-3"><h4 class="pull-left" style="color: #c62360;"><strong>{{ofertas3.totalDicount | currency}}</strong></h4></div>
+                <div class="col-xs-4 descuentos-det" ng-click="openModalDetalleDescuento(ofertas3)">
+                    <div class="row">
+                        <div class="col-xs-12 text-center"><i class="glyphicon icon-oferta2"></i></div>
+                        <div class="col-xs-12" style="margin-top: -10px;"><h6 class="text-center" style="margin-bottom: 2%;">Detalle Descuentos</h6></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	<div id="tipsVM" ng-if="showTipVM"  ng-class="isTPV ? 'TipsVMTPV' : ''" class="col-xs-12 tip-ta slideInDown animated" Style="display:none">
+		<div class="col-xs-9 col-xs-offset-2">
+			<h6 Style="margin:5px 0px;" class="visible-xs"><strong>TIP VM</strong></h6>
+      <h6 Style="margin:5px 0px;" class="visible-sm visible-md visible-lg headerTipsVMTPV"><strong>TIP VM</strong></h6>
+		</div>
+		<div class="col-xs-2"style="padding: 0px 10px;">
+			<img class="img-responsive center-block visible-xs" src="img/recarga_ta/bolsa_vm.svg">
+      <img class="img-responsive center-block visible-sm visible-md visible-lg" Style="width:60px" src="img/recarga_ta/bolsa_vm.svg">
+		</div>
+		<div class="col-xs-9" ng-class="isTPV ? 'textTipsVMTPV' : ''">
+			   Para ventas de tiempo aire necesitas saldo en tu <span ng-click="goMonedero()" class="goMonedero"> Monedero </span>
+		</div>
+	</div>
+    <div id="fonerr" class="menu_footer  menu_footer">
+        <div class="row" ng-if="venta == 1" ng-show="(ofertas1.totalDicount > 0 || ofertas1.totalOfferToApply > 0) && !isTPV ">
+            <div class="col-xs-12">
+                <div class="row" style="background-color: rgba(0, 0, 0, 0.05);">
+                    <div class="col-xs-5"><h4 class="text-muted pull-right" style="color:#262c65"><strong>DESCUENTO </strong></h4></div>
+                    <div class="col-xs-3"><h4 class="pull-left" style="color: #c62360;"><strong>{{ofertas1.totalDicount | currency}}</strong></h4></div>
+                    <div class="col-xs-4 descuentos-det" ng-click="openModalDetalleDescuento(ofertas1)">
+                        <div class="row">
+                            <div class="col-xs-12 text-center"><i class="glyphicon icon-oferta2"></i></div>
+                            <div class="col-xs-12" style="margin-top: -10px;"><h6 class="text-center" style="margin-bottom: 2%;">Detalle Descuentos</h6></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" ng-if="venta == 2" ng-show="(ofertas2.totalDicount > 0 || ofertas2.totalOfferToApply > 0) && !isTPV ">
+            <div class="col-xs-12">
+                <div class="row" style="background-color: rgba(0, 0, 0, 0.05);">
+                    <div class="col-xs-5"><h4 class="text-muted pull-right" style="color:#262c65"><strong>DESCUENTO </strong></h4></div>
+                    <div class="col-xs-3"><h4 class="pull-left" style="color: #c62360;"><strong>{{ofertas2.totalDicount | currency}}</strong></h4></div>
+                    <div class="col-xs-4 descuentos-det" ng-click="openModalDetalleDescuento(ofertas2)">
+                        <div class="row">
+                            <div class="col-xs-12 text-center"><i class="glyphicon icon-oferta2"></i></div>
+                            <div class="col-xs-12" style="margin-top: -10px;"><h6 class="text-center" style="margin-bottom: 2%;">Detalle Descuentos</h6></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" ng-if="venta == 3" ng-show="(ofertas3.totalDicount > 0 || ofertas3.totalOfferToApply > 0) && !isTPV ">
+            <div class="col-xs-12">
+                <div class="row" style="background-color: rgba(0, 0, 0, 0.05);">
+                    <div class="col-xs-5"><h4 class="text-muted pull-right" style="color:#262c65"><strong>DESCUENTO </strong></h4></div>
+                    <div class="col-xs-3"><h4 class="pull-left" style="color: #c62360;"><strong>{{ofertas3.totalDicount | currency}}</strong></h4></div>
+                    <div class="col-xs-4 descuentos-det" ng-click="openModalDetalleDescuento(ofertas3)">
+                        <div class="row">
+                            <div class="col-xs-12 text-center"><i class="glyphicon icon-oferta2"></i></div>
+                            <div class="col-xs-12" style="margin-top: -10px;"><h6 class="text-center" style="margin-bottom: 2%;">Detalle Descuentos</h6></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Seccion Activa-->
+        <div ng-if="venta != 3 && !isTPV && !isGhia" class="ligth-purple col-xs-12 footer-sales-content" style="height: 15vh;padding-left:0px;padding-right:0px;">
+            <div class="col-xs-4 btn-vm-new  btn-footer-sales" ng-click="changeActiveSection('fav');" ng-class="activeSection == 'fav' ? 'btn_footer_activo' : ''" style="margin-right:1%;">
+              <img  ng-show="activeSection == 'fav'" src="img/{{$root.proyect}}/sales/favoritos_activa.svg" class="img-sales-footer"  style="width: 20%;max-height: 100%;">
+              <img  ng-show="activeSection != 'fav'" src="img/{{$root.proyect}}/sales/favoritos.svg" class="img-sales-footer" style="width: 20%;max-height: 100%;" >
+              <p class="txt-footer-menu"><strong>FAVORITOS</strong></p>
+            </div>
+            <div class="col-xs-4 btn-vm-new  btn-footer-sales" ng-click="changeActiveSection('libV');" ng-class="activeSection == 'libV' ? 'btn_footer_activo' : ''" style="margin-left:1%;margin-right:1%;">
+              <img ng-show="activeSection == 'libV'" src="img/{{$root.proyect}}/sales/libreta_activa.svg"  class="img-sales-footer" style=" width: 20%;max-height: 100%;">
+              <img ng-show="activeSection != 'libV'" src="img/{{$root.proyect}}/sales/inventario_0_gris.svg"  class="img-sales-footer" style="width: 20%;max-height: 100%;">
+              <p class="txt-footer-menu"><strong>LIBRETA</strong></p>
+            </div>           
+            <div class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click" onclick="$('#modalGranel').modal('show')"  ng-class="activeSection == 'granel' ? 'btn_footer_activo' : ''" style="margin-right:1%;">
+              <img ng-show="activeSection == 'granel'" src="img/{{$root.proyect}}/sales/granel_activa.svg"  class="img-sales-footer" style="width: 20%;max-height: 100%;">
+              <img ng-show="activeSection != 'granel'" src="img/{{$root.proyect}}/sales/granel.svg"  class="img-sales-footer" style="width: 20%;max-height: 100%;">
+  
+              <p class="txt-footer-menu"><strong>GRANEL</strong></p>
+  
+            </div>
+             <div id="taJourney" class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click nextBtn" ng-click="changeCatalogTA();$event.stopPropagation();$event.preventDefault();" ng-class="{active: activeSectionTemp == 'ta'}" style="margin-right:1%;">
+              <img ng-show="activeSectionTemp != 'ta'" src="img/{{$root.proyect}}/sales/ta.svg"  class="img-sales-footer" style="width: 20%;max-height: 100%;" >
+              <img ng-show="activeSectionTemp == 'ta'" src="img/{{$root.proyect}}/sales/ta_activa.svg"  class="img-sales-footer" style="width: 20%;">
+              <p class="txt-footer-menu"><strong>TIEMPO AIRE</strong></p>
+            </div>
+            <div class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click" ng-click="changeCatalogService();$event.stopPropagation();$event.preventDefault();" style="margin-left:1%;margin-right:1%;">
+              <img src="img/{{$root.proyect}}/sales/ps.svg"  class="img-sales-footer" style="width: 20%;max-height: 100%;">              
+              <p class="txt-footer-menu"><strong>SERVICIOS</strong></p>  
+            </div>
+            <div class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click"  ng-click="changeCatalogTE();$event.stopPropagation();$event.preventDefault();" style="margin-right:1%;padding-top:1px !important;">
+              <img src="img/{{$root.proyect}}/sales/te.svg"  class="img-sales-footer" style="width: 2vh;max-height: 100%;">              
+              <p class="txt-footer-menu"><strong>TARJETA</strong><br/><strong>ELECTRÓNICA</strong></p>
+            </div>
+          </div>
+  
+          <!-- inactive -->
+          <div ng-if="venta == 3 && !isTPV && !isGhia" class="ligth-purple col-xs-12" style="height: 10vh;padding-left:0px;padding-right:0px;">
+           <div class="col-xs-4 btn-vm-new btn-footer-sales" style="margin-right:1%;">
+             <img src="img/{{$root.proyect}}/sales/favoritos_activa.svg" class="img-sales-footer"  >
+             <p class="txt-footer-menu" style="color:#b2ddcf;">FAVORITOS</p>
+           </div>
+           <div class="col-xs-4 btn-vm-new btn-footer-sales" style="margin-left:1%;margin-right:1%;">
+             <img src="img/{{$root.proyect}}/sales/libreta_activa.svg"  class="img-sales-footer" style=" width: 20%;" >
+             <p class="txt-footer-menu" style="color:#b2ddcf;">LIBRETA</p>
+           </div>           
+           <div class="col-xs-4 btn-vm-new btn-footer-sales" style="margin-right:1%;">
+             <img src="img/{{$root.proyect}}/sales/granel_activa.svg"  class="img-sales-footer">
+             <p class="txt-footer-menu" style="color:#b2ddcf;">GRANEL</p>
+  
+           </div>
+           <div class="col-xs-4 btn-vm-new btn-footer-sales" style="margin-right:1%;">
+             <img src="img/{{$root.proyect}}/sales/ta_activa.svg"  class="img-sales-footer" style="    width: 20%;" >
+             <p class="txt-footer-menu" style="color:#b2ddcf;">TIEMPO AIRE</p>
+           </div>
+           <div class="col-xs-4 btn-vm-new  btn-footer-sales" style="margin-left:1%;margin-right:1%;">
+             <img src="img/{{$root.proyect}}/sales/ps_activa.svg"  class="img-sales-footer">
+             <p class="txt-footer-menu" style="color:#b2ddcf;">SERVICIOS</p>  
+           </div>
+           <div class="col-xs-4 btn-vm-new  btn-footer-sales " style="margin-right:1%;padding-top:1px !important;">
+             <img src="img/{{$root.proyect}}/sales/te_activa.svg"  class="img-sales-footer">
+             <p class="txt-footer-menu" style="color:#b2ddcf;">TARJETA<br/>ELECTRÓNICA</p>
+           </div>
+        </div>
+
+        <!-- tpv -->
+        <div ng-if="venta != 3 && (isTPV || isGhia)" id="frontal" class="row" style="margin-left: 0px;">
+            <div id="cuadroblanco"></div>
+            <div class="list-inline" style="margin-bottom: 0px;" ng-if="venta == 1 || venta == 2">
+                <div id="fav" class="col-xs-4 btn-vm-new  btn-footer-sales" ng-click="changeActiveSection('fav');" ng-class="activeSection == 'fav' ? 'btn_footer_activo' : ''">
+                  <div class="col-xs-2">
+                    <img  ng-show="activeSection == 'fav'" src="img/{{$root.proyect}}/sales/favoritos_activa.svg" style="width:30px;margin-left:-15px;margin-top:10px;">
+                    <img  ng-show="activeSection != 'fav'" src="img/{{$root.proyect}}/sales/favoritos.svg" style="width:30px;margin-left:-15px;margin-top:10px;">
+                  </div>
+                  <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                    <p style="font-size:1.5rem;margin-top:5px;"><strong>FAVORITOS</strong></p>
+                  </div>
+                </div>
+                <div id="li" class="col-xs-4 btn-vm-new  btn-footer-sales" ng-click="changeActiveSection('libV');" ng-class="activeSection == 'libV' ? 'btn_footer_activo' : ''">
+                  <div class="col-xs-2">
+                    <img ng-show="activeSection == 'libV'" src="img/{{$root.proyect}}/sales/libreta_activa.svg"  style="width:30px;margin-left:-15px;margin-top:2px;">
+                    <img ng-show="activeSection != 'libV'" src="img/{{$root.proyect}}/sales/inventario_0_gris.svg"  style="width:30px;margin-left:-15px;margin-top:2px;">
+                  </div>
+                  <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                    <p style="font-size:1.5rem;margin-top:10px;"><strong>LIBRETA</strong></p>
+                  </div>
+                </div>
+                <!--div id="ta" class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click" ng-click="changeCatalogTA();$event.stopPropagation();$event.preventDefault();">
+                  <div class="col-xs-2">
+                    <img ng-show="activeSection == 'ta'" src="img/{{$root.proyect}}/sales/ta_activa.svg"  style="width:23px;margin-left:-15px;margin-top:5px;">
+                    <img ng-show="activeSection != 'ta'" src="img/{{$root.proyect}}/sales/ta.svg"  style="width:23px;margin-left:-15px;margin-top:5px;">
+                  </div>
+                  <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                    <p style="font-size:1.5rem;margin-top:10px;"><strong>TIEMPO AIRE</strong></p>
+                  </div>
+                </div-->
+
+                <div id="gral" class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click"  onclick="$('#modalGranel').modal('show')" ng-class="activeSection == 'granel' ? 'btn_footer_activo' : ''">
+                  <div class="col-xs-2">
+                    <img ng-show="activeSection == 'granel'" src="img/{{$root.proyect}}/sales/granel_activa.svg"  style="width:30px;margin-left:-15px;margin-top:13px;">
+                    <img ng-show="activeSection != 'granel'" src="img/{{$root.proyect}}/sales/granel.svg"  style="width:30px;margin-left:-15px;margin-top:13px;">
+                  </div>
+                  <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                    <p style="font-size:1.5rem;margin-top:8px;"><strong>GRANEL</strong></p>
+                  </div>
+
+                </div>
+                <!--div id="ser" class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click" ng-click="changeCatalogService();$event.stopPropagation();$event.preventDefault();">
+                  <div class="col-xs-2">
+                    <img src="img/{{$root.proyect}}/sales/ps.svg"  style="width:30px;margin-left:-15px;margin-top:10px;">
+                  </div>
+                  <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                    <p style="font-size:1.5rem;margin-top:8px;"><strong>SERVICIOS</strong></p>
+                  </div>
+                </div>
+                <div id="te" class="col-xs-4 btn-vm-new  btn-footer-sales btn_footer_click"  ng-click="changeCatalogTE();$event.stopPropagation();$event.preventDefault();">
+                  <div class="col-xs-2">
+                    <img src="img/{{$root.proyect}}/sales/te.svg"  style="width:30px;margin-left:-15px;margin-top:13px;">
+                  </div>
+                  <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                    <p style="font-size:1.5rem;margin-top:-2px;"><strong>TARJETA</strong><br/><strong>ELECTRÓNICA</strong></p>
+                  </div>
+                </div-->
+            </div>
+        </div>
+        <!-- tpv inactive -->
+        <div ng-if="venta == 3 && (isTPV || isGhia)" id="frontal" class="row" style="margin-left: 0px;">
+          <div id="cuadroblanco"></div>
+          <div class="list-inline" style="margin-bottom: 0px;">
+              <div id="fav" class="col-xs-4 btn-vm-new  btn-footer-sales" >
+                <div class="col-xs-2">
+                  <img src="img/{{$root.proyect}}/sales/favoritos_activa.svg" style="width:30px;margin-left:-15px;margin-top:10px;">
+                </div>
+                <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                  <p style="font-size:1.5rem;margin-top:10px;color:#b2ddcf;">FAVORITOS</p>
+                </div>
+              </div>
+              <div id="li" class="col-xs-4 btn-vm-new  btn-footer-sales">
+                <div class="col-xs-2">
+                  <img src="img/{{$root.proyect}}/sales/libreta_activa.svg"  style="width:30px;margin-left:-15px;margin-top:2px;">
+                </div>
+                <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                  <p style="font-size:1.5rem;margin-top:10px;color:#b2ddcf;">LIBRETA</p>
+                </div>
+              </div>
+              <!--div id="ta" class="col-xs-4 btn-vm-new  btn-footer-sales" >
+                <div class="col-xs-2">
+                  <img src="img/{{$root.proyect}}/sales/ta_activa.svg"  style="width:23px;margin-left:-15px;margin-top:5px;">
+                </div>
+                <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                  <p style="font-size:1.5rem;margin-top:10px;color:#b2ddcf;">TIEMPO AIRE</p>
+                </div>
+              </div-->
+              <div id="gral" class="col-xs-4 btn-vm-new  btn-footer-sales ">
+                <div class="col-xs-2">
+                  <img src="img/{{$root.proyect}}/sales/granel_activa.svg"  style="width:30px;margin-left:-15px;margin-top:13px;">
+                </div>
+                <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                  <p style="font-size:1.5rem;margin-top:8px;color:#b2ddcf;">GRANEL</p>
+                </div>
+              </div>
+              <!--div id="ser" class="col-xs-4 btn-vm-new  btn-footer-sales">
+                <div class="col-xs-2">
+                  <img src="img/{{$root.proyect}}/sales/ps_activa.svg"  style="width:30px;margin-left:-15px;margin-top:10px;">
+                </div>
+                <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                  <p style="font-size:1.5rem;margin-top:8px;color:#b2ddcf;">SERVICIOS</p>
+                </div>
+              </div>
+              <div id="te" class="col-xs-4 btn-vm-new  btn-footer-sales">
+                <div class="col-xs-2">
+                  <img src="img/{{$root.proyect}}/sales/te_activa.svg"  style="width:30px;margin-left:-15px;margin-top:13px;">
+                </div>
+                <div class="col-xs-8 col-xs-offset-1 divBtnTextoFiado">
+                  <p style="font-size:1.5rem;margin-top:-2px;color:#b2ddcf;">TARJETA<br/>ELECTRÓNICA</p>
+                </div>
+              </div-->
+          </div>
+        </div>
+
+            <span class="catalogo_btn hide"></span>
+            <span class="pago_servicio hide"></span>
+            <span class="tiempo_aire hide"></span>
+            <span class="tarjetas_E hide"></span>
+        </div>
+
+        <script type="text/javascript">
+            $(document).ready(function(){
+                $(".cont_boton2a").click(function(){
+                    $(".catego1, .icon2").css("color", "#fff");
+                    $(".cont_boton2a").css("background-color", "#FF6B0B");
+                    $(".icon3").css("color", "#FF6B0B");
+                    $(".cont_boton3").css("background-color", "#fff");
+                    setTimeout(function(){
+                        $(".catego1, .icon2").css("color", "#FF6B0B");
+                        $(".cont_boton2a").css("background-color", "#fff");
+                    }, 250);
+                });
+                $(".cont_boton2b").click(function(){
+                    $(".catego1b, .icon2b").css("color", "#fff");
+                    $(".cont_boton2b").css("background-color", "#FF6B0B");
+                    setTimeout(function(){
+                        $(".catego1b, .icon2b").css("color", "#FF6B0B");
+                        $(".cont_boton2b").css("background-color", "#fff");
+                    }, 250);
+                });
+                $(".cont_boton2c").click(function(){
+                    $(".catego1c, .icon2c").css("color", "#fff");
+                    $(".cont_boton2c").css("background-color", "#FF6B0B");
+                    setTimeout(function(){
+                        $(".catego1c, .icon2c").css("color", "#FF6B0B");
+                        $(".cont_boton2c").css("background-color", "#fff");
+                    }, 250);
+                });
+                $(".cont_boton2d").click(function(){
+                    $(".catego1d, .icon2d").css("color", "#fff");
+                    $(".cont_boton2d").css("background-color", "#FF6B0B");
+                    setTimeout(function(){
+                        $(".catego1d, .icon2d").css("color", "#FF6B0B");
+                        $(".cont_boton2d").css("background-color", "#fff");
+                    }, 250);
+                });
+            });
+        </script>
+        <div class="menu_bottom">
+            <div class="opacity_page" style="display: none;">
+            </div>
+            <div class="telcel currentTAModal" style="display: none;">
+                <div class="header_telcel">
+                    <!--LÍNEA AGREGADA PARA AÑADIR BOTÓN DE CERRAR-->
+                    <div class="row">
+                        <div class="iconoTATelcel_1 hidden-sm hidden-md hidden-lg" ng-click="changeSaleTelcel('airtime')">
+                            <img class="img-responsive center-block" ng-attr-src="{{div_active_telcel == 'airtime' ? 'img/general/carriers/t_aire_hover.svg' : 'img/general/carriers/t_aire.svg' }}" alt="">
+                        </div>
+                        <div class="iconoTATelcel_1 visible-sm visible-md visible-lg" ng-click="changeSaleTelcel('airtime')">
+                            <img width="45%" class="img-responsive center-block" ng-attr-src="{{div_active_telcel == 'airtime' ? 'img/general/carriers/t_aire_hover.svg' : 'img/general/carriers/t_aire.svg' }}" alt="">
+                        </div>
+                        <div class="iconoTATelcel_1 hidden-sm hidden-md hidden-lg" ng-click="changeSaleTelcel('data')">
+                            <img class="img-responsive center-block" ng-attr-src="{{div_active_telcel == 'data' ? 'img/general/carriers/3g_hover.svg' : 'img/general/carriers/3g.svg' }}" alt="">
+                        </div>
+                        <div class="iconoTATelcel_1 visible-sm visible-md visible-lg" ng-click="changeSaleTelcel('data')">
+                            <img width="45%" class="img-responsive center-block" ng-attr-src="{{div_active_telcel == 'data' ? 'img/general/carriers/3g_hover.svg' : 'img/general/carriers/3g.svg' }}" alt="">
+                        </div>
+                        <div class="iconoTATelcel_1 hidden-sm hidden-md hidden-lg" ng-click="changeSaleTelcel('plans')">
+                            <img class="img-responsive center-block" ng-attr-src="{{div_active_telcel == 'plans' ? 'img/general/carriers/amigo_hover.svg' : 'img/general/carriers/amigo.svg' }}" alt="">
+                        </div>
+                        <div class="iconoTATelcel_1 visible-sm visible-md visible-lg" ng-click="changeSaleTelcel('plans')">
+                            <img width="45%" class="img-responsive center-block" ng-attr-src="{{div_active_telcel == 'plans' ? 'img/general/carriers/amigo_hover.svg' : 'img/general/carriers/amigo.svg' }}" alt="">
+                        </div>
+                        <div class="iconoTATelcel_2" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="telcel_tiempo">
+                    <br>
+                    <!-- airtime -->
+                    <div ng-if="div_active_telcel == 'airtime'" class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+                            <div class="cont_ta cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/telcel_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- data -->
+                    <div ng-if="div_active_telcel == 'data'" class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;max-height: {{$root.app_height(40)}}px !important;" >
+                        <div class="col-xs-4" ng-repeat="catalogData in catalogDatasTelcel">
+                            <div class="cont_telcel_datos hvr-push" ng-click="agregarPlanesTelcelVenta(catalogData);$event.stopPropagation();$event.preventDefault();" style="line-height: 0 !important;height:94px !important;">
+                                <div class="recarga_datos" style="height:70px !important;">
+                                    <div class="col-xs-12" style="height:25% !important;">
+                                        <img width="72" height="23" class="center-block img-responsive" src="img/general/carriers/telcel_logo_icon.svg" alt="">
+                                    </div>
+                                    <br>
+                                    <div class="col-xs-12" style="height:56% !important;overflow-y: auto;">
+                                        <p class="datos_cant">
+                                            <strong style="font-size:1.420em; font-weight: bold;">{{catalogData.Cantidad}}</strong>
+                                        </p>
+                                    </div>
+                                    <div class="col-xs-12" style="height:auto% !important;top: 7px;">
+                                        <p class="datos_cant2">
+                                            {{catalogData.Monto | currency }}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="vigencia_datos" style="padding-top: 8px;">
+                                    {{catalogData.Vigencia}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- plans -->
+                    <div ng-if="div_active_telcel == 'plans'" class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-12" ng-repeat="catalogPlans in catalogPlansTelcel">
+                             <div class="cont_planes_amigo" ng-click="agregarPlanesTelcelVenta(catalogPlans);$event.stopPropagation();$event.preventDefault();">
+                                <div class="col-xs-5">
+                                    <div class="contenedor_planes_amigo">
+                                        <div class="col-xs-12">
+                                            <p class="telcel_planes_txt" style="margin-left: -16px;">
+                                            <strong style="font-size: 1.400em; text-align: center;" >{{catalogPlans.Descripcion}}</strong>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-7">
+                                    <p class="telcel_planes_txt2">
+                                    {{catalogPlans.Cantidad}}
+                                    </p>
+                                    <p class="telcel_planes_txt2"  style="top: 2px;margin-bottom: 0px;">
+                                    {{catalogPlans.Monto | currency }}
+                                    </p>
+                                    <div class="col-xs-4">
+                                        <br>
+                                    </div>
+                                    <div class="col-xs-8">
+                                        <img width="72" height="23" class="center-block img-responsive" src="img/general/carriers/telcel_logo_icon.svg" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="spacio2 hidden-xs">
+                    <br>
+                </div>
+            </div>
+            <div class="movistar currentTAModal" style="display: none;">
+                <div class="header_movistar">
+                <!-- Agregar cerrar pop -->
+                    <div class="row">
+                        <div class="col-xs-1">
+                        </div>
+                        <div class="iconoTATelcel_3">
+                            <img width="167" height="52" class="center-block" src="img/general/carriers/movistar_big.svg" alt="">
+                        </div>
+                        <div class="col-xs-1" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%; position: absolute;">
+                        </div>
+                    </div>
+                </div>
+                <div class="telcel_tiempo">
+                    <br>
+                    <div class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+                            <div class="cont_amount cont_ta_movistar cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/movistar_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="att currentTAModal" style="display: none;">
+                <div class="header_att">
+                    <div class="row">
+                        <div class="col-xs-1">
+                        </div>
+                        <div class="iconoTATelcel_3">
+                            <img width="167" height="52" class="center-block" src="img/general/carriers/att_big.svg" alt="">
+                        </div>
+                        <div class="col-xs-1" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%; position: absolute;">
+                        </div>
+                    </div>
+                </div>
+                <div class="telcel_tiempo">
+                    <br>
+                    <div class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+                            <div class="cont_amount cont_ta_att cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/att_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+			<div class="iusacel currentTAModal" style="display: none;">
+                <div class="header_iusacel">
+                    <div class="row">
+                        <div class="col-xs-1">
+                        </div>
+                        <div class="iconoTATelcel_3">
+                            <img width="167" height="52" class="center-block" src="img/general/carriers/att_logo.svg" alt="">
+                        </div>
+                        <div class="col-xs-1" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%; position: absolute;">
+                        </div>
+                    </div>
+                </div>
+                <div class="telcel_tiempo">
+                    <br>
+                    <div class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+                            <div class="cont_amount cont_ta_iusacel cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/att_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="unefon currentTAModal" style="display: none;">
+                <div class="header_unefon">
+
+                    <div class="row">
+                        <div class="col-xs-1">
+                        </div>
+                        <div class="iconoTATelcel_3">
+                            <img width="167" height="52" class="center-block" src="img/general/carriers/unefon_big.svg" alt="">
+                        </div>
+                        <div class="col-xs-1" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%; position: absolute;">
+                        </div>
+                    </div>
+                </div>
+                <div class="telcel_tiempo">
+                    <br>
+                    <div class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;" >
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+                            <div class="cont_amount cont_ta_unefon cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/unefon_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="virgin currentTAModal" style="display: none;">
+                <div class="header_virgin">
+                    <div class="row">
+                        <div class="col-xs-1">
+                        </div>
+                        <div class="iconoTATelcel_3">
+                            <img width="167" height="52" class="center-block" src="img/general/carriers/virgin_big.svg" alt="">
+                        </div>
+                        <div class="col-xs-1" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%; position: absolute;">
+                        </div>
+                    </div>
+                </div>
+                <div class="telcel_tiempo">
+                    <br>
+                    <div class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+
+                            <div class="cont_amount cont_ta_virgin cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/virgin_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nextel currentTAModal" style="display: none;">
+                <div class="header_virgin">
+
+                    <div class="row">
+                        <div class="col-xs-1">
+                        </div>
+                        <div class="iconoTATelcel_3">
+                            <img width="167" height="52" class="center-block" src="img/general/carriers/nextel_big.svg" alt="">
+                        </div>
+                        <div class="col-xs-1" ng-click="closePopTAButton();">
+                            <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 70%; position: absolute;">
+                        </div>
+                    </div>
+                </div>
+                <div class="telcel_tiempo">
+                    <br>
+                    <div class="row" style="overflow: scroll;height: 21em; padding: 0 0 35% 0;">
+                        <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+
+                            <div class="cont_amount cont_ta_nextel cerrar hvr-push" ng-click="agregarRecargaVenta(catalogCompPrice);$event.stopPropagation();$event.preventDefault();">
+                                <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/nextel_logo_icon.svg" alt="">
+                                <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div  ng-if="showCatalogTA">
+                <ng-include src="'includes/catalogTA.html'"></ng-include>
+            </div>
+            <div  ng-if="showCatalogService">
+                <ng-include src="'includes/sales/catalogService.html'"></ng-include>
+            </div>
+             <div  ng-if="showCatalogTE">
+                <ng-include src="'includes/sales/catalogTE.html'"></ng-include>
+            </div>
+            <div  ng-if="showCatalogCategory">
+                <ng-include src="'includes/catalog_category.html'"></ng-include>
+            </div>
+        </div>
+    </div>
+
+    <button class="hide" id="btnBlockBack" ng-click="changeBlockBackkeyDown(true)"></button>
+    <button class="hide" id="btnUnlockBack" ng-click="changeBlockBackkeyDown(false)"></button>
+    <script type="text/javascript">
+        $(".tiempo_aire").click(function(){
+            $(".phone_bar,.phone_bar2").fadeIn();
+            $(".opacity_page").fadeIn();
+            $("#tipsVM").fadeIn();
+            $("#btnBlockBack").click();
+        });
+
+        $(".pago_servicio").click(function(){
+            $(".servicio_bar,.servicio_bar2").fadeIn();
+            $(".opacity_page").fadeIn();
+            $("#btnBlockBack").click();
+        });
+
+        $(".tarjetas_E").click(function(){
+            $(".TarjetaE_bar,.servicio_bar2").fadeIn();
+            $(".opacity_page").fadeIn();
+            $("#btnBlockBack").click();
+        });
+
+        $(".header").click(function(){
+            $(".phone_bar,.phone_bar2").fadeOut();
+            $(".opacity_page").fadeOut();
+            $(".telcel, .telcel2, .movistar2, .movistar, .att, .att2, .iusacel, .iusacel2, .unefon, .unefon2, .virgin, .virgin2, .nextel, .nextel2").fadeOut();
+            $("#btnUnlockBack").click();
+        });
+        $(".opacity_page").click(function(){
+            $(".phone_bar,.phone_bar2").fadeOut();
+            $(".servicio_bar,.servicio_bar2, .TarjetaE_bar").fadeOut();
+            $(".categorias_bar").fadeOut();
+            $(".opacity_page").fadeOut();
+            $(".telcel, .telcel2, .movistar, .movistar2, .att, .att2, .iusacel, .iusacel2, .unefon, .unefon2, .virgin2, .virgin, .nextel2, .nextel").fadeOut();
+            $("#btnUnlockBack").click();
+			$("#tipsVM").fadeOut();
+            $(".contentCarrier").removeClass("tipsActivos");
+        });
+
+        $(".catalogo_btn").click(function(){
+            $(".categorias_bar").fadeIn();
+            $(".opacity_page").fadeIn();
+            $("#btnBlockBack").click();
+        });
+    </script>

@@ -1,0 +1,38 @@
+<div id="tarj" ng-class="isTPV ? 'TarjetaE_bar wow' : 'TarjetaE_bar   slideInLeft'"  style="display: none; ">
+    <div class="row">
+            <span  aria-hidden="true" style="margin-left: 85%;color: #FFF;font-size: 1.650em;" ng-click="closePopTAButton();" >
+
+
+                <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 7%;">
+
+            </span>
+
+    </div>
+
+    <div class="row" id="banner4" style="overflow: auto; padding-left: 19px;padding-right: 17px; margin-top: 7px;">
+        <div ng-repeat="catalogTarjeta in $root.carte_electronic">
+         <div    ng-class="(isTPV || isGhia) ? 'col-xs-2' : 'col-xs-4'" style="padding: 0 0 0 1%;">
+                <a href="">
+                    <div class="cont_log_cel2 hvr-push thumbnail">
+                        <img class="center-block icono_cel "  src="img/general/te/{{catalogTarjeta.SKU}}.svg" alt="" ng-click="addToSaleTarjetaE(catalogTarjeta);$event.stopPropagation();$event.preventDefault();" style="height: 40px;" >
+                        <div style="color:white;background:#FF680B;text-align:center;">{{catalogTarjeta.Costo | currency}} </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Initialize Swiper -->
+<script>
+    setTimeout(function(){
+        swiperTE = new Swiper('.swiper-container', {
+            scrollbar: '.swiper-scrollbar',
+            scrollbarHide: true,
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            spaceBetween: 30,
+            grabCursor: true
+        });
+    }, 250);
+</script>

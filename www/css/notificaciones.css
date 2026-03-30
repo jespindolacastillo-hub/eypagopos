@@ -1,0 +1,95 @@
+
+	.notificacion{
+		text-align: justify;
+		padding: 5px 20px 20px 20px;
+		background: #fff;
+		margin:5px;
+		color:#727273;
+	}
+	.notificacion.novisto{
+		color:var(--css-notificaciones-textoNotificationColor);
+	}
+
+	.novisto span{
+    color: #147bbb;
+	}
+
+	.visto span{
+    color: gray;
+	}
+
+	.notificacionTxt{
+		width: 80%;
+    	float: right;
+	}
+
+	.notificacionFecha{
+		text-align:right;
+		font-weight: bold;
+    	font-size: .8em;
+    	margin:0;
+    	color: var(--css-notificaciones-textoDateColor);
+	}
+
+	li.tituloNotificaciones {
+		width: 25%;
+	    border: solid 2px #fff;
+	    font-size: 1.5em;
+	    text-align: center;
+	    background-color: var(--css-notificaciones-btnNotificationBG);
+	    padding-bottom: 10px;
+	}
+
+	li.tituloNotificaciones.activa {
+		background-image: linear-gradient(to right, var(--css-notificaciones-btnNotificationActiveBG1), var(--css-notificaciones-btnNotificationActiveBG2));
+	}
+
+	.fondo-gris{
+		background: #E4E4E4;
+	}
+
+	h3.tituloNotificaciones{
+		background: #fff;
+	    text-align: center;
+	    margin: 0;
+	    vertical-align: middle;
+	    padding: 0.5em;
+	    font-size: 1.5em;
+	    font-weight: bold;
+	    color:var(--css-notificaciones-textoTitleColor);
+	}
+
+	.tituloNotificaciones img{
+		height: 1em;
+	}
+
+	#ul-notificaciones{
+		background-color:#fff;
+		height: 3em;
+	}
+
+	/*#contenedorNotificaciones{
+		height: 95%;
+	}*/
+
+	#mainNotificaciones{
+		height: 80%;
+		width: 100%;
+		position:fixed;
+		top:118px;
+	}
+	/* 68px; */
+
+	img.notificacionImg{
+		width:10%;
+	}
+
+
+
+ @media only screen and (min-width: 1010px) {
+ 	div#contenedorNotificaciones {
+    /* background-color: #ecedef; */
+    background: #e4e4e4;
+}
+
+ }

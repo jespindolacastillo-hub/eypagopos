@@ -1,0 +1,422 @@
+<style type="text/css">
+.modal-venta .btn-venta {
+	height: 30px;
+	border-radius: 0px;
+	border-top-left-radius: 5px;
+	border-top-right-radius: 5px;
+	background-color: #E26100;
+	color: #FFF;
+}
+.modal-venta .btn-existencia {
+	border-radius: 0px;
+	border-top-left-radius: 5px;
+	border-top-right-radius: 5px;
+	background-color: #337ab7;
+	color: #FFF;
+}
+.modal-venta .filas {
+	width: 100%;
+	font-size: 14px;
+	font-weight: bold;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #E6E6E6;
+	margin: 0;
+}
+
+.modal-venta .columnas {
+	padding-left: 0px;
+	padding-right: 0px;
+	margin-top: 5px;
+}
+.modal-venta .regresar {
+	background-color: #E26100;
+	color: #FFF;
+	font-weight: bold;
+	font-size: 140%;
+	padding: 5px;
+	border-top-left-radius: 6px;
+	border-top-right-radius: 6px;
+	margin: 0;
+}
+.modal-venta .modal-body {
+	padding: 0;
+	margin: 0;
+	width: 100%;
+}
+.modal-venta .row-botones {
+	width: 100%;
+	margin: 5px 0 5px 0;
+}
+.modal-venta .row-total{
+	background-color: #FFF;
+	margin: 5px;
+	padding: 5px;
+	border-width: 1px;
+	border-style: solid;
+	padding-left: 5px;
+	padding-right: 5px;
+	border-color: #E6E6E6;
+	margin-bottom: 5px;
+}
+.modal-venta .col-total{
+	padding-right: 5px;
+	padding-left: 5px;
+	padding-top: 2px;
+}
+.modal-venta .text-total {
+	font-weight: bold;
+	font-size: 120%;
+}
+.modal-venta .fa-list-ul {
+	font-size: 150%;
+}
+.modal-venta .icon-carrito {
+	width: 25px;
+}
+.modal-venta #mas2 {
+	display: none;
+}
+.modal-venta .btn-circle {
+	width: 45px;
+	height: 45px;
+	text-align: center;
+	padding: 5px 0;
+	font-size: 25px;
+	line-height: 1.42;
+	border-radius: 25px;
+}
+.modal-venta .btn-circle-sm {
+	width: 30px;
+	height: 30px;
+	text-align: center;
+	padding: 6px 0;
+	font-size: 12px;
+	line-height: 1.42;
+	border-radius: 15px;
+}
+.modal-venta .venta-active {
+	background-color: #F9A204 !important;
+	border-color: #E26100;
+}
+.botones-ventas {
+	width: 100%;
+	margin: 0;
+}
+.modal-venta .botones-ventas .col-xs-4 {
+	padding: 2px;
+}
+#modal-efectivo .block {
+	padding: 0;
+}
+#modal-efectivo .container {
+	width: 87%;
+	margin: 0 auto 10px auto;
+	border: 2px solid #B8B8B8;
+	border-radius: 5px;
+}
+#modal-efectivo p {
+	font-size: 16px;
+}
+#modal-efectivo .color-numero {
+	background-color: #B8B8B8;
+	color: #FFF;
+	font-size: 30px;
+	width: 55px;
+	height: 55px;
+	line-height: 55px;
+	border-radius: 2px;
+	margin: auto;
+}
+#modal-efectivo .col-numero {
+	padding: 10px;
+}
+#modal-efectivo .botones {
+	width: 87%;
+	margin: 0 auto 10px auto;
+}
+#modal-efectivo .cantidad {
+	font-size:25px;
+}
+#modal-efectivo .total {
+	font-size: 23px;
+	color: red;
+}
+#modal-efectivo .modal-btn {
+	width: 49%;
+}
+#modal-ta .checkbox input[type="checkbox"] {
+	-ms-transform: scale(1.5); /* IE */
+	-moz-transform: scale(1.5); /* FF */
+	-webkit-transform: scale(1.5); /* Safari and Chrome */
+	-o-transform: scale(1.5); /* Opera */
+}
+.checkbox label {
+	display: inline-block;
+	font-size: 18px;
+	margin-left: auto;
+	margin-right: auto;
+	width: 90%;
+}
+</style>
+<!-- Modal Consumo Personal -->
+
+<div class="modal fade" id="modal-personal">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<h3>Consumo Personal</h3>
+				<p>¿Registrar la compra como consumo personal?</p>
+				<button class="btn btn-danger" ng-click="modalPersonalClose();">Cancelar</button>
+				<button class="btn btn-success" ng-click="modalExito(); modalPersonalClose();">Aceptar</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal Consumo Personal -->
+
+<!-- Modal Efectivo -->
+
+<div class="modal fade" id="modal-efectivo">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<div class="row container">
+					<div class="col-xs-6 text-center block">
+						<p>Total de la venta:</p>
+						<p class="total" ng-if="venta == 1">{{ total1 | currency }}</p>
+						<p class="total" ng-if="venta == 2">{{ total2 | currency }}</p>
+						<p class="total" ng-if="venta == 3">{{ total3 | currency }}</p>
+						<!-- <p class="total">{{ efectivoTotalVenta | currency }}</p> -->
+					</div>
+					<div class="col-xs-6 text-center block">
+						<p>Su cambio:</p>
+						<p class="total" ng-if="venta == 1">{{ efectivoCambio | currency }}</p>
+						<p class="total" ng-if="venta == 2">{{ efectivoCantidad - total2 | currency }}</p>
+						<p class="total" ng-if="venta == 3">{{ efectivoCantidad - total3 | currency }}</p>
+						<!-- <p class="total">{{ (efectivoCantidad - efectivoTotalVenta) | currency }}</p> -->
+					</div>
+				</div>
+				<div class="row container">
+					<div class="col-xs-12">
+						<div class="row">
+							<div class="col-xs-12">
+								<p class="cantidad">{{ efectivoCantidad | currency }}</p>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-6 center-block">
+								<div class="row">
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('1');">1</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('2');">2</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('3');">3</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('4');">4</div>
+									</div>
+									<div class="col-xs-4 col-numero" id="cantidadIngresada">
+										<div class="color-numero"  ng-click="clickNumero('5');">5</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('6');">6</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('7');">7</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('8');">8</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('9');">9</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('.');">.</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="clickNumero('0');">0</div>
+									</div>
+									<div class="col-xs-4 col-numero">
+										<div class="color-numero" ng-click="retroceso();"><i class="fa fa-chevron-left"></i></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row botones">
+					<button class="btn btn-danger modal-btn" ng-click="modalEfectivoClose();">Cancelar</button>
+					<button class="btn btn-success modal-btn" ng-click="modalExito(); modalEfectivoClose();">Aceptar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal Efectivo -->
+
+<!-- Modal Tarjetas-->
+
+<div class="modal fade" id="modal-tarjetas">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Total de la venta</h3>
+						<p class="total" ng-if="venta == 1">{{ total1 | currency }}</p>
+						<p class="total" ng-if="venta == 2">{{ total2 | currency }}</p>
+						<p class="total" ng-if="venta == 3">{{ total3 | currency }}</p>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<p>Ingresa los datos de la tarjeta o desliza por el lector:</p>
+
+						<div class="row">
+							<div class="col-xs-4"><img src="" alt="VISA"></div>
+							<div class="col-xs-4"><img src="" alt="AE"></div>
+							<div class="col-xs-4"><img src="" alt="MC"></div>
+						</div>
+						<br>
+						<div class="form-group">
+							<input type="text" class="form-control" placeholder="Número de tarjeta">
+						</div>
+						<div class="form-group">
+							<input type="text" class="form-control" placeholder="mm/aa">
+						</div>
+					</div>
+				</div>
+				<div class="row text-center">
+					<button class="btn btn-danger" ng-click="modalTarjetasClose();">Cancelar</button>
+					<button class="btn btn-success" ng-click="modalExito(); modalTarjetasClose();">Aceptar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal Tarjetas -->
+
+<!-- Modal Exito -->
+
+<div class="modal fade" id="modal-exito" ng-click="modalExitoClose();">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3>Transacción Exitosa</h3>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<i class="fa fa-check-circle" style="color: #66FF33; font-size: 300%"></i>
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<p>Se ha registrado la compra exitosamente</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal Exito -->
+
+<!-- Modal Recarga TA -->
+<div class="modal fade" id="modal-ta">
+	<div class="modal-dialog">
+		<div class="modal-content">
+
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<h4>Venta de Tiempo Aire</h4>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-6 center-block">
+						<img ng-src="img/{{compania}}_logo.svg" class="img-responsive" alt="img">
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<h4>{{ cantidadta | currency }}</h4>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12">
+						<div class="center-block saldos-container marco-ta">
+							<div class="center-block" >
+								<div class="col-xs-6 circleDiv yellow-circle">
+									<p class="text-center" style="position: relative; top: -14px;">Saldo: $10000</p>
+								</div>
+
+								<div class="col-xs-6 circleDiv blue-circle">
+									<p class="text-center" style="position: relative; top: -14px;">Saldo: $10000</p>
+								</div>
+							</div>
+
+							<div class="center-block" >
+								<div class="col-xs-6" style="position: absolute; top: 45%; background-color: white; width: 140px; height: 55px; font-size: 18px;">
+									<p class="text-center">Bolsa Electrónica</p>
+								</div>
+								<div class="col-xs-6" style="position: absolute; left: 51%; background-color: white; top: 45%; width: 130px; height: 55px; font-size: 18px;">
+									<p class="text-center">Bolsa de comisiones</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12">
+						<div class="checkbox">
+							<label>
+								<input type="checkbox" value="">
+								Pagar con bolsa de comisiones
+							</label>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12">
+						<div class="form-group">
+							<input type="number" class="form-control" placeholder="Número de telefono">
+						</div>
+						<div class="form-group">
+							<input type="number" class="form-control" placeholder="Confirmar número">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<button type="button" class="btn btn-danger" ng-click="modalTAClose();">Cancelar</button>
+						<button type="button" class="btn btn-success" ng-click="continuarTA();">Aceptar</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+<!-- Modal Recarga TA -->

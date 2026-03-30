@@ -1,0 +1,78 @@
+<div ng-if="direccion == '/sales'" class="row">
+    <div class="col-xs-12" style="text-align: center">
+        <label style="font-size:1.28125rem;border-top-left-radius: 10px;border-bottom-left-radius: 10px;"><strong>{{"Cantidad en inventario"|translate}}</strong></label>
+        <div class="" style="margin-right: 0px">
+            <div class="col-xs-3">
+                <img  width="22" height="22" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" ng-click="cambiarExistencia(-1);changeValueByButtomActive();">
+                <!-- <i class="fa fa-minus-square" style="color: #8AE62E; font-size: 200%;" ng-click="cambiarExistencia(-1);changeValueByButtomActive();"></i> -->
+            </div>
+            <div class="col-xs-6" style="padding: 0px;">
+                <input style="border-radius: 10px;" id="product_detail_stock" type="number" class="form-control" placeholder="" ng-model="prodEdit.numProdExistencia" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 0 " ng-change="changeValueByButtomActive();">
+            </div>
+            <div class="col-xs-3">
+              <img width="22" height="22" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" ng-click="cambiarExistencia(1);changeValueByButtomActive();">
+                <!-- <i class="fa fa-plus-square" style="color: #8AE62E; font-size: 200%;" ng-click="cambiarExistencia(1);changeValueByButtomActive();"></i> -->
+            </div>
+        </div>
+         <small ng-if="" class="col-xs-12 text-danger" style="font-size: 1.84375rem;letter-spacing: 2px;">
+            Favor de agregar existencia para poder continuar con la venta
+        </small>
+    </div>
+</div>
+
+<div ng-if="direccion == '/inventario'" class="row">
+  <div class="col-xs-12" style="margin-top: 5%;">
+     <div><span style="font-size:1.28125rem;border-top-left-radius: 10px;border-bottom-left-radius: 10px;">Cantidad en Inventario</span>
+        <div class="row" style="margin-right: 0px">
+                    <div class="col-xs-3" style="padding: 0px;">
+                         <img  width="22" height="22" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg" ng-click="cambiarExistencia(-1);changeValueByButtomActive();">
+                    </div>
+                    <div class="col-xs-6" style="padding: 0px;">
+                          <input style="border-radius: 10px;" ng-change="changeValueByButtomActive();" id="product_detail_stock" type="number" class="form-control ng-pristine ng-untouched ng-valid ng-valid-min" ng-model="detalle.existencia" step="1" min="0" onkeypress="return (event.charCode >= 48 &amp;&amp; event.charCode <= 57) || event.charCode == 0 ">
+                    </div>
+                    <div class="col-xs-3">
+                          <img width="22" height="22" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg" ng-click="cambiarExistencia(1);changeValueByButtomActive();">
+                    </div>
+               </div>
+      </div>
+  </div>
+
+    <!--div class="col-xs-12" style="text-align: center" ng-if="detalle.isAgranel == false || detalle.isAgranel == 'false'">
+        <label><strong>{{"Cantidad en existencia"|translate}}</strong></label>
+
+        <div class="" style="margin-right: 0px">
+            <div class="col-xs-3">
+                <i class="fa fa-minus-square" style="color: #8AE62E; font-size: 200%;" ng-click="cambiarExistencia(-1);changeValueByButtomActive();"></i>
+            </div>
+            <div class="col-xs-6" style="padding: 0px;">
+                <input ng-change="changeValueByButtomActive();" id="product_detail_stock" type="number" class="form-control" ng-model="detalle.existencia" step="1" min="0" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 0 ">
+            </div>
+            <div class="col-xs-3">
+                <i class="fa fa-plus-square" style="color: #8AE62E; font-size: 200%;" ng-click="cambiarExistencia(1);changeValueByButtomActive();"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12" style="text-align: center" ng-if="detalle.isAgranel != false && detalle.isAgranel != 'false'">
+
+        <label><strong>{{"Cantidad en existencia "|translate}} <span id="product_detail_unitMeasure"></span></strong></label>
+
+        <div class="" style="margin-right: 0px">
+            <div class="col-xs-3">
+                <i class="fa fa-minus-square" style="color: #8AE62E; font-size: 200%;" ng-click="cambiarExistencia(-0.1);changeValueByButtomActive();"></i>
+            </div>
+            <div class="col-xs-6" style="padding: 0px;">
+                <input ng-change="changeValueByButtomActive();" id="product_detail_stock" type="number" class="form-control" ng-model="detalle.existencia" step=".001" min="0" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 ">
+            </div>
+            <div class="col-xs-3">
+                <i class="fa fa-plus-square" style="color: #8AE62E; font-size: 200%;" ng-click="cambiarExistencia(0.1);changeValueByButtomActive();"></i>
+            </div>
+        </div>
+    </div>
+    <br>
+    <hr>
+    <div class="col-xs-6">
+    </div>
+    <div class="col-xs-6">
+    </div-->
+
+</div>

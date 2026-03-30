@@ -1,0 +1,141 @@
+<style type="text/css">
+.cont_title{
+    width: 100%;
+    background:#f0f0f0;
+    padding: 5px;
+}
+
+.title_indice3{
+    font-size: 19px;
+    text-align: left;
+    font-weight: bold;
+}
+.cover_ganacia{
+  background:#99989c;
+  padding: 10px;
+  height: 40px;
+  color: #fff;
+  font-weight: bold;
+}
+</style>
+	<div class="panel-body general-container">
+
+		<!-- <div class="">
+			<div class="col-xs-12 text-center">
+				<h3></h3>
+				<h4>Selecciona un periodo de fechas para ver el detalle</h4>
+			</div>
+		</div> -->
+		<div class="cont_title">
+	        <div class="row center-block">
+	            <div class="col-xs-3">
+	                <img src="img/minegocio/icon_historial.png" alt="">
+	            </div>
+	            <div class="col-xs-9">
+	                <p class="title_indice3">
+	                    Reporte de ventas Tiempo Aire
+	                </p>
+	            </div>
+	        </div>
+	    </div>
+	    <br>
+		<div class="">
+			<div class="col-xs-6">
+				De: <input type="text" class="form-control" id="fecha1" placeholder="Fecha inicio" ng-model="fecha1">
+			</div>
+			<div class="col-xs-6">
+				<!-- A: <input type="text" class="form-control" id="fecha2" placeholder="Fecha fin"> -->
+				A: <div class="input-group">
+			      <input type="text" class="form-control" id="fecha2" placeholder="Fecha fin" ng-model="fecha2">
+			      <span class="input-group-btn">
+			        <button class="btn btn-default glyphicon glyphicon-search" type="button" ng-click="reportWithFilter('TA');$event.stopPropagation();$event.preventDefault();"></button>
+			      </span>
+			    </div>
+			</div>
+		</div>
+		<br>
+		<div class="">
+			<div class="col-xs-12" style="margin-top: 20px">
+				<div id="cargando_tabla" class="display no-wrap" cellspacing="0" width="100%" align="center">
+					<br/>
+					<br/>
+					<br/>
+						Cargando reporte del día ....
+					<br/>
+					<br/>
+					<br/>
+					<br/>
+				</div>
+				<table id="productos" class="display no-wrap hide" cellspacing="0" width="100%">
+					<thead>
+						<tr>
+							<th>Numero</th>
+							<th>Operador</th>
+							<th>Monto</th>
+							<th>Comisión</th>
+							<th>Cod. Aut.</th>
+							<th>Fecha y Hora</th>
+							<th>Folio</th>
+							<th>Alias</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr ng-repeat="detalle in detalleTA">
+							<td>{{ detalle.NumeroTel }}</td>
+							<td>{{ detalle.Carrier }}</td>
+							<td>{{ detalle.Total | currency }}</td>
+							<td>{{ detalle.Comision | currency }}</td>
+							<td>{{ detalle.AutCod }}</td>
+							<td>{{ detalle.Fecha }} {{ detalle.Hora }}</td>
+							<td>{{ detalle.Folio }}</td>
+							<td>{{ detalle.alias }}</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<hr>
+		<div class="row text-center">
+			<!-- <div class="col-xs-4">
+				<strong>Total Neto</strong>
+			</div> -->
+			<!-- <div class="col-xs-4">
+				<strong>Ganancia Neto</strong>
+			</div>
+			<div class="col-xs-4">
+				<strong>Costo Neto</strong>
+			</div> -->
+		</div>
+		<div class="row text-center cover_ganacia">
+			<!-- <div class="col-xs-4">
+				<span>${{TotalNetoRep}}</span>
+			</div> -->
+			<!-- <div class="col-xs-4">
+				<span>${{TotalProfitRep}}</span>
+			</div>
+			<div class="col-xs-4">
+				<span>${{TotalCostRep}}</span>
+			</div> -->
+		</div>
+		<!-- <br> -->
+		<!-- <div class=" text-center">
+			<div class="col-xs-12" style="margin-top: 20px; margin-bottom: 10px">
+				<button class="btn btn-success btn-lg" ng-click="btnSuccessRep()">Aceptar</button>
+			</div>
+		</div> -->
+
+	</div>
+<!-- <div class="row">
+	<br/>
+	<div class="col-xs-10 col-xs-offset-1">
+		<div class="div_error alert alert-danger alert-dismissable text-center" style="display: none;">
+		</div>
+	</div>
+</div> -->
+<!-- <div class="row col-xs-12" style=" position: absolute; z-index: 1000; top: 80%; margin: 0; opacity: .8;">
+    <div class="col-xs-10 col-xs-offset-1">
+        <div class="div_error alert  alert-dismissable text-center" style="display: none; height: 100%;border-radius: 17px;color: #fff;background: -webkit-radial-gradient(center, ellipse cover, #544F4F 0%,#5A5A5A 100%);">
+        </div>
+    </div>
+</div> -->

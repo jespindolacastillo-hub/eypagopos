@@ -1,0 +1,464 @@
+<style>
+	div#general-container_negocio_panel-body {
+	    /*padding-top: 60px;
+	    padding-bottom: 60px;*/
+	}
+	.detalle-actividad{
+		padding: 20px;
+		display:none;
+	}
+	.detalle-bolsaElectronica{
+		padding: 20px 40px;
+	}
+	#lista_edoCuenta{
+		list-style: none;
+	    padding: 0;
+	    margin: 0;
+	    width: 100%;
+	    text-align: left;
+	}
+	#lista_edoCuenta li.list{
+		width: 100%;
+	    background: #fff;
+	    padding: 20px;
+	    margin: 0 0 5px 0;
+	    -webkit-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    -moz-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	}
+	span.cant_venta.green{
+		color:#00E570;
+	}
+	span.cant_venta.red{
+		color:#EF3732;
+		background: transparent;
+	}
+	span.cant_venta.saldoBolsa{
+		font-size:15px;
+		color:#5B5B5E;
+	}
+	span.vent_desc.nombreBolsa{
+		font-size:12px;
+	}
+	.c{
+		clear:both;
+	}
+	li.slider_menu{
+		width:33%;
+	}
+	li.option{
+		width:33%;
+	}
+</style>
+<script src="js/Charts/Chart.bundle.js"></script>
+<script src="js/jquery.endless-scroll.js"></script>
+<script>
+
+
+	function verDetalle(id){
+        console.log("resp EL ID es: ", id);
+		$(".verDetalle").removeClass("fa-minus-circle");
+		$(".verDetalle").addClass("fa-plus-circle");
+		if($("#detalle"+id).css("display")=="block"){
+			$(".detalle-actividad").hide();
+			return;
+		}
+		$("#verDetalle"+id).removeClass("fa-plus-circle");
+		$("#verDetalle"+id).addClass("fa-minus-circle");
+		$(".detalle-actividad").hide();
+		$("#detalle"+id).empty();
+		// var sql="SELECT description,pieces,salePrice,total FROM ticketShoppingCart WHERE id_ticket=?";
+        // var sql="SELECT name, CASE WHEN bulk == 'true' THEN pieces/1000 ELSE pieces END as pieces,salePrice,total FROM tb_salidas_detalle_ventas_vm WHERE id_ticket=?";
+        var sql="SELECT det.nombre, CASE WHEN inv.isAgranel == 'true' THEN det.cantidad/1000 ELSE det.cantidad END as piezas, det.PrecioVenta as PrecioVenta, det.total as total FROM tb_salidas_detalle_ventas_vm det LEFT JOIN tb_inventario inv on det.idProd = cast(inv.id as text) WHERE det.idVenta = ?";
+        // var sql = "SELECT det.nombre as nombre, det.cantidad as piezas, det.PrecioVenta as PrecioVenta, det.total as total FROM tb_salidas_detalle_ventas_vm det LEFT JOIN tb_inventario inv on det.idProd = inv.id  WHERE det.idVenta = ?";
+		$.get("includes/mi-negocio/detalle-actividad.html",function(htmlOriginal){
+			dbSql.makeInDB(
+				sql,
+				[String(id)],
+				function(tx, rs) {
+                    $("#detalle"+id).html("");
+					for (var i = 0; i < rs.rows.length; i++) {
+						var html=""+htmlOriginal;
+						$.each(rs.rows.item(i),function(key,value){
+							var regExp=new RegExp("{"+key+"}","g");
+							html=html.replace(regExp,value);
+						});
+						$("#detalle"+id).append(html);
+					}
+				},
+				function(tx, err) {
+					alert("Error interno select: "+err);
+				}
+			);
+		});
+		$("#detalle"+id).show();
+	}
+
+	function verDetalleBolsaElectronica(id){
+		$(".verDetalleBolsaElectronica").removeClass("fa-minus-circle");
+		$(".verDetalleBolsaElectronica").addClass("fa-plus-circle");
+		if($("#detalle-bolsaElectronica"+id).css("display")=="block"){
+			$(".detalle-bolsaElectronica").hide();
+			return;
+		}
+		$("#verDetalleBolsaElectronica"+id).removeClass("fa-plus-circle");
+		$("#verDetalleBolsaElectronica"+id).addClass("fa-minus-circle");
+		$(".detalle-bolsaElectronica").hide();
+		$("#detalle-bolsaElectronica"+id).show();
+	}
+
+</script>
+
+<!--Mi negocio Nueva Propuesta-->
+<div class="menu_negocio btn_nav">
+    <ul class="content_ul">
+        <li class="option neg"><span>Mi negocio</span></li>
+        <li class="option activ"><span>Actividad</span></li>
+        <li class="option edoCuenta"><span>Movimientos<br>
+            Bolsa</span></li>
+        <li class="slider_menu"></li>
+    </ul>
+</div>
+<!--Mi negocio Nueva Propuesta-->
+
+<div class="panel-body general-container_negocio scroller" id="general-container_negocio_panel-body" >
+
+	<div class="spacio_negocio">
+
+	</div>
+
+
+<div class="mineg">
+
+    <div class="head_calendario">
+
+        <div class="row">
+            <div>
+                <div class="col-xs-4">
+                    <br>
+                </div>
+                <div class="col-xs-8">
+                    <ul class="list-inline listas">
+                        <li>
+                            <img src="img/{{$root.proyect}}/negocio/calendario_icon.svg" style="width: 4vw;">
+                        </li>
+
+                        <li>
+                        	<a href="javascript:void(0)" ng-click="infoMiNegocio('hoy')">
+                                <span class="hoy">
+                                    <p class="fecha">
+                                        Hoy
+                                    </p>
+                                </span>
+							</a>
+                        </li>
+
+                        <li>
+                        	<a href="javascript:void(0)" ng-click="infoMiNegocio('semana')">
+                                <span class="semana">
+                                    <p class="fecha">
+                                        Semana
+                                    </p>
+                                </span>
+							</a>
+                        </li>
+
+                        <li>
+                            <a href="javascript:void(0)" ng-click="infoMiNegocio('mes')">
+                                    <span class="mes">
+                                        <p class="fecha">
+                                            Mes
+                                        </p>
+                                   </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="javascript:void(0)" ng-click="infoMiNegocio('anio')">
+                                    <span class="anio">
+                                        <p class="fecha">
+                                            A&ntilde;o
+                                        </p>
+                                   </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row row-centered">
+        <div>
+            <div class="col-xs-12 col-centered" style="margin:0;padding:0 5px 0 8px;">
+                <div class="cn_graficas">
+                    <div class="head_graficas">
+                        <div class="row">
+                            <div class="col-xs-5">
+                                <ul class="list-inline">
+                                    <li>
+                                        <img width="13px" height="20px" src="img/ingresos.svg" alt="">
+                                    </li>
+                                    <li>
+                                        <p class="ing">Ingresos</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-xs-3">
+                                <p class="monto">
+                                    $<span id="monto-ingresos"></span>
+                                </p>
+                            </div>
+                            <div class="col-xs-4">
+                                <ul class="list-inline">
+                                    <li>
+                                        <img class="subir" id="imagen-ingresos" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+                                    </li>
+                                    <li>
+                                        <p class="porcen" id="porcen-ingresos"></p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+					<div>
+						<canvas id="grafica-ingresos"></canvas>
+					</div>
+
+					<p id="vacio-ingresos" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+                </div>
+
+                <div class="cn_graficas">
+                    <div class="head_graficas">
+                        <div class="row">
+                            <div class="col-xs-5">
+                                <ul class="list-inline">
+                                    <li>
+                                        <img width="13px" height="20px" src="img/cliente.svg" alt="">
+                                    </li>
+                                    <li>
+                                        <p class="ing">Clientes</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-xs-3">
+                                <p class="monto">
+                                    <span id="monto-clientes"></span>
+                                </p>
+                            </div>
+                            <div class="col-xs-4">
+                                <ul class="list-inline">
+                                    <li>
+                                        <img class="subir" id="imagen-clientes" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+                                    </li>
+                                    <li>
+                                        <p class="porcen" id="porcen-clientes"></p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+					<div>
+						<canvas id="grafica-clientes"></canvas>
+					</div>
+
+					<p id="vacio-clientes" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+                </div>
+
+                <div class="cn_graficas">
+                    <div class="head_graficas">
+                        <div class="row">
+                            <div class="col-xs-5">
+                                <ul class="list-inline">
+                                    <li>
+                                        <img width="13px" height="20px" src="img/tickets_icon.svg" alt="">
+                                    </li>
+                                    <li>
+                                        <p class="ing">Ticket Promedio</p>
+                                    </li>
+                                </ul>
+
+                            </div>
+                            <div class="col-xs-3">
+                                <p class="monto">
+                                    $<span id="monto-ticketPromedio"></span>
+                                </p>
+                            </div>
+                            <div class="col-xs-4">
+                                <ul class="list-inline">
+                                    <li>
+                                        <img class="subir" id="imagen-ticketPromedio" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+                                    </li>
+                                    <li>
+                                        <p class="porcen" id="porcen-ticketPromedio"></p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+					<div>
+						<canvas id="grafica-ticketPromedio"></canvas>
+					</div>
+
+					<p id="vacio-ticketPromedio" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="edoCuenta" style="display: none;">
+	<div class="row row-centered">
+		<div>
+			<div>
+				<!--button ng-click="resumenBE()">resumenBE</button-->
+				<input type="date" id="fechaCuenta" class="form-control" style="height:0;padding:0;margin:0;border:0;font-size: 0;">
+
+				<div style="position:fixed;bottom:15px;right:20px;z-index:1;">
+				   	<a href="javascript:$('#fechaCuenta').trigger('click');" class="btn btn-default btn-lg btn-circle" id="btn-calendarioEdoCuenta" style="background-color:#FF6B0B;"><i class="fa fa-calendar" style="color:#FFF;"></i></a>
+				</div>
+
+				<div>
+					<ul id="lista_edoCuenta"></ul>
+					<div>
+						<a class="btn btn-primary btn-md" id="masCuenta" style="margin-top: 10px" disabled><i class="fa fa-spinner" aria-hidden="true"></i> Cargando ...</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="active_sec" style="display: none;">
+
+
+
+<div class="row row-centered">
+<div>
+
+
+
+
+<div id="wrapper" >
+
+    <div id="scroller" >
+
+        <ul id="thelist">
+
+        </ul>
+ 		<button class="btn btn-primary btn-xs" ng-click="infoActividad()" id="masActividad" disabled>Cargando ...</button>
+
+    </div>
+</div>
+</div>
+</div>
+</div>
+
+<script type="text/javascript">
+
+    $(".activ").click(function(){
+    	$(".mineg").hide();
+        $("#edoCuenta").hide();
+        $(".active_sec").show();
+    });
+
+
+    $(".neg").click(function(){
+    	$(".active_sec").hide();
+        $("#edoCuenta").hide();
+        $(".mineg").show();
+    });
+
+    $(".edoCuenta").click(function(){
+    	$(".mineg").hide();
+        $(".active_sec").hide();
+        $("#edoCuenta").show();
+    });
+
+    /*$(".activ").click(function(){
+        $(".descrip").show();
+        $(".mineg").hide();
+    });
+
+    $(".plus_icon").click(function(){
+        $(".descrip2").slideToggle();
+    });*/
+
+
+</script>
+
+<script>
+    $(".option ").click(function(e) {
+
+         // make sure we cannot click the slider
+        if ($(this).hasClass('slider_menu')) {
+            return;
+        }
+
+        /* Add the slider movement */
+
+        // what tab was pressed
+        var whatTab = $(this).index();
+
+        // Work out how far the slider needs to go
+        var howFar = 33 * whatTab;
+
+        $(".slider_menu").css({
+            left: howFar + "%"
+        });
+
+        /* Add the ripple */
+
+        // Remove olds ones
+        $(".ripple").remove();
+
+        // Setup
+        var posX = $(this).offset().left,
+                posY = $(this).offset().top,
+                buttonWidth = $(this).width(),
+                buttonHeight = $(this).height();
+
+        // Add the element
+        $(this).prepend("<span class='ripple'></span>");
+
+        // Make it round!
+        if (buttonWidth >= buttonHeight) {
+            buttonHeight = buttonWidth;
+        } else {
+            buttonWidth = buttonHeight;
+        }
+
+        // Get the center of the element
+        var x = e.pageX - posX - buttonWidth / 2;
+        var y = e.pageY - posY - buttonHeight / 2;
+
+        // Add the ripples CSS and start the animation
+        $(".ripple").css({
+            width: buttonWidth,
+            height: buttonHeight,
+            top: y + 'px',
+            left: x + 'px'
+        }).addClass("rippleEffect");
+
+        $("#general-container_negocio_panel-body").scrollTop(0);
+    });
+</script>
+<script type="text/javascript">
+
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-36251023-1']);
+    _gaq.push(['_setDomainName', 'jqueryscript.net']);
+    _gaq.push(['_trackPageview']);
+
+    (function() {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+
+</script>
+
+
+</div>

@@ -1,0 +1,683 @@
+<div class='bolsas-container'>
+
+
+  <!--<div id="div-tabBolsa">
+    <div class="tabBolsa borderRight activo" data-mostrar="tab-bolsa">Bolsa
+      <hr class="hrActiveBolsa" />
+    </div>
+    <div class="tabBolsa borderRight " data-mostrar="tab-recargas">Recargas
+      <hr class="hrActiveRecargas" />
+
+    </div>
+  </div>-->
+
+  <div class="container-general-bolsa div-tabBolsa" id="tab-bolsa">
+    <center>
+      <div class="row">
+        <div class="col-xs-6" style="padding:0%;font-size:11px;">
+          <button class="btn btnAceptarAzul activo" ng-click="actualizar_saldo();"
+            style="color:white; font-size: inherit; padding: 7px; width: 80%; margin: 5px 5px 10px 0px;margin-left:10%;"><img
+              src="img/{{$root.proyect}}/monedero/icono-actualizar.svg" height="13vh" style="margin-top:-5px;"
+              class="img-fluid"> Actualizar Saldo</button>
+        </div>
+        <div class="col-xs-6" style="padding:0%;font-size:11px;">
+          <button class="btn btnAceptarAzul activo" ng-click="modalAgregarMonedero(null)"
+            style="color:white; font-size: inherit; padding: 7px; width: 80%; margin: 5px 5px 10px 0px;margin-right:10%;"><img
+              src="img/{{$root.proyect}}/monedero/icono-mas.svg" height="13vh" style="margin-top:-5px;"
+              class="img-fluid"> Agregar Monedero</button>
+        </div>
+      </div>
+      <center>
+
+        <div class="fabricante-container" ng-repeat="fabricante in fabricanteArray">
+          <div class="tarjeta-fabricante">
+            <div class="row logo-container">
+              <div class="col-xs-2" style="padding:0%;">
+                <img src="{{fabricante.logoFab}}" class="img-fab img-fluid">
+              </div>
+              <div class="col-xs-8 text-color-bf" style="padding: 3% 1% 1% 1%; text-transform:uppercase;"
+                ng-if="fabricante.tBolsa == 1">Monedero Electrónico</div>
+              <div class="col-xs-8 text-color-bf" style="padding: 3% 1% 1% 1%; text-transform:uppercase;"
+                ng-if="fabricante.tBolsa == 2">Monedero de Comisiones</div>
+              <div class="col-xs-8 text-color-bf" style="padding: 3% 1% 1% 1%; text-transform:uppercase;"
+                ng-if="fabricante.tBolsa == 3">BAT</div>
+              <div class="col-xs-8 text-color-bf" style="padding: 3% 1% 1% 1%; text-transform:uppercase;"
+                ng-if="fabricante.tBolsa == 4">MODELO</div>
+              <div class="col-xs-8 text-color-bf" style="padding: 3% 1% 1% 1%; text-transform:uppercase;"
+                ng-if="fabricante.tBolsa == 5">Monedero de Comisiones de Red</div>
+              <div class="col-xs-1 " style="padding:0%;margin-left: 4%;"
+                ng-click="detalleBolsa('{{fabricante.saldo}}','{{fabricante.tBolsa}}')">
+                <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" alt="" class="img-fab img-fluid">
+              </div>
+            </div>
+
+            <div class="row logo-container saldo-fab-title" id="saldoBEJourney"
+              ng-if="fabricante.tBolsa != 3 && fabricante.tBolsa != 4">Saldo<br><span
+                class="saldo-fab">{{fabricante.saldo | currency :undefined:2}}</span></div>
+            <div class="row logo-container saldo-fab-title" ng-if="fabricante.tBolsa == 3 || fabricante.tBolsa == 4">
+              Saldo<br><span class="saldo-fab">{{fabricante.saldo | currency :undefined:2}}</span></div>
+            <div class="row footer-movimientos" ng-if="fabricante.tBolsa != 3 && fabricante.tBolsa != 4">
+              <div class="movimientos-container">
+                <div class="col-xs-6" id="recargasJourney">
+                  <button type="button" ng-if="fabricante.tBolsa == 1" ng-click="openRecargas();"
+                    class="btn btn-primary button-completa-perfil nextBtn btn-success-modal"
+                    style="margin: 5px 6px 10px 3px;width: 100%;border: none;">RECARGAS</button>
+                  <button type="button" ng-if="fabricante.tBolsa == 5" ng-click="openTransferencia();"
+                    class="btn btn-primary button-completa-perfil nextBtn btn-success-modal"
+                    style="margin: 5px 6px 10px 3px;width: 100%;border: none;">TRANSFERENCIAS</button>
+                </div>
+                <div class="col-xs-6" style="padding-left: 0px;">
+                  <button type="button" ng-click="goMovimientos('{{fabricante.fabId}}','{{fabricante.tBolsa}}')"
+                    class="btn btn-primary ligth-blue-aqua btn-success-modal"
+                    style="margin: 5px 6px 10px 3px;width: 100%;border: none;">MOVIMIENTOS</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="clear:both;"></div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modal-detalle-bolsa">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent modal-max-height">
+      <div class="modalV2-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+
+      <div class="modalV2-body">
+
+        <center>
+          <p class="bolsa-title-modal">Monedero Electrónico</p>
+          <img src="img/logo_modal_retos.svg" alt="" style="width:30%;">
+          <br>
+          <p class="informacion-modal-bolsa">Información</p>
+          <p class="texto-modal-bolsa">De tus recargas en bancos, paynet, cobros con tarjeta de crédito y recompensas de
+            Retos.</p>
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModal"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary" style="width: 100%;background:#fa731b;"
+              data-dismiss="modal">Cerrar</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+
+<div class="modal fade" id="modal-detalle-bolsa-vm">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent modal-max-height">
+      <div class="modalV2-header text-center">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+            src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+      </div>
+
+      <div class="modalV2-body colorGeneral">
+
+
+        <center>
+          <p class="bolsa-title-modal">Monedero Electrónico</p>
+          <img src="img/general/monedero/saldo_be_vm.svg" alt="" style="width:30%;">
+          <br>
+          <p class="texto-modal-bolsa" style="text-align: center;">Es tú dinero electrónico que depositas en la cuenta
+            VM</p>
+          <p class="informacion-modal-bolsa" style="font-weight: bold;">¿De donde viene el $?</p>
+          <p class="texto-modal-bolsa">De tus recargas en bancos, paynet, cobros con tarjeta de crédito y recompensas de
+            Retos.</p>
+          <br>
+          <p class="informacion-modal-bolsa " style="font-weight: bold;">¿Para que te sirve?</p>
+          <p class="texto-modal-bolsa">Para vender tiempo aire, pagos de servicios y tarjetas electrónicas</p>
+
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModalVM"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary btnAceptarAzul" data-dismiss="modal">CERRAR</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+<div class="modal fade" id="modal-detalle-bolsa-red">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent modal-max-height">
+      <div class="modalV2-header text-center">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+            src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+      </div>
+
+      <div class="modalV2-body colorGeneral">
+
+
+        <center>
+          <p class="bolsa-title-modal">Monedero de Comisiones de Red</p>
+          <img src="img/general/monedero/red.svg" alt="" style="width:30%;">
+          <br>
+          <p class="texto-modal-bolsa" style="text-align: center;">Es el dinero electrónico de las comisiones generadas en tu red</p>
+          <p class="informacion-modal-bolsa" style="font-weight: bold;">¿De donde viene el dinero de mi Monedero de comisiones de red?</p>
+          <p class="texto-modal-bolsa">De las comisiones de ventas de tiempo aire, pagos de servicios y tarjetas electrónicas de las tiendas asociadas a tu red.</p>
+          <br>
+          <p class="informacion-modal-bolsa " style="font-weight: bold;">¿Para que te sirve?</p>
+          <p class="texto-modal-bolsa">Para vender tiempo aire, pago de servicios y tarjetas electrónicas.</p>
+
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModalRed"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary btnAceptarAzul" data-dismiss="modal">CERRAR</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+<div class="modal fade" id="modal-detalle-bolsa-cm">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent modal-max-height">
+      <div class="modalV2-header  text-center">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+            src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+      </div>
+
+      <div class="modalV2-body colorGeneral">
+
+
+        <center>
+          <p class="bolsa-title-modal">Bolsa de Comisiones</p>
+          <img src="img/general/monedero/saldo_be_vm.svg" alt="" style="width:30%;">
+          <br>
+          <p class="texto-modal-bolsa" style="text-align: center;">Es la ganancia que acumulas en dinero electrónico por
+            vender tiempo aire, pagos de servicios y tarjetas electrónicas</p>
+          <p class="informacion-modal-bolsa" style="font-weight: bold;">¿De donde viene el $?</p>
+          <p class="texto-modal-bolsa">Tiempo aire, pagos de servicios y tarjetas electrónicas</p>
+          <br>
+          <p class="informacion-modal-bolsa " style="font-weight: bold;">¿Como lo puedo usar?</p>
+          <p class="texto-modal-bolsa">Para seguir vendiendo tiempo aire</p>
+
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModalCM"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary btnAceptarAzul" data-dismiss="modal">CERRAR</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+<div class="modal fade" id="modal-detalle-bolsa">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent modal-max-height">
+      <div class="modalV2-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+
+      <div class="modalV2-body colorGeneral">
+        <center>
+          <p class="bolsa-title-modal">Monedero Electrónico</p>
+          <img src="img/logo_modal_retos.svg" alt="" style="width:30%;">
+          <br>
+          <p class="informacion-modal-bolsa">Información</p>
+          <p class="texto-modal-bolsa">De tus recargas en bancos, paynet, cobros con tarjeta de crédito y recompensas de
+            Retos.</p>
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModal"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary" style="width: 100%;background:#fa731b;"
+              data-dismiss="modal">Cerrar</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+
+<div class="modal fade" id="modal-detalle-bolsa-bat">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent modal-max-height">
+      <div class="modalV2-header text-center">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+            src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+      </div>
+
+      <div class="modalV2-body colorGeneral">
+
+
+        <center>
+          <p class="bolsa-title-modal">Monedero Electrónico</p>
+          <img src="img/general/monedero/saldo_bat_vm.png" alt="" style="width:30%;">
+          <br>
+          <p class="texto-modal-bolsa" style="text-align: center;">Tus premios serán abonados al Monedero Electrónico VM
+            para que puedas vender Tiempo Aire y recibir Pagos de Servicios.</p>
+          <br>
+          <p class="texto-modal-bolsa">Vigencia: Hasta el 31 de Mayo.</p>
+          <br>
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModalBAT"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary btnAceptarAzul" data-dismiss="modal"
+              style="margin-bottom: 0;">CERRAR</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+
+
+<div class="modal fade" id="modal-detalle-bolsa-modelo">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent  modal-max-height">
+      <div class="modalV2-header text-center">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+            src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+      </div>
+
+      <div class="modalV2-body">
+
+
+        <center>
+          <p class="bolsa-title-modal">Monedero Electrónico</p>
+          <img src="img/monedero/saldo_modelo.svg" alt="" style="width:30%;">
+          <br>
+          <p class="texto-modal-bolsa" style="text-align: center;">Utiliza tu saldo para obtener increíbles premios
+            en:<br> <u ng-click="openLink('https://amigosmodelo.com');">www.amigosmodelo.com</u></p>
+          <br>
+          <br>
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModalModelo"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary btnAceptarAzul margin-bottom-0" data-dismiss="modal">CERRAR</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+<div class="modal fade" id="modal-detalle-bolsa">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent  modal-max-height">
+      <div class="modalV2-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+
+      <div class="modalV2-body">
+
+
+        <center>
+          <p class="bolsa-title-modal">Bolsa Electrónica</p>
+          <img src="img/logo_modal_retos.svg" alt="" style="width:30%;">
+          <br>
+          <p class="informacion-modal-bolsa">Información</p>
+          <p class="texto-modal-bolsa">Es el dinero electrónico que tienes disponible para hacer ventas de tiempo aire,
+            pago de servicios y tarjetas electrónicas.
+            Para tener saldo a haz recargas o depósitos en bancos, paynet o cobros con tarjeta de crédito</p>
+          <hr class="bolsa-modal" />
+          <div class="bolsa-int-container">
+            <div class="col-xs-12 col-md-12">
+              <p class="saldo-bolsa-modal">Saldo</p>
+              <br>
+              <p class="saldo-bolsa-modal cant-stile-modal" id="cantSaldoModal"></p>
+            </div>
+          </div>
+
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary" style="width: 100%;background:#fa731b;"
+              data-dismiss="modal">Cerrar</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <img id="img-to-send" style="display:none;">
+</div>
+
+<div class="modal fade" id="modal-usarPuntos">
+  <div class="modal-dialog">
+    <div class="modalV2-generalContent  modal-max-height">
+      <div class="modalV2-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+        <h4 class="" id="myModalLabel" style="font-weight: bold;">Usar Crédito</h4>
+
+      </div>
+
+
+
+      <div class="modalV2-body">
+        <h6 style="text-align:center;color:#d1d1d2;">
+          Para hacer uso de tu crédito asegurate de estar con tu vendedor
+        </h6>
+
+        <h6 style="text-align:center;">
+          MONTO DISPONIBLE
+        </h6>
+        <center>
+          <button class="btn-circle" type="button" onclick="decrementarMontoCanje()">-</button>
+          <input type="number" min="0" step="1" style="text-align:center;width:30%;" id="montoCanje" disabled>
+          <button class="btn-circle" type="button" onclick="incrementarMontoCanje()">+</button>
+        </center>
+
+        <h6>Vendedor
+          <span class="modalV2-required">*</span>
+        </h6>
+        <input type="text" name="" value="" placeholder="Nombre o Código de Vendedor" id="idVendedorCanje">
+
+        <h6>Número de factura
+          <span class="modalV2-required">*</span>
+        </h6>
+        <input type="text" name="" value="" placeholder="Número de factura o Ticket" id="noFacturaCanje">
+
+        <h6>Total de factura
+          <span class="modalV2-required">*</span>
+        </h6>
+        <input type="number" name="" value="" placeholder="Total de Factura o Ticket" id="totalFacturaCanje" min="0"
+          inputmode="numeric" pattern="[0-9]*" title="Non-negative integral number">
+
+        <h6>Foto Factura
+          <span class="modalV2-required">*</span>
+          <img src="./img/camara1.png" style="width:30px;" ng-click="fotoFactura()" />
+          <div style="float:right;">
+            <span class="modalV2-required">*</span>
+            <span style="color:#d1d1d2;">Campos Obligatorios</span>
+          </div>
+          <div style="clear:both;"></div>
+        </h6>
+        <img class="imgPreview" src="" alt="" id="imgFactura" style="height: 50px; display:none;">
+
+        <h5>Advertencia</h5>
+        <h6 style="color:#d1d1d2;">Una vez Aceptada esta acción, el crédito se tomarán de tu bolsa y no se puede
+          cancelar</h6>
+
+
+      </div>
+
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-6">
+            <button id="cancelPuntos" class=" btn btn-primary btn-danger" style="width: 100%;"
+              data-dismiss="modal">Cancelar</button>
+          </div>
+          <div class="col-xs-6">
+            <button id="enviarPuntos" class="btn  btn-primary" style="width: 100%;"
+              ng-click="enviarPuntos();">Enviar</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-agregar-monedero" data-backdrop="static">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent colorGeneral">
+      <div class="modal-header text-center">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+            src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+      </div>
+      <div style="margin-top:10px;">
+        <center>
+          <img src="img/{{$root.proyect}}/monedero/icono_agregar_monedero.svg" alt="" style="width:30%;">
+          <p style="font-size: 1.15em;margin-top:10px;" class="bolsa-title-modal">AGREGAR MONEDERO</p>
+          <p class="bolsa-title-modal" >DE FABRICANTE</p>
+
+          <div class="col-xs-12" style="font-size: 1.2em;">
+            <div class="col-xs-12" style="padding:0%;"><b>1. Selecciona Fabricante</b></div>
+            <div class="col-xs-10 col-xs-offset-1" style="padding:0%;">
+              <select ng-model="monedero.idFabricante"
+                style="width: 100%;text-align-last:center;border-radius: 10px;font-size: 1em;" class="input-gral">
+                <option value="1"> BAT</option>
+                <option value="2"> MODELO</option>
+                <!--<option value="3"> Grupo Modelo</option>-->
+              </select>
+            </div>
+            <div class="col-xs-12" style="padding:0%;margin-top: 4%;"><b>2. Introduce Número SAP</b></div>
+            <div class="col-xs-10 col-xs-offset-1" style="padding:0%;">
+              <input
+                style="border-radius: 10px;margin-top: 2%;text-align: center;width: 100%;border-color: transparent;font-size: 1em;"
+                type="tel" ng-model="monedero.numeroSAP" />
+            </div>
+          </div>
+        </center>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+          <div class="col-xs-6">
+            <button class="btn btn-primary blue btn-cancel-modal"
+              ng-click="closeModalAgregarMonedero();$event.stopPropagation();$event.preventDefault();"
+              style="height: 35px;width: 100%; margin: 10px 0 0 0;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;">CANCELAR</button>
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btn-primary blue btn-success-modal"
+              style="height: 35px;width: 100%; margin: 10px 0 0 0;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;"
+              ng-click="agregarFabricantes();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-aviso-modelo" data-backdrop="static">
+  <div class="modal-content modal-dialog">
+    <div class="modalV2-generalContent">
+      <div class="modal-header text-center">
+        <button type="button" class="close" data-dismiss="modal" ng-click="closeModalAvisoModelo();"
+          aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+      </div>
+      <div style="margin-top:10px;">
+        <center>
+          <p class="bolsa-title-modal colorGeneral">Revisa el Aviso de Privacidad de Grupo Modelo en:</p>
+
+          <u style="font-size: 1.15em;margin-top:10px;" ng-click="openAvisoModelo();" class="colorGeneral">Aviso de Privacidad</u>
+        </center>
+        <div style="font-size: 1.15em;margin-top:10px;margin-left:10px;" class="colorGeneral">
+          <input type="checkbox" ng-model="checkAvisoModelo"> He leído el aviso</input>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+          <div class="col-xs-6">
+            <button class="btn btnCancelarRojo blue" ng-click="closeModalAvisoModelo();"
+              style="height: 35px;width: 100%; margin: 10px 0 0 0;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 1px;">CANCELAR</button>
+          </div>
+          <div class="col-xs-6">
+            <button ng-disabled="!checkAvisoModelo" class="btn btnAceptarAzul blue"
+              style="height: 35px;width: 100%; margin: 10px 0 0 0;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 1px;"
+              ng-click="agregarFabricantes();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-sap-ticket">
+  <div class="modal-dialog">
+    <div class="modalV2-generalContent">
+      <div class="modalV2-header">
+        <button type="button" class="close" ng-click="closeModalSAPticket();" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modalV2-body">
+        <center>
+          <img src="img/monedero/ticketSAP.jpg" alt="" style="width:100%;">
+        </center>
+      </div>
+      <div class="modalV2-footer">
+        <center>
+          <div class="col-xs-12">
+            <button class="btn  btn-primary" style="width: 100%;background:#fa731b;"
+              ng-click="closeModalSAPticket();">Aceptar</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="modal fade" id="modal-descargarApp">
+  <div class="modal-dialog">
+    <div class="modalV3-generalContent">
+      <div class="modalV3-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+            aria-hidden="true">&times;</span></button>
+      </div>
+
+      <div class="modalV3-body">
+        <center>
+          <div class="col-xs-12">
+            <img src="./img/icono_descarga.svg" />
+          </div>
+          <div class="col-xs-12">
+            <p>Baja la aplicación en tu teléfono para validar el reto</p>
+          </div>
+          <div class="col-xs-12">
+            <input placeholder="Número de celular" id="telefonoDescargaApp" />
+          </div>
+        </center>
+      </div>
+
+      <div class="modalV3-footer">
+        <center>
+          <div class="col-xs-6">
+            <button class=" btn btn-primary btn-danger cancelar" style="width: 100%;"
+              data-dismiss="modal">Cancelar</button>
+          </div>
+          <div class="col-xs-6">
+            <button class="btn  btn-primary aceptar" style="width: 100%;"
+              ng-click="solicitarDescargaApp();">Aceptar</button>
+          </div>
+          <div style="clear:both;"></div>
+        </center>
+      </div>
+    </div>
+  </div>
+  <div ng-if="journeyBolsa" ng-joy-ride="journeyBolsa" config="config" on-finish="endJourney('bolsa_1')"
+    on-skip="onFinish()"></div>
+</div>
+<!-- ajustar este escript no puede venir aqui -->
+<script>
+
+
+
+  function impPay() {
+    var objRefeferencia = {};
+    objRefeferencia.numPay = $("htmldiv div:last-child").html()//infoService.idUsuarioOrigen;
+    PluginsVM.imprimirReferenciaBanco(function (data) { console.log(data) }, function (data) { console.log(data) }, ['Paynet', objRefeferencia]);
+  }
+</script>

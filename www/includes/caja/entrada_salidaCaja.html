@@ -1,0 +1,103 @@
+<div id="entradasalida-corteCaja" class="tab-corteCaja" style="display: none;">
+	<div class="tabCaja" id="tabCaja-entrada" ng-if="tabEntradaSalalida=='entrada'" ng-init="getHeightFormulario();" ng-style="{'height':heightFormulario}">
+		<h2>Entrada de Dinero</h2>
+		<div>
+			<label>Cantidad:</label>
+			<input class="intpuGeneralPlaceholder" type="number" id="cantidadEntrada" placeholder="0.00" onblur="$('#cantidadEntrada').val(parseFloat($('#cantidadEntrada').val()).toFixed(2));" />
+
+			<label>Descripci&oacute;n:</label>
+			<textarea  class="intpuGeneralPlaceholder" id="descripcionEntrada" placeholder="Descripción"></textarea>
+
+			<br />
+			<br />
+			<label>Fondo Inicial</label>
+			<input type="checkbox" id="fondoInicial"/>
+			<br />
+
+			<center>
+				<button class="btn-success-arcus" ng-click="toastGuardarEntradaCaja()" style="height: 40px;">Registrar</button>
+			</center>
+		</div>
+	</div>
+
+	<div class="tabCaja" id="tabCaja-salida" ng-if="tabEntradaSalalida=='salida'" ng-init="getHeightFormulario();" ng-style="{'height':heightFormulario}">
+		<h2>Salida de Dinero</h2>
+		<div>
+			<label>Disponible:</label>
+			<input type="number" id="cantidadDisponibleSalida" disabled/>
+
+			<label>Cantidad de Salida:</label>
+			<input type="number" ng-model="cantidadSalida"  id="cantidadSalida" placeholder="0.00" onblur="$('#cantidadSalida').val(parseFloat($('#cantidadSalida').val()).toFixed(2));"/>
+
+			<label>Tipo:</label>
+			<center class="dropdown">
+				<button class="dropdown-toggle" data-toggle="dropdown"  id="tipoSalida" style="width: 100%; background-color: white;border-radius: 5px; border: 1px solid lightgrey; color: grey; margin: 0;margin-top: 2%;">
+					Ver
+				</button>
+				<ul class="dropdown-menu  dropdown-menu-right" style="width: 50%;">
+	 				<!--li class="" data-status="1" onclick="setTipo(1)"> &nbsp; Devolución</li-->
+					<li class="" data-status="2" onclick="setTipo(2)"> &nbsp; Pago Proveedor</li>
+					<li class="" data-status="3" onclick="setTipo(3)"> &nbsp; Negocio</li>
+					<li class="" data-status="4" onclick="setTipo(4)"> &nbsp; Otros</li>
+					<!--li class="" data-status="5" onclick="setTipo(5)"> &nbsp; Condonación</li-->
+				</ul>
+			</center>
+
+			<label>Descripci&oacute;n:</label>
+			<textarea data-ng-model="descripcionSalida" placeholder="Descripción" id="descripcionSalida"></textarea>
+
+
+			<center class="dropdown " id="select-proveedor" style="display:none;">
+				<button class="dropdown-toggle" data-toggle="dropdown"  id="tipoProveedor" style="width: 80%; border-radius: 5px; border: 1px solid lightgrey; color: grey; margin: 0;margin-top: 2%;">
+					Ver
+				</button>
+				<button class="btn btn-cancel-arcus" style="height: 100%;width: 12%;" onclick="$('#modal-distributdor').modal('show');">
+					<i class="fa fa-plus fa-2x" aria-hidden="true" style="color: white;width: 100%;" ></i>
+				</button>
+				<ul class="dropdown-menu  dropdown-menu-right" style="width: 50%;" id = "drop-proveedor">
+
+				</ul>
+			</center>
+
+			<center>
+				<button class="btn-success-arcus" ng-click="toastGuardarSalidaCaja()" style="height: 40px;">Registrar</button>
+			</center>
+		</div>
+	</div>
+
+	<div id="tabCajaMenu" class="col-xs-12">
+		<div class="text-center col-xs-6 activo" style="padding:5px">
+			<button class="btn btn-block btn-cancel-modal btnEstiloServicioTEPSTA" style="margin-top:1vh;" id ="tabentrada" ng-click="actualizarTabEntradaSalida('entrada');$event.stopPropagation();$event.preventDefault();">Entradas</button>
+		</div>
+		<div class="text-center col-xs-6 activo" style="padding:5px">
+			<button class="btn btn-block btn-success-modal btnEstiloServicioTEPSTA" style="margin-top:1vh;" id="tabsalida" ng-click="actualizarTabEntradaSalida('salida');$event.stopPropagation();$event.preventDefault();">Salidas</button>
+		</div>
+	</div>
+
+	<div id="toastConfirmarAgregarEntrada" class="toast ">
+		<br>Verificar Cantidad Entrada
+		<h4 id="cantEntrada"> </h4>
+		<br>
+		<div class = "button-modal-confirm iconos_txt" style="margin-right: 46%; color:#c3392f;" ng-click="toastCerrarEntradaCaja()">9</div>
+		<div class="button-modal-confirm iconos_txt" style="color: #00d196;" ng-click="guardarEntradaCaja()">8</div>
+	</div>
+
+	<div id="toastEntradaCorrecta" class="toast ">
+		<br>Entrada de caja almacenada exitosamente
+		<br>
+	</div>
+
+
+	<div id="toastConfirmarAgregarSalida" class="toast ">
+		<br>Verificar Cantidad salida
+		<h4 id="cantSalida"> </h4>
+		<br>
+		<div class = "button-modal-confirm iconos_txt	"style="margin-right: 46%; color:#c3392f;" ng-click="toastCerrarSalidaCaja()">9</div>
+		<div class="button-modal-confirm iconos_txt" style="color: #00d196;" ng-click="guardarSalidaCaja()">8</div>
+	</div>
+
+	<div id="toastSalidaCorrecta" class="toast ">
+		<br>Salida de caja almacenada exitosamente
+		<br>
+	</div>
+</div>

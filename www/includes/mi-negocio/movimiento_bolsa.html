@@ -1,0 +1,84 @@
+<li class="list" {display} data-fecha="{fecha}">
+	<div class="head_graficas">
+		<div class="row">
+			<div class="col-xs-4">
+				<ul class="list-inline">
+					<li>
+						<img src="img/{proyect}/negocio/reloj_icon.svg" class="mini-icon-reportes" style="margin-bottom:8px;">
+					</li>
+					<li>
+						<p class="ing" style="color:#a5a7aa;">{hora}</p>
+					</li>
+				</ul>
+			</div>
+            <div class="col-xs-6">
+            	<ul class="list-inline">
+                	<li>
+                    	<img src="img/{proyect}/negocio/calendario_icon.svg" class="mini-icon-calendario" style="margin-bottom:8px;">
+                    </li>
+                    <li>
+                        <p class="ing" style="color:#a5a7aa;">{fecha}</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-xs-2">
+	            <span class="plus_icon">
+    	            <i  id="verDetalleBolsaElectronica{transaccionId}{id}" class="fa fa-plus-circle fa-2x hvr-push verDetalleBolsaElectronica"  style="color: #1064a0;" onclick="verDetalleBolsaElectronica({transaccionId}{id})"></i>
+                </span>
+            </div>
+		</div>
+	</div>
+    <div class="col-xs-3" style="padding:0">
+        <span class="cant_venta {clase}" style="font-size: x-large;color: #c42360;font-weight: bold;">{monto}</span>
+   </div>
+   <div class="col-xs-5">
+        <span class="cant_venta saldoBolsa" style="font-weight: bold;color: #222a61;">Saldo Final<br />${saldoNuevo}</span>
+   </div>
+	<div class="col-xs-4" style="line-height:90%;padding:0px;">
+		<span class="vent_desc nombreBolsa" style="color:#939599">{nombre}</span>
+	</div>
+	<div class="c"></div>
+</li>
+<div id="detalle-bolsaElectronica{transaccionId}{id}" class="detalle-bolsaElectronica" style="display:none" >
+	<div class="row">
+		<div class="container">
+			Alias:{alias}
+		</div>
+	</div>
+	<div class="row">
+		<div class="container">
+			Transacci&oacute;n:{transaccionId}
+		</div>
+	</div>
+	<div class="row">
+		<div class="container">
+			Respuesta:{responseText}
+		</div>
+	</div>
+	<div class="row">
+		<div class="container">
+			Saldo anterior:{saldoAnterior}
+		</div>
+	</div>
+	<div class="row">
+		<div class="container">
+			Saldo nuevo:{saldoNuevo}
+		</div>
+	</div>
+</div>
+
+<script>
+function verDetalleBolsaElectronica(id){
+		$(".verDetalleBolsaElectronica").removeClass("fa-minus-circle");
+		$(".verDetalleBolsaElectronica").addClass("fa-plus-circle");
+		if($("#detalle-bolsaElectronica"+id).css("display")=="block"){
+			$(".detalle-bolsaElectronica").hide();
+			return;
+		}
+		$("#verDetalleBolsaElectronica"+id).removeClass("fa-plus-circle");
+		$("#verDetalleBolsaElectronica"+id).addClass("fa-minus-circle");
+		$(".detalle-bolsaElectronica").hide();
+		$("#detalle-bolsaElectronica"+id).show();
+	}
+</script>

@@ -1,0 +1,116 @@
+<div ng-class="($root.isTPV || $root.isGhia)  ?  'inventario-headerTPV' : 'inventario-header'">
+<!--HEADER-->
+	<div ng-class="($root.isTPV || $root.isGhia)  ?  'inventario-costo-piezaTPV' : 'inventario-costo-pieza'">
+		<div class="row" style="margin: 0;">
+             <div class="col-xs-8" style="padding: 5px 5px;"> COSTO DE INVENTARIO ${{costo | number:2}}</div>
+             <div class="col-xs-4" style="padding: 5px 0;"> PIEZAS {{piezas | number:2}}</div>
+		</div>
+	</div>
+
+	<div ng-class="($root.isTPV || $root.isGhia)  ?  'inventario-filtrosTPV' : 'inventario-filtros'">
+		<div class="row" style="height: 100%;">
+        <div class="col-xs-12" style="height: 5vh;">
+
+			   <div class="col-xs-12" style="padding: 0px 0px;">
+				     <input type="text" ng-change="searchProduct()" ng-model="$root.textSearchProduct" placeholder="Buscar Producto o SKU" class="intpuGeneralPlaceholder ng-touched ng-pristine ng-untouched ng-valid" ng-class="($root.isTPV || $root.isGhia)  ?  'barraProductosTPV' : 'barraProductos'">
+				     <div ng-class="($root.isTPV || $root.isGhia)  ?  'iconos_barraProductoTPV' : 'iconos_barraProducto'"><img src="img/{{$root.proyect}}/header/lupa_icon.svg"></div>
+			  </div>
+				<div ng-if="($root.isTPV || $root.isGhia)" class="col-md-4" style="padding: 0px 4px;">
+				   <div  class="btn btn-xs botonMasTPV"  ng-click="botonMas();">
+	            AGREGAR PRODUCTO
+           </div>
+			  </div>
+
+			</div>
+      <div class="col-xs-12" style="height: 4vh;">
+        <div class="col-xs-12 " style="padding: 0px 0px;">
+			  <div ng-if="(!$root.isTPV && !$root.isGhia)" class="col-xs-6" style="padding: 0px 0%;">
+				  <div ng-click="scanCode();" class="btn btn-xs botonMas"><img src="img/{{$root.proyect}}/sales/escaner.svg" style="height:3vh;padding-bottom:6px;"> ESCANEAR</div>
+			  </div>
+
+			  <div ng-if="(!$root.isTPV && !$root.isGhia)" class="col-xs-6" style="padding: 0px 2%;">
+				  <div  class="btn btn-xs botonMas" ng-click="botonMas();"><img src="img/{{$root.proyect}}/Inventory/plus_icon.svg" style="height:3vh;padding-bottom:6px;"> AGREGAR</div>
+			  </div>
+			  </div>
+			</div>
+			<div class="col-xs-12" style="height: 33%;">
+
+				<div class="col-xs-4" style="padding: 5px 0px;">
+		            <select ng-class="($root.isTPV || $root.isGhia)  ?  'filtrosInventarioTPV' : 'filtrosInventario'" ng-model="selected.distribuidor" ng-change="ordenarInventario(false)" style="color: #FFF !important;">
+                  <option value="">DISTRIBUIDOR</option>
+       				    <option ng-repeat="distribuidor in selec_distribuidor | orderBy : 'nombre'"  value="{{distribuidor.id}}" >  {{distribuidor.nombre}}</option>
+                </select>
+				</div>
+
+				<div class="col-xs-4" style="padding: 5px 2px;">
+		          <select ng-class="($root.isTPV || $root.isGhia)  ?  'filtrosInventarioTPV' : 'filtrosInventario'" ng-model="selected.categoria" ng-change="ordenarInventario(false);" style="color: #FFF !important;">
+                <option value="">CATEGORÍA</option>
+                <option ng-repeat="categoria in selec_categoria"  value="{{categoria.id}}" >  {{categoria.nombre}}</option>
+             </select>
+				</div>
+
+				<div class="col-xs-4" style="padding: 5px 4px;">
+					<select ng-class="($root.isTPV || $root.isGhia)  ?  'filtrosInventarioTPV' : 'filtrosInventario'" ng-model="selected.orderBy" ng-change="ordenarInventario(false);" style="color: #FFF !important;">
+						<option value="">ORDENAR POR</option>
+						<option value="numProdExistencia">Existencia</option>
+						<option value="ganancia">Ganancia</option>
+						<option value="nombre">Nombre</option>
+						<option value="cantidad">Más vendido</option>
+						</select>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+  <!--PRODUCTOS-->
+  <div ng-class="($root.isTPV || $root.isGhia)  ? 'tablaProductosTPV':'tablaProductos'" class="center-block cn_graficas3" id="inventario_tabla_container" style="overflow-y: scroll;">
+
+    <center style="background-color: #ecedef;">
+        <table  class="table tabla-productos table-responsive" ng-class="($root.isTPV || $root.isGhia)  ? 'tableTPV':''" style="border: none;margin-bottom: 0;background:#EDEDED;">
+            <tbody>
+
+              <tr class="tr-inventario" ng-repeat="producto in productos" id="{{ producto.id }}">
+                <td class="inventario-td1" style="border: none; padding-top: 0px !important;">
+                	  <div class="section-up" style="height: 17%;box-shadow: 2px 4px 5px #888888;margin-bottom: 3px;" data-producto="{{ producto }}">
+                        <div  class="row" ng-class="($root.isTPV || $root.isGhia) ? 'rowProductsTPV':''">
+													<div class="col-xs-12">
+							             <div style="padding: 0px 5px;" ng-click="editar({{$index}});" class="col-xs-1"><img width="20" height="20" src="img/{{$root.proyect}}/menu/editarPerfil.svg"></div>
+													 <div style="padding: 0px 5px;" ng-click="changeFavorite(!producto.favorito,{{$index}});" class="col-xs-1">
+                              <img width="20" height="20" ng-if="producto.favorito" src="img/{{$root.proyect}}/Inventory/fav_icon.svg">
+															<img width="20" height="20" ng-if="!producto.favorito" src="img/{{$root.proyect}}/Inventory/no_fav_icon.svg">
+													 </div>
+													 <diV class="col-xs-10" ng-class="($root.isTPV || $root.isGhia)  ? 'txt_inventarioTPV':'txt_ninventario'">
+														 <p class="textoTotales" style="font-weight: bold;">{{ producto.nombre | capitalize:true}}</p>
+														 <p class="colorGeneral" style="font-weight: bold;">{{ producto.codigoBarras}}</p>
+													 </div>
+												 </div>
+                           <div class="col-xs-2">
+                              <img ng-src="{{producto.path}}" class="img-responsive center-block oferta-row-img" onerror="this.src='img/general/inventory/productos_1.png'" style="position: absolute;margin-top: -10px;">
+                           </div>
+                           <div class="col-xs-10 colorGeneral" ng-class="($root.isTPV || $root.isGhia)  ? 'txt_inventarioDetailTPV':''">
+                             <div class="col-xs-5" style="text-align: center;margin-left: -15px;font-size: 1.7em;">
+                                <div><div>Existencia</div><b class="textoTotales">{{ producto.isAgranel?(producto.numProdExistencia | number:3):(producto.numProdExistencia)}}</b></div>
+								                <div class="hide"><div>Días de Inv. </div><b style="color: #FF9819;"> {{producto.precioCompra}}</b></div>
+								                <div><div>Costo de Inventario </div><b class="textoTotales"> ${{(producto.precioCompra*producto.numProdExistencia) | number:2}}</b></div>
+                            </div>
+								            <div class="col-xs-7 lineasrecuadro">
+									             <div>Compra &nbsp;<b class="globoInventario" style="position: absolute;"> {{producto.precioCompra | currency :undefined:2}}</b></div>
+								               <div>Venta &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b class="colorGeneral" style="position: absolute;"> {{producto.precioVenta | currency :undefined:2}}</b></div>
+								               <div>Gana &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b class="globoInventario" style="position: absolute;"> {{producto.profit | currency :undefined:2}}</b></div>
+								            </div>
+                          </div>
+                        </div>
+                    </div>
+                </td>
+              </tr>
+
+            </tbody>
+        </table>
+        <button class="btn btn-xs" ng-if="productos.length !== 0 && !noMoreProducts" ng-click="ordenarInventario(true)" style="margin:15px">Más</button>
+        <button class="btn btn-xs" ng-if="productos.length === 0 ||  noMoreProducts" style="margin:15px" disabled>No hay más productos por mostrar.</button>
+    </center>
+    </div>
+</div>
+
+<ng-include src="'includes/inventario/modals_inventario.html'"></ng-include>

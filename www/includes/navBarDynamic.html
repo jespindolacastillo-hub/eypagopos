@@ -1,0 +1,83 @@
+<style type="text/css">
+.backgroundHeader 
+{
+	background-color: var(--css-general-color);
+}
+.imgDynamic{
+  background-image: linear-gradient(to right, var(--css-headerDynamic-iconBG1), var(--css-headerDynamic-iconBG2));
+  color: var(--css-headerDynamic-iconColor);
+  height: 17.5vw;
+  width: 18.7vw;
+  padding: 4vw;
+}
+@media only screen and (min-width: 1010px) {
+
+#back2{
+	width: 3% !important;
+}
+
+#barra{
+
+    width: 66% !important;
+    float: right;
+    left: -167px !important;
+}
+
+.imgDynamic{
+  background-image: linear-gradient(to right, var(--css-headerDynamic-iconBG1), var(--css-headerDynamic-iconBG2));
+  color: var(--css-headerDynamic-iconColor);
+  height: 10.32vh;
+  width: 18.7vw;
+  padding: 1vw;
+}
+}
+
+@media only screen and (width: 1280px) {
+
+  .imgDynamic{
+    background-image: linear-gradient(to right, var(--css-headerDynamic-iconBG1), var(--css-headerDynamic-iconBG2));
+    color: var(--css-headerDynamic-iconColor);
+    height: 11vh;
+    width: 15vw;
+    padding: 1vw;
+  }
+
+}
+
+</style>
+
+
+<div class="dinamicNavBar2 wow fadeInDown animated  wow fadeInDown backgroundHeader" data-wow-delay="0.3s">
+    <div class="container">
+			<div class="row-fluid">
+				<div class="col-xs-3 col-sm-3 col-lg-3">
+					<span class="menu_trigger2">
+						<span id="triggere" class="menu-trigger " style="font-family:vm_iconos;font-size: 1.6em;color: white;margin-top: 3%; margin-right: 2vh;">h</span>
+					</span>
+					<span  class="menu_trigger2 nav-text nav-left-button-container">
+								<a id="back-Bar" href="#/home" class="menu-trigger nav-text">
+									<span style="font-family:vm_iconos;font-size: 1.6em;color: white;margin-top: 3%;">%</span>
+								</a>
+					</span>
+				</div>
+					<div id="dynamicIcon" class="col-xs-6 col-sm-6 col-lg-6 text-center">
+						<center><img class="imgDynamic"  id="imgDynamic"></center>
+					</div>
+				<div class="col-xs-5 col-sm-4 col-lg-5"></div>
+			</div>
+			<div ng-class="(isTPV || isGhia) ? 'col-xs-6 col-sm-6 col-lg-6 text-center title-bar-lg col-xs-offset-3 col-sm-offset-3 col-lg-offset-3' :'col-xs-6 col-sm-6 col-lg-6 text-center title-bar col-xs-offset-3 col-sm-offset-3 col-lg-offset-3'" id="titleBarDiv">
+				<p class="titulo-bar" id="titleBar" style="color: var(--css-headerDynamic-iconColor);font-weight: bold;text-align:center;font-size:1em">TITULO AQUI</p>
+			</div>
+    </div>
+</div>
+    <script src="js/classie.js"></script>
+    <script src="js/mlpushmenu.js"></script>
+    <script>
+    	setTimeout(function(){
+       		menuPrincipal = new mlPushMenu( document.getElementById( 'mp-menu' ), document.getElementById( 'triggere' ) );
+    	},500);
+    </script>
+
+<!-- Modal Chat-->
+<ng-include ng-if="direccion != '/'" src="'includes/callme.html'"></ng-include>
+<!-- Modal Chat-->

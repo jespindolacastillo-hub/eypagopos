@@ -1,0 +1,259 @@
+.container-items-trans {
+  width: auto;
+  margin: 2%;
+}
+
+.img-trans-calendar {
+  max-width: 5%;
+  margin-right: 2%;
+  display: inline;
+  padding-bottom: 3%;
+}
+
+.text-today {
+  display: inline;
+  width: 221px;
+  height: 21px;
+  font-size: 20px;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--css-recargaTA-transaccionesColor);
+}
+
+.input-number-trans {
+  width: 100%;
+  height: 33px;
+  border-radius: 4.5px;
+  box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+  background-color: #fff;
+  border: solid 0.5px #cccccc;
+}
+
+.head-table-data {
+  background-color: var(--css-recargaTA-cabeceraTablaBG);
+  color: white;
+}
+
+.title-text-his-rec {
+  width: 100%;
+  height: 17.5px;
+  font-size: 17.5px;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--css-recargaTA-transaccionesColor);
+}
+
+.color-wblue {
+  box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+  background-color: var(--css-recargaTA-companiasComboBG);
+  border: solid 0.5px var(--css-recargaTA-companiasComboBG);
+  color: var(--css-color-princilarUno)
+}
+
+.img-toggle-trans {
+  width: 100%;
+  max-width: 70%;
+}
+
+.align-content-trans {
+  font-size: 1em;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--css-recargaTA-transaccionesColor);
+  padding-top: 3%;
+  text-align: center;
+  padding: 3px !important;
+}
+.align-content-trans-more{
+  font-size: 0.75em;
+  font-weight: normal;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--css-recargaTA-transaccionesColor);
+  padding-top: 3%;
+  text-align: center;
+  padding: 3px !important;
+}
+
+.todas-trans {
+  font-size: 1em;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 0.8;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--css-recargaTA-companiasComboColor);
+  padding-top: 0.5vh;
+}
+
+::-webkit-input-placeholder {
+  width: 157px;
+  height: 21.5px;
+  font-size: 1em;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--css-recargaTA-transaccionesColor);
+}
+
+::-moz-placeholder {
+  width: 157px;
+  height: 21.5px;
+  font-size: 20px;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--css-recargaTA-transaccionesColor);
+}
+
+.dropdow-content {
+  margin-left: 4%;
+  font-size: 1em;
+  font-size: 20px;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--css-recargaTA-transaccionesColor);
+}
+
+button#dropdownMenuButton {
+  height: 33px;
+  margin: 0px;
+}
+
+.carrirer-text {
+  margin: 5%;
+  color: var(--css-recargaTA-companiasComboColor);
+  font-size: 1em;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+}
+
+
+#calendar-trans{
+  display:none;
+}
+
+.table-cont{
+overflow-y: scroll;
+height: 370px;
+}
+
+
+@media only screen and (min-width: 1010px) {
+  .img-toggle-trans {
+       max-width: 50%;
+    }
+
+    .input-number-trans {
+    width: 52%;
+    }
+    .table-trans{
+      width: 68.5%;
+    }
+    .cel-btn-trans{
+          width: 10%;
+    }
+
+    .contenedor-transacciones-gen{
+      width: 100%;
+      padding-left: 20% !important;
+
+    }
+  }
+
+  @media only screen and (width: 1280px) {
+
+    .table-cont{
+      font-size: 18px;
+    }
+
+    .align-content-trans {
+      font-size: 16px;
+    }
+
+    .align-content-trans-more{
+      font-size: 14px;
+    }
+
+    .tarjeta-fabricante{
+      font-size: 16px;
+    }
+
+  }
+
+  @media only screen and (min-width: 768px) and (orientation: portrait){
+
+    .container-items-trans {
+      width: auto;
+      margin: 2%;
+    }
+
+    .img-toggle-trans {
+      width: auto;
+      max-width: 100%;
+    }
+
+    .table-cont{
+      font-size: 16px;
+      height: 70vh;
+    }
+
+    .align-content-trans {
+      font-size: 14px;
+    }
+
+    .align-content-trans-more{
+      font-size: 12px;
+    }
+
+  }
+
+  #modal-calendar-stats .btn-default, #modal-calendar-trans .btn-default
+  {
+    color: var(--css-recargaTA-calendarioText);
+  }
+  #modal-calendar-stats .btn-default.active, #modal-calendar-trans .btn-default.active
+  {
+    background-color: var(--css-recargaTA-calendarioSelectedBG);
+  }
+  #modal-calendar-stats .btn-info.active, #modal-calendar-trans .btn-info.active
+  {
+    border-color: var(--css-recargaTA-calendarioSelectedBG);
+  }
+  #modal-calendar-stats .text-info, #modal-calendar-trans .text-info
+  {
+    color: var(--css-recargaTA-calendarioSelectedColor);
+  }
+
+  #modal-calendar-stats .btn-info, #modal-calendar-trans .btn-info
+  {
+    background-color: var(--css-recargaTA-calendarioSelectedInfoBG1);
+    border-color: var(--css-recargaTA-calendarioSelectedInfoBG2);
+  }

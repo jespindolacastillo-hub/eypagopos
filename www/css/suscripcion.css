@@ -1,0 +1,84 @@
+.textoSuscripcion{
+  color:var(--css-general-color);
+}
+
+.planContainer {
+   margin-top:10px;
+   width: 100%;
+}
+
+.frabricanteCard{
+  padding: 0;
+  border: solid 0.5px #b1aeae;
+  height:9vh;
+  margin-top:10px;
+}
+
+.planCosto{
+  padding: 12px;
+  background-color:#1e2867;
+  color:#ffffff;
+  height:100%;
+}
+
+.planCostoSelected{
+  padding: 10px;
+  background-color:#ca285d;
+  color:#ffffff;
+  height:100%;
+}
+
+.planTitle {
+   padding: 5px;
+   height:100%;
+}
+
+.planTitleSelected{
+  border: 2px solid #ca285d;
+}
+
+.metodoPago{
+  margin-top: 2vh;
+  padding: 0;
+}
+
+.metodoPagoTPV{
+  margin-top: 4vh;
+  padding: 0;
+}
+
+.metodosPago{
+  font-size: 1.3em;
+  height: 15vh;
+  margin-top:10px;
+}
+
+.metodosPagoTPV{
+  font-size: 1.3em;
+  height: 15vh;
+  margin-top:20px;
+}
+
+.button-renovar-suscripcion
+{
+  background-image: linear-gradient(to right, var(--css-home-btnCompletaPerfil1), var(--css-home-btnCompletaPerfil2) 22%, var(--css-home-btnCompletaPerfil3) 56%, var(--css-home-btnCompletaPerfil4) 83%, var(--css-home-btnCompletaPerfil5));
+  color: #efeff0;
+  font-size: 1.4rem;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  letter-spacing: normal;
+  border-radius: 0px;
+}
+
+.renovacion{
+  display: none;
+}
+
+.renovacionTPV{
+  display: block;
+}
+.numberRed
+{
+  color: var(--css-suscripcion-textoYearColor);
+}

@@ -1,0 +1,106 @@
+<script src="js/Charts/Chart.bundle.js"></script>
+<div class="row" style="margin-top:10px;">
+   <div class="col-xs-12">
+     <div class="col-xs-4">
+        <button type="button" ng-click="getStats('D');" class="btn btn-primary boton-fecha" ng-class="rango === 'D' ? 'activo':''" >Día</button>
+     </div>
+     <div class="col-xs-4">
+       <button type="button" ng-click="getStats('M');" class="btn btn-primary boton-fecha" ng-class="rango === 'M' ? 'activo':''">Mes</button>
+     </div>
+     <div class="col-xs-4">
+       <button type="button" ng-click="showCalendarStats();" class="btn btn-primary boton-fecha" ng-class="rango === 'R' ? 'activo':''">Rango</button>
+     </div>
+   </div>
+</div>
+
+<div class="fabricante-container" style="margin-top:10px;width: 100%;">
+  <div class="tarjeta-fabricante detalleDesempenioTA">
+    <div style="padding: 20px;">
+      <div>Comisiones Generadas</div>
+      <div>{{infoStats.fecha}}</div>
+      <div style="font-size: x-large;margin-top: 10px;">{{infoStats.comisiones | currency :undefined:2}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="fabricante-container" style="margin-top:10px;">
+  <div class="tarjeta-fabricante" style="border-radius:20px;">
+    <div class="row logo-container">
+
+      <div class="col-xs-6 col-xs-offset-1 text-color-bf" style="font-size: 1em;padding: 3% 1% 1% 1%; text-transform:uppercase;">NO. DE RECARGAS</div>
+      <div class="col-xs-2 col-xs-offset-1 totalesDesempenio">{{infoStats.totalRecargas}}</div>
+      <div class="col-xs-2">
+          <ul class="list-inline">
+              <li>
+                <img class="subir" id="imagen-recargas" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+              </li>
+          </ul>
+      </div>
+      <div class="col-xs-12" style="padding: 10px;">
+         <canvas id="grafica-recargas" style="padding-top: 10px;"></canvas>
+         <p id="vacio-recargas" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<div class="fabricante-container" style="margin-top:10px;">
+  <div class="tarjeta-fabricante" style="border-radius:20px;">
+    <div class="row logo-container">
+
+      <div class="col-xs-6 col-xs-offset-1 text-color-bf" style="font-size: 1em;padding: 3% 1% 1% 1%; text-transform:uppercase;">TOTAL DE VENTAS</div>
+      <div class="col-xs-3 totalesDesempenio">{{infoStats.totalVentas | currency :undefined:2}}</div>
+      <div class="col-xs-2">
+          <ul class="list-inline">
+              <li>
+                <img class="subir" id="imagen-ventas" width="13px" height="20px" src="img/{{$root.proyect}}/ta/subir.svg" alt="">
+              </li>
+          </ul>
+      </div>
+      <div class="col-xs-12" style="padding: 10px;">
+         <canvas id="grafica-ventas" style="padding-top: 10px;"></canvas>
+         <p id="vacio-ventas" style="display:none;margin:0;clear:both;text-align:center;">No hay datos para mostrar</p>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<div class="modal fade" id="modal-calendar-stats" style="margin-top: 10vh;" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div style="width: 100%;height: 55px;margin-top: 10px;">
+ 					 <center>
+ 					  <div style="padding: 10px;">
+ 							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+ 							  <img width="20" height="20" src="img/{{$root.proyect}}/header/closeModal.svg">
+ 						</button>
+ 					</div>
+ 					</center>
+ 			    </div>
+          <div class="col-xs-12">
+            <h3 class="text-center ">Selecciona las fechas</h3>
+          </div>
+          <div class="col-xs-12">
+            <center>
+               <uib-datepicker ng-model='activeDate' multi-select='selectedDates' select-range='true'></uib-datepicker>
+            </center>
+          </div>
+
+          <div class="text-center col-xs-12">
+            {{(selectedDates | orderBy)[0] | date:"dd/MM/y"}}
+            <span ng-if='selectedDates.length > 1'>
+                - {{(selectedDates | orderBy : '-')[0] | date:"dd/MM/y"}}
+              </span>
+            <button class="btn btn-block btn-modal-monedero" ng-click="getStats('R');">Buscar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

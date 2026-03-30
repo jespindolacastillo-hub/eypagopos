@@ -1,0 +1,1094 @@
+/**INICIO - Sales */
+.libretaVentas
+{
+  background-color: #fff;
+  position: fixed;
+  padding-top: 0px;
+}
+
+.libretaVentasJourney
+{
+  background-color: #fff;
+  padding-top: 0px;
+  height: 43vh;
+}
+
+.btn-recargas{
+        height: 35px;
+        width: 95%;
+        margin-bottom: 3px;
+    }
+    .favorite_true{
+        color:  #147bbb;
+       /* color: #E5D418;*/
+    }
+    .favorite_false{
+        color: #C6C3C3;
+    }
+    .favorite_{
+        color: #C6C3C3;
+    }
+    @media only screen and (min-width: 1010px) {
+    #efecttv{
+    width: 70%;
+    margin-left: 15%;
+    margin-top: 15%;
+
+    }
+    #teb{
+    width: 70%;
+    margin-left: 15%;
+    margin-top: 15%;
+    border-radius: 10px;
+    }
+
+
+
+    #fiadot{
+    width: 44% !important;
+    margin-top: 12% !important;
+    border-radius: 10px !important;
+
+    }
+
+    .mod-header{
+        border-radius: 4px;
+    }
+
+    .modal-footer {
+    border-radius: 10px;
+     }
+     #pagoser{
+    width: 75%;
+    margin-left: 12.5%;
+    margin-top: 15%;
+    border-radius: 10px;
+
+     }
+     #tiempoab{
+    width: 70%;
+    margin-left: 15%;
+    margin-top: 15%;
+    border-radius: 10px;
+    }
+    .saldo{
+        font-size: 15px;
+    }
+
+    }
+
+    @media only screen and (min-width: 1010px) {
+    #contenon{
+    width: 44% !important;
+    margin-top: 18% !important;
+    border-radius: 10px  !important;
+
+    }
+.mod_header {
+    border-radius: 4px !important;
+}
+}
+
+/* Header de venta*/
+.textoTotalExistencia,.numeroTotalVenta
+{
+  font-size: 1.3125rem;
+}
+
+/**FIN - Sales */
+
+/** INICIO - BOOK SALES */
+@media only screen and (min-width: 1010px) {
+        #ventaa3{
+                height: 122% !important;
+
+        }
+
+     #imgclose {
+        font-size: 80% !important;
+     }
+     #libretaa{
+    width: 68% !important;
+    height: 56% !important;
+    /* padding-top: 10px; */
+    /* margin-top: 18%; */
+    margin-left: 1%;
+    padding-top: 0px;
+    border-radius: 15px;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+
+     }
+     #libbb{
+    width: 99%;
+    margin-top: 2%;
+    height: 93%;
+    overflow-y: scroll;
+     }
+     div#poc {
+    width: 8% !important;
+    }
+    .tambook{
+    height: 129% !important;
+    }
+     }
+/** FIN -booksales*/
+
+/** INICIO - catalogService **/
+@media only screen and (min-width: 1010px) {
+    #banner3{
+        max-height: 508.8px !important;
+        width: 95%;
+    margin-left: 2.5%;
+
+    }
+#serbar{
+  /* width: 55% !important; */
+  width: 85% !important;
+  left: 8% !important;
+  /* height: 16%; */
+  /* margin-top: 2%; */
+  /* top: 0%; */
+  border-radius: 10px !important;
+  position: absolute !important;
+  z-index: 100000 !important;
+  background: #b1b1b3 !important;
+  margin: -6px -10px 56px 0 !important;
+  bottom: 100% !important;
+  padding: 2% 0 6% 0 !important;
+}
+}
+/*#banner3{
+    max-height: {{$root.app_height(60)}}px ;
+}*/
+/** FIN - catalogService **/
+/** INICIO - HEADSALES **/
+
+@media only screen and (min-width: 1010px) {
+#logoa{
+    margin-left: 10%;
+    width: 10%;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+
+}
+#produca{
+    width: 40%;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+
+}
+    #bakc1t {
+    padding-top: 4%;
+}
+#paim {
+    position: absolute;
+    left: -5%;
+    top: 68%;
+    width: 80px;
+    height: 38px !important;
+    font-size: 3em;
+    border-right: solid 2px #fbfaf9;
+}
+#ppa {
+    /* font-size: 7em; */
+    /* padding-top: 2% !important; */
+    /* position: absolute; */
+    left: 32%;
+    /* width: 170px; */
+    font-size: 3em;
+    /* top: 88%; */
+    font-size: 1.8em !important;
+}
+/* #back2t {
+    padding-top: 4%;
+} */
+#signos {
+    position: absolute;
+    top: 34%;
+    left: -8%;
+    border-right: solid 2px #fbfaf9;
+    width: 80px;
+    height: 38px !important;
+}
+#psigno {
+    font-size: 1.8em !important;
+    /* position: absolute; */
+    left: 32%;
+    /* top: 108%; */
+}
+
+#ventau {
+    position: absolute !important;
+    left: 41% !important;
+    margin-top: -13% !important;
+    width: 47% !important;
+    border-right: none !important;
+    font-size: 1.5em !important;
+    margin-left: 2%;
+
+}
+#ventad {
+    position: absolute;
+    left: 31.5% !important;
+    margin-top: -13% !important;
+    border-right: none !important;
+    font-size: 1.5em !important;
+    margin-left: 14% !important;
+}
+div#existen {
+    /* left: 57% !important; */
+    margin-top: -19%!important;
+    margin-left: 29% !important;
+    font-size: 2em !important;
+}
+
+.cont_botones_venta_Existencia {
+    width: 61%;
+    min-height: 3.375em;
+   background: none;
+    padding-top: 0.8%;
+    padding-bottom: 0.8%;
+    padding-top: 0px;
+    margin-left: 4.5%;
+}
+div#back1 {
+    background: #0268ab !important;
+    width: 48% !important;
+    height: 63px;
+    margin-top: 0%;
+    /* border-radius: 11px !important; */
+    left: 1% !important;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+}
+div#back2 {
+    background: #0268ab !important;
+    width: 43% !important;
+    /* border-radius: 14px !important; */
+    margin-top: 0%;
+    height: 63px !important;
+    position: absolute;
+    height: 100%;
+    left: 54%;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+}
+
+#fontt {
+    width: 100%;
+    height: 3.450em;
+    /* height: 35%; */
+    background: none !important;
+}
+#vventa {
+    width: 100%;
+    height: 3.813em;
+    /* margin-top: 2%; */
+    /* height: 35%; */
+    background-color: #ecedef;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+}
+
+.textoTotalExistencia,.numeroTotalVenta
+{
+  font-size: 3rem !important;
+}
+.carritoVenta
+{
+  left: 20%;
+}
+.numProductosVenta
+{
+  left: 32%;
+}
+.venta_btn2 {
+    width: 100%;
+    background: transparent;
+    margin: 0 0 0 2px;
+    text-align: left;
+    height: 44px;
+    margin-top: 3%;
+}
+.venta_btn {
+    width: 100%;
+    background: transparent;
+    margin: 0 0 0 2px;
+    height: 44px;
+    margin-top: 3%;
+    border-right: solid 1px #888884;
+}
+
+#exis{
+    margin-left: -28%;
+
+}
+#poss{
+        margin-left: 20%;
+
+}
+#postion{
+        margin-left: 20%
+
+}
+/*.pos-btn-fiado {
+    margin-left: 32%;
+    right: 107px;
+    top: 201px;
+    margin-top: 7%;
+}*/
+.tame{
+    margin-top:14px;
+}
+
+#ventuno{
+    margin-top: 19px !important;
+}
+}
+/** FIN - HEADSALES**/
+
+/** INICIO - CATALOGTE*/
+@media only screen and (min-width: 1010px) {
+    #banner4{
+        max-height: 517.8px !important;
+        width: 95%;
+        margin-left: 2.5%;
+
+
+    }
+    #tarj{
+      width: 90% !important;
+    left: 4% !important;
+    border-radius: 10px !important;
+    position: absolute;
+    z-index: 100000;
+    background: #b1b1b3;
+    margin: 0 0 9px 0;
+    bottom: 100%;
+    padding: 2% 0 6% 0;
+
+    }
+    .cont_log_cel2 img {
+          height: 61px !important;
+    }
+}
+ #banner4{
+        max-height: 380px;
+}
+ #banner3{
+        max-height: 380px;
+}
+/** FIN - CATALOGTE*/
+
+/**INICIO - Seccion footerSales */
+@media only screen and (min-width: 1010px) {
+    li#pfav {
+    margin-left: -9% !important;
+}
+li#ifav {
+    padding-left: 10%;
+}
+li#ili {
+    margin-left: -14%;
+    margin-top: 6%;
+}
+li#pli {
+    font-size: .9em !important;
+    padding-left: 11%;
+}
+li#ita {
+    margin-left: -7%;
+    margin-top: 2%;
+    /* font-size: 0.5em !important; */
+}
+li#pta {
+    padding-left: 15%;
+    padding-top: -10% !important;
+    padding-top: -4%;
+}
+li#igral {
+    margin-left: -15%;
+    margin-top: 3%;
+}
+li#pgral {
+    padding-left: 13%;
+}
+li#iser {
+    margin-left: -8%;
+    width: 32%;
+    font-size: 0.8em;
+    margin-top: 5%;
+}
+li#ite {
+    margin-left: -5%;
+    padding-top: 4%;
+    font-size: .9em !important;
+}
+li#pte {
+    padding-left: 9%;
+    padding-top: 4%;
+}
+
+
+li#favep {
+    margin-left: 8% !important;
+}
+li#favei {
+    margin-left: -13%;
+}
+li#liei {
+    margin-left: -14%;
+    margin-top: 6%;
+}
+li#liep {
+    font-size: .9em !important;
+    padding-left: 11%;
+}
+li#taei {
+    margin-left: -7%;
+    margin-top: 2%;
+    /* font-size: 0.5em !important; */
+}
+li#taep {
+    padding-left: 15%;
+    padding-top: -10% !important;
+    padding-top: -4%;
+}
+li#gralei {
+    margin-left: -15%;
+    margin-top: 3%;
+}
+li#gralep {
+    padding-left: 14%;
+}
+li#serei {
+    margin-left: -8%;
+    width: 32%;
+    font-size: 0.8em;
+    margin-top: 5%;
+}
+li#teei {
+    margin-left: -5%;
+    padding-top: 4%;
+    font-size: .9em !important;
+}
+li#teep {
+    padding-left: 9%;
+    padding-top: 4%;
+}
+    #cuadroblanco{
+        position: absolute;
+    background-color: #b2ddcf;
+    width: 265px;
+    height: 500px;
+    /* top: -34%; */
+    margin-top: -88%;
+    margin-left: 3%;
+    /* border-radius: 15px; */
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+
+    }
+
+
+    div#fav {
+        position: absolute;
+        top: -11803%;
+        left: 7.5%;
+        height: 60px;
+        font-size: 2em;
+        margin-top: -83%;
+        border-right: none !important;
+        border-radius: 10px;
+        box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+    }
+
+
+    li#libretav {
+        position: absolute;
+        top: -469%;
+        border-right: none !important;
+        left: 66%;
+        border-top: solid 2px #FF6B0B;
+    }
+    li#granel {
+    position: absolute;
+    top: -388%;
+    border-right: none !important;
+    left: 66%;
+    border-top: solid 2px #FF6B0B;
+    }
+    li#servicios {
+    position: absolute;
+    top: -300%;
+    left: 66%;
+    border-top: solid 2px #FF6B0B;
+    border-right: none !important;
+    }
+    .cont_datos {
+    width: 100%;
+    height: 68%;
+    /* padding-top: 10px; */
+    /* margin-top: 0%; */
+    }
+    div#frontal {
+        position: absolute;
+    left: 70%;
+    top: -1252%;
+    width: 61%;
+    }
+    div#li {
+    position: absolute;
+    top: -1917%;
+    margin-top: -71%;
+    font-size: 2em;
+    height: 60px;
+    left: 7.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    /* color: #262c65 !important; */
+    }
+    div#ta {
+        position: absolute;
+    top: -1033%;
+    margin-top: -59%;
+    font-size: 2em;
+    height: 60px;
+    left: 7.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    color: #262c65 !important;
+    }
+
+
+    div#gral {
+      position: absolute;
+      top: -1033%;
+      margin-top: -47%;
+      font-size: 2em;
+      height: 60px;
+      left: 7.5%;
+      border-right: none !important;
+      /* border-top: solid 2px #FF6B0B; */
+      background-color: #f5f6f6;
+      box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+      color: #262c65 !important;
+    }
+    div#bajo {
+    /* position: absolute; */
+    width: 50%;
+    left: 30%;
+    margin-left: 30%;
+    top: 8%;
+    /* border-top: 2px solid #ecedef !important; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    color: #262c65 !important;
+    }
+    div#ser {
+      margin-top: -35%;
+      position: absolute;
+      top: -1033%;
+      font-size: 2em;
+      height: 60px;
+      left: 7.5%;
+      border-right: none !important;
+      /* border-top: solid 2px #FF6B0B; */
+      background-color: #f5f6f6;
+      box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+      color: #262c65 !important;
+    }
+    div#te {
+      margin-top: -23%;
+      position: absolute;
+      top: -1033%;
+      font-size: 2em;
+      height: 60px;
+      left: 7.5%;
+      border-right: none !important;
+      /* border-top: solid 2px #FF6B0B; */
+      background-color: #f5f6f6;
+      box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+      color: #262c65 !important;
+    }
+    #vventa{
+      background-color: #b2ddcf;
+    }
+    #idIconoVentaRapida{
+      font-size:1.2vw;
+    }
+    #banner_producto_en_cero
+    {
+      padding-top:1.5% !important;
+      width:70%;
+      background-color: var(--css-sales-btnPagosBG) !important;
+    }
+    #fonerr{
+    background-color: #ecedef !important;
+    }
+    .txt2_libreta
+    {
+      font-size: 1.5rem;
+    }
+
+    li#fave {
+    position: absolute;
+    top: -11803%;
+    left: 8%;
+    height: 60px;
+    font-size: 2em;
+    margin-top: -84%;
+    border-right: none !important;
+    border-radius: 10px;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+    }
+
+    li#lie {
+    position: absolute;
+    top: -1917%;
+    margin-top: -71%;
+    font-size: 2em;
+    left: 8%;
+    border-right: none !important;
+    border-top: solid 2px #FF6B0B;
+    }
+    li#tae {
+        position: absolute;
+    top: -1033%;
+    margin-top: -46%;
+    font-size: 2em;
+    left: 8%;
+    border-right: none !important;
+    border-top: solid 2px #FF6B0B;
+    }
+    li#grale {
+        position: absolute;
+    top:  -19201%;
+    font-size: 2em;
+    left: 75%;
+    border-right: none !important;
+    border-top: solid 2px #FF6B0B;
+    background: none !important;
+    width: 20% !important;
+    }
+
+    li#sere {
+        position: absolute;
+    top: -11489%;
+    left: 75%;
+    font-size: 2em;
+    border-right: none !important;
+    border-top: solid 2px #FF6B0B;
+    width: 20% !important;
+    }
+    li#tee {
+        position: absolute;
+    top: -7711%;
+    left: 75%;
+    font-size: 2em;
+    border-right: none !important;
+    border-top: solid 2px #FF6B0B;
+    width: 20% !important;
+    }
+
+    /*Modificación en Home*/
+    .banner_nombre{
+      padding-top: 2.5%;
+    }
+
+
+}
+
+/* Ajuste para pantalla de Ghia */
+@media only screen and (width: 1280px) {
+  #cuadroblanco{
+    position: absolute;
+    background-color: #b2ddcf;
+    width: 265px;
+    height: 500px;
+    /* top: -34%; */
+    margin-top: -72%;
+    margin-left: 3%;
+    /* border-radius: 15px; */
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+  }
+
+  div#fav {
+      position: absolute;
+      top: -11803%;
+      left: 3.5%;
+      height: 60px;
+      font-size: 2em;
+      margin-top: -70%;
+      border-right: none !important;
+      border-radius: 10px;
+      box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+  }
+
+  div#li {
+    position: absolute;
+    top: -1917%;
+    margin-top: -60%;
+    font-size: 2em;
+    height: 60px;
+    left: 3.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    /* color: #262c65 !important; */
+  }
+
+  div#ta {
+    position: absolute;
+    top: -1033%;
+    margin-top: -50%;
+    font-size: 2em;
+    height: 60px;
+    left: 3.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    color: #262c65 !important;
+  }
+
+  div#gral {
+    position: absolute;
+    top: -1033%;
+    margin-top: -40%;
+    font-size: 2em;
+    height: 60px;
+    left: 3.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    color: #262c65 !important;
+  }
+
+  div#ser {
+    margin-top: -30%;
+    position: absolute;
+    top: -1033%;
+    font-size: 2em;
+    height: 60px;
+    left: 3.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    color: #262c65 !important;
+  }
+
+  div#te {
+    margin-top: -20%;
+    position: absolute;
+    top: -1033%;
+    font-size: 2em;
+    height: 60px;
+    left: 3.5%;
+    border-right: none !important;
+    /* border-top: solid 2px #FF6B0B; */
+    background-color: #f5f6f6;
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    color: #262c65 !important;
+  }
+
+  #ventau {
+      position: absolute !important;
+      left: -170% !important;
+      margin-top: -10% !important;
+      width: 47% !important;
+      border-right: none !important;
+      font-size: 1.5em !important;
+  }
+
+  #ventad {
+      position: absolute;
+      left: -80% !important;
+      margin-top: -10% !important;
+      border-right: none !important;
+      font-size: 1.5em !important;
+  }
+
+  div#existen {
+      /* left: 57% !important; */
+      margin-top: -13%!important;
+      margin-left: 29% !important;
+      font-size: 2em !important;
+  }
+
+}
+
+#gral{
+    /* width: 33% !important; */
+}
+#ser{
+    /* width: 33% !important; */
+}
+#te{
+    /* width: 33% !important */
+}
+#grale{
+    width: 33% !important;
+}
+#sere{
+    width: 33% !important;
+}
+#tee{
+    width: 33% !important
+}
+/**FIN - Seccion footerSales */
+/** inicio - productos favoritos */
+@media only screen and (min-width: 1010px) {
+
+#contf {
+    top: 7%;
+    width: 91%;
+   left: 8%;
+}
+#swiperp{
+position: absolute !important;
+    left: 35.5%;
+    top: 99%;
+
+}
+#tpvp{
+      height: 82% !important;
+    width: 63%;
+    left: -15%;
+    /* margin-top: 13% !important; */
+    /* background: white; */
+    background-color: white;
+    border-radius: 15px;
+    /* line-height: 1.42857143; */
+    /* color: #333; */
+    box-shadow: brown;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+
+
+
+}
+#tam{
+        height: 100% !important;
+
+}
+.cont_log_producto{
+ height: 96px !important;
+}
+}
+/*Fin productos favoritos*/
+
+/*Venta rapida*/
+
+#ventaRapida-toggle .btn-default:active, .btn-default.active, .open > .dropdown-toggle.btn-default{
+    background-color: #929292;
+    color:#fff;
+    padding-left: 20px;
+    padding-top: 3px;
+}
+
+#ventaRapida-toggle .btn-primary{
+    padding-left: 9px;
+    padding-top: 3px;
+    background-color: var(--css-home-sadosMosaicoBGtpv);
+    border: 0;
+    border-radius: 10px;
+    color:var(--css-sales-ventaExitosaInputColor);
+}
+.rowProductVentaRapida
+{
+  padding-left:2vw;
+  padding-right:2vw;
+  height:100px;
+}
+.productVentaRapida
+{
+  padding-left:1vw;
+  padding-right:1vw;
+}
+.iconoProductVentaRapida
+{
+  height:70px;
+  margin-bottom: 5px;
+  background-color: #f6f7f7;
+  padding-top: 12% !important;
+}
+.textoProductVentaRapida
+{
+  height:20px;
+}
+
+.textoProductVentaRapida h6
+{
+  color: var(--css-sales-ventaRapidaColor) !important;
+  text-align: center;
+  margin-top:5px;
+}
+.textoValoresVentaRapida
+{
+  color: var(--css-sales-ventaRapidaColor) !important;
+}
+.inputValoresVentaRapida
+{
+  border-radius: 15px;
+  border: 0px;
+  color: var(--css-sales-ventaRapidaColor);
+}
+.btnAgregarOtroProductoVentaRapida
+{
+  height: 30px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  border-radius: 10px;
+  background-image: linear-gradient(to right, var(--css-sales-ventaRapidaBotonAddBG1) , var(--css-sales-ventaRapidaBotonAddBG2));
+  color: var(--css-sales-ventaRapidaBotonAddColor);
+  border-color: var(--css-sales-ventaRapidaBotonAddBG1);
+  border-radius: 0px;
+  font-size: 1rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-bottom: 10%;
+}
+.btnAgregarOtroProductoVentaRapida:active, .btnAgregarOtroProductoVentaRapida:focus
+{
+  background-image: linear-gradient(to right, var(--css-sales-ventaRapidaBotonAddBG1) , var(--css-sales-ventaRapidaBotonAddBG2));
+}
+.btnAceptarVentaRapida
+{
+  height: 30px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-color: var(--css-sales-ventaRapidaBotonAceptarBG);
+  border-radius: 0px;
+  font-size: 1rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-bottom: 10%;
+}
+.btnAceptarVentaRapida:active,.btnAceptarVentaRapida:focus
+{
+  background-color: var(--css-sales-ventaRapidaBotonAceptarBG);
+}
+/* Fin Venta rapida*/
+
+/* modal venta exitosa*/
+.textoTitulo
+{
+  color: var(--css-sales-ventaExitosaTituloColor);
+  text-align: center;
+  font-size:1.84375rem;
+  letter-spacing: 6px;
+}
+.divInputsCierraVenta
+{
+  padding-left:4%;
+  padding-right:4%;
+}
+
+.inputsCierraVenta
+{
+  border-radius: 13px;
+  color:var(--css-sales-ventaExitosaInputColor);
+  border: 0;
+}
+
+.tipoEnvioCierraVenta > li.active > a
+{
+  background-image: linear-gradient(to right, var(--css-sales-ventaExitosaEnvioBtnBG1), var(--css-sales-ventaExitosaEnvioBtnBG2));
+  color: #fff !important;
+}
+
+.inputsCierraVenta::-webkit-input-placeholder {
+   color: var(--css-sales-ventaExitosaInputColor);
+}
+
+.textoDeEnvioCerrarVenta
+{
+  border: solid 2px var(--css-sales-ventaExitosaEnvioBtnBG2);
+  color:var(--css-sales-ventaExitosaInputColor);
+  font-size: 1.28125rem;
+  letter-spacing: 3px;
+}
+/*fin modal venta exitosa*/
+/* Fiado*/
+.tituloFiado
+{
+  font-size:1.84375rem;
+  color:var(--css-sales-ventaExitosaInputColor);
+  letter-spacing: 3px;
+}
+.btnNuevoClienteFiado
+{
+  padding: 3px;
+  background-image: linear-gradient(to right, var(--css-sales-ventaExitosaEnvioBtnBG1), var(--css-sales-ventaExitosaEnvioBtnBG2));
+  width:50%;
+  color:#FFF;
+  font-size: 1.0625rem;
+  height:40px;
+  padding-top:2%;
+}
+.divBtnImagenFiado
+{
+  text-align:right;
+  padding-right:0;
+  top:6%;
+}
+.divBtnTextoFiado
+{
+  text-align:left;
+  padding-left:0;
+  top:15%;
+}
+.textoCamposFiado
+{
+  color:var(--css-sales-ventaExitosaInputColor);
+  font-size:1.28125rem;
+  letter-spacing: 4px;
+}
+.inputSelectClientFiado
+{
+  text-align:left;
+  /* background-color: #b2ddcf; */
+  color:var(--css-sales-ventaExitosaInputColor);
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+  border: 0;
+}
+.inputSelectClientFiado::-webkit-input-placeholder {
+   color: var(--css-sales-ventaExitosaInputColor);
+   letter-spacing: 3px;
+}
+.flechaInputSelectClientFiado
+{
+  /* background-color: #b2ddcf; */
+  color: var(--css-sales-ventaExitosaEnvioBtnBG2);
+  border: 0;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+.flechaInputSelecFechaFiado
+{
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+  background-image: linear-gradient(to right, var(--css-sales-ventaExitosaEnvioBtnBG1), var(--css-sales-ventaExitosaEnvioBtnBG2));color:#fff;
+}
+.inputSelecFechaFiado
+{
+  text-align:left;
+  /* background-color: #b2ddcf; */
+  color:var(--css-sales-ventaExitosaEnvioBtnBG2);
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+#alertModalNewClient input
+{
+  border:0;
+}
+#alertModalNewClient input::-webkit-input-placeholder {
+   color: var(--css-sales-ventaExitosaInputColor);
+}

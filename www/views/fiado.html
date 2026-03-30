@@ -1,0 +1,663 @@
+<link rel="stylesheet" type="text/css" href="css/Glyphter.css">
+<link href="css/guide_style_vm.css" rel="stylesheet">
+<link href="css/font-awesome.css" rel="stylesheet">
+<link href="css/switch_estilos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700,700i" rel="stylesheet">
+
+<div class="wrapper">
+     <div class="contenido wow fadeInUp style-content">
+
+        <div class="container-fluid">
+            <div class="row">
+                  <div id="cabeza" class="col-xs-12 col-sm-12 col-md-12 col-lg-12 barra_icono_fiado">
+                      <img class="img-responsive center-block" src="./img/icono_fiados.png" alt="">
+                  </div>
+            </div>
+
+            <!--BARRA CLEINTE/DEUDA-->
+            <div class="row text-center" style="margin-top: 15px;">
+
+                    <div class="col-xs-6">
+                        <p  style="color:#5e5e5f;"><label><span style="color:#262c65;">{{"Clientes:"}}</span>{{ totalClients }}</label></p>
+                    </div>
+
+                    <div class="col-xs-6">
+                        <p  style="color:#5e5e5f;"><span style="color:#262c65;">{{"Deuda Total:"}}</span><strong> {{"$"}}{{ totalDeuda | number:2}} </strong></p>
+                    </div>
+
+            </div>
+            <!--BARRA CLIENTE/DEUDA-->
+
+    <!--FILTROS-->
+    <div id="barraf" style="height: 50px;">
+
+        <div class="row">
+            <div>
+                <div id="internof" class="col-xs-12 border-filter" style="padding: 0px 15px 5px 15px;">
+                    <div class="col-xs-6 col-sm-7 col-lg-7 text-right"  style="padding:0 2vw 0 0">
+                        <!--div class="col-xs-4 filtro" ng-click="orderList();$event.stopPropagation();$event.preventDefault();" style="border-right: 1px solid #EDEDED;">
+                            <span class="glyphicon glyphicon-sort pull-right" style="color: #ff6b0b;"></span>
+                        </div-->
+                                <button type="button" class="btn btnAceptarAzul" data-toggle="dropdown" style="margin-bottom:0px !important;"><img src="img/{{$root.proyect}}/negocio/filtro.svg" style="width: 12px;" /> Ordenar por</button>
+
+                                <ul class="dropdown-menu  dropdown-menu-right" style="left: 0px; margin-right: 2vw; border-radius: 0;">
+                                    <li>
+                                        <a href="javascript:void(0)" ng-click="getClientsFromDb('nombre');$event.stopPropagation();$event.preventDefault();">&nbsp; Nombre</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0)" ng-click="getClientsFromDb('debe');$event.stopPropagation();$event.preventDefault();">&nbsp; Deuda</a>
+                                    </li>
+
+                                </ul>
+
+
+                            <!--select class="form-control" ng-change="getClientsFromDb({{filtro.valor}},"");$event.stopPropagation();$event.preventDefault();">
+                                <option selected="" disabled=""> - Ordenar Por - </option>
+                                <option ng-model="filtro.valor" value="nombre">&nbsp; Nombre</option>
+                                <option ng-model="filtro.valor" value="deuda">&nbsp; Deuda</option>
+                            </select-->
+
+                    </div>
+
+                    <div class="col-xs-6 col-sm-5 col-lg-5 text-right" style="padding:0 0 0 2vw">
+                        <button type="button" class="btn btnAceptarAzul" ng-click="showModalNewClient();$event.stopPropagation();$event.preventDefault();">
+                          <img src="img/{{$root.proyect}}/negocio/mas.svg" style="width: 12px;margin-bottom:5px;" /> {{ "Nuevo cliente" }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</div>
+
+<div class="row">
+    <div class="col-lg-12 col-sm-12" style="position: absolute;">
+        <div id="conc" class="scroller" style="padding-bottom: 15px; padding-right: 15px; padding-left: 15px;margin-top: 1vh;height:60vh;">
+
+            <div class="row">
+                <div id="fiadoc" class="col-xs-12 col-sm-12 col-md-2 col-lg-2" ng-repeat="cliente in clientsFromDB track by $index">
+                    <div class="row" style="background: #fff;border: solid 1px #ccc;">
+                                    <div class="col-xs-6">
+                                        <div class="col-xs-8 filtro">
+                                            <label style="color:#262c65;">{{cliente.nombre}}{{" "}}{{cliente.apPaterno}}</label>
+                                        </div>
+                                        <div class="col-xs-4 filtro">
+                                            <div class="dropdown" style="display: inline;">
+                                            <span class="dropdown-toggle" data-toggle="dropdown" >
+                                                <img src="img/minegocio/clientes/acciones.svg" style="height: 10px;">
+                                            </span>
+                                                <ul class="dropdown-menu  dropdown-menu-right">
+                                                    <li class="hidden-md" style="padding-left: 15px;" ng-click="sendWhatsApp(cliente.nombre, cliente.total, cliente.telefonoUno);$event.stopPropagation();$event.preventDefault();">
+                                                        <a href="javascript:void(0)"><span style="font-family:Glyphter; color:#007ec1">5</span> &nbsp; Enviar Cuenta</a>
+                                                    </li>
+                                                    <li class="hidden-md" style="padding-left: 15px;">
+                                                        <a href="javascript:void(0)" ng-click="callClientFunction(cliente.telefonoUno);$event.stopPropagation();$event.preventDefault();">
+                                                            <span style="font-family:VMIcons; color:#007ec1">k</span> &nbsp; Llamar</a>
+                                                    </li>
+                                                    <li style="padding-left: 15px;">
+                                                        <a href="javascript:void(0)" ng-click="editClient({{$index}}, true);$event.stopPropagation();$event.preventDefault();">
+                                                            <span style="font-family:VMIcons; color:#007ec1">e</span> &nbsp; Editar</a>
+                                                    </li>
+
+                                                </ul>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-xs-12" style="margin-top: 10px;">
+                                            <div ng-if="cliente.estrellas <= 20">
+                                                <ul class="list-inline iconos_ranking">
+                                                    <li style="color:#006eb7;">L</li><li>L</li><li>L</li><li>L</li><li>L</li>
+                                                </ul>
+                                            </div>
+                                            <div ng-if="cliente.estrellas <= 40 && cliente.estrellas > 20">
+                                                <ul class="list-inline iconos_ranking">
+                                                    <li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li>L</li><li>L</li><li>L</li>
+                                                </ul>
+                                            </div>
+                                            <div ng-if="cliente.estrellas <= 60 && cliente.estrellas > 40">
+                                                <ul class="list-inline iconos_ranking">
+                                                    <li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li>L</li><li>L</li>
+                                                </ul>
+                                            </div>
+                                            <div ng-if="cliente.estrellas <= 80 && cliente.estrellas > 60">
+                                                <ul class="list-inline iconos_ranking">
+                                                    <li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li>L</li>
+                                                </ul>
+                                            </div>
+                                            <div ng-if="cliente.estrellas > 80">
+                                                <ul class="list-inline iconos_ranking">
+                                                    <li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li><li style="color:#006eb7;">L</li>
+                                                </ul>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-xs-7 col-sm-7 col-md-7 col-lg-7" style="padding-right: 0px;">
+                                                <small>{{ "Estado Cliente" }}</small>
+                                            </div>
+
+                                            <div class="col-xs-5 col-sm-2 col-md-2 col-lg-1">
+                                                <div class="switch">
+                                                    <input id="cmn-toggle-{{$index}}" class="cmn-toggle cmn-toggle-round" type="checkbox"
+                                                           class="onoffswitch-checkbox" id="switchClient{{$index}}" ng-model="cliente.estatus"
+                                                           ng-true-value="1" ng-false-value="0"
+                                                           ng-change="updateClientStatus( {{$index}} );"
+                                                           ng-checked="cliente.estatus == 1">
+                                                    <label for="cmn-toggle-{{$index}}"></label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-xs-6" style="padding-right: 0; padding-bottom: 0;">
+                                        <div style="padding: 5px 10px 15px;border:dashed 1px #006eb7;border-radius:10px;width:85%;margin:5px;">
+                                            <p class="txt_debe_fiados">
+                                                <label style="color:#727273">{{ "Debe" }}</label> <label style="color:#006eb7">{{"$"}}{{ cliente.debe | number:2}}</label>
+                                            </p>
+
+                                            <button type="button" class="btn btnAceptarAzul" ng-click="openPaymentClientModal({{$index}});$event.stopPropagation();$event.preventDefault();">
+                                                <img src="img/{{$root.proyect}}/negocio/abonar.svg" style="width: 12px;margin-bottom:5px;" /> {{ "Abonar" }}
+                                            </button>
+                                        </div>
+
+
+                                        <div class="col-xs-12 back_selector_detalle fondo-selector" data-toggle="collapse">
+                                            <div ng-click="getPromisePaymentByClient({{$index}});$event.stopPropagation();$event.preventDefault();" class="text-right" style="margin-right: 20px;">
+                                                <span style="color:#0D71B9;" class="ng-binding">{{(cliente.verDetalle)?'Ocultar detalle':'Ver detalle'}}</span>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                    </div>
+
+                    <!--Seccion Collapse-->
+                    <div ng-if="cliente.verDetalle" style="background: #efebeb;text-align: center;color: #272c59;" class="row">
+                        <div id="fiadobar" class="col-xs-12" style="background-color: #ecedef;">
+                            <div ng-if="promisePaymentByClient == null || promisePaymentByClient.length == 0">
+                                <div class="text-left"><label><strong>No hay historial de Compras</strong></label></div>
+                            </div>
+
+                            <div ng-if="promisePaymentByClient != null && promisePaymentByClient.length > 0">
+                                <div class="text-left"><label><strong>Historial de Compras</strong></label></div>
+                                <div class="scroller" style="height: 160px;">
+                                    <table class="table table-hover" style="margin-top: 2px; border: solid 1px #707070;margin-bottom: 0px;">
+                                        <thead style="background-color: #262c65;color: #efeeef;">
+                                        <tr>
+                                            <th class="text-center" style="border-bottom:0">
+                                                {{"Compra"}}
+                                            </th>
+                                            <th class="text-center" style="border-bottom:0">
+                                                {{"Promesa de Pago"}}
+                                            </th>
+                                            <th class="text-center" style="border-bottom:0">
+                                                {{"Cumplio"}}
+                                            </th>
+                                            <th class="text-center" style="border-bottom:0">
+                                                {{"Ticket"}}
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr ng-repeat="promise in promisePaymentByClient" style="background-color: #fff;">
+                                            <td style="padding-right: 0px;">
+                                                <small>{{promise.fechaCompra}}</small>
+                                            </td>
+                                            <td style="padding-left: 0px;">
+                                                <small>{{promise.fechaPromesa}}</small>
+                                            </td>
+                                            <td>
+                                                <div ng-if="promise.estatus == 0">
+                                                    <label>{{"Pendiente"}}</label>
+                                                </div>
+                                                <div ng-if="promise.estatus == 1">
+                                                    <label>{{"Cumplido"}}</label>
+                                                </div>
+                                                <div ng-if="promise.estatus == 2">
+                                                    <label>{{"Parcial"}}</label>
+                                                </div>
+                                                <div ng-if="promise.estatus == 3">
+                                                    <label>{{"No Cumplido"}}</label>
+                                                </div>
+                                                <div ng-if="promise.estatus == 4">
+                                                    <label>{{"Pagado"}}</label>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <button type="button" ng-click="showModalDetailTicket(promise.idVenta);$event.stopPropagation();$event.preventDefault();" class="btn btn-xs btn-primary blue" style="background-image: linear-gradient(to left, #ee5c30, #c42360);border:0;border-radius:0;">{{promise.idVenta | limitTo : 4}}{{"..."}}</button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <hr style="width: 99%;float: center;border-top: solid 2px;color:#6b696a;margin-bottom:0px;margin-top:1px;" />
+                        </div>
+
+                        <div ng-if="paymentHistory == null || paymentHistory.length == 0">
+                            <div class="row text-center" style="padding: 40px;">
+                                <div class="text-left" style="margin-left: -8px;color: #272c59;"><label><strong>No hay historial de Abonos</strong></label></div>
+                            </div>
+                        </div>
+
+                        <div ng-if="paymentHistory != null && paymentHistory.length > 0">
+                            <div class="row text-center" style="padding: 40px;color: #272c59;">
+                                <div class="text-left" style="margin-left: -8px;"><label><strong>Historial de Abonos</strong></label></div>
+                                <div class="scroller" style="height: 160px;">
+                                    <table class="table table-hover" style="border: solid 1px #95989a;width: 70%;margin: 0 auto;">
+                                        <thead style="background-color: #262c65;color: #efeeef;">
+                                        <tr>
+                                            <th class="text-center" style="border-bottom:0">
+                                                {{"Monto"}}
+                                            </th>
+                                            <th class="text-center" style="border-bottom:0">
+                                                {{"Fecha"}}
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody style="background-color:#FFF;">
+                                        <tr ng-repeat="history in paymentHistory" style="background-color: #fff;">
+                                            <td>
+                                                <small>{{"$"}}{{history.monto}}</small>
+                                            </td>
+                                            <td>
+                                                <small>{{history.fecha}}</small>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--END Section Collapse-->
+
+                </div>
+                <div style="clear:both"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+
+<!-- Modal nuevo Cliente -->
+<ng-include src="'includes/clientes/modal_new_client.html'"></ng-include>
+
+<!--MODAL PARA ELIMINAR CLIENTE-->
+<div class="modal fade" id="alertModalDeleteClient" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                <h4 class="modal-title modal-title-color">Eliminar cliente</h4>
+            </div>
+            <div class="modal-body" style="color: black">
+                <div class="row">
+                    <div class="col-xs-2"></div>
+                    <div class="col-xs-8">
+                        <h4 class="modal-title" style="color: black">¿Estás Seguro?</h4>
+                    </div>
+                    <div class="col-xs-6"></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-2"></div>
+                    <div class="col-xs-8">
+                        <p><h5 class="modal-title" style="color: black">De verdad deseas eliminar este al Cliente</h5></p>
+                        <p>{{objectDeleteClient.nombre}}</p>
+                        <p>de tu lista</p>
+                    </div>
+                    <div class="col-xs-6"></div>
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-xs-6">
+                    <button class="col-xs-10 btn btn-danger" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;">Cancelar</button>
+                </div>
+                <div class="col-xs-6">
+                    <button class="col-xs-10 btn btn-primary blue" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" ng-model="objectDeleteClient.idCliente" ng-click="deleteClient();$event.stopPropagation();$event.preventDefault();">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--MODAL PARA EDITAR CLIENTE-->
+<div class="modal fade" id="alertModalEditClient" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true" style="color: #272c59 !important;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color:#ff6b0b;"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                <h4 class="modal-title modal-title-color">Editar datos de Cliente</h4>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Nombre*</label>
+                            <input ng-model="objectsaveEditClient.nombre" type="text" class="form-control intpuGeneralPlaceholder">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Apellido paterno*</label>
+                            <input ng-model="objectsaveEditClient.apPaterno" type="text" class="form-control intpuGeneralPlaceholder">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Apellido materno</label>
+                            <input ng-model="objectsaveEditClient.apMaterno" type="text" class="form-control intpuGeneralPlaceholder" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Alias</label>
+                            <input ng-model="objectsaveEditClient.alias" type="text" class="form-control intpuGeneralPlaceholder" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>{{"Fecha de Nacimiento"}}</label>
+                            <a href="javascript:$('#fechaCuenta').trigger('click');">
+                                <div class="input-group">
+                                    <div class="input-group-addon flechaInputSelecFechaFiado" style="color:#fff;">
+                                    <img src="img/sales/img-nuevoClienteFecha.svg" style="width:20px;">
+                                  </div>
+                                  <!-- ng-change="validarFechaSeleccionada(true)" -->
+                                    <input type="text" hidden="true" class="form-control intpuGeneralPlaceholder datepicker" id="fechaNacimiento" placeholder="(Opcional)" ng-model="objectsaveEditClient.fecha_nacimiento" style="text-align:left;" >
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>{{"Dirección"}}</label>
+                            <input ng-model="objectsaveEditClient.direccion" type="text" class="form-control intpuGeneralPlaceholder" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Correo Electrónico</label>
+                            <input ng-model="objectsaveEditClient.email" type="text" class="form-control intpuGeneralPlaceholder" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Número de celular*</label>
+                            <input ng-model="objectsaveEditClient.telefonoUno" type="number" class="form-control intpuGeneralPlaceholder">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Límite de crédito</label>
+                            <input type="number" ng-model="objectsaveEditClient.credito" type="text" class="form-control intpuGeneralPlaceholder" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="col-sm-3">Sexo*</div>
+                        <div class="col-sm-9">
+                            <div class="btn-group">
+                                <label>
+                                    <input ng-checked="objectsaveEditClient.sexo === 'Masculino'" ng-model="objectsaveEditClient.sexo" type="radio" id="editarGeneroM" name="quality[25]" value="1" /> Masculino
+                                </label>
+                                <label>
+                                    <input ng-checked="objectsaveEditClient.sexo === 'Femenino'" ng-model="objectsaveEditClient.sexo" type="radio" id="editarGeneroF" name="quality[25]" value="2" /> Femenino
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-xs-6 col-xs-offset-3 text-center">
+                        <button type="button" class="btn btnCancelarRojo" data-toggle="dropdown" ng-click="showModalDeleteClient(objectsaveEditClient);$event.stopPropagation();$event.preventDefault();"><span class="glyphicon glyphicon-trash" style="color: #ffffff;font-size: 18px;"></span>Eliminar cliente</button>
+                    </div>
+                    <div class="col-sm-1"></div>
+                </div>
+
+                <div class="row" style="margin-top:10px">
+                    <div class="col-xs-12">
+                        <div class="form-group text-right">
+                            <label>* Campos Obligatorios</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="border-top:0;">
+                <div class="col-xs-6">
+                    <button class="col-xs-10 btn btnCancelarRojo" data-dismiss="modal">Cancelar</button>
+                </div>
+                <div class="col-xs-6">
+                    <button class="col-xs-10 btn btnAceptarAzul" data-dismiss="modal" ng-click="saveEditClient();$event.stopPropagation();$event.preventDefault();">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal Abonar a cliente-->
+<div class="modal fade" id="alertModalLiquidateCustomer" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true" style="color:#262c65">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                <h4 class="modal-title modal-title-color">Abonar a Cliente</h4>
+            </div>
+            <div class="modal-body" style="color: black">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <h4 class="h4_text_color">Abono</h4>
+                    </div>
+                    <div class="col-xs-9">
+                        <input ng-model="objClientPayment.abono" type="number" ng-focus="objClientPayment.abono = (objClientPayment.abono == 0)?objClientPayment.abono ='':objClientPayment.abono;" ng-blur="objClientPayment.abono = (objClientPayment.abono == null || objClientPayment.abono == '')?0:objClientPayment.abono;" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-9" style="display: none;">
+                        <input ng-model="objClientPayment.monto" type="text" class="form-control">
+                    </div>
+                    <div class="col-xs-9" style="display: none;">
+                        <input ng-model="objClientPayment.idCliente" type="text" class="form-control">
+                    </div>
+                    <div class="col-xs-9" style="display: none;">
+                        <input ng-model="objClientPayment.indexClient" type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top:0;">
+                <div class="col-xs-12">
+                    <button class="col-xs-10 btn btnAceptarAzul" data-dismiss="modal" ng-click="insertNewPay(objClientPayment.idCliente, objClientPayment.abono, objClientPayment.monto, objClientPayment.indexClient);$event.stopPropagation();$event.preventDefault();">Abonar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Fitrar Clientes-->
+<div class="modal fade" id="alertModalClientFilter" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                <h4 class="modal-title modal-title-color">Fitrar Cliente</h4>
+            </div>
+            <div class="modal-body" style="color: black">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <h4 class="h4_text_color">Total</h4>
+                    </div>
+                    <div class="col-xs-9">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-3">
+                        <h4 class="h4_text_color">Efectivo</h4>
+                    </div>
+                    <div class="col-xs-9">
+                        <input type="text" class="form-control">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-3">
+                        <h5>Su cambio</h5>
+                    </div>
+                    <div class="col-xs-9">
+                        <h4 class="h4_text_color">$0.00</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top:0;">
+                <div class="col-xs-6">
+                    <button class="col-xs-10 btn btn-danger" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;">Cancelar</button>
+                </div>
+                <div class="col-xs-6">
+                    <button class="col-xs-10 btn btn-primary blue" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" >Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Historial de Abonos-->
+<div class="modal fade" id="alertModalPaymentHistory" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id="historial_abonos" class="modal-content">
+            <div class="modal-header header-color">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color:#ff6b0b;"><span aria-hidden="true">&times;</span></button>
+                <center>
+                <h4 class="modal-title modal-title-color" style="color:#ff6b0b;">Historial de Abonos</h4>
+                </center>
+            </div>
+            <div class="modal-body" style="color: black">
+                <div class="row text-center" style="padding: 40px;">
+                    <table class="table table-hover" style="color:#000;border: solid 1px #95989a;">
+                        <thead style="background-color: #eaeaea;color: #000;">
+                        <tr>
+                            <th class="text-center">
+                                {{"Monto"}}
+                            </th>
+                            <th class="text-center">
+                                {{"Fecha"}}
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody style="background-color:#FFF;">
+                        <tr ng-repeat="history in paymentHistory">
+                            <td>
+                                <small>{{"$"}}{{history.monto}}</small>
+                            </td>
+                            <td>
+                                <small>{{history.fecha}}</small>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="col-xs-12 text-center">
+                    <button type="button" class="btn btn-sm" data-dismiss="modal" style="background-color:#000;color:#FFF;">Regresar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Detalle del ticket-->
+<div class="modal fade" id="alertModalTicketDetail" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true"  style="color:#262c65">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header header-color text-center" style="border-bottom: 0px solid #e5e5e5;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color:#ff6b0b;"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+                <h4 class="modal-title modal-title-color">Detalle de Ticket</h4>
+            </div>
+            <div class="modal-body" style="color: #272c59;">
+
+                <div class="row text-center" style="padding: 20px;">
+                    <table class="table table-hover" style="color:#000;">
+                        <thead style="background-color: #262c65;color: #efeeef;">
+                        <tr>
+                            <th class="text-center">
+                                {{"Producto"}}
+                            </th>
+                            <th class="text-center">
+                                {{"Precio de Venta"}}
+                            </th>
+                            <th class="text-center">
+                                {{"Cantidad"}}
+                            </th>
+                            <th class="text-center">
+                                {{"Total"}}
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody style="background-color:#FFF;">
+                        <tr ng-repeat="detail in detailTicketByIdVenta">
+                            <td>
+                                <small>{{detail.nombre}}</small>
+                            </td>
+                            <td>
+                                <small>{{"$"}}{{detail.PrecioVenta}}</small>
+                            </td>
+                            <td>
+                                <small>{{detail.cantidad}}{{detail.unidadMedidaGranel}}</small>
+                            </td>
+                            <td>
+                                <small>{{"$"}}{{detail.total | number:2}}</small>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+            <div class="modal-footer" style="border-top: 0px solid #e5e5e5;">
+                <div class="col-xs-12 text-center">
+                    <button type="button" class="btn btn-sm" data-dismiss="modal" style="    background-color: #006fb9;border-radius: 0;color:#FFF;">Regresar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="toastConfirmarAceptarEliminarCliente" class="toast toastConfirmarAceptarReto">
+    <label>¿Seguro que quieres eliminar el cliente?</label>
+    <br>
+
+    <div class = "button-modal-confirm iconos_txt" style="margin-right: 46%; color:#c3392f;" ng-click="cancelarEliminarCliente();$event.stopPropagation();$event.preventDefault();">9</div>
+    <div class="button-modal-confirm iconos_txt" style="color: #00d196;"ng-click="aceptarEliminarCliente();$event.stopPropagation();$event.preventDefault();">8</div>
+</div>
+
+
+</div>

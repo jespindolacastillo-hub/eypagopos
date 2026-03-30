@@ -1,0 +1,293 @@
+<div style="position:fixed;width:100%">
+
+  <div class="bar-catalogos">
+    <div class="col-xs-4 catologos-button" id="catalogos-tab" ng-click="seleccionarTab('contenedor-catalogos')">
+      <p>Catálogos</p>
+    </div>
+    <div class="col-xs-4 catologos-button" id="nuevo-tab"  ng-click="seleccionarTab('contenedor-catalogos-nuevo')">
+    <p style="display: inline-block;">  Nuevos</p>
+    <p class ="nuevos-contador" >{{contNuevos}}</p>
+    </div>
+    <div class="col-xs-4 catologos-button" id="misListas-tab"  style="border-bottom:4px solid #42c9f9;"  ng-click="seleccionarTab('contenedor-catalogos-listas')">
+    <p>  Mis Listas</p>
+    </div>
+    <div style="clear:both;"></div>
+  </div>
+
+
+  <div ng-model="catalogos-General" class="contenedor-catalogos contenedor-ofertastontas " ng-if="mostrarBuscador  == false  && tabActual=='contenedor-catalogos'" style="display:block;">
+    <div ng-repeat="catalogos in catalogosGeneral" class="oferta-fabricante" id ="{{catalogos.id}}" ng-click="showFolletos({{catalogos}})" >
+        <p class="nombreFab">{{catalogos.nombreDistribuidor}}</p>
+        <p class="fechaFab"> Válido hasta {{catalogos.fechaFin}}</p>
+        <img src="{{catalogos.imagenPortada}}" alt="">
+    </div>
+    <div style="clear:both;"></div>
+  </div>
+
+  <div ng-model="catalogos-prod" class="contenedor-prod contenedor-prod"  ng-if="mostrarBuscador == true "  >
+    <div  ng-repeat="prod in productosBusqueda " ng-if="prod.agregado != true" class="oferta-fabricante-lista" id ="{{prod.sku}}"  >
+      <center>
+        <div class="col-xs-3 info-producto-general">
+          <img src="{{prod.imagen}}" alt="" style="height:100px;max-width: 100px; ">
+        </div>
+        <div class="col-xs-7 info-producto-general">
+          <p class="nombreFab">{{prod.nombre}}</p>
+          <p class="nombreFab">{{prod.descripcion}}</p>
+        </div>
+        <div class="col-xs-2 info-producto-general" >
+          <input ng-model="checkbuscador" type="checkbox"  ng-click="addFromSearch(prod.catalogoId,prod.pagina,prod.producto)"  class="checkCustom" style="transform:scale(2);margin-top: 13px;margin-bottom: 13px;"  >
+        </div>
+      </center>
+      <div style="clear:both"></div>
+      <hr class="seprador-tarjeta-oferta">
+    </div>
+    <div style="clear:both;"></div>
+  </div>
+
+
+
+  <div ng-model="catalogos-nuevo" class="contenedor-catalogos-nuevo contenedor-ofertastontas" style="display:block;"  ng-if="mostrarBuscador  == false  && tabActual=='contenedor-catalogos-nuevo'">
+    <div ng-repeat="catalogosNuevo in catalogosGeneraNuevo" ng-if="catalogosNuevo.nuevo == true"  class="oferta-fabricante" id ="nuevos{{catalogosNuevo.id}}" ng-click="showFolletos({{catalogosNuevo}})">
+        <p class="nombreFab">{{catalogosNuevo.nombreDistribuidor}}</p>
+        <p class="fechaFab">{{catalogosNuevo.fechaFin}}</p>
+         <img src="{{catalogosNuevo.imagenPortada}}" alt="">
+    </div>
+    <div style="clear:both;"></div>
+  </div>
+
+  <div class="contenedor-catalogos-listas contenedor-ofertastontas" style="display:block;"  ng-if="mostrarBuscador  == false && tabActual=='contenedor-catalogos-listas'">
+    <div ng-model="catalogos-fabricante"  ng-repeat="catalogosLista in catalogosGeneraListas" ng-init="indexCatalogo = $index" id="milista-{{$index}}"  data-tiendas='{{catalogosLista.sucursales}}' >
+      <center>
+        <div class="contenedor-info-fabricante">
+          <div class="info-fabricante-cuponera">
+            <div class="col-xs-3">
+              <img src="{{catalogosLista.imagenDistribuidor}}" class="img-distribuidor" style="margin-top: 25%;">
+            </div>
+            <div class="col-xs-7 info-dist-detalle">
+                <p class="nombre-descripcion">{{catalogosLista.nombreDistribuidor}}</p>
+              <p>ultima actualizacion</p>
+
+            </div>
+            <div class="col-xs-2">
+              <div class="productos-contador"><center>{{calcularContadorProductosAgregadosListas(catalogosLista)}}</center></div>
+                <div class="icon-nuevos-indicador">Z</div>
+            </div>
+            <div style="clear:both"></div>
+          </div>
+          <div class="dropdown-ofertas">
+            <div class="container-location" ng-click="mostrarTiendasCercanas($index)">
+              <span class="iconos_txt icon_position"  >H</span>
+              <p class="text_nombreDist">Tiendas {{catalogosLista.nombreDistribuidor}} cercanas a mi</p>
+            </div>
+            <div class="toggle-dist" data-toggle="collapse" data-target="#toggle-{{$index}}">
+
+            </div>
+            <div style="clear:both;">
+
+            </div>
+          </div>
+          <div id="toggle-{{$index}}" class="collapse" >
+            <div  ng-repeat="catalogosPaginas in catalogosLista.paginas" ng-init="outerIndex=$index" >
+              <div  ng-repeat="catalogosProducto in catalogosPaginas.productos" ng-if="catalogosProducto.agregado == true" class="oferta-fabricante-lista" id ="{{catalogosProducto.sku}}" ng-init="innerIndex=$index"   >
+                <center>
+                  <div class="col-xs-4 info-producto-general" style="padding-right: 0;">
+                    <img src="{{catalogosProducto.imagen}}" alt="" style="width: 100%; ">
+                  </div>
+                  <div class="col-xs-6 info-producto-general">
+                    <p class="nombreFab" style="color:gray">{{catalogosProducto.nombre}}</p>
+                    <p class="nombreFab" style="color:lightgray">{{catalogosProducto.descripcion}}</p>
+                  </div>
+                  <div class="col-xs-2 info-producto-general" >
+                    <input type="checkbox"  value="{{catalogosProducto.sku}}" style="transform:scale(2);margin-top: 13px;margin-bottom: 13px;"  onchange="angular.element(this).scope().eliminarAgregarProductoUsado(angular.element(this).scope().indexCatalogo,angular.element(this).scope().outerIndex,angular.element(this).scope().innerIndex,this)">
+                    <span class="iconos_txt delete-producto-agregado" ng-click="eliminarProductoLista(indexCatalogo,outerIndex,innerIndex)">f</span>
+                  </div>
+                </center>
+                <div style="clear:both"></div>
+                <hr class="seprador-tarjeta-oferta">
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </center>
+    </div>
+  </div>
+</div>
+
+
+<section id="sectionImg" data-folletos="" style="overflow-y: scroll;">
+<div class="imagen-Zoom-Content" id="folletoPrueba" style="display:none; height: 76%;">
+
+    <div class="parent my-parent" style="height=100% !important; ">
+      <div class="panzoom">
+
+        <div style="position:relative">
+
+          <img ng-src="{{catalogoSeleccionado.paginas[indicePaginaActual].imagen}}" id="imgZoom" usemap="#map" style="position:relative;" onload="angular.element(this).scope().onloadImage();" />
+
+          <div ng-repeat="productoCoordenadas in catalogoSeleccionado.paginas[indicePaginaActual].productos" ng-init="c=productoCoordenadas.coordenadas.split(',')" style="position: absolute;z-index: 5;height: {{c[3]-c[1]}}px;width: {{c[2]-c[0]}}px;top: {{c[1]}}px;left: {{c[0]}}px;" class="selectDiv" ng-click="markArea({{$index}})">
+          </div>
+
+          <div ng-repeat="productoCoordenadas in catalogoSeleccionado.paginas[indicePaginaActual].productos" ng-if="productoCoordenadas.agregado==true" ng-init="c=productoCoordenadas.coordenadas.split(',')" style="position: absolute;z-index: 10;height: {{c[3]-c[1]}}px;width: {{c[2]-c[0]}}px;top: {{c[1]}}px;left: {{c[0]}}px;" class="selectDiv" ng-click="removeArea({{$index}})">
+              <img src="img/circulo_marcador.png" style="width:100%;height:100%" />
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+
+<div id="tabCajaMenu-folletos">
+  <div class="col-xs-3">
+    <div class="buttons">
+    <center style="margin-top: 10%;">
+      <div class="zoom-out">-</div>
+      <div class="zoom-in">+</div>
+    </center>
+
+    </div>
+  </div>
+  <div class="col-xs-6">
+    <span id = "back-folletos" class="iconos_txt" ng-click="decrementarIndicePaginaActual()"><</span>
+    <span id = "contador-folletos">{{indicePaginaActual+1}} /  {{catalogoSeleccionado.paginas.length}}</span>
+    <span id = "fow-folletos" class="iconos_txt"  ng-click="incrementarIndicePaginaActual()">></span>
+  </div>
+  <div class="col-xs-3">
+    <p class="prod-agregados-icon" ng-click = "showProductosSeleccionados()">Z <span class="contadorProductosAgregados">{{contadorProductosAgregadosCatalogoSeleccionado}}</span></p>
+  </div>
+  <div style="clear:both"></div>
+
+
+  <div class="contenedor-imagenes-folletos" id="img-cont">
+
+  </div>
+  <script>
+    (function() {
+
+      /*var roomWrapper = $('section').first();
+      var imgAux=$("#imgZoom");
+      var minScaleX = (roomWrapper.innerWidth()-20) / imgAux.innerWidth();
+      var minScaleY = (roomWrapper.innerHeight()-20) / imgAux.innerHeight();
+
+      console.log("Math.min(minScaleX, minScaleY)",Math.min(minScaleX, minScaleY));*/
+
+      var $section = $('section').first();
+      $section.find('.panzoom').panzoom({
+         //minScale:Math.min(minScaleX, minScaleY),
+         //contain: "invert",
+        $zoomIn: $section.find(".zoom-in"),
+        $zoomOut: $section.find(".zoom-out")
+      });
+
+      //$section.find('.panzoom').panzoom("zoom",Math.min(minScaleX, minScaleY), { silent: true });
+    })();
+  </script>
+</div>
+
+<div class="lista-container">
+  <div  id="modalProductos-cuponeras">
+              <div class="productos-downTitle">
+                  <center class="">
+                      <h4  style="font-weight: bold;color: #0d8ec7;line-height: 1em;margin-bottom: 0;font-size: 16px !important;">Ofertas Seleccionadas</h4>
+                      <span style="color:#0d8ec7" class="glyphicon glyphicon-chevron-down" aria-hidden="true"></span>
+                      <hr style="color: lightgray; border: 1px solid;  margin: 0;">
+                  </center>
+              </div>
+
+              <div class="modal-body" style="padding:0px 0px 0px 0px;">
+              	<div id="productos-cuponeras" ng-repeat="productosSeleccionados in catalogoSeleccionado.paginas[indicePaginaActual].productos" ng-if="productosSeleccionados.agregado==true">
+                  <center>
+                    <div class="col-xs-4 info-producto-general" style="padding-right: 0;">
+                      <img src="{{productosSeleccionados.imagen}}" alt="" style="width: 100%;    box-shadow: 1px 2px 5px gray;    margin-top: 5%;">
+                    </div>
+                    <div class="col-xs-6 info-producto-general">
+                      <p class="nombreFab" style="margin-top: 0;margin-bottom: 0;color: gray;">{{productosSeleccionados.nombre}}</p>
+                      <p class="nombreFab" style="color: lightgrey;">{{productosSeleccionados.descripcion}}</p>
+                    </div>
+                    <div class="col-xs-2 info-producto-general" >
+                      <p class="iconos_txt delete-producto-agregado" ng-click="removeArea($index)"  value="{{productosSeleccionados.sku}}"   style="line-height: 2em;">f</p>
+                    </div>
+                  </center>
+                  <div style="clear:both"></div>
+                  <hr class="seprador-tarjeta-oferta" style="margin-top:0;">
+                </div>
+              </div>
+
+</div>
+</section>
+
+<div class="modal fade" id="modalTiendas-cuponeras">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel" style="font-weight: bold;">Tiendas Cercanas</h4>
+                </div>
+            </div>
+
+            <div class="modal-body" style="padding:0px 0px 0px 0px;">
+            	<div id="tiendasCercanas-cuponeras">
+
+              </div>
+            </div>
+
+            <div class="modal-footer" style="background-color: #E1E1E1;">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- <div class="modal fade" id="modalProductos-cuponeras">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel" style="font-weight: bold;">Productos Seleccionados</h4>
+                </div>
+            </div>
+
+            <div class="modal-body" style="padding:0px 0px 0px 0px;">
+            	<div id="productos-cuponeras" ng-repeat="productosSeleccionados in catalogoSeleccionado.paginas[indicePaginaActual].productos" ng-if="productosSeleccionados.agregado==true">
+                <center>
+                  <div class="col-xs-3 info-producto-general">
+                    <img src="{{productosSeleccionados.imagen}}" alt="" style="height:100px;max-width: 100px;">
+                  </div>
+                  <div class="col-xs-7 info-producto-general">
+                    <p class="nombreFab" style="margin-top: 15%;">{{productosSeleccionados.nombre}}</p>
+                  </div>
+                  <div class="col-xs-2 info-producto-general" >
+                    <p class="iconos_txt delete-producto-agregado" ng-click="removeArea($index)"  value="{{productosSeleccionados.sku}}"   style="line-height: 5em;">f</p>
+                  </div>
+                </center>
+                <div style="clear:both"></div>
+                <hr class="seprador-tarjeta-oferta">
+              </div>
+            </div>
+
+            <div class="modal-footer" style="background-color: #E1E1E1;">
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<div class="modal fade" id="primera-vez-catalogos" class="modal-ayuda " ng-click="closeModalPV()">
+  <img src="./img/click_modal.png" alt="" class="imagen-ayuda">
+
+</div>
+
+<div class="modal fade" id="primera-vez-markArea" class="modal-ayuda" ng-click="closeModalMA()">
+  <img src="./img/zoom_ofertas.png" alt="" class="imagen-ayuda">
+</div>
+
+<div id="toastConfirmarUsarProducto" class="toast" ><img src="img/icono_exito.svg" style="width: 40%">
+	<br>¿Compró Este Producto?
+	<br>
+	<div class = "button-modal-confirm iconos_txt	"style="margin-right: 46%; color:#c3392f;" onclick="$('#toastConfirmarUsarProducto').modal('hide');$('.info-producto-general input:checkbox').removeAttr('checked');">9</div>
+	<div class="button-modal-confirm iconos_txt" style="color: #00d196;"ng-click="agregarProductoUsado()">8</div>
+
+</div>

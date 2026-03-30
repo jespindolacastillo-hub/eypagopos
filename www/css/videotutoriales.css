@@ -1,0 +1,14 @@
+.tarjeta-container{
+  height: 40px;
+  text-align: center;
+  background: gray;
+  color: white;
+  margin-left: 13%;
+  margin-top: 2%;
+      border-radius: 10px;
+}
+
+.tarjeta-container span{
+  vertical-align: middle;
+
+}

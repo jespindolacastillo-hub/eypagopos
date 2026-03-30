@@ -1,0 +1,100 @@
+<style>
+ .columna{
+ border-right: 1px solid #1A233A;
+ background-color: #01405D;
+ color: #fff;
+ }
+
+ .marginTop{
+    margin-top: 60px;
+ }
+
+  @media only screen and (min-width: 1010px) {
+      .marginTop{
+         margin-top: 94px;
+      }
+  }
+ </style>
+ <!--COMIENZA HEADER-->
+  <div class="container" style="overflow-y: scroll">
+       <!-- <div class="row">
+                <img src="img/creditos/elemento_credito/header_credito.jpg" class="img-responsive"></img>
+        </div>
+  <!--TERMINA HEADER-->
+    <div class="row">
+        <div class="col-xs-12 marginTop">
+        <div class="table-responsive">
+            <table id="tabla_pagos_kubo" class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th class="columna">
+                            No. Pago
+                        </th>
+                        <th class="columna">
+                            Fecha de Compromiso
+                        </th>
+                        <th class="columna">
+                            Fecha de Pago
+                        </th>
+                        <th class="columna">
+                            Estatus del Pago
+                        </th>
+                        <th class="columna">
+                            Días de Atraso
+                        </th>
+                        <th class="columna">
+                            Pago Total
+                        </th>
+                        <th class="columna">
+                            Pago a Capital
+                        </th>
+                        <th class="columna">
+                            Interes Ordinario
+                        </th>
+                        <th class="columna">
+                            Interes Moratorio
+                        </th>
+                        <th class="columna">
+                            Nuevo Saldo Capital
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="pago in pagos">
+                        <td>
+                            {{pago.amortizacion}}
+                        </td>
+                        <td>
+                            {{pago.fecha_compromiso}}
+                        </td>
+                        <td>
+                            {{pago.fecha_pago}}
+                        </td>
+                        <td>
+                            {{pago.estatus_pago}}
+                        </td>
+                        <td>
+                            {{pago.dias_atraso}}
+                        </td>
+                        <td>
+                            {{pago.pago_total | currency :undefined:2}}
+                        </td>
+                        <td>
+                            {{pago.pago_acapital | currency :undefined:2}}
+                        </td>
+                        <td>
+                            {{pago.intereses_ordinarios | currency :undefined:2}}
+                        </td>
+                        <td>
+                            {{pago.intereses_moratorios | currency :undefined:2}}
+                        </td>
+                        <td>
+                            {{pago.nuevo_capital | currency :undefined:2}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+	</div>
+</div>

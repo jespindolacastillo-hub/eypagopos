@@ -1,0 +1,447 @@
+<style type="text/css">
+
+
+
+ @media only screen and (min-width: 1010px) {
+ 	div#todos-retos {
+
+}
+div#top-retos {
+    /* width: 70%; */
+    /* margin-left: 15%; */
+
+
+}
+div#misRetos-retos {
+
+}
+.retoTipo.retoTipo-2 {
+    color: #ca447b;
+
+    background-size: 77%;
+    background-repeat: no-repeat;
+    width: 35%;
+    margin-left: 4%;
+    height: 26px;
+    margin-top: 2%;
+}
+.retoTipo.retoTipo-3 {
+    color: #7bc662;
+
+    background-size: 77%;
+    background-repeat: no-repeat;
+    width: 32%;
+    margin-left: 4%;
+    height: 26px;
+    margin-top: 2%;
+}
+.retoTipo.retoTipo-1 {
+    color: #2abfc5;
+
+    background-size: 170px;
+    background-repeat: no-repeat;
+    width: 65%;
+    margin-left: 4%;
+    height: 26px;
+    margin-top: 2%;
+}
+ .header-txt input {
+    border-radius: 10px !important;
+
+ }
+
+.toast {
+    top: -3% !important;
+    margin-left: 5% !important;
+}
+div#toastRetoAgregado {
+    top: -3% !important;
+    margin-left: 25% !important;
+}
+
+}
+
+
+
+
+
+ }
+
+
+
+ </style>
+
+
+
+
+<div id="div-retos">
+	<!--div>
+		<div id="buscarReto">
+			<input type="text" placeholder="Buscar Reto por Producto" />
+		</div>
+		<div class="scaner-icon-container">
+			<b class="iconos_txt" onclick="buscarScan()" style="color: gray;">g</b>
+		</div>
+		<div id="filtroXreto" class="dropdown">
+			<div class="dropdown-toggle" data-toggle="dropdown">
+				Filtro por Reto
+			</div>
+			<ul class="dropdown-menu  dropdown-menu-right">
+				<li class="filtroReto  filtroRetoActivo" data-tipo="0">
+					<span style="color: #fff;">
+						&#9679;
+					</span> &nbsp; Todos</li>
+				<li class="filtroReto" data-tipo="1">
+					<span style="color: #c66f29;">
+						&#9679;
+					</span> &nbsp; Compra</li>
+				<li class="filtroReto" data-tipo="3">
+					<span style="color: #25b4bd;">
+						&#9679;
+					</span> &nbsp; Venta</li>
+				<li class="filtroReto" data-tipo="2">
+					<span style="color: #7052c9;">
+						&#9679;
+					</span> &nbsp; Ejecucion</li>
+			</ul>
+		</div>
+	</div-->
+
+	<div class="div-tabReto" id="todos-retos">
+	</div>
+	<div class="div-tabReto" style="display:none;" id="top-retos"></div>
+	<div class="div-tabReto" style="display:none;" id="misRetos-retos">
+
+	</div>
+
+	<div id="div-tabRetos">
+		<div class="tabRetos borderRight activo" data-mostrar="todos-retos">Todos</div>
+		<div class="tabRetos borderRight" data-mostrar="top-retos">Top</div>
+		<div class="tabRetos" data-mostrar="misRetos-retos">Mis retos</div>
+	</div>
+</div>
+<div id="aplicar-reto">
+	<div id="paso1-aplicarReto"></div>
+	<div id="paso2-aplicarReto"></div>
+	<div id="paso3-aplicarReto"></div>
+	<div id="paso4-aplicarReto"></div>
+</div>
+
+<div class="modal fade" id="modal-queja">
+    <div class="modal-dialog">
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="" id="myModalLabel" style="font-weight: bold;">Reportar Queja</h4>
+            </div>
+
+            <div class="modalV2-body">
+            	<h6>Proveedor
+					<span class="modalV2-required">*</span>
+				</h6>
+				<input type="text" style="text-align:center;" id="modalNfabricante" disabled>
+
+				<h6>Queja
+					<span class="modalV2-required">*</span>
+				</h6>
+				<input type="text" class="inputTop" placeholder="vendedor" id="modalVFabricante">
+				<input type="text" class="inputBottom" placeholder="RetoVM" id="modalRetoVMFabricante">
+				<!--input type="text" class="inputBottom" placeholder="Otro" id="modalOtroFabricante"-->
+
+				<h6>Descripción
+					<span class="modalV2-required">*</span>
+				</h6>
+				<textarea id="modalDescripcionFabricante"  rows="6"></textarea>
+
+				<h6>Foto evidencia
+					<span class="modalV2-required">*</span>
+					<img src="./img/camara1.png" style="width:30px;" onclick="fotoEvidencia()" />
+				</h6>
+
+				<img class="imgPreview" src="" alt="" id="imgEvidencia" style="height: 50px;display:none;">
+
+            </div>
+
+            <div class="modalV2-footer">
+            	<center>
+                    <div class="col-xs-6">
+                      <button id="cancelQueja" class=" btn btn-primary btn-danger" style="width: 100%;" data-dismiss="modal" >Cancelar</button>
+                    </div>
+                    <div class="col-xs-6">
+                      <button id="enviarQueja" class="btn  btn-primary" style="width: 100%;" onclick="confirmAlertQueja();" >Enviar</button>
+                    </div>
+                    <div style="clear:both;"></div>
+                </center>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal-usarPuntos">
+    <div class="modal-dialog">
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="" id="myModalLabel" style="font-weight: bold;">Usar  Crédito</h4>
+
+            </div>
+
+
+
+            <div class="modalV2-body" >
+            	<h6 style="text-align:center;color:#d1d1d2;">
+            		Para hacer uso de tu crédito asegurate de estar con tu vendedor
+            	</h6>
+
+				<h6 style="text-align:center;">
+					MONTO DISPONIBLE
+				</h6>
+				<center>
+					<button class="btn-circle" type="button" onclick="decrementarMontoCanje()">-</button>
+					<input type="number" min="0" step="1" style="text-align:center;width:30%;" id="montoCanje" disabled>
+					<button class="btn-circle" type="button" onclick="incrementarMontoCanje()">+</button>
+				</center>
+
+				<h6>Vendedor
+					<span class="modalV2-required">*</span>
+				</h6>
+				<input type="text" name="" value="" placeholder="Nombre o Código de Vendedor" id="idVendedorCanje">
+
+				<h6>Número de factura
+					<span class="modalV2-required">*</span>
+				</h6>
+				<input type="text" name="" value="" placeholder="Número de factura o Ticket" id="noFacturaCanje">
+
+				<h6>Total de factura
+					<span class="modalV2-required">*</span>
+				</h6>
+				<input type="number"  name="" value="" placeholder="Total de Factura o Ticket" id="totalFacturaCanje"  min="0" inputmode="numeric" pattern="[0-9]*" title="Non-negative integral number">
+
+				<h6>Foto Factura
+					<span class="modalV2-required">*</span>
+					<img src="./img/camara1.png" style="width:30px;" onclick="fotoFactura()"/>
+					<div style="float:right;">
+						<span class="modalV2-required">*</span>
+						<span style="color:#d1d1d2;">Campos Obligatorios</span>
+					</div>
+					<div style="clear:both;"></div>
+				</h6>
+				<img class="imgPreview" src="" alt="" id="imgFactura" style="height: 50px; display:none;">
+
+				<h5>Advertencia</h5>
+				<h6  style="color:#d1d1d2;">Una vez Aceptada esta acción, el crédito se tomarán de tu bolsa y no se puede cancelar</h6>
+
+
+            </div>
+
+            <div class="modalV2-footer">
+            	<center>
+                  <div class="col-xs-6">
+                    <button id="cancelPuntos" class=" btn btn-primary btn-danger" style="width: 100%;" data-dismiss="modal" >Cancelar</button>
+                  </div>
+                  <div class="col-xs-6">
+                    <button id="enviarPuntos" class="btn  btn-primary" style="width: 100%;" onclick="enviarPuntos();" >Enviar</button>
+                  </div>
+                  <div style="clear:both;"></div>
+                </center>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal-validarVenta">
+    <div class="modal-dialog">
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <!-- <h4 class="" id="myModalLabel" style="font-weight: bold;">Comprobante de Compra</h4> -->
+            </div>
+
+            <div class="modalV2-body">
+
+				<!-- <h6>Vendedor<span class="modalV2-required">*</span></h6>
+				<input type="text" name="" value="" placeholder="Nombre o Código de Vendedor" id="idVendedorValidacion">
+
+				<h6>Número de factura<span class="modalV2-required">*</span></h6>
+				<input type="text" name="" value="" placeholder="Numero de factura o Ticket" id="noFacturaValidacion"> -->
+        <center>
+          <img src="img/logo_modal_retos.svg" alt="" style="width:60%;">
+				<h6>Cantidad de Compra<span class="modalV2-required">*</span></h6>
+      </center>
+				<input type="number" name="" value="" placeholder="Cantidad de productos " id="cantidadValidacion" min="0" inputmode="numeric" pattern="[0-9]*" title="Non-negative integral number">
+
+				<!-- <h6>Foto Factura
+					<span class="modalV2-required">*</span>
+					<img src="./img/camara1.png" style="width:30px;" onclick="fotoFacturaValidacion()" />
+				</h6> -->
+				<img class="imgPreview" src="" alt="" id="imgFacturaValidacion" style="height: 50px; display:none;">
+
+				<!-- <h6>Validaci&oacute;n</h6>
+				<h6  style="color:#d1d1d2;">*Tu solicitud ha sido enviada, cuando sea validada el cr&eacute;dito ser&aacute; abonado a tu cuenta</h6> -->
+
+
+
+            </div>
+
+            <div class="modalV2-footer">
+            	<center>
+                  <div class="col-xs-6">
+                    <p id="cancelValidacion" class="" style="width: 100%; color:#934715;  " data-dismiss="modal" >Cancelar</p>
+                  </div>
+                  <div class="col-xs-6">
+                    <button id="enviarValidacion" class="btn  btn-primary" style="width: 100%;background:#fa731b;" onclick="sendValidationWithImage();" >Aceptar</button>
+                  </div>
+                  <div style="clear:both;"></div>
+                </center>
+            </div>
+        </div>
+    </div>
+    <img src="" alt="" id="img-to-send" style="display:none;">
+</div>
+
+
+<div class="modal fade" id="modal-verImagen-extras" style="z-index:20000">
+    <div class="modal-dialog">
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="" id="myModalLabel" style="font-weight: bold;">Imagen Proveedor</h4>
+            </div>
+
+            <div class="modalV2-body">
+							<center>
+								<img src="" alt="" id="modalImageMuestra" style="display:none;width:100%">
+							</center>
+            <div class="modalV2-footer">
+
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<div class="modal fade" id="modal-verVideos-extras">
+    <div class="modal-dialog">
+
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="" id="myModalLabel" style="font-weight: bold;">Video Proveedor
+								</h4>
+            </div>
+
+            <div class="modalV2-body">
+								<center>
+									<iframe width="100%" height="350" id="modalVideoMuestra" src="" sandbox="allow-scripts allow-forms allow-top-navigation allow-same-origin allow-popups allow-modals"></iframe>
+								</center>
+							<div class="modalV2-footer">
+            </div>
+        </div>
+	    </div>
+	</div>
+</div>
+
+<div class="modal fade" id="modal-descripcion-retos">
+    <div class="modal-dialog">
+
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="" id="myModalLabel" style="font-weight: bold;">Descripci&oacute;n del Reto
+								</h4>
+            </div>
+
+            <div class="modalV2-body" id="modal-detalle-retos">
+
+							<div class="modalV2-footer">
+            </div>
+        </div>
+	    </div>
+	</div>
+</div>
+
+
+
+<div id="toastConfirmarEnviarQueja" class="toast" style="width:80%"><img src="img/icono_exito.svg" style="width: 40%">
+	<br>¿Enviar Queja?
+	<br>
+	<div class = "button-modal-confirm iconos_txt	"style="margin-right: 46%; color:#c3392f;" onclick="closeAlertEnviarQueja();">9</div>
+	<div class="button-modal-confirm iconos_txt" style="color: #00d196;"onclick="sendQuejaWithImage();">8</div>
+
+</div>
+
+<div id="toastConfirmarEnviarValidacion" class="toast"><img src="img/icono_exito.svg" style="width: 40%">
+	<br>Validando Comprobante
+	<br>
+
+</div>
+<div id="toastRetoAgregado" class="toast"><img src="img/icono_exito.svg" style="width: 40%">
+	<br>Reto agregado correctamente
+	<br>
+</div>
+
+
+<div class="modal fade" id="modal-imagen-val">
+    <div class="modal-dialog">
+      <center><img id="modal-show-img" style = "width:95%;"></center>
+
+
+        <!-- <div class="modalV2-generalContent">
+            <div class="modalV2-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="" id="myModalLabel" style="font-weight: bold;">Descripci&oacute;n del Reto
+								</h4>
+            </div>
+
+            <div class="modalV2-body" id="modal-detalle-retos">
+
+							<div class="modalV2-footer">
+            </div>
+        </div>
+	    </div> -->
+	</div>
+</div>
+
+<div class="modal fade" id="modal-descargarApp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div id="impreTPV" class="modal-content">
+          <div class="">
+            <div class="modal-header text-center">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+          </div>
+            <div>
+                <div style="padding: 15px;">
+                  <h6 class="modal-title textoTitulo " id="myModalLabel">BAJA LA APLICACIÓN EN TU</h6>
+                  <h6 class="modal-title textoTitulo " id="myModalLabel">TELÉFONO PARA VALIDAR</h6>
+                  <h6 class="modal-title textoTitulo " id="myModalLabel">EL RETO</h6>
+            </div>
+              <div class="modal-header text-center">
+                <button type="button" class="close"><img src="img/{{$root.proyect}}/iconos_header/descarga_icon.svg" width="60"></button>
+              </div>
+            <br>
+            <div class="form-group">
+              <div class="col-xs-10 col-xs-offset-1">
+              <input type="number" id="telefonoDescargaApp" class="form-control inputsCierraVenta" placeholder="Número de celular"/>
+              </div>
+            </div>
+            <br>
+            <br>
+            <div  class="row" style="text-align: center;">
+                  <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                          <div class="col-xs-6">
+                                <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+                            </div>
+                            <div class="col-xs-6">
+                                <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" on-click="solicitarDescargaApp();">ENVIAR</button>
+                            </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

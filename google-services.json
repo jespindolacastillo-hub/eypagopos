@@ -1,0 +1,443 @@
+{
+  "project_info": {
+    "project_number": "655283140242",
+    "firebase_url": "https://virtualmarket-44837.firebaseio.com",
+    "project_id": "virtualmarket-44837",
+    "storage_bucket": "virtualmarket-44837.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:21cea7bf62d991cd03584b",
+        "android_client_info": {
+          "package_name": "com.ums.abinbev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:e16462f1941c1f1603584b",
+        "android_client_info": {
+          "package_name": "com.ums.diconsa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:0e008cdb23727e2903584b",
+        "android_client_info": {
+          "package_name": "com.ums.liconsa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:ba54d23bbb856ac003584b",
+        "android_client_info": {
+          "package_name": "com.ums.o2go"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:3b8c19e22b1d429603584b",
+        "android_client_info": {
+          "package_name": "com.ums.orders"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:cf508a35dc47a45603584b",
+        "android_client_info": {
+          "package_name": "com.ums.pos"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:3f626a1d19c969f8",
+        "android_client_info": {
+          "package_name": "com.virtualmarket.fabrica.appd00"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:a9776b12b2fc730c",
+        "android_client_info": {
+          "package_name": "com.virtualmarket.fabrica.modelorama"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:6fee021dfc6342f2",
+        "android_client_info": {
+          "package_name": "com.virtualmarket.fabrica.tad00"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:9d7d8b2771ef3963",
+        "android_client_info": {
+          "package_name": "com.virtualmarket.fabrica.vmpos"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:b4418098479aa7e6",
+        "android_client_info": {
+          "package_name": "com.virtualmarket.fabrica.vmwallet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:655283140242:android:0e9443f30be5812c",
+        "android_client_info": {
+          "package_name": "com.virtualmarket.pluginofertas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAlIWfTFMxNrngKT7MzBItyHgOXiuD3R_E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "655283140242-1uvamddk6jha3trr9emuf12k3a8fsnnc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "655283140242-5hltg45b44k5fdt1lsjfbgt6eqcqu8pt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.virtualmarket.fabrica.tad00"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

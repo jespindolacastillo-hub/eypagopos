@@ -1,0 +1,86 @@
+<style>
+	#bodyTablaPromesas{
+		width:100%;
+		margin-top: 30px;
+	}
+	#bodyTablaPromesas thead{
+		background-color: #E1E1E1;
+	}
+	#bodyTablaPromesas th,#bodyTablaPromesas td{
+		width:33%;
+		text-align:center;
+		padding: 5px;
+	}
+	.ordenarClientes{
+		font-size:.7em;
+		padding: 0;
+		margin: 0;
+	}
+</style>
+
+<!-- Modal Promesas de pago -->
+<div class="modal fade" id="modalPromesaPago_clientes">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="mod_header">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+					<h4 class="modal-title ta_text" id="myModalLabel">Promesas de Pago</h4>
+				</div>
+			</div>
+            
+            <div class="modal-body">
+            	
+				<div class="row-fluid">
+					<div class="col-xs-6 ordenarClientes"><span class="glyphicon glyphicon-usd" aria-hidden="true"></span> Total / Estado</div>
+					<div class="col-xs-6 ordenarClientes"><span class="glyphicon glyphicon-calendar" aria-hidden="true"></span> Fecha de compra / Promesa</div>
+				</div>
+               
+				<div>
+					<table id="bodyTablaPromesas">
+						<thead>
+							<tr>
+								<th>Folio</th>
+								<th>Total</th>
+								<th>Estado</th>
+							</tr>
+						</thead>
+						<tbody id="bodyTablaPromesas">
+							<tr>
+								<td>0123456789</td>
+								<td>$1,000</td>
+								<td>No cumplido</td>
+							</tr>
+							<tr>
+								<td>0123456789</td>
+								<td>$1,000</td>
+								<td>No cumplido</td>
+							</tr>
+							<tr>
+								<td>0123456789</td>
+								<td>$1,000</td>
+								<td>No cumplido</td>
+							</tr>
+							<tr>
+								<td>0123456789</td>
+								<td>$1,000</td>
+								<td>No cumplido</td>
+							</tr>
+							<tr>
+								<td>0123456789</td>
+								<td>$1,000</td>
+								<td>No cumplido</td>
+							</tr>             			
+						</tbody>
+					</table>
+				</div>
+		    </div>
+		
+			<div class="modal-footer" style="background-color: #E1E1E1;">
+				<button type="button" onClick="$('#modalPromesaPago_clientes').modal('hide');" class="btn btn-primary" data-dismiss="modal" style="width: 90%;">Aceptar</button>
+			</div>
+		</div>
+	</div>
+</div>

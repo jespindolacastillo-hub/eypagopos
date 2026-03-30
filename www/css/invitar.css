@@ -1,0 +1,81 @@
+.invitar-view{
+    font-size:1.4em;
+ }
+ 
+ .invitar-top-view{
+   background-color:#4c579e;
+   height:40vh;
+   color:#ffffff;
+ }
+ 
+ .invitar-bottom-view{
+   background-color:#f2f2f6;
+   height:60vh;
+   color:#262c65;
+ }
+ 
+ .invitar-header{
+   margin-top:5vh;
+   height:15vh;
+ }
+ 
+ .invitar-header span{
+   color:#4cd2ce;
+   font-size:1.4em;
+ }
+ 
+ .invitar-footer{
+   margin-top:1vh;
+   height:12vh;
+   font-size:0.7em;
+ }
+ 
+ .invitar-container-top{
+   background-color:#ffffff;
+   margin-top:5vh;
+   height:15vh;
+   color:#262c65;
+   padding:3vh;
+   border-radius: 4.5px 4.5px 0 0;
+   box-shadow: 0 1.5px 5px 0 rgba(0, 0, 0, 0.16);
+ }
+ 
+ .invitar-container-top img{
+   width: 9vh;
+ }
+ 
+ .invitar-container-bottom span{
+   color:#262c65;
+   font-size:3.4em;
+ }
+ 
+ .invitar-container-bottom{
+   background-color:#ffffff;
+   font-size:0.7em;
+   height:20vh;
+   padding:2vh;
+   border-radius: 0 0 4.5px 4.5px;
+   box-shadow: 0 1.5px 5px 0 rgba(0, 0, 0, 0.16);
+ }
+ 
+ .buttons-share-container{
+   margin-top:2vh;
+   height:10vh;
+   font-size:0.9em;
+ }
+ 
+ .buttons-share-container img{
+   margin-top: 1vh;
+   width: 30px;
+ }
+ 
+ .buttons-share-container span{
+   font-size:0.6em;
+ }
+ 
+ .title-share-container{
+   margin-top:2vh;
+   height:1vh;
+   font-size:0.9em;
+ }
+ 

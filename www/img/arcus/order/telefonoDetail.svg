@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="14.098" height="16.983" viewBox="0 0 14.098 16.983">
+    <defs>
+        <style>
+            .cls-1{fill:none;stroke:#4168a7;stroke-linecap:round;stroke-linejoin:round;stroke-width:2px}
+        </style>
+    </defs>
+    <g id="telefono" transform="translate(-694.442 -1150.589)">
+        <g id="Grupo_788">
+            <path id="Trazado_1564" d="M704.555 1155.518l2.645.892-.892 2.645" class="cls-1"/>
+            <path id="Línea_87" d="M4.552 0L0 2.257" class="cls-1" transform="translate(702.648 1156.41)"/>
+        </g>
+        <path id="Trazado_1565" d="M699.252 1151.8l1.318 2.844a.363.363 0 0 1-.177.481l-1.581.733a.818.818 0 0 0-.468.769 8.514 8.514 0 0 0 2.8 6.091.882.882 0 0 0 .961.151l1.542-.714a.363.363 0 0 1 .481.176l1.318 2.845a.363.363 0 0 1-.177.481l-1.949.9c-.163.009-.324.011-.483.005-2.5-.091-4.476-1.987-6.094-5.481s-1.786-6.218-.239-8.189c.1-.127.206-.25.32-.371l1.945-.9a.363.363 0 0 1 .483.179z" class="cls-1"/>
+    </g>
+</svg>

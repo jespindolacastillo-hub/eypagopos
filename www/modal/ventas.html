@@ -1,0 +1,358 @@
+<!--Catalogos de Carriers TA-->
+<div class="col-xs-12 hidden " id="modalCatalogoTA">
+  <div class="col-xs-12 headerCatalogTA">
+    <div class="col-xs-10 col-md-11 text-headerCatalogTA">
+      SELECCIONA LA COMPAÑIA
+    </div>
+    <div class="col-xs-2 col-md-1 text-center" style="line-height:1.5;">
+      <img src="img/sales/cerrar_cat_ta.svg" style="height:2.5vh;" ng-click="closeModalCatalogTA();" />
+    </div>
+  </div>
+
+  <div class="swiper-containerTA col-xs-12 contentCatalogTA">
+    <div class="swiper-wrapper">
+      <div id="contf" class="swiper-slide sin_margin" style="display: table-column;"
+        ng-repeat="list in $root.catalogTACarrusel" ng-init="listIndex = $index">
+        <div class="col-xs-4" ng-repeat="catalogComp in getTAByList($index)" style="padding: 0 2vw 0 0;" ng-init="prodIndex = $index">
+          <div class="col-xs-12 catalogTA " id="{{catalogComp.carrier | lowercase }}Journey" ng-click="cambiarValorRecarga(true,
+            {{catalogComp}});">
+            <img class="img-responsive img-logo-catTA "
+              src="img/general/carriers/{{catalogComp.carrier | lowercase }}_logo.svg">
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!-- Add Pagination -->
+    <div class="swiper-paginationTA text-center" id="swiperp" style="position: initial;"></div>
+  </div>
+</div>
+
+<!--Saldos Bolsa Electrónica y Bolsa Comisiones-->
+<div class="col-xs-12 hidden" id="saldosBolElecTA">
+  <div class="row">
+    <div class="col-xs-12 text-saldosTA text-center">
+      Para ventas de tiempo aire, necesitas saldo en tu monedero.
+    </div>
+    <div class="col-xs-11 text-center title-saldosTA">
+      SALDOS
+    </div>
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="col-xs-12 monedero_ta">
+          <div class="col-xs-6 text-center">
+            <div class="col-xs-8 col-xs-offset-2">
+              <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_elec.svg">
+            </div>
+            Monedero Electrónico<br>
+            <span class="monto_saldo_ta"><b>{{saldoBolsaE | currency}}</b></span>
+          </div>
+          <div class="col-xs-6 text-center">
+            <div class="col-xs-8 col-xs-offset-2">
+              <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_comision.svg">
+            </div>
+            Monedero de Comisiones<br>
+            <span class="monto_saldo_ta"><b>{{saldoComisiones | currency}}</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Montos Carrier Telcel-->
+<div class="hidden col-xs-12" id="modal_telcel">
+  <div class="header_telcel">
+    <!--LÍNEA AGREGADA PARA AÑADIR BOTÓN DE CERRAR-->
+    <div class="row">
+      <div class="col-xs-4 hidden-sm hidden-md hidden-lg" ng-click="changeSaleTelcel('airtime')">
+        <img class="img-responsive center-block"
+          ng-attr-src="{{div_active_telcel == 'airtime' ? 'img/general/carriers/t_aire_hover.svg' : 'img/general/carriers/t_aire.svg' }}"
+          alt="">
+      </div>
+      <div class="col-xs-4 visible-sm visible-md visible-lg" ng-click="changeSaleTelcel('airtime')">
+        <img width="45%" class="img-responsive center-block"
+          ng-attr-src="{{div_active_telcel == 'airtime' ? 'img/general/carriers/t_aire_hover.svg' : 'img/general/carriers/t_aire.svg' }}"
+          alt="">
+      </div>
+      <div class="col-xs-4 hidden-sm hidden-md hidden-lg" ng-click="changeSaleTelcel('data')">
+        <img class="img-responsive center-block"
+          ng-attr-src="{{div_active_telcel == 'data' ? 'img/general/carriers/3g_hover.svg' : 'img/general/carriers/3g.svg' }}"
+          alt="">
+      </div>
+      <div class="col-xs-4 visible-sm visible-md visible-lg" ng-click="changeSaleTelcel('data')">
+        <img width="45%" class="img-responsive center-block"
+          ng-attr-src="{{div_active_telcel == 'data' ? 'img/general/carriers/3g_hover.svg' : 'img/general/carriers/3g.svg' }}"
+          alt="">
+      </div>
+      <div class="col-xs-4 hidden-sm hidden-md hidden-lg" ng-click="changeSaleTelcel('plans')">
+        <img class="img-responsive center-block"
+          ng-attr-src="{{div_active_telcel == 'plans' ? 'img/general/carriers/amigo_hover.svg' : 'img/general/carriers/amigo.svg' }}"
+          alt="">
+      </div>
+      <div class="col-xs-4 visible-sm visible-md visible-lg" ng-click="changeSaleTelcel('plans')">
+        <img width="45%" class="img-responsive center-block"
+          ng-attr-src="{{div_active_telcel == 'plans' ? 'img/general/carriers/amigo_hover.svg' : 'img/general/carriers/amigo.svg' }}"
+          alt="">
+      </div>
+    </div>
+  </div>
+  <div class="telcel_tiempo">
+    <br>
+    <!-- airtime -->
+    <div ng-if="div_active_telcel == 'airtime'" class="row"
+      style="overflow: scroll;height: 31vh; max-height: {{$root.app_height(40)}}px !important;">
+      <div class="col-xs-4" data-cc="{{catalogCompPrice}}" ng-repeat="catalogCompPrice in catalogCompanyPrice">
+        <div class="cont_ta cerrar hvr-push"
+          ng-click="agregarRecargaVenta({{catalogCompPrice}});$event.stopPropagation();$event.preventDefault();">
+          <img width="72" height="23" id="ta{{catalogCompPrice.monto_TA}}" class="logo_telcel center-block nextBtn"
+            src="img/general/carriers/telcel_logo_icon.svg" alt="">
+          <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+
+        </div>
+      </div>
+    </div>
+    <!-- data -->
+    <div ng-if="div_active_telcel == 'data'" class="row"
+      style="overflow: scroll;height: 31vh; max-height: {{$root.app_height(40)}}px !important;">
+      <div class="col-xs-4" ng-repeat="catalogData in catalogDatasTelcel" Style="margin-bottom: 4vh;">
+        <div class="cont_telcel_datos hvr-push"
+          ng-click="agregarPlanesTelcelVenta({{catalogData}});$event.stopPropagation();$event.preventDefault();"
+          style="line-height: 0 !important;height:94px !important;">
+          <div class="recarga_datos" style="height:70px !important;">
+            <div class="col-xs-12" style="height:25% !important;">
+              <img width="72" height="23" class="center-block img-responsive"
+                src="img/general/carriers/telcel_logo_icon.svg" alt="">
+            </div>
+            <br>
+            <div class="col-xs-12" style="height:56% !important;overflow-y: auto;">
+              <p class="datos_cant">
+                <strong style="font-size:1.420em; font-weight: bold;">{{catalogData.Cantidad}}</strong>
+              </p>
+            </div>
+            <div class="col-xs-12" style="height:auto% !important;top: 7px;">
+              <p class="datos_cant2">
+                {{catalogData.Monto | currency }}
+              </p>
+            </div>
+          </div>
+          <div class="vigencia_datos" style="padding-top: 8px;">
+            {{catalogData.Vigencia}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- plans -->
+    <div ng-if="div_active_telcel == 'plans'" class="row" style="overflow: scroll;height: 31vh;">
+      <div class="col-xs-12" ng-repeat="catalogPlans in catalogPlansTelcel" Style="margin-bottom: 4vh;">
+        <div class="cont_planes_amigo"
+          ng-click="agregarPlanesTelcelVenta({{catalogPlans}});$event.stopPropagation();$event.preventDefault();">
+          <div class="col-xs-5">
+            <div class="contenedor_planes_amigo">
+              <div class="col-xs-12">
+                <p class="telcel_planes_txt" style="margin-left: -16px;">
+                  <strong style="font-size: 1.400em; text-align: center;">{{catalogPlans.Descripcion}}</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-7">
+            <p class="telcel_planes_txt2">
+              {{catalogPlans.Cantidad}}
+            </p>
+            <p class="telcel_planes_txt2">
+              {{catalogPlans.Monto | currency }}
+            </p>
+            <div class="col-xs-4">
+              <br>
+            </div>
+            <div class="col-xs-8">
+              <img width="72" height="23" class="center-block img-responsive"
+                src="img/general/carriers/telcel_logo_icon.svg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Montos Carrier Generico-->
+<div class="col-xs-12 hidden" id="modal-ta-generico">
+  <div class="header_unefon">
+
+    <div class="row">
+      <div class="col-xs-12">
+        <img width="167" height="52" class="center-block"
+          src="img/general/carriers/{{modalDataTA.selectCampania}}_big.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="telcel_tiempo">
+    <div class="row" style="overflow: scroll;height: 34vh;">
+      <div class="col-xs-4" ng-repeat="catalogCompPrice in catalogCompanyPrice" Style="margin-bottom: 0vh;">
+        <div class="cont_amount cont_ta_{{replaceText(modalDataTA.selectCampania,' ','')}} cerrar hvr-push"
+          ng-click="agregarRecargaVenta({{catalogCompPrice}});$event.stopPropagation();$event.preventDefault();">
+          <img width="72" height="23" class="logo_telcel center-block"
+            src="img/general/carriers/{{modalDataTA.selectCampania}}_logo_icon.svg" alt="">
+          <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Venta Tiempo Aire-->
+<div class="col-xs-12 hidden" id="modalCobroTA">
+  <div class="row">
+    <div class="col-xs-6 center-block">
+      <img src="img/general/carriers/{{compania | lowercase }}_big.svg" alt="" style="margin-left: -10px;">
+    </div>
+    <div class="col-xs-6 text-center">
+      <h3 style="color: #01405D; padding-top: 2.5vh;">{{ cantidadta | currency }}</h3>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12">
+      <div class="row">
+        <div class="col-xs-12 monedero_ta">
+          <div class="col-xs-6 text-center">
+            <div class="col-xs-8 col-xs-offset-2">
+              <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_elec.svg">
+            </div>
+            Monedero Electrónico<br>
+            <span class="monto_saldo_ta"><b>{{saldoBolsaE | currency}}</b></span>
+          </div>
+          <div class="col-xs-6 text-center">
+            <div class="col-xs-8 col-xs-offset-2">
+              <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_comision.svg">
+            </div>
+            Monedero de Comisiones<br>
+            <span class="monto_saldo_ta"><b>{{saldoComisiones | currency}}</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <form action="">
+      <div class="container">
+        <div class="row-fluid">
+          <div class="col-xs-12">
+            <label class="checkColor">
+              USAR SALDO DE COMISIONES
+              <input class="che" type="checkbox" ng-model="recargaTA.checkBolsaComisionTA" id="check_bolsaComisionTA">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+          <div class="col-xs-12">
+            <input class="form-control input-servicios text-center" type="tel" id="phoneNumberOne"
+              placeholder="Número de Teléfono" ng-model="recargaTA.numPhone1" maxlength="10" ng-maxlength="10"
+              onkeypress="return ((event.charCode >= 48 && event.charCode <= 57) && ( this.value.length < 10 ))"
+              ng-focus="scrollDownModalTA();">
+          </div>
+          <div class="col-xs-12">
+            <input class="form-control input-servicios text-center" type="tel" id="phoneNumberTwo"
+              placeholder="Número de Teléfono" ng-model="recargaTA.numPhone2" maxlength="10" ng-maxlength="10"
+              onkeypress="return ((event.charCode >= 48 && event.charCode <= 57) && ( this.value.length < 10 ))">
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!--Modal Pago de Servicios-->
+<div class="col-xs-12 hidden" id="modalPageServices" ng-if="showCatalogService">
+  <div class="row">
+    <div class="col-xs-12 text-saldosPS text-center">
+      Para pagos de servicios, necesitas saldo en tu monedero electrónico.
+    </div>
+    <div class="col-xs-12 contentPSTarget">
+      <div class="tagPS text-center" ng-repeat="catalogSer in $root.catalogService">
+        <!--img ng-if="!noExistCatalogo" ng-style="(isTPV || isGhia) ? {'height':'8.3vh'}:{}" src="{{storeImages}}pagoServicios_appd00/{{catalogSer.SKU | lowercase }}.svg" alt="" ng-click="generateService({{catalogSer}});$event.stopPropagation();$event.preventDefault();" />
+        <h4 ng-if="noExistCatalogo" class="text-center text-ps-catalogo"  ng-click="generateService({{catalogSer}},true);$event.stopPropagation();$event.preventDefault();">{{catalogSer.Descripcion}}</h4-->
+        <img ng-style="(isTPV || isGhia) ? {'height':'8.3vh'}:{}" src="{{catalogSer.urlS3}}" alt="{{catalogSer.nombre}}"
+          ng-click="generateService({{catalogSer}});$event.stopPropagation();$event.preventDefault();"
+          style="height:8vh !important;width:20vw !important;" />
+        <!--h4 ng-if="noExistCatalogo" class="text-center text-ps-catalogo"  ng-click="generateService({{catalogSer}},true);$event.stopPropagation();$event.preventDefault();">{{catalogSer.nombre}}</h4-->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Ayuda Pago de Servicios-->
+<div class="col-xs-12 hidden" id="helpPS">
+  <div class="content_modalPagoServicio">
+    <div class='row' style='margin-top: 2%;margin-bottom: 7%;'>
+      <div class='col-xs-12'>
+        <img width="100%" src="{{storeImages}}pagoServicios_appd00/{{selectPS.urlAyuda}}" alt="" style="height: 100%;"
+          onerror="this.src='images/no_encontrado.svg'">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Tarjetas Electronicas-->
+<div class="col-xs-12 hidden" id="modalTarjetasElect">
+  <div class="row">
+    <div class="col-xs-12 text-saldosTE text-center">
+      Para ventas de tarjetas electronicas, necesitas saldo en tu monedero.
+    </div>
+    <div class="col-xs-11 text-center title-saldosTA">
+      <!-- <img src="img/general/nicanor/Nicanor_2.svg" alt="nicanor" class="img-responsive img-nicanorTE"> -->
+    </div>
+    <div class="col-xs-12 contentTETarget">
+      <div ng-repeat="catalogTarjeta in $root.carte_electronic" ng-class="(isTPV || isGhia) ? 'col-xs-2' : 'col-xs-4'"
+        style="padding:1% 1.3%;height:12vh;">
+        <div class="col-xs-12 contentTE" style="padding: 0">
+          <img class="center-block icono_cel " src="img/general/te/{{catalogTarjeta.SKU}}.svg" alt=""
+            ng-click="addToSaleTarjetaE({{catalogTarjeta}});$event.stopPropagation();$event.preventDefault();"
+            style="width: 100%;">
+          <div class="bgNameTE" ng-click="addToSaleTarjetaE({{catalogTarjeta}});$event.stopPropagation();$event.preventDefault();">{{catalogTarjeta.Costo | currency}} </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Ingreso numero Tarjeta Electronica-->
+<div class="col-xs-12 hidden" id="ModalValidaTE">
+  <div class="row text-center" style="">
+    <div class="col-xs-12" style="margin-bottom: 5%;">
+      <div class="col-xs-9" style="margin:5% 10% 5% 10%;">
+        <img width="100%" src="img/{{img_modal}}.svg" alt="" style="height: 50px;width:90%;">
+        <div style="color:white;background:#FF680B;text-align:center;width: 70%;margin-left: 14%;">{{img_price |
+          currency}} </div>
+      </div>
+    </div>
+    <br>
+    <div class="col-xs-12">
+      <ul style="list-style-type:none;padding:1%;font-size: 1.1em;">
+        <li>Saldo de Bolsa Electronica:<strong style="color:#FF680B;"> {{$root.saldoBE | currency}}</strong> </li>
+        <li>Total :<strong style="color:#FF680B;"> {{img_price | currency}} </strong> </li>
+        <li>Comisión: <strong style="color:#FF680B;">{{img_comision | currency}}</strong></li>
+      </ul>
+    </div>
+    <br>
+    <div class="col-xs-9" style="margin-bottom: 10px;margin-left: 11%;">
+      <div class="input-group">
+        <div class="input-group-addon "><i class="fa fa-mobile" aria-hidden="true"></i></div>
+        <input id="phone-number" ng-model="model_terjetaE.number" type="tel" min="0" value="0" class="form-control"
+          onkeypress="return ( this.value.length < 10 )" placeholder="Numero de celular">
+      </div>
+    </div>
+    <div class="col-xs-9" style="margin-bottom: 10%;margin-left: 11%;">
+      <div class="input-group">
+        <div class="input-group-addon"><i class="fa fa-mobile" aria-hidden="true"></i></div>
+        <input id="phone-number" ng-model="model_terjetaE.numberConfirm" type="tel" value="0" class="form-control"
+          onkeypress="return ( this.value.length < 10 )" placeholder="Confirmar celular">
+      </div>
+    </div>
+    <br>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<style>
+    .swiper-containerAyudaOfertas {
+      width: 100%;
+      height: 100%;
+    }
+    .swiper-containerAyudaOfertas .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      /* Center slide text vertically */
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+
+      /*height:200px;*/
+    }
+    .swiper-containerAyudaOfertas .swiper-slide img{
+    	max-height:98%;
+    	max-width:98%;
+    }
+</style>
+<div class="modal fade" id="modalAyudaOfertas" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+	<div class="modal-dialog modalAyuda" role="document" style="height:95%;">
+		<div id="modalAyudaContent" style="overflow:hidden;" class="text-center">
+
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity:1;font-size:30px;color:#fff;"><img src="./img/ayuda/cerrar.svg" style="height: 30px;" /></button>
+
+			<div class="swiper-containerAyudaOfertas">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/ofertas/ofertas1.png" />
+						<img ng-if="isTPV" src="./img/ayuda/ofertas/ofertas1_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/ofertas/ofertas2.png" />
+						<img ng-if="isTPV" src="./img/ayuda/ofertas/ofertas2_tpv.png" />
+					</div>
+				</div>
+				<div class="paginacionNaranja swiper-paginationOfertas"></div>
+				<div class="anteriorPaginacion" onClick="anteriorAyudaOfertas()">Anterior</div>
+				<div class="siguientePaginacion" onClick="siguienteAyudaOfertas()">Siguiente</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var swiperAyudaOfertas=null;
+
+	//$('#myModal').on('show.bs.modal',pintarAyuda);
+
+	function pintarAyudaOfertas(){
+		if(swiperAyudaOfertas==null){
+			setTimeout(function(){
+	            swiperAyudaOfertas = new Swiper('.swiper-containerAyudaOfertas', {
+	                pagination: '.swiper-paginationOfertas',
+	                slidesPerView: 'auto',
+	                paginationClickable: true
+	            });
+	        },1000);
+		}else{
+			//swiperAyudaOfertas.init();
+		}
+	}
+
+	function anteriorAyudaOfertas(){
+		var i=indexAyudaOfertas();
+		if(i>0){
+			$(".swiper-paginationOfertas span").eq(i-1).trigger( "click" );
+		}
+	}
+
+	function siguienteAyudaOfertas(){
+		var i=indexAyudaOfertas();
+		if(i<$(".swiper-paginationOfertas span").length-1){
+			$(".swiper-paginationOfertas span").eq(i+1).trigger( "click" );
+		}else{
+			$("#modalAyudaOfertas").modal("hide");
+			swiperAyudaOfertas.init();
+		}
+	}
+
+	function indexAyudaOfertas(){
+		var i=null;
+		$(".swiper-paginationOfertas span").each(function( index ) {
+			if($( this ).hasClass("swiper-pagination-bullet-active")){
+				i=index;
+			}
+		});
+		return i;
+	}
+</script>

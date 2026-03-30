@@ -1,0 +1,433 @@
+<style>
+  .mosaico-pagoServicio {
+    height: 20vh !important;
+    padding: 4vh 0px;
+    border: solid 0.5px #cccccc;
+    background-color: #FFF;
+  }
+
+  .primerInput {
+    border-radius: 4px 4px 0px 0px;
+    height: 45px;
+  }
+
+  .centerInput {
+    border-radius: 0px 0px 0px 0px;
+    border-top: 0px;
+    height: 45px;
+  }
+
+  .finishInput {
+    border-radius: 0px 0px 4px 4px;
+    border-top: 0px;
+    height: 45px;
+  }
+
+  .referenciaInput {
+    border-radius: 4px;
+    height: 45px;
+  }
+
+  .PsPlaceholder::-webkit-input-placeholder {
+    font-size: 1.5rem !important;
+    padding-left: 5px;
+    text-align: left;
+    font-weight: normal;
+  }
+
+  htmldiv .row {
+    margin-right: 10%;
+    margin-left: 10%;
+  }
+
+  htmldiv .row input {
+    border-radius: 4px;
+    height: 45px;
+  }
+
+  htmldiv .row label {
+    color: #262c65 !important;
+    font-size: 1.1125em !important;
+    padding-left: 5px;
+    text-align: left;
+    font-weight: bold;
+  }
+
+  .container {
+    background-color: #f2f2f6;
+  }
+
+  .PsPlaceholder {
+    background-color: #ffffff;
+    color: var(--css-color-princilarDos);
+  }
+
+  .btnConBorde {
+    background-color: #cccccc !important;
+    color: #231f20 !important;
+    height: 45px;
+    border-radius: 7.5px;
+    border: solid 1.5px #cccccc;
+    border-color: #cccccc !important;
+  }
+
+  .divReferenceComision {
+    border-right: 1px solid #cccccc;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+</style>
+
+<div class="row">
+  <!-- ng-class="getTabPaneClass(1)" id="tiempoAire" -->
+  <!--MOSAICO DE PS-->
+  <div ng-if="showMosaicoPS"  class="col-xs-12" style="overflow-y: scroll;height: 86vh;"
+    ng-style="{'height':heightFormularioMosaico}">
+    <ng-include src="'includes/bannerSaldos.html'"></ng-include>
+    <!--div ng-if="showMosaicoPS" class="col-xs-12" style="overflow-y: scroll;" style="overflow-y: scroll;height: 60vh;padding:10px;" -->
+    <div class="col-xs-12" style="padding-left:0px;padding-right:0px;">
+      <div class="col-xs-4 mosaico-pagoServicio" ng-repeat="catalogSer in $root.catalogService"
+        Style="border: solid 0.5px rgb(38,44,101,0.1);">
+        <!--img class="img-responsive center-block" ng-click="primeraPantalla({{catalogSer}});$event.stopPropagation();$event.preventDefault();" src="{{catalogSer.urlLogo}}" onerror="this.src='img/general/no_encontrado.svg'" alt="{{catalogSer.nombre}}"-->
+        <img class="img-responsive center-block"
+          ng-click="primeraPantalla({{catalogSer}});$event.stopPropagation();$event.preventDefault();"
+          src="{{storeImages}}pagoServicios_appd00/{{catalogSer.urlLogo | lowercase }}" alt="{{catalogSer.nombre}}">
+      </div>
+    </div>
+  </div>
+
+  <!--PRIMERA PANTALLA-->
+  <div ng-if="showPrimeraPantallaPS" class="col-xs-12"
+    ng-style="{'height':heightFormularioMosaico}" style="overflow-y: auto;height: 86vh;">
+    <ng-include src="'includes/bannerSaldos.html'"></ng-include>
+    <div class="row" style="border-bottom: 1px solid #cccccc; background-color: white;">
+      <div class="col-xs-12 col-sm-12 text-center" ng-if="selectPS.notFundImages == 'true'">
+        <img src="{{storeImages}}pagoServicios_appd00/{{selectPS.urlLogo | lowercase }}" clase="img-responsive"
+          Style="width:25%;margin:1%;" onerror="this.src='img/general/no_encontrado.svg'" />
+      </div>
+      <div class="col-xs-12 col-sm-12 text-center" ng-if="selectPS.notFundImages != 'true'">
+        <center><i style='position: relative;top: 5px;margin: 0 5px 0 0;color: #FF6B0B;font-size: 7em;'
+            class='fa fa-money'></i> <label
+            style='font-size: 1.900em;margin-left: 4%;'><strong>{{selectPS.nombre}}</strong></label></center>
+      </div>
+    </div>
+    <div class="col-xs-12" ng-init="getHeightFormulario();" style="height: auto;"
+      ng-style="{'height':heightFormulario}">
+      <br>
+      <div class="col-xs-offset-7 col-xs-3" Style="text-align: right;" ng-click="helpServicePayment();">
+        <span class="txt-ayuda-ps" Style="font-size: 1.5rem;">Ayuda</span>
+      </div>
+      <div class="col-xs-2" Style="padding-left:0px;">
+        <img src="img/{{$root.proyect}}/ps/icono_ayuda_pago_servicio.svg" clase="img-responsive"
+          ng-click="helpServicePayment();" Style="width:45%;margin-top:-2px;" />
+      </div>
+      <br>
+      <br>
+
+      <div class="col-xs-12" Style="padding-right: 10%;padding-left: 10%;">
+        <input confirminput="false" returnvalue="true" bencriptado="false" type="text" ng-model="selectPS.Referencia"
+          class="PsPlaceholder input-servicios form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput"
+          placeholder="Referencia" onkeypress="return ( this.value.length < 51 )" maxlength="50" ng-maxlength="50">
+        <button class="btn btn-block btn-success-modal btnConBorde"
+          ng-click="scanCodeReferencia();$event.stopPropagation();$event.preventDefault();">
+          <span Style="margin-left: 25%;font-size: 1.5rem;letter-spacing: 1px;">Escanear</span>
+          <img src="img/{{$root.proyect}}/ps/icono_escaner_pago_servicio.svg" clase="img-responsive"
+            Style="width:5vw;margin-left: 22%;" />
+        </button>
+      </div>
+
+      <br>
+    </div>
+  </div>
+  <div ng-if="showPrimeraPantallaPS" class="col-xs-12 botonesTASinpublicidad" style="padding:0px;padding-bottom:30px;">
+    <div class="text-center col-xs-6" Style="padding:5px">
+      <button class="btn btn-block btn-cancel-modal btnEstiloServicioTEPSTA"
+        ng-click="cancelPS();$event.stopPropagation();$event.preventDefault();">CANCELAR</button>
+    </div>
+    <div class="text-center col-xs-6" Style="padding:5px">
+      <button class="btn btn-block btn-success-modal btnEstiloServicioTEPSTA"
+        ng-click="segundaPantalla();$event.stopPropagation();$event.preventDefault();">SIGUIENTE</button>
+    </div>
+  </div>
+
+  <div ng-if="showSegundaPantallaPS" class="col-xs-12" ng-init="getHeightFormularioMosaico();"
+    ng-style="{'height':heightFormularioMosaico}" style="overflow-y: auto;padding-bottom: 20%;">
+    <div class="row" style="border-bottom: 1px solid #cccccc">
+      <div class="col-xs-12 col-sm-12 text-center" ng-if="selectPS.notFundImages == 'true'">
+        <img src="{{storeImages}}pagoServicios_appd00/{{selectPS.urlLogo | lowercase }}" clase="img-responsive"
+          Style="width:25%;margin:1%;" onerror="this.src='img/general/no_encontrado.svg'" />
+      </div>
+      <div class="col-xs-12 col-sm-12 text-center" ng-if="selectPS.notFundImages != 'true'">
+        <center><i style='position: relative;top: 5px;margin: 0 5px 0 0;color: #FF6B0B;font-size: 7em;'
+            class='fa fa-money'></i> <label
+            style='font-size: 1.900em;margin-left: 4%;'><strong>{{selectPS.nombre}}</strong></label></center>
+      </div>
+    </div>
+    <div class="col-xs-12" ng-init="getHeightFormulario();" style="height: auto;"
+      ng-style="{'height':heightFormulario}">
+      <br>
+      <div class="col-xs-offset-7 col-xs-3" Style="text-align: right;" ng-click="helpServicePayment();">
+        <span class="txt-ayuda-ps" Style="font-size: 1.5rem;">Ayuda</span>
+      </div>
+      <div class="col-xs-2" Style="padding-left:0px;">
+        <img src="img/{{$root.proyect}}/ps/icono_ayuda_pago_servicio.svg" clase="img-responsive"
+          ng-click="helpServicePayment();" Style="width:45%;margin-top:-2px;" />
+      </div>
+      <br>
+      <br>
+      <div class="col-xs-12" Style="padding-right: 10%;padding-left: 10%;">
+        <div style="word-wrap: break-word;">Referencia: <span class="colorGeneralTerciario h4">{{selectPS.Referencia}}</span></div>
+        <br>
+        <label>Comision: <span class="colorGeneralTerciario h4">{{selectPS.comision | currency}}</span></label>
+        <br>
+
+        <div ng-if="selectPS.saldoPS != ''">
+          <label>Saldo: <span class="colorGeneralTerciario h4">{{selectPS.saldoPS | currency}}</span></label>
+          <br>
+        </div>
+        <div ng-if="selectPS.referencia2 == 'true'">
+          <input type="number" ng-model="selectPS.DigitoVerificador"
+            class="PsPlaceholder input-servicios form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput"
+            placeholder="Digito Verificador" onkeypress="return ( this.value.length < 11 )" maxlength="10"
+            ng-maxlength="10">
+        </div>
+        <br>
+        <input type="number" ng-model="selectPS.Monto"
+          class="PsPlaceholder input-servicios form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput"
+          placeholder="Monto"
+          onkeypress="return ((event.charCode >= 48 &amp;&amp; event.charCode <= 57) || event.charCode == 46 || event.charCode == 0) && 10">
+      </div>
+        
+      <br>
+
+      <!--div ng-if='!showMosaicoPS && $root.htmlCodeService == ""' class="col-xs-12 botonesTASinpublicidad" ng-if='$root.htmlCodeService == ""' style="padding:0px;padding-bottom:0.5rem;"-->
+      
+    </div>
+  </div>
+</div>
+<div ng-if="showSegundaPantallaPS" class="col-xs-12 botonesTASinpublicidad" style="padding:0px;padding-bottom:0.5rem;">
+  <div class="text-center col-xs-6" Style="padding:5px">
+    <button class="btn btn-block btnCancelarRojo btnEstiloServicioTEPSTA"
+      ng-click="cancelPS();$event.stopPropagation();$event.preventDefault();">CANCELAR</button>
+  </div>
+  <div class="text-center col-xs-6" Style="padding:5px">
+    <button class="btn btn-block btnAceptarAzul btnEstiloServicioTEPSTA"
+      ng-click="procesaPago();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+  </div>
+</div>
+
+<!-- Modal Help Servicio Pago -->
+<div class="modal fade" id="modal-helpPagoServicio">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="mod_header">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+              aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title ta_text" id="myModalLabel">¡Ayuda! Pago de Servicios</h4>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="content_modalPagoServicio">
+          <div class='row' style='margin-top: 2%;margin-bottom: 7%;'>
+            <div class='col-xs-12'>
+              <img width="100%" src="{{storeImages}}pagoServicios_appd00/{{catalogSer.urlAyuda | lowercase }}" alt=""
+                style="height: 100%;" onerror="this.src='img/general/no_encontrado.svg'">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Model Help Servicio Pago -->
+
+<!-- Modal Success Servicio Pago -->
+<div class="modal fade" id="modal-successPagoServicio" style="overflow-y: auto;">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="mod_header">
+        <div class="modal-header text-center">
+          <button type="button" class="btn btn-default btn-circle btn-lg" class="close" data-dismiss="modal"
+            aria-label="Close" style="border: 0;z-index: 1000 !important;position: sticky;">
+            <img ng-src="img/{{$root.proyect}}/header/closeModal.svg" width="40%" height="auto"
+              style="margin-top: -5px;">
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" Style="margin-top: -25px;max-height: 100%;">
+        <div class="content_modalPagoServicio">
+          <div class='row' style='margin-top: 2%;margin-bottom: 7%;'>
+            <div class="col-xs-12 ng-scope"
+              style="    height: 39vh;padding-top: 17%;background-image: url(img/{{$root.proyect}}/ps/fondo_exito.svg);background-repeat: no-repeat;background-size: 92%;margin-left: 15px;margin-right: 15px;padding-left: 0px;">
+              <div class="col-xs-2 ng-scope" style="padding: 0;">
+                <img ng-src="img/{{$root.proyect}}/ps/img_exito.svg" width="100%" height="auto"
+                  src="img/{{$root.proyect}}/ps/img_exito.svg" style="margin-left: 15px;margin-top: 13px;">
+              </div>
+              <div class="col-xs-10 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding" style="color:#fff;font-size:1.7em;">¡El pago de
+                  servicio ha sido exitoso!</h3>
+              </div>
+            </div>
+            <div class="col-xs-12 ng-scope" style="height: auto;">
+              <div class="col-xs-4 col-xs-offset-4 ng-scope" style="padding: 0;">
+                <img src="{{storeImages}}pagoServicios_appd00/{{selectPS.urlLogo | lowercase }}" width="100%"
+                  height="auto" onerror="this.src='img/general/no_encontrado.svg'">
+              </div>
+              <div class="col-xs-12">
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1.3125em">
+                    Transacción</h3>
+                </div>
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">
+                    {{selectPS.folioPS}}</h3>
+                </div>
+              </div>
+              <div class="col-xs-12">
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1.3125em">
+                    Referencia</h3>
+                </div>
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">
+                    {{selectPS.Referencia}}</h3>
+                </div>
+              </div>
+              <div class="col-xs-12">
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1.3125em">
+                    Autorización</h3>
+                </div>
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">
+                    {{(selectPS.transaccion && selectPS.transaccion.autorizacionPS) ? selectPS.transaccion.autorizacionPS : ''}}</h3>
+                </div>
+              </div>
+              <div class="col-xs-12">
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1.3125em">
+                    Monto</h3>
+                </div>
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">
+                    {{selectPS.Monto | currency}}</h3>
+                </div>
+              </div>
+              <div class="col-xs-12">
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1.3125em">
+                    Comisión</h3>
+                </div>
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">
+                    {{selectPS.comision | currency}}</h3>
+                </div>
+              </div>
+              <div class="col-xs-12">
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding totalesPSExito">Total</h3>
+                </div>
+                <div class="col-xs-6 ng-scope">
+                  <h3 class="text-center title-modal-general ng-binding totalesPSExito">{{selectPS.Total | currency}}</h3>
+                </div>
+              </div>
+              <div class="col-xs-12 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding" style="font-size: .7em">
+                  {{(selectPS.transaccion && selectPS.transaccion.leyenda) ? selectPS.transaccion.leyenda : ''}}</h3>
+              </div>
+            </div>
+            <div class="text-center col-xs-12">
+              <button class="btn btn-block btn-modal-monedero"
+                ng-click="modalComprobante();$event.stopPropagation();$event.preventDefault();">Enviar Recibo</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Model Success Servicio Pago -->
+
+<!-- Modal enviar ticket-->
+<div class="modal fade" id="modal-comprobante" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div id="impreTPV" class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+              src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <div class="fuente_modelo">
+        <div style="padding: 25px;">
+          <img src="img/{{$root.proyect}}/ps/icono_envio.svg" class="img-responsive center-block "
+            ng-style="isTPV ? { 'max-width':'11.5vw'} : { 'max-width': '13.5vw' }">
+        </div>
+      </div>
+      <br>
+      <div class="modal-body">
+        <ul class="nav nav-envioTA fuente_modelo tipoEnvioCierraVenta2" style="text-align:center;">
+          <li ng-class="{'active':viewEnvioCorreo}"><a data-toggle="tab" href="javascript:void(0)"
+              ng-click="changeEnvioCorreo()" class="textoDeEnvioCerrarVenta"
+              style="border-top-left-radius: 27px;border-bottom-left-radius: 27px;">Correo</a></li>
+          <li ng-class="{'active':viewEnvioTelefono}"><a data-toggle="tab" href="javascript:void(0)"
+              ng-click="changeEnvioTelefono()" class="textoDeEnvioCerrarVenta"
+              style="border-top-right-radius: 27px;border-bottom-right-radius: 27px;">SMS</a></li>
+        </ul>
+      </div>
+      <br>
+      <div class="col-xl-12 col-lg-12 divInputsCierraVenta">
+        <div class="tab-content">
+          <div id="envio-correo" ng-if="viewEnvioCorreo">
+            <div class="form-group text-left" id="buscarEmailNavId">
+              <label class="label-envioTA">Correo electrónico</label>
+              <input ng-focus="scrollDown();" type="email" data-ng-keydown="buscarEmailFromNav(true)"
+                ng-model="comprobanteServicio.correoEnvio" id="correoEnvio"
+                class="form-control inputsCierraVenta nexa_light" placeholder="nombre@dominio" />
+              <div ng-repeat="email in emailsFromDB" class="angucomplete-title ng-binding ng-scope autoComplete"
+                ng-if="emailsFromDB.length > 0" ng-click="selectedEmail('{{email.valor}}',true)"
+                style="font-size: 1em; padding-top: 2vh;height: 6vh;">{{email.valor}}</div>
+            </div>
+          </div>
+          <div id="envio-sms" ng-if="viewEnvioTelefono">
+            <div class="form-group text-left">
+              <label class="label-envioTA">Número de teléfono</label>
+              <input ng-focus="scrollDown();" ng-change="buscarPhoneFromNav(true)" type="tel"
+                ng-model="comprobanteServicio.telefonoEnvio" id="telefonoEnvio"
+                class="form-control inputsCierraVenta nexa_light" placeholder="000 000 0000" />
+              <div ng-repeat="phone in phonesFromDB" class="angucomplete-title ng-binding ng-scope autoComplete"
+                ng-if="comprobanteServicio.telefonoEnvio !== null && phonesFromDB.length > 0"
+                ng-click="selectedPhone({{phone.valor}},true)" style="font-size: 1em; padding-top: 2vh;height: 6vh;">
+                {{phone.valor}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="text-align: center;">
+        <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero"
+              ng-click="validarDatosComprobante();$event.stopPropagation();$event.preventDefault();"
+              style="margin-bottom:4vh">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-include src="'modal/general.html'"></ng-include>
+<ng-include src="'modal/pagos_servicios.html'"></ng-include>
+
+<!-- Capa gris -->
+<div class="hide" id="inactivar_modalTA">
+  <h1 class="text_loadingPS">Procesando</h1>
+  <div class="sk-chasing-dots">
+    <div class="sk-child sk-dot1"></div>
+    <div class="sk-child sk-dot2"></div>
+  </div>
+</div>

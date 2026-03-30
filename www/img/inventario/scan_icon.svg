@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="7206.1 750.4 77.9 64.5">
+    <defs>
+        <style>
+            .cls-1{fill:#c33353}
+        </style>
+    </defs>
+    <g id="Group_103" data-name="Group 103" transform="translate(7148 129)">
+        <path id="Path_6" d="M129.6 685.9H64.5a6.445 6.445 0 0 1-6.4-6.4v-51.7a6.445 6.445 0 0 1 6.4-6.4h65.1a6.445 6.445 0 0 1 6.4 6.4v51.7a6.445 6.445 0 0 1-6.4 6.4zm-65.1-61.1a3.009 3.009 0 0 0-3 3v51.7a3.009 3.009 0 0 0 3 3h65.1a3.009 3.009 0 0 0 3-3v-51.7a3.009 3.009 0 0 0-3-3z" class="cls-1" data-name="Path 6"/>
+        <path id="Rectangle_12" d="M0 0h3.4v35H0z" class="cls-1" data-name="Rectangle 12" transform="translate(69.1 636.2)"/>
+        <path id="Rectangle_13" d="M0 0h3.4v29.6H0z" class="cls-1" data-name="Rectangle 13" transform="translate(76.4 636.2)"/>
+        <path id="Rectangle_14" d="M0 0h3.4v29.6H0z" class="cls-1" data-name="Rectangle 14" transform="translate(86.3 636.2)"/>
+        <path id="Rectangle_15" d="M0 0h3.4v35.5H0z" class="cls-1" data-name="Rectangle 15" transform="translate(95.6 636.2)"/>
+        <path id="Rectangle_16" d="M0 0h3.4v29.6H0z" class="cls-1" data-name="Rectangle 16" transform="translate(103.6 636.2)"/>
+        <path id="Rectangle_17" d="M0 0h3.4v29.6H0z" class="cls-1" data-name="Rectangle 17" transform="translate(110.9 636.2)"/>
+        <path id="Rectangle_18" d="M0 0h3.4v35H0z" class="cls-1" data-name="Rectangle 18" transform="translate(120.8 636.2)"/>
+    </g>
+</svg>

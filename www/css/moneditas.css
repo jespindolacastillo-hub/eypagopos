@@ -1,0 +1,86 @@
+.monto-container {
+  border-radius: 4.5px;
+  box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+  background-color: #eeeeee;
+  border: solid 0.5px #cccccc;
+  margin: 1%;
+  padding: 1%;
+}
+
+.monto-monedas {
+  margin-top: 4%;
+}
+
+.input-otro {
+  border-radius: 4.5px;
+  box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+  background-color: #b2ddcf;
+  border: solid 0.5px #cccccc;
+  width: 100%;
+  height: 40px;
+  text-align: center;
+}
+
+.nogracias-monedas {
+  font-size: 20px;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.38;
+  letter-spacing: normal;
+  color: #1e2867;
+}
+
+.text-aporte {
+  font-size: 20px;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.22;
+  letter-spacing: normal;
+  text-align: center;
+  color: #1e2867;
+}
+
+.text-aporte-libre {
+  font-size: 14px;
+  font-weight: normal;
+  width: 79%;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.22;
+  letter-spacing: normal;
+  text-align: center;
+  color: #1e2867;
+}
+.img-otro{
+  max-width: 60%;
+margin: 4%;
+}
+
+.img-desc{
+  max-width: 100%;
+margin: 4%;
+}
+
+
+@media only screen and (min-width: 1010px) {
+
+   .tpv-moneda{
+      max-width: 50%
+   }
+   .monto-container {
+    border-radius: 4.5px;
+    box-shadow: 0.5px 0.5px 1px 0 rgba(0, 0, 0, 0.44);
+    background-color: #eeeeee;
+    border: solid 0.5px #cccccc;
+    margin: 1%;
+    padding: 1%;
+    height: 50px;
+  }
+  .monto-monedas {
+    margin-top: 2%;
+    margin-left: 10%;
+    font-size: 1.5em;
+}
+}

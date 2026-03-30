@@ -1,0 +1,133 @@
+<div class="row-fluid">
+  <div class="textoSuscripcion">
+      <div class="row ng-scope " >
+          <div class="col-xs-8 col-xs-offset-2 text-center" style="margin-top: 3vh;font-size: 1.3em;height: 15vh;">
+             <div style="font-size: 1.3em;">Suscripción</div>
+             <div>Elige un plan para seguir disfrutando de todos los beneficios de VM móvil</div>
+          </div>
+          <div  class="col-xs-10 col-xs-offset-1 text-center">
+            <div class="fabricante-container planContainer" ng-repeat="plan in campania">
+              <div class="tarjeta-fabricante">
+                <div class="col-xs-12 frabricanteCard" ng-click="setPlanSelected(plan);">
+                   <div class="col-xs-4" ng-class="planSelected.index === plan.index ? 'planCostoSelected':'planCosto'">
+                     <div style="font-size: large;">${{plan.costo}}</div>
+                   </div>
+                   <div class="col-xs-8 planTitle" ng-class="planSelected.index === plan.index ? 'planTitleSelected':''">
+                     <div style="font-size: large;">{{plan.nombre}}</div>
+                     <div>{{plan.descripcion}}</div>
+                   </div>
+               </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 text-center" ng-class="isTPV ? 'metodosPagoTPV':'metodosPago'">
+             <div class="col-xs-12">Selecciona el método de pago.</div>
+             <div class="col-xs-12 col-md-6" ng-class="isTPV ? 'metodoPagoTPV':'metodoPago'">
+               <div class="col-xs-2"><input type="radio" ng-model="metodoPago" value="me"></div>
+               <div class="col-xs-2"><img src="img/{{$root.proyect}}/sales/ta/icon_saldo_elec.svg" style="height: 20px;"></div>
+               <div class="col-xs-8 text-left" style="font-size: .9em;padding: 0;">Monedero Electrónico</div>
+            </div>
+            <div class="col-xs-12 col-md-6" ng-class="isTPV ? 'metodoPagoTPV':'metodoPago'">
+               <div class="col-xs-2"><input type="radio" ng-model="metodoPago" value="tc"></div>
+               <div class="col-xs-2"><img src="img/suscripcion/credit-card.svg" style="height: 20px;"></div>
+               <div class="col-xs-8 text-left" style="font-size: .9em;padding: 0;">Tarjeta de Crédito</div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-xs-10 col-xs-offset-1 col-md-8 col-md-offset-2 text-center" style="height: 6vh;margin-top: 4vh;">
+                  <div class="botonPerfil ng-scope">
+                        <a class="btn button-completa-perfil text-center" ng-click="comprarSuscripcion();$event.stopPropagation();$event.preventDefault();" style="width: 100%;">
+                            PAGAR
+                        </a>
+                  </div>
+          </div>
+  </div>
+</div>
+
+<!--Modal Pago con Tarjeta-->
+<div class="modal fade" id="modalPagoConTarjeta" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-6 col-xs-offset-3" Style="padding: 2vh 0 0;margin-top:50px;">
+            <img ng-src="img/general/monedero/tarjeta.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">Captura los datos de tu tarjeta de crédito o débito</h3>
+          </div>
+
+          <div class="col-xs-12" style="color: #262c65;margin-bottom:30px;">
+          <div class="col-xs-12">
+            <h4 class="text-center title-modal-monedero" style="color:#006eb7;font-size: 0.9em;">Número de tarjeta</h4>
+          </div>
+          <div class="col-xs-12" style="margin-top:20px;">
+            <div class="col-xs-12" style="padding:0px;">
+              <input ng-model="datosTarjeta.digitosTarjeta" type="tel" ng-maxlength="16" maxlength="16" style="width: 100%;text-align: center;" placeholder="0000 0000 0000 0000"></input>
+            </div>
+          </div>
+          <div class="col-xs-12" style="margin-top:10px;">
+            <div class="col-xs-6" style="padding:5px;">
+              <input mask="99/99" restrict="reject" clean="true" style="width: 100%;text-align: center;" ng-model="datosTarjeta.Expire" placeholder="MM/AA" type="tel"></input>
+            </div>
+            <div class="col-xs-6" style="padding:5px;">
+              <input style="width: 100%;text-align: center;" ng-model="datosTarjeta.cvv" placeholder="CVV" ng-maxlength="4" maxlength="4" type="tel"></input>
+            </div>
+          </div>
+          </div>
+          <div class="col-xs-12 text-center" ng-if="comisionRecarga > 0" Style="padding-top: 2vh 0 0;margin-top:50px;">
+            <h3 class="textoEliminarTarjetaRecarga" style="font-size: 0.9em;">Se cobrara una comisión de {{comisionRecarga | currency}}</h3>
+          </div>
+          <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+            <button class="btn btn-block btn-cancel-modal" ng-click="closeModalTarjeta();">CANCELAR</button>
+          </div>
+          <div class="text-center col-xs-5 button-success-modal">
+            <button class="btn btn-block btn-success-modal" ng-click="confirmarSuscripcion();">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalSuccessTransaction" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <center>
+         <div style="padding: 10px;">
+             <img width="60" src="img/monedero/success.svg">
+       </div>
+         </center>
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero" style="font-size: 2em;">¡Felicidades!</h3>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="margin-bottom:30px;">
+              <h4 class="text-center title-modal-monedero" style="font-size: 1.15em;">Tu suscripción ha sido aprobada, disfruta de todos los beneficios de vm móvil</h4>
+          </div>
+          <div class="fabricante-container planContainer text-center" style="width: 100%;">
+            <div class="tarjeta-fabricante">
+              <div class="col-xs-10 col-xs-offset-1 frabricanteCard" ng-click="setPlanSelected(plan);">
+                 <div class="col-xs-4 planCostoSelected">
+                   <div style="font-size: x-large;">${{planSelected.costo}}</div>
+                 </div>
+                 <div class="col-xs-8 planTitle planTitleSelected">
+                   <div style="font-size: large;">{{planSelected.nombre}}</div>
+                   <div>Plan Contratado</div>
+                 </div>
+             </div>
+            </div>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="margin-bottom:30px;">
+              <h4 class="text-center title-modal-monedero" style="font-size: 1em;">Vigencia al {{diaVencimiento}} de {{MesVencimiento}}  de {{yearVencimiento}} </h4>
+          </div>
+          <div class="text-center col-xs-10 col-xs-offset-1 button-success-modal">
+            <button ng-click="closeSuccessModal();" class="btn btn-block btn-success-modal" style="background-image: linear-gradient(to right, #0070bc, #1c5cb0 22%, #4141a0 56%, #583097 83%, #612a93);">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-include src="'modal/suscripcion.html'"></ng-include>

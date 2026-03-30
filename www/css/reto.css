@@ -1,0 +1,652 @@
+/*GENERAL*/
+.div-content-retos{
+	background-color: #e4e4e4;
+	/*margin:0;*/
+	padding: 0;
+	position: fixed;
+	overflow: hidden;
+	width:100%;
+}
+
+.div-content-retos>div:first-child{
+	background-color: #fff;
+	color: #89898a;
+}
+
+.div-content-retosJourney{
+	background-color: #e4e4e4;
+	/*margin:0;*/
+	padding: 0;
+	overflow: hidden;
+	width:100%;
+  margin-top: 35%;
+}
+
+.div-content-retosJourney>div:first-child{
+	background-color: #fff;
+	color: #89898a;
+}
+
+
+#buscarReto input {
+
+    border-radius: 5px;
+    border: 0px;
+}
+#filtroXreto{
+	width: 45%;
+	display: inline-block;
+	background-image: url(../img/selector.svg);
+	background-repeat: no-repeat;
+	background-position-x: right;
+	background-position-y: bottom;
+	background-size: 21%;
+	padding: 10px;
+	margin-left: 6%;
+	padding-left: 14%;
+}
+
+.div-tabReto{
+    overflow: hidden;
+	}
+
+
+/*FILTRO*/
+li.filtroReto {
+    padding: 10px;
+}
+
+li.filtroReto.filtroRetoActivo{
+	font-weight: bolder;
+}
+
+li.filtroStatus {
+    padding: 10px;
+}
+
+li.filtroStatus.filtroStatusActivo{
+	font-weight: bolder;
+}
+
+/*TARJETAS*/
+.tarjetaReto{
+	margin:10px 10px 0 10px;
+	padding:0;
+	background-color: #fff;
+	border: 1px solid lightgray;
+    border-radius: 5px;
+}
+
+.tarjetaReto-top img{
+	padding: 10px 20px;
+    text-align: center;
+}
+
+.tarjetaReto-top p{
+	margin:0;
+}
+
+.retoTipo{
+    width: 79%;
+    text-align: left;
+    float: left;
+    font-weight: bolder;
+}
+
+.retoTipo.retoTipo-1{
+	color:#2abfc5;
+	background:  url(../img/compra.png);
+	background-size: 170px;
+	background-repeat: no-repeat;
+	width: 65%;
+	margin-left: 4%;
+	height: 26px;
+	margin-top: 2%;
+}
+
+.retoTipo.retoTipo-2{
+	color:#ca447b;
+	background:  url(../img/ejecucion.png);
+	background-size: 170px;
+	background-repeat: no-repeat;
+	width: 65%;
+	margin-left: 4%;
+	height: 26px;
+	margin-top: 2%;
+}
+
+.retoTipo.retoTipo-3{
+	color:#7bc662;
+	background:  url(../img/venta.png);
+	background-size: 170px;
+	background-repeat: no-repeat;
+	width: 65%;
+	margin-left: 4%;
+	height: 26px;
+	margin-top: 2%;
+}
+
+.eliminarReto{
+	width: 10%;
+	text-align: right;
+	float: right;
+	background: url(../img/cacelar.svg);
+	background-repeat: no-repeat;
+	height: 20px;
+	margin-top: 2%;
+
+}
+
+.vigenciaReto{
+	color:#7b7b7c;
+	text-align: right;
+	margin-right: 5%;
+}
+
+.imagenRetoFabricante{
+	width:39%;
+}
+
+.imagenRetoProducto{
+	width:59%;
+}
+
+.datosReto{
+	color:#767676;
+	width:69%;
+	display:inline-block;
+}
+
+.datosReto p{
+	margin:0;
+	padding: 0 0 0 20px;
+    font-weight: bolder;
+}
+
+.accionesReto{
+	float:right;
+	width:15%;
+}
+.infoReto{
+	float: right;
+	/* width: 4%; */
+	margin-right: 7%;
+}
+
+.descripcionReto{
+	background-color: white;
+    padding: 10px;
+    display: none;
+		padding-left: 20px;
+		color:gray;
+}
+
+.tarjetaReto-bottom{
+
+}
+
+
+/*RETO FABRICANTE*/
+
+.retoFabricante {
+    margin: 10px 10px 0 10px;
+    padding: 0;
+    background-color: #fff;
+}
+
+.retoFabicante-top img{
+	padding: 10px 20px;
+    text-align: center;
+}
+
+.total-retoFabricante{
+    width: 59%;
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    margin-top: 10px;
+}
+/*
+.total-retoFabricante span{
+    background: #007db6;
+    color:#fff;
+    font-weight: bolder;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+*/
+.total-retoFabricante div{
+	width: 70%;
+    background: #007db6;
+    color: #fff;
+    font-weight: bolder;
+    padding: 1px 10px;
+    border-radius: 5px;
+    float: right;
+    margin-right: 15px;
+}
+
+.fechaReto{
+	margin: 10px 0 0 0;
+    font-size: .6em;
+}
+
+.retoFabricante-queja{
+	width: 69%;
+    display: inline-block;
+    padding: 0 10px;
+}
+
+.retoFabricante-queja button{
+	background-color:#c8c8c8;
+	color: #8b8b8b;
+	border-radius: 5px;
+    padding: 5px 15px;
+}
+
+.accionesRetoFabricante{
+	width: 29%;
+    display: inline-block;
+}
+
+.retoFabicante-bottom{
+	padding: 5px;
+	background-color: #f0f0f0;
+	background-image: url(../img/selector.svg);
+    background-repeat: no-repeat;
+    background-position-x: right;
+    background-position-y: bottom;
+    background-size: 12%;
+}
+
+.compartirRetoFabricante{
+	width: 48%;
+	display: inline-block;
+}
+
+.infoRetoFabricante{
+	width: 48%;
+	display: inline-block;
+}
+
+.detalleRetoFabicante{
+	display: none;
+}
+
+/* AVANCE */
+
+.retoAvance {
+    padding: 15px;
+}
+
+.retoAvance-left{
+	width:39%;
+	display: inline-block;
+	text-align: center;
+    vertical-align: top;
+}
+div#ex1Slider {
+    width: 83%;
+}
+.slider-comp {
+    right: 5%;
+    position: relative;
+		padding-top: 7%;
+}
+.retoAvance-left img{
+	padding: 10px 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.retoAvance-right{
+	width:59%;
+	display: inline-block;
+	    margin-top: 13%;
+	/*padding-right: 10%;*/
+}
+
+.retoAvance-right p{
+	margin: 0;
+}
+
+.retoAvance-nombre{
+	color:#6a6a6a;
+	font-weight: bolder;
+	margin-bottom: 20% !important;
+}
+
+.retoAvance-nDm{
+	color:#5da4d0;
+}
+
+.retoAvance-descripcion{
+	text-align: justify;
+    width: 80%;
+}
+
+.espacio-retoAvance {
+    display: inline-block;
+    width: 60%;
+}
+
+.retoAvance-right button{
+	background-color:#c8c8c8;
+	color: #8b8b8b;
+	border-radius: 5px;
+    padding: 5px 15px;
+    width:100%;
+}
+
+.retoAvance-progressBar{
+	margin-top: 5px;
+}
+
+.retoAvance-total {
+    display: inline-block;
+    padding-left: 15px;
+		width: 100%;
+}
+
+.retoAvance-total p:first-child{
+	color:#a0a0a0;
+}
+
+.retoAvance-total p:last-child{
+	color:#717171;
+	font-weight: bolder;
+}
+.img-check-section{
+	margin-top: 2%;
+	/*margin-left: 4%;
+  margin-right: 4%;*/
+}
+.img-to-check{
+
+}
+
+.number-check{
+	color: orange;
+}
+
+.name-check{
+	color: gray;
+}
+.img-check {
+    width: 100%;
+		margin-top: -15%
+ }
+
+.imagen-check{
+	width: 50px;
+	height: 50px;
+	position: relative;
+}
+.img-status {
+    position: absolute;
+    top: 0;
+		width: 50px;
+}
+.hr-to-separate{
+	border-bottom: 2px solid lightgray;
+	width: 90%;
+}
+.validatorContainer{
+	margin-top: 13%;
+	background: #f3f1f1;
+}
+.fotografiasEstante{
+	/*width: 105px;
+    display: inline-block;*/
+}
+
+.fotografiasEstante p{
+    display: inline-block;
+    /*width: 70px;*/
+    width: 55%;
+    font-size: .8em;
+    color: gray;
+}
+
+.fotografiasEstante img{
+	width: 30px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+/*FOOTER*/
+#div-tabRetos{
+	border-top: 3px solid #ff6b2d;
+	background-color: #fff;
+  height: 10%;
+	}
+
+#div-tabRetos .tabRetos{
+	color:#d1d1d1;
+    width: 30%;
+    display: inline-block;
+    padding: 1%;
+    text-align: center;
+    margin: 1%;
+    font-weight: bolder;
+}
+
+#div-tabRetos .tabRetos.activo{
+	color:#ff6b2d;
+}
+
+#div-tabRetos .tabRetos.borderRight{
+	border-right: 1px solid #d1d1d1;
+}
+
+.descripcion-min-reto{
+	color: #ff883b;
+	font-weight: normal;
+	    font-size: 0.67em;
+}
+
+.agregarReto{
+font-weight: bold;
+}
+
+.tarjetaReto-container{
+	    /*border-bottom: solid 1px;*/
+}
+
+
+.button-modal-confirm{
+	background: white;
+    /* border-radius: 70%; */
+    border-radius: 100%;
+    width: 30px;
+    font-size: 18px;
+    height: 30px;
+    text-align: center;
+    vertical-align: middle;
+    padding-top: 2%;
+    display: inline-block;
+}
+
+/*MODALS*/
+
+.modalV2-generalContent{
+	padding: 10px;
+	   background-color: #fff;
+    border-radius: 5px;
+}
+
+.modalV2-header{
+	color:#fa731b;
+	/*border-bottom:1px solid #ffcfac;*/
+	text-align: center;
+}
+
+.modalV2-header button.close{
+	color:#c43c33;
+    opacity: 1;
+}
+
+.modalV2-body{
+	padding: 25px;
+}
+
+.modalV2-body input{
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #c7c7c7;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.modalV2-body input.inputTop{
+	border-radius: 5px 5px 0 0;
+}
+
+.modalV2-body input.inputMiddle{
+	border-radius: 0;
+}
+
+.modalV2-body input.inputBottom{
+	border-radius: 0 0 5px 5px;
+}
+
+.modalV2-body textarea{
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid #c7c7c7;
+}
+
+.modalV2-required{
+	color:#fb8334
+}
+
+.modalV2-footer {
+    padding: 15px;
+    text-align: right;
+}
+
+.modalV2-body button.btn-circle {
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    padding: 0px;
+    font-size: 12px;
+    border-radius: 25px;
+    color: #3789bb;
+    background-color: #fff;
+    border: 1px solid #c7c7c7;
+}
+
+img.imgExtras {
+    border: 2px solid gray;
+    width: 30%;
+    margin: 1%;
+}
+
+.scaner-icon-container{
+	display: inline-block;
+	position: absolute;
+	margin-top: 1%;
+}
+/*
+.descripcionReto b,.descripcionReto p{
+	color: gray;
+}
+*/
+.divExtraRight{
+	display: inline-block;
+	line-height: 1em;
+    padding: 5px;
+    width: 68%
+}
+
+.content-extra{
+
+}
+.titulo-extra{
+	color:#44bfc6;
+	font-weight: bolder;
+}
+
+.montoGanado{
+	display: inline-block;
+}
+
+.info-fabricante{
+	display: inline-block;
+	float: right;
+font-size: 1.5em;
+}
+.descripcionReto-modal{
+	background-color: white;
+    padding: 10px;
+    padding-left: 20px;
+    color: gray;
+}
+
+.infoReto:hover {
+    color: lightgray;
+}
+
+.info-fabricante:hover {
+    color: lightgray;
+}
+
+#misRetos-retos{
+	/*padding-bottom:10px;*/
+}
+
+/*MODAL 3*/
+.modalV3-generalContent{
+	padding: 10px;
+	background-color: #fff;
+    border-radius: 5px;
+}
+
+.modalV3-header {
+    color: #fa731b;
+    text-align: center;
+}
+
+.modalV3-header button.close {
+    color: #c43c33;
+    opacity: 1;
+}
+
+.modalV3-body img{
+	width: 140px;
+}
+
+.modalV3-body p{
+	font-size: 1.4em;
+    color: #01405D;
+    margin: 10px;
+}
+
+.modalV3-body input{
+	padding: 10px;
+    border-radius: 10px;
+    margin: 15px;
+}
+
+.modalV3-footer{
+	margin-top:10px;
+}
+
+.modalV3-footer button.btn.btn-primary.btn-danger.cancelar{
+    color: #752219;
+    background-color: white;
+    border-color: white;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none !important;
+    padding-left: 0;
+}
+
+.modalV3-footer button.btn.btn-primary.aceptar{
+	background-color: #f08038;
+    border-color: #f08038;
+    font-weight: bolder;
+}

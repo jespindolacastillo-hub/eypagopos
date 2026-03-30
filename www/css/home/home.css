@@ -1,0 +1,328 @@
+.contenido_Home
+{
+  color: var(--css-home-header-color);
+  font-size: 1.28125rem;
+}
+.home-icon-xs
+{
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  height: 60%;
+  margin-top: 11%;
+  margin-bottom: 8%;
+}
+.home-iconTA-xs
+{
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  height: 50%;
+  margin-top: 20%;
+  margin-bottom: 7%;
+}
+
+ .home-icon-lg
+ {
+   background-repeat: no-repeat !important;
+   background-position: center !important;
+   height: 80%;
+   margin-top: 5%;
+   margin-bottom: 8%;
+ }
+
+ .img_usuario_home
+ {
+   margin-top:10px;
+   height:50px;
+   width:50px;
+ }
+ .foto_usuario_home
+ {
+   border-radius:50%;
+ }
+
+ .home-secc-one
+ {
+     height: 11vh;
+     background-color: var(--css-home-header);
+ }
+
+ .home-secc-two
+ {
+     height: 26vh;
+     border: 1px solid var(--css-home-borderMosaico);
+     padding-top: 1%;
+     background-color: white;
+ }
+
+ .home-secc-two-left
+ {
+  padding-left: 5%;
+ }
+
+ .home-secc-two-right
+ {
+   padding-right: 5%;
+ }
+
+ .banner_nombre
+ {
+   font-size:  1.71875rem;
+   margin-left: 5%;
+   height: 50%;
+   padding-top: 5%;
+ }
+
+ .banner_idTienda
+ {
+   font-size: 1.53125rem;
+   margin-left: 5%;
+   height: 50%;
+ }
+ .banner_usuario
+ {
+   height:100%;
+   padding-top:2%;
+ }
+
+ .banner_usuario > div
+ {
+   font-size:  1.53125rem;
+   margin-left: 5%;
+   margin-top: 1%;
+ }
+
+ .textoBotones
+ {
+   text-align: center;
+ }
+
+ /*
+ * carga de iconos activos e incativos
+ */
+ .btnVenta .home-icon-lg, .btnVenta .home-icon-xs
+ {
+    background: var(--css-home-imgVenta);
+ }
+
+ .btnVenta:active .home-icon-lg, .btnVenta:active .home-icon-xs
+ {
+   background: var(--css-home-imgVentaActive);
+ }
+
+ .btnInventario .home-icon-lg, .btnInventario .home-icon-xs
+ {
+    background: var(--css-home-imgInventario);
+ }
+
+ .btnInventario:active .home-icon-lg, .btnInventario:active .home-icon-xs
+ {
+   background: var(--css-home-imgInventarioActive);
+ }
+
+ .btnNegocio .home-icon-lg, .btnNegocio .home-icon-xs
+ {
+    background: var(--css-home-imgNegocio);
+    background-size: 85% 85%;
+ }
+
+ .btnNegocio:active .home-icon-lg, .btnNegocio:active .home-icon-xs
+ {
+   background: var(--css-home-imgNegocioActive);
+   background-size: 85% 85%;
+ }
+
+ .btnRetor .home-icon-lg, .btnRetor .home-icon-xs
+ {
+    background: var(--css-home-imgRetos);
+    background-size: 80% 80%;
+ }
+
+ .btnRetor:active .home-icon-lg, .btnRetor:active .home-icon-xs
+ {
+   background: var(--css-home-imgRetosActive);
+   background-size: 80% 80%;
+ }
+
+ .btnTA .home-icon-lg, .btnTA .home-icon-xs
+ {
+    background: var(--css-home-imgTA);
+ }
+
+ .btnTA:active .home-icon-lg, .btnTA:active .home-icon-xs
+ {
+   background: var(--css-home-imgTAActive);
+ }
+
+ .btnRedSocial, .btnOfertas
+ {
+   border-bottom: 0px;
+ }
+
+ .btnPS .home-icon-lg, .btnPS .home-icon-xs
+ {
+    background: var(--css-home-imgps);
+ }
+
+ .btnPS:active .home-icon-lg, .btnPS:active .home-icon-xs
+ {
+   background: var(--css-home-imgpsActive);
+ }
+
+ .btnTE .home-icon-lg, .btnTE .home-icon-xs
+ {
+    background: var(--css-home-imgte);
+ }
+
+ .btnTE:active .home-icon-lg, .btnTE:active .home-icon-xs
+ {
+   background: var(--css-home-imgteActive);
+ }
+
+ .btnPD .home-icon-lg, .btnPD .home-icon-xs
+ {
+    background: var(--css-home-imgpd);
+ }
+
+ .btnPD:active .home-icon-lg, .btnPD:active .home-icon-xs
+ {
+   background: var(--css-home-imgpdActive);
+ }
+
+ .btnPDN .home-icon-lg, .btnPDN .home-icon-xs
+ {
+    background: var(--css-home-imgpdn);
+ }
+
+ .btnPDN:active .home-icon-lg, .btnPDN:active .home-icon-xs
+ {
+   background: var(--css-home-imgpdnActive);
+ }
+
+ @media only screen and (min-width: 1010px) {
+    #menuss{
+        position: absolute;
+        width: 60%;
+        left: 21%;
+        top: -6%
+    }
+  }
+
+  .footer_home
+  {
+    text-align: center;
+    height: 8.8vh;
+    background-repeat: no-repeat;
+  }
+
+  .footer_home>img
+  {
+    height:100%;
+  }
+
+  .footer_home .botonPerfil
+  {
+    color:white;
+    font-size: 1.60em;
+    margin-left: 5%;
+    margin-top: 1%;
+  }
+  .footer_home .botonPerfil a
+  {
+    outline:none;
+    z-index:10;
+  }
+
+  .button-completa-perfil
+  {
+    width: 42.8vh;
+  	background-image: linear-gradient(to right, var(--css-home-btnCompletaPerfil1), var(--css-home-btnCompletaPerfil2) 22%, var(--css-home-btnCompletaPerfil3) 56%, var(--css-home-btnCompletaPerfil4) 83%, var(--css-home-btnCompletaPerfil5));
+    color: var(--css-home-btnCompletaPerfilColor);
+    font-size: 1.4rem;
+    font-weight: bold;
+    font-style: normal;
+    font-stretch: normal;
+    letter-spacing: normal;
+    /* border-radius: 0px; */
+    margin-left:-5%;
+  }
+
+
+
+  @media only screen and (min-width: 1010px) {
+    .cant-premio-burb {
+        background: var(--css-home-sadosMosaicoBGtpv);
+        width: 15% !important;
+        border-radius: 10px;
+        color: var(--css-home-sadosMosaicoColor);
+        font-weight: bolder;
+        position: absolute;
+        border: 1px solid white;
+        left: 48% !important;
+    }
+  }
+
+  .cant-premio-burb {
+  background:var(--css-home-sadosMosaicoBGmovil);
+  width: 50%;
+  border-radius: 10px;
+  color: var(--css-home-sadosMosaicoColor);
+  font-weight: bolder;
+  position: absolute;
+  border: 1px solid white;
+  left: 13%;
+  text-align: center;
+  }
+
+  .cant-be-burb {
+  background:var(--css-home-sadosMosaicoBGmovil);
+  width: 75%;
+  border-radius: 10px;
+  color: var(--css-home-sadosMosaicoColor);
+  font-weight: bolder;
+  position: absolute;
+  border: 1px solid white;
+  left: 13%;
+  text-align: center;
+  }
+
+  @media only screen and (min-width: 1010px) {
+    .cant-be-burb {
+        background: var(--css-home-sadosMosaicoBGtpv);
+        width: 30% !important;
+        border-radius: 10px;
+        color: var(--css-home-sadosMosaicoColor);
+        font-weight: bolder;
+        position: absolute;
+        border: 1px solid white;
+        left: 57% !important;
+    }
+  }
+
+
+  .swiper-containerNuevoModulo {
+    width: 100%;
+    height: 100%;
+  }
+  .swiper-containerNuevoModulo .swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    /* Center slide text vertically */
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+
+    /*height:200px;*/
+  }
+  .swiper-containerNuevoModulo .swiper-slide img{
+    max-height:98%;
+    max-width:98%;
+  }

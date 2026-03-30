@@ -1,0 +1,395 @@
+<link rel="stylesheet" href="components/usuarios/usuarios.css">
+
+<!--INICIA WRAPPER-->
+<div class="wrapper" style="height: 80vh; overflow-x: hidden; overflow-y: scroll; background: #ecedef;">
+
+     <div class="wow fadeInUp">
+
+        <div class="container-fluid">
+
+            <div class="row">
+                <!-- Button trigger modal -->
+
+                      <div class="col-xs-12 text-left nuevo_cajero_title">
+                          <h5 class="colorGeneral">Cuenta Activa: <span class="colorTextUserClient">{{infoService.usuarioCajero ? infoService.usuarioCajero : 'Administrador'}}</span></h5>
+                      </div>
+                      <div class="col-xs-12 text-right">
+                            <button type="button" class="btn btn-sm btn-default btnNuevoProductoCajero" ng-click="abrirNuevoUsuario()">
+                                <img src="img/{{$root.proyect}}/usuarios/icono_mas.svg" style="height:14px;margin-bottom:3px;"/> Cajero
+                            </button>
+                      </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12" ng-show="users === null || users === undefined || users.length === 0">
+                        <h4 class="text-center">¡No se encontraron usuarios!</h4>
+                    </div>
+
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6 cont-users" ng-repeat="user in users track by $index" bs-popover>
+                        <div class="col-xs-12 col-sm-12 col-md-12 contenedor_cajero padding-user">
+                            <div class="col-xs-7 col-sm-7 col-md-7">
+                                <div class="row">
+                                    <div class="col-xs-4 col-md-4 col-sm-4 padding-5">
+                                        <img class="img-responsive" src="img/{{$root.proyect}}/usuarios/profile_pic.svg"/>
+                                    </div>
+                                    <div class="col-xs-8 col-md-8 col-sm-8 no-ppadding colorTextUserClient">
+                                        <h4 class="colorGeneral">{{user.nombre}}</h4>
+                                        {{user.descripcion}}
+                                    </div>
+                                </div>
+                                <div class="row text-center">
+                                    <label class="switch">
+                                        <input type="checkbox"
+                                            ng-model="user.estatus_usuario"
+                                            ng-true-value="1" ng-false-value="0"
+                                            ng-change="changeEstatusUsuario(user)"/>
+                                        <div class="slider round" ng-if="user.estatus_usuario == 1"></div>
+                                        <div class="slider round" ng-if="user.estatus_usuario == 0"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-xs-5 col-sm-5 col-md-5 ">
+                                <div class="row">
+                                    <div class="col-xs-11 col-sm-11 col-md-11 padding-5 lineaContenedorAcciones">
+                                        <p>
+                                            <button class="btn-link colorTextListOptionByClient" ng-click="decriptPass(user.contrasenia)" style="border:0px;">
+                                                <img style="display:inline-block;width: 20px;margin-bottom:5px" src="img/{{$root.proyect}}/usuarios/contrasenia.svg"/> Contraseña
+                                            </button>
+                                        </p>
+                                        <p ng-if="!isTPV">
+                                            <button class="btn-link colorTextListOptionByClient" ng-click="callUser(user.celular)" style="border:0px;">
+                                                <img style="display:inline-block;width: 20px;margin-bottom:5px" src="img/{{$root.proyect}}/usuarios/llamar.svg"/> Llamar
+                                            </button>
+                                        </p>
+                                        <p>
+                                            <button class="btn-link colorTextListOptionByClient" ng-click="setUserEdicion(user)" style="border:0px;">
+                                                <img style="display:inline-block;width: 20px;margin-bottom:5px" src="img/{{$root.proyect}}/usuarios/editar.svg"/> Editar
+                                            </button>
+                                        </p>
+                                        <p>
+                                            <button class="btn-link colorTextListOptionByClient" ng-show="user.estatus_sesion == 1" ng-click="changeEstatusSession(user)" style="border:0px;">
+                                                <img style="display:inline-block;width: 20px;margin-bottom:5px" src="img/{{$root.proyect}}/usuarios/desbloquear.svg"/>
+                                                Desbloquear
+                                            </button>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 back_selector_detalle" ng-click="abrirHistorial($index, user)"></div>
+                        </div>
+                        <div class="collapse" id="sesion{{$index}}">
+                            <div class="col-xs-12 col-sm-12 col-md-12" >
+                                <table class="table">
+                                    <caption class="text-center colorTituloDetalle">Historial de sesiones.</caption>
+                                    <thead class="colorTituloDetalle">
+                                        <tr><th>Fecha Inicio</th> <th>Fecha fin</th> <th>Corte Caja</th> </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="colorTableText" ng-repeat=" session in sessiones">
+                                            <td scope="row"> {{session.fechaInicio | stringToDate:"yyyy-MM-dd HH:mm"}} </td> <td> {{session.fechaFin | stringToDate:"yyyy-MM-dd HH:mm"}} </td> <td><button class="btn btn-xs btn-success" value="Ver"></button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <br>
+                  </div>
+             </div>
+
+
+        </div>
+    </div>
+    <!--TERMINA CONTENIDO>
+    <head-tools settings="settings" class="navbar-fixed-bottom wrapper-header-tools"></head-tools-->
+
+    <!--div head-tools settings="settings" class="navbar-fixed-bottom"></div-->
+    <!--COMIENZA MODAL DE MSG-->
+    <div dialog dialog-visible="dialog.visible" dialog-title="dialog.title"
+            dialog-text="dialog.text" on-sown="modalOneShown()" on-hide="modalOneHide()"></div>
+    <!--TERMINA MODAL DE MSG-->
+
+    <!--COMIENZA MODAL DE CARGANDO-->
+    <div load-dialog load-dialog-visible="loadDialog.visible"></div>
+    <!--TERMINA MODAL DE CARGANDO-->
+
+     <!--COMIENZA MODAL REGISTRO-->
+    <div id="registro" class="modal fade" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog colorGeneral">
+            <div class="modal-content no-radius">
+                <form name="nuevoUsuario" ng-submit="guardarUsuario(nuevoUsuario.$valid)" novalidate>
+                <div class="mod_header">
+                    <div class="modal-header  text-center">
+                        <center>
+                            <button type="button" ng-click="cerrarEdicion()" class="close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                        <h4 class="modal-title " id="myModalLabel" style="font-weight: bold;">{{titleModal}}</h4>
+                    </center>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                            <div class="col-xs-6 col-md-6 col-sm-6">
+                                 <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.nombre.$invalid && !nuevoUsuario.nombre.$pristine }">
+                                    <h6>Nombre Completo*</h6>
+                                    <input type="text" class="nombreForm form-control align-left" name="nombre" ng-minlength="6" ng-model="user.nombre" placeholder="Nombre y Apellidos" required autofocus>
+                                    <!-- <span class="error" ng-show="nuevoUsuario.nombre.$error.minlength">El campo Nombre debe ser mayor a 6 caracteres</span>
+                                    <span class="help-block" ng-show="nuevoUsuario.nombre.$invalid && !nuevoUsuario.nombre.$pristine && !nuevoUsuario.nombre.$error.minlength">El campo Nombre es obligatorio.</span> -->
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 col-sm-6">
+                                <div  class="form-group" ng-class="{ 'has-error' : nuevoUsuario.usuario.$invalid && !nuevoUsuario.usuario.$pristine }" >
+                                    <h6>Usuario*</h6>
+                                    <input ng-disabled="newUser == false" type="text" name="usuario" class="usuarioForm form-control align-left" ng-model="user.usuario" ng-minlength="6" placeholder="Minimo 6 caracteres" ng-pattern="patternNumbersLetters" ng-trim="false" required lowercase>
+                                    <!--span class="error" ng-show="nuevoUsuario.usuario.$error.minlength">El campo Usuario debe ser mayor a 6 caracteres</span>
+                                    <span class="help-block" ng-show="nuevoUsuario.usuario.$invalid && !nuevoUsuario.usuario.$pristine && !nuevoUsuario.usuario.$error.minlength">El campo Usuario es obligatorio.</span>
+                                    <span class="help-block" ng-show="nuevoUsuario.usuario.$error.pattern">Solo se permiten numeros o letras.</span-->
+                                </div>
+                            </div>
+
+                            <div class="col-xs-6 col-md-6 col-sm-6">
+                                <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.contrasenia.$invalid && !nuevoUsuario.contrasenia.$pristine }">
+                                    <h6>Contraseña*</h6>
+                                    <input type="password" class="contraseniaForm form-control align-left" name="contrasenia" ng-model="user.contrasenia" ng-minlength="6" placeholder="Minimo 6 caracteres" required>
+                                    <!--span class="error" ng-show="nuevoUsuario.contrasenia.$error.minlength">El campo Contraseña debe ser mayor a 6 caracteres</span>
+                                    <span class="help-block" ng-show="nuevoUsuario.contrasenia.$invalid && !nuevoUsuario.contrasenia.$pristine && !nuevoUsuario.contrasenia.$error.minlength">El campo Contraseña es obligatorio.</span-->
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 col-sm-6">
+                                <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.confContrasenia.$invalid && !nuevoUsuario.confContrasenia.$pristine }">
+                                    <h6>Confirmar Contraseña*</h6>
+                                    <input type="password" class="confirmarPassForm form-control align-left" name="confContrasenia" ng-model="user.confirmarPass" ng-minlength="6" placeholder="Minimo 6 caracteres" required>
+                                    <!--span class="error" ng-show="nuevoUsuario.confContrasenia.$error.minlength">El campo Confirmar contraseña debe ser mayor a 6 caracteres</span>
+                                    <span class="help-block" ng-show="nuevoUsuario.confContrasenia.$invalid && !nuevoUsuario.confContrasenia.$pristine && !nuevoUsuario.confContrasenia.$error.minlength">El campo Confirmar contraseña es obligatorio.</span-->
+                                </div>
+                            </div>
+
+                            <div class="col-xs-6 col-md-6 col-sm-6">
+                                <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.email.$invalid && !nuevoUsuario.email.$pristine }">
+                                    <h6>Correo Electronico</h6>
+                                    <input type="email" class="emailForm form-control align-left" name="email" ng-model="user.correo" placeholder="Correo Válido">
+                                    <!--span ng-show="nuevoUsuario.email.$invalid && !nuevoUsuario.email.$pristine" class="help-block">Ingresa un correo valido.</span-->
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-md-6 col-sm-6">
+                                <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.celular.$invalid && !nuevoUsuario.celular.$pristine }">
+                                    <h6>Celular</h6>
+                                    <input type="tel" class="celForm form-control align-left" name="celular" ng-model="user.celular" ng-minlength="10" ng-maxlength="10" placeholder="10 Digitos" positive-integer>
+                                    <!--span class="error" ng-show="nuevoUsuario.celular.$error.minlength || nuevoUsuario.celular.$error.maxlength || nuevoUsuario.celular.$invalid">El campo Celular deben ser igual a 10 caracteres</span-->
+                                </div>
+                            </div>
+
+                            <div class="col-xs-12 col-md-12 col-sm-12">
+                                    <label class="col-xs-4 col-md-4 col-sm-4 no-ppadding">
+                                        <h6>Tipo de Usuario</h6>
+                                    </label>
+                                    <label class="col-xs-5 col-md-5 col-sm-5 no-ppadding">
+                                        <input ng-model="user.rol" value="1" type="radio"> Administrador
+                                    </label>
+
+                                    <label class="col-xs-3 col-md-3 col-sm-3 no-ppadding">
+                                        <input ng-model="user.rol" value="2" type="radio"> Cajero
+                                    </label>
+                            </div>
+                            <br>
+                            <div class="col-xs-12 col-md-12 col-sm-12">
+                                <h4>Permisos de cuenta</h4>
+                            </div>
+
+                            <div class="col-xs-12 col-md-12 col-sm-12" ng-repeat="(key, modulo) in modulos" >
+
+                                        <div class="form-group" ng-if="!newUser && modulo.url.length > 0 ">
+                                            <strong for="inputEmail3" class="col-xs-9 col-md-9 col-sm-9  control-label txt-cut">{{modulo.descripcion | camelCase}}</strong>
+                                            <div class="col-xs-3 col-md-3 col-sm-3 text-center no-ppadding">
+                                                <label class="switch">
+                                                    <input type="checkbox" ng-model="modulo.ESTATUS"
+                                                        ng-true-value="1" ng-false-value="0"
+                                                        ng-change="changeEstatusAccessos(modulo)">
+
+                                                    <div class="slider round" ng-if="modulo.ESTATUS == 1"></div>
+                                                    <div class="slider round" ng-if="modulo.ESTATUS == 0"></div>
+                                                </label>
+
+                                            </div>
+                                        </div>
+
+                                         <div class="form-group" ng-if="newUser && modulo.url.length > 0">
+                                            <strong for="inputEmail3" class="col-xs-9 col-md-9 col-sm-9  control-label txt-cut">{{modulo.descripcion | camelCase}}</strong>
+                                            <div class="col-xs-3 col-md-3 col-sm-3 text-center no-ppadding">
+                                                <label class="switch">
+                                                    <input type="checkbox" ng-model="modulo.estatusUser"
+                                                        ng-true-value="1" ng-false-value="0"
+                                                        ng-change="changeEstatusAccessos(modulo)">
+
+                                                    <div class="slider round" ng-if="modulo.estatusUser == 1"></div>
+                                                    <div class="slider round" ng-if="modulo.estatusUser == 0"></div>
+                                                </label>
+
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xs-12 col-md-12 col-sm-12 txt-cut">
+                                            <strong ng-show="( modulo.subModulos | keyLength ) > 0" for="inputEmail3">{{key}}</strong>
+                                        </div>
+
+                                        <div class="form-group" ng-if="!newUser"  ng-repeat="submodulo in modulo.subModulos">
+                                            <div class="col-xs-9 col-md-9 col-sm-9 sub-modulo txt-cut" >
+                                                <label>{{submodulo.descripcion}}</label>
+                                            </div>
+                                            <div class="col-xs-3 col-md-3 col-sm-3 text-center no-ppadding">
+                                                <label class="switch">
+                                                    <input type="checkbox" ng-model="submodulo.ESTATUS"
+                                                        ng-true-value="1" ng-false-value="0"
+                                                        ng-change="changeEstatusAccessos(submodulo)">
+
+                                                    <div class="slider round" ng-if="submodulo.ESTATUS == 1"></div>
+                                                    <div class="slider round" ng-if="submodulo.ESTATUS == 0"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" ng-if="newUser"  ng-repeat="submodulo in modulo.subModulos">
+                                            <div class="col-xs-9 col-md-9 col-sm-9 sub-modulo txt-cut" >
+                                                <label>{{submodulo.descripcion}}</label>
+                                            </div>
+                                            <div class="col-xs-3 col-md-3 col-sm-3 text-center no-ppadding">
+                                                <label class="switch">
+                                                    <input type="checkbox" ng-model="submodulo.estatusUser"
+                                                        ng-true-value="1" ng-false-value="0"
+                                                        ng-change="changeEstatusAccessos(submodulo)">
+
+                                                    <div class="slider round" ng-if="submodulo.estatusUser == 1"></div>
+                                                    <div class="slider round" ng-if="submodulo.estatusUser == 0"></div>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                            </div>
+                    </div>
+                    <div class="row text-center" ng-show="newUser == false">
+                        <button type="button" ng-click="removeUsuario()" class="btn btn-danger btn-cancel-modal"  style="border-radius: 0px;font-weight:bold;">
+                            <span class="glyphicon glyphicon-trash"></span>
+                            ELIMINAR
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="modal-footer" style="border: 0px;">
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-6 col-md-6 text-center">
+                            <button type="button" ng-click="cerrarEdicion()" class="btn btnCancelarRojo">CANCELAR</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6 text-center">
+                            <button type="submit" class="btn btnAceptarAzul">GUARDAR</button>
+                        </div>
+                    </div>
+                </div>
+
+                </form>
+
+        </div>
+    </div>
+</div>
+<!-- TERMINA MODAL REGISTRO-->
+
+ <!--COMIENZA MODAL REPARTIDOR-->
+ <div id="nuevoRepartidor" class="modal fade" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog colorGeneral">
+        <div class="modal-content no-radius">
+            <form name="nuevoUsuario" ng-submit="guardarRepartidor(nuevoUsuario.$valid)" novalidate>
+            <div class="mod_header">
+                <div class="modal-header  text-center">
+                    <center>
+                        <button type="button" ng-click="cerrarNuevoRepartidor()" class="close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                    <h4 class="modal-title " id="myModalLabel" style="font-weight: bold;">{{titleModal}}</h4>
+                </center>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                        <div class="col-xs-6 col-md-6 col-sm-6">
+                             <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.nombre.$invalid && !nuevoUsuario.nombre.$pristine }">
+                                <h6>Nombre Completo*</h6>
+                                <input type="text" class="form-control align-left" name="nombre" ng-minlength="6" ng-model="user.nombre" placeholder="Nombre y Apellidos" required autofocus>
+                                <!--span class="error" ng-show="nuevoUsuario.nombre.$error.minlength">El campo Nombre debe ser mayor a 6 caracteres</span>
+                                <span class="help-block" ng-show="nuevoUsuario.nombre.$invalid && !nuevoUsuario.nombre.$pristine && !nuevoUsuario.nombre.$error.minlength">El campo Nombre es obligatorio.</span-->
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-6 col-sm-6">
+                            <div  class="form-group" ng-class="{ 'has-error' : nuevoUsuario.usuario.$invalid && !nuevoUsuario.usuario.$pristine }" >
+                                <h6>Usuario*</h6>
+                                <input ng-disabled="newUser == false" type="text" name="usuario" class="form-control align-left" ng-model="user.usuario" ng-minlength="6" placeholder="Minimo 6 caracteres" ng-pattern="patternNumbersLetters" ng-trim="false" required lowercase>
+                                <!--span class="error" ng-show="nuevoUsuario.usuario.$error.minlength">El campo Usuario debe ser mayor a 6 caracteres</span>
+                                <span class="help-block" ng-show="nuevoUsuario.usuario.$invalid && !nuevoUsuario.usuario.$pristine && !nuevoUsuario.usuario.$error.minlength">El campo Usuario es obligatorio.</span>
+                                <span class="help-block" ng-show="nuevoUsuario.usuario.$error.pattern">Solo se permiten numeros o letras.</span-->
+                            </div>
+                        </div>
+
+                        <div class="col-xs-6 col-md-6 col-sm-6">
+                            <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.contrasenia.$invalid && !nuevoUsuario.contrasenia.$pristine }">
+                                <h6>Contraseña*</h6>
+                                <input type="password" class="form-control align-left" name="contrasenia" ng-model="user.contrasenia" ng-minlength="6" placeholder="Minimo 6 caracteres" required>
+                                <!--span class="error" ng-show="nuevoUsuario.contrasenia.$error.minlength">El campo Contraseña debe ser mayor a 6 caracteres</span>
+                                <span class="help-block" ng-show="nuevoUsuario.contrasenia.$invalid && !nuevoUsuario.contrasenia.$pristine && !nuevoUsuario.contrasenia.$error.minlength">El campo Contraseña es obligatorio.</span-->
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-6 col-sm-6">
+                            <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.confContrasenia.$invalid && !nuevoUsuario.confContrasenia.$pristine }">
+                                <h6>Confirmar Contraseña*</h6>
+                                <input type="password" class="form-control align-left" name="confContrasenia" ng-model="user.confirmarPass" ng-minlength="6" placeholder="Minimo 6 caracteres" required>
+                                <!--span class="error" ng-show="nuevoUsuario.confContrasenia.$error.minlength">El campo Confirmar contraseña debe ser mayor a 6 caracteres</span>
+                                <span class="help-block" ng-show="nuevoUsuario.confContrasenia.$invalid && !nuevoUsuario.confContrasenia.$pristine && !nuevoUsuario.confContrasenia.$error.minlength">El campo Confirmar contraseña es obligatorio.</span-->
+                            </div>
+                        </div>
+
+                        <div class="col-xs-6 col-md-6 col-sm-6">
+                            <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.email.$invalid && !nuevoUsuario.email.$pristine }">
+                                <h6>Correo Electronico</h6>
+                                <input type="email" class="form-control align-left" name="email" ng-model="user.correo" placeholder="Correo Válido">
+                                <!--span ng-show="nuevoUsuario.email.$invalid && !nuevoUsuario.email.$pristine" class="help-block">Ingresa un correo valido.</span-->
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-md-6 col-sm-6">
+                            <div class="form-group" ng-class="{ 'has-error' : nuevoUsuario.celular.$invalid && !nuevoUsuario.celular.$pristine }">
+                                <h6>Celular</h6>
+                                <input type="tel" class="form-control align-left" name="celular" ng-model="user.celular" ng-minlength="10" ng-maxlength="10" placeholder="10 Digitos" positive-integer>
+                                <!--span class="error" ng-show="nuevoUsuario.celular.$error.minlength || nuevoUsuario.celular.$error.maxlength || nuevoUsuario.celular.$invalid">El campo Celular deben ser igual a 10 caracteres</span-->
+                            </div>
+                        </div>
+
+                </div>
+                <div class="row text-center" ng-show="newUser == false">
+                    <button type="button" ng-click="removeUsuario()" class="btn btn-danger btn-cancel-modal"  style="border-radius: 0px;font-weight:bold;">
+                        <span class="glyphicon glyphicon-trash"></span>
+                        ELIMINAR
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="modal-footer" style="border: 0px;">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-md-6 text-center">
+                        <button type="button" ng-click="cerrarNuevoRepartidor()" class="btn btn-danger btn-cancel-modal" style="border-radius: 0px;font-weight:bold;">CANCELAR</button>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6 text-center">
+                        <button type="submit" class="btn btn-primary btn-success-modal" style="border-radius: 0px;font-weight:bold;">GUARDAR</button>
+                    </div>
+                </div>
+            </div>
+
+            </form>
+
+    </div>
+</div>
+</div>
+<!-- TERMINA MODAL REPARTIDOR-->
+<!-- Div Error-->
+<div class="row col-xs-12" style=" position: absolute;  z-index: 10001; top: 80%; margin: 0;">
+    <div class="div_errorCajero col-xs-10 col-xs-offset-1 content-message-error-app" style="display: none;">
+        <div class="div_error_messageCajero alert  alert-dismissable text-center message-error-app">
+            <!-- <span style="opacity: 1;"><strong>¡Error!</strong> Cliente o contrase&ntilde;a invalida.</span> -->
+        </div>
+    </div>
+</div><!-- Div Error End-->
+</div>
+<!--TERMINA WRAPPER-->

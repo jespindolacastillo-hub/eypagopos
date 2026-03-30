@@ -1,0 +1,72 @@
+    <!-- Swiper -->
+<style type="text/css">
+    @media only screen and (min-width: 1010px) {
+ #generall{
+   height: 82% !important;
+    width: 66%;
+    left: -15%;
+    /* margin-top: 11% !important; */
+    /* background: white; */
+    background-color: white;
+    border-radius: 15px;
+    /* line-height: 1.42857143; */
+    /* color: #333; */
+    box-shadow: brown;
+    box-shadow: 1px 3px 8px 0px rgba(50, 50, 50, 0.47);
+
+ }
+ #contenidog{
+    top: 10%;
+    margin-left: 2%;
+
+
+ }
+ .proim{
+    height: 74px !important;
+ }
+
+
+
+
+
+
+
+    }
+
+</style>
+    <div id="generall" class="swiper-container div_images" style="height: 82%;">
+        <div class="swiper-wrapper">
+            <div id="contenidog" class="swiper-slide sin_margin" style="display: table-column;" ng-repeat="list in $root.productosBulk" ng-init="listIndex = $index">
+
+            	 <div class="col-xs-4" ng-repeat="prod in getProductosBulkByList($index)"  ng-init="prodIndex = $index">
+                    <div class="cont_log_producto" style="overflow-y: scroll; overflow-x: hidden;">
+                        <!-- background: url(img/general/inventory/productos_1.png) no-repeat center center fixed; background-size: contain; -->
+                        <div ng-if="prod.sugerencia != true && getImageNotFundBack(prodIndex,listIndex)=='true'" style="text-align:center;font-weight:500;background-image: url(img/arcus/sales/productos_imgdefault.svg); background-repeat: no-repeat; background-position: center center; padding: 4px 4px 4px 4px; line-height: initial; height: 100%;" ng-click="agregarProductoVenta(prod, true, true); cache($event.target.attributes.id.nodeValue, prod.path);"  ng-style="isTPV ? { 'font-size':'1.4vw'} : { 'font-size': '2.5vw' }">{{prod.nombre}}</div>
+                        <img  ng-if="prod.sugerencia != true && getImageNotFundBack(prodIndex,listIndex)!='true'" id="pr{{prodIndex}}" ng-click="agregarProductoVenta(prod, true, true); cache($event.target.attributes.id.nodeValue, prod.path);" ng-src="{{prod.path}}" class=" proim img-responsive center-block image_{{prod.id}}" style="height: 100%;" alt="{{prod.nombre | limitTo: 20}}" onerror="this.src='img/general/inventory/productos_1.png'"/>
+                         <!-- Nueva sugerencia -->
+                         <div ng-if="prod.sugerencia && getImageNotFundBack(prodIndex,listIndex)=='true'" style="text-align:center;font-weight:500;background-image: url(img/arcus/sales/productos_imgdefault.svg); background-repeat: no-repeat; background-position: center center; padding: 4px 4px 4px 4px; line-height: initial;opacity: .7; height: 100%;" ng-click="selectedObjectAction({{prod}}, true);$event.stopPropagation();$event.preventDefault();"  ng-style="isTPV ? { 'font-size':'1.4vw'} : { 'font-size': '2.5vw' }">{{prod.nombre}}</div>
+
+                         <img  ng-if="prod.sugerencia && getImageNotFundBack(prodIndex,listIndex)!='true'" id="pr{{prodIndex}}" ng-click="selectedObjectAction({{prod}}, true);$event.stopPropagation();$event.preventDefault();" ng-src="{{storeImages}}productos/{{prod.codigoBarras}}.png" class="proim img-responsive center-block image_{{prod.id}}" style="height: 100%;" alt="{{prod.nombre | limitTo: 20}}" onerror="this.src='img/general/inventory/productos_1.png'"/><!-- opacity: .5; -->
+			        </div>
+			    </div>
+
+            </div>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination"></div>
+
+        <!-- <div style="position: fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 1040;background-color: #000;opacity: .3;" ng-class=" isDisabledBulkProduct == true ? '' : 'hide'"></div> -->
+    </div>
+
+    <!-- Swiper JS -->
+
+    <!-- Initialize Swiper -->
+    <script>
+       	setTimeout(function(){
+		    swiper3 = new Swiper('.swiper-container', {
+		        pagination: '.swiper-pagination',
+                slidesPerView: 'auto',
+		        paginationClickable: true
+		    });
+        }, 250);
+    </script>

@@ -1,0 +1,622 @@
+/* ==========================================================================
+   CSS generales para el Nuevo Look & Feel
+   ========================================================================== */
+
+html, body {
+    font-family: gibsonregular;
+}
+
+input, textarea, select {
+    border-color: var(--css-color-secundarioCuatro);
+    background-color: var(--css-color-secundarioCuatro);
+    border: 1px solid var(--css-color-secundarioCuatro);
+    border-radius: 15px;
+    color:var(--css-color-princilarDos) !important;
+}
+.form-control {
+  background-color: var(--css-color-secundarioCuatro);
+  color:var(--css-color-princilarDos);
+}
+
+select{
+  border-color: var(--css-color-secundarioCuatro);
+  background-color: var(--css-color-secundarioCuatro);
+  color:var(--css-color-princilarDos);
+}
+
+.nice-blue-bg{
+  background: var(--css-inventario-salidasMenuMotivoBtnBG1);
+}
+.slate-blue-bg{
+  background: var(--css-inventario-salidasMenuMotivoBtnBG2);
+}
+.dark-blue-bg{
+  background: var(--css-inventario-salidasMenuMotivoBtnBG3);
+}
+
+.ligth-blue-aqua{
+
+  background: var(--css-menuIZQ-headerBG);
+}
+.ligth-blue-aqua-footer{
+
+  background: var(--css-sales-footerBG);
+}
+.light-teal-bg{
+  background: #282b58;
+}
+.rouge-bg{
+  background: #a8242d;
+}
+.btn-footer-sales{
+  color: var(--css-sales-footerColorText) !important;
+  background: white !important;
+  width: 30% !important;
+  margin: 2%;
+  font-size: 0.7em !important;
+      height: 35px;
+       box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+}
+.footer-sales-content{
+  background-color: var(--css-color-princilarUno);
+}
+.btn-vm-new{
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  font-size: 20px;
+  font-weight: normal;
+  line-height: 1.42857143;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-image: none;
+  border: 1px solid transparent;
+   width: 45%;
+   color: white;
+}
+
+.arrow-down {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 20px solid white;
+  margin-left: 40%;
+  margin-right: 40%;
+}
+
+.botones_mosaico{
+  color: var(--css-general-botonesMosaico-color);
+}
+
+.botones_mosaico:active
+{
+  background-image: linear-gradient(to right, var(--css-general-botonesMosaicoActive1), var(--css-general-botonesMosaicoActive2));
+  color: #9dddcf;
+}
+
+.orange-gradient{
+  background-image:  linear-gradient(to right, var(--css-general-botonesMosaicoActive1),  var(--css-general-botonesMosaicoActive2));
+}
+
+.btn-degrade{
+  background-image: linear-gradient(to right, var(--css-general-botonesMosaicoActive1), var(--css-general-botonesMosaicoActive2));
+}
+
+.btn-success-modal
+{
+  margin: 3vh 0 0;
+  background-color:var(--css-general-botonesModalAceptarBG );
+  border-color: var(--css-general-botonesModalAceptarBG );
+  color: #f1eff0;
+  border-radius: 0;
+  height: 35px;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+.btn-success-modal:active,.btn-success-modal:focus,.btn-success-modal:hover
+{
+  background-color:var(--css-general-botonesModalAceptarBG )!important;
+  border-color: var(--css-general-botonesModalAceptarBG )!important;
+}
+
+.btn-cancel-modal
+{
+  margin: 3vh 0 0;
+  background-color: var(--css-general-botonesModalCancelarBG);
+  border-color: var(--css-general-botonesModalCancelarBG);
+  color: #f1eff0;
+  border-radius: 0;
+  height: 35px;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+.btn-cancel-modal:active,.btn-cancel-modal:focus,.btn-cancel-modal:hover
+{
+  background-color: var(--css-general-botonesModalCancelarBG) !important;
+  border-color: var(--css-general-botonesModalCancelarBG) !important;
+}
+
+.text-modal
+{
+  font-size: 1.469em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.19;
+  letter-spacing: normal;
+  color: var(--css-general-color);
+}
+
+.title-modal-general
+{
+  font-size: 1.4em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.19;
+  letter-spacing: normal;
+  color: var(--css-general-color);
+  margin: 5% 0 0 0;
+}
+
+.img-sales-footer{
+  width: 22%;
+  display: inline;
+ }
+
+.txt-footer-menu{
+  display: inline;
+vertical-align: middle;
+}
+
+.hidden-bocadillo.modal-content:after
+{
+  content:none;
+}
+
+.modal-content.modalContentFooter
+{
+  width: 100%;
+  border-radius: 0;
+}
+
+.modal-dialog.modalDialogFooter
+{
+  margin: 0;
+}
+
+.modal.modalFooterGeneral
+{
+  height: 42vh;
+  position: fixed;
+  top: 58vh;
+}
+
+.totalesPSExito
+{
+  color: var(--css-color-princilarTres);
+  font-size:  2.46875em;
+}
+
+@media (min-width: 768px) {
+	.modal-dialog.modalDialogFooter {
+		left:5vw;
+	}
+
+	.img-nicanorPS {
+		left: 70%;
+		bottom: -3vh;
+	}
+
+	.img-nicanorPS {
+		bottom: -4vh;
+		left: 55%;
+	}
+}
+
+/** Ajuste para pantalla de las Ghia **/
+@media (width: 1280px) {
+  .modal-dialog.modalDialogFooter {
+		left:26.5%;
+	}
+}
+
+.button-cancel-modal
+{
+  padding-left: 0;
+  padding-right: 1.3vw;
+}
+
+.button-success-modal
+{
+  padding-right: 0;
+  padding-left: 1.3vw;
+}
+
+.button-acept-modal
+{
+  padding: 0;
+}
+
+.paddinFooter-modal
+{
+  padding-bottom: 3vh;
+}
+
+
+
+/*Agregar iconos dentro de un input*/
+.inner-addon {
+    position: relative;
+}
+
+.placeholder-addon{
+  position: absolute;
+  padding: 3px 5.4vw;
+  pointer-events: none;
+  font-size: 2em!important;
+  color: var(--css-general-color);
+}
+
+.left-addon .glyphicon  { left:  0px;}
+.right-addon .glyphicon { right: 0px;}
+
+.left-addon input  { padding-left:  30px; }
+.right-addon input { padding-right: 30px; }
+
+/*end-*/
+
+/*Cambiar color checkbox*/
+.checkColor{
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    color:var(--css-general-color);
+    line-height: 2;
+    letter-spacing: 0.8px;
+    font-style: normal;
+}
+
+/* Hide the browser's default checkbox */
+.checkColor input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: var(--css-color-secundarioCuatro);
+    border-radius: 5px;
+}
+
+/* On mouse-over, add a grey background color */
+.checkColor:hover input ~ .checkmark {
+    background-color: var(--css-color-secundarioCuatro);
+}
+
+/* When the checkbox is checked, add a blue background */
+.checkColor input:checked ~ .checkmark {
+    background-color: var(--css-color-secundarioCuatro);
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the checkmark when checked */
+.checkColor input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Style the checkmark/indicator */
+.checkColor .checkmark:after {
+    left: 9px;
+    top: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--css-general-color);
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+/*Moneditas*/
+#cuestionarioMoneditas
+{
+  font-size: 1.46875rem;
+  color: var(--css-general-color);
+}
+#cuestionarioMoneditas input[type=text]
+{
+  font-size: 1.46875rem;
+  color: var(--css-general-color);
+  background-color: #b0dbcd;
+  margin-top: 15px;
+}
+#cuestionarioMoneditas button
+{
+  height: 30px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-color: #006fb9;
+  border-radius: 0px;
+  font-size: 1.5rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-bottom: 10%;
+  color: #fff;
+}
+/*botones cancelar y aceptar de modales*/
+.btnCancelarRojo
+{
+  height: 35px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-color: var(--css-general-botonesModalCancelarBG);
+  border-color: var(--css-general-botonesModalCancelarBG);
+  border-radius: 0px;
+  font-size: 1rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-bottom: 20%;
+  letter-spacing: 2px;
+  color:#FFF;
+}
+.btnCancelarRojo:active,.btnCancelarRojo:focus,.btnCancelarRojo:hover
+{
+  background-color: var(--css-general-botonesModalCancelarBG);
+  border-color: var(--css-general-botonesModalCancelarBG);
+}
+.btnAceptarAzul
+{
+  height: 35px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-color:var(--css-general-botonesModalAceptarBG );
+  border-color: var(--css-general-botonesModalAceptarBG );
+  border-radius: 0px;
+  font-size: 1rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  margin-bottom: 20%;
+  letter-spacing: 2px;
+  color:#FFF;
+}
+.btnAceptarAzul:active, .btnAceptarAzul:focus, .btnAceptarAzul:hover
+{
+  background-color:var(--css-general-botonesModalAceptarBG ) !important;
+  border-color: var(--css-general-botonesModalAceptarBG ) !important;
+}
+.btnVerde
+{
+  height: 10vh;
+  width: 100%;
+  margin: 10px 0 10px 0;
+  background-color: var(--css-general-color);
+  border-radius: 0px;
+  font-size: 1rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  letter-spacing: 2px;
+  color:#FFF;
+}
+
+.intpuGeneralPlaceholder::-webkit-input-placeholder {
+   color: var(--css-general-color);
+}
+/* Fin botones cancelar y aceptar de modales*/
+
+/* Inicio boton degradado rojo */
+.btnAceptarVM
+{
+  height: 35px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-image: linear-gradient(to right, #f05c30, #c62360) !important;
+  border-radius: 0px;
+  font-size: 1rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  letter-spacing: 2px;
+}
+/* Fin boton degradado rojo*/
+
+
+.arrow-down {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 20px solid white;
+  margin-top: 3%;
+  position: absolute;
+}
+
+/*Modal Clientes Fiados*/
+#alertModalNewClient input, #alertModalEditClient input
+{
+  color: var(--css-general-color);
+  border: 0;
+}
+
+.message-error-app
+{
+  height: 100%;
+  border-radius: 17px;
+  color: var(--css-general-color);
+  background: var(--css-color-secundarioCuatro);
+  font-stretch: normal;
+  line-height: 1.27;
+  letter-spacing: normal;
+  font-size: 1em;
+}
+
+.content-message-error-app::after
+{
+  content: "";
+  position: absolute;
+  top: 75%;
+  left: 31%;
+  border-top: 20px solid #fff;
+  border-top-color: inherit;
+  border-left: 30px solid transparent;
+  border-right: 0px solid transparent;
+  color: var(--css-color-secundarioCuatro);
+}
+
+.marginHome
+{
+  margin-top: 0px;
+}
+
+.modalAyudaGlobal
+{
+  z-index: 10000 !important;
+}
+.colorGeneral
+{
+  color: var(--css-general-color) !important;
+}
+
+.colorGeneralSecundario
+{
+  color: var(--css-general-colorSecundario) !important;
+}
+
+.colorGeneralTerciario
+{
+  color: var(--css-color-princilarTres) !important;
+}
+
+.backgroundGeneralTerciario
+{
+  background-color: var(--css-color-princilarTres) !important;
+}
+
+/*
+* Estilos TA
+*/
+.btn-cancel-TA {
+  margin: 3vh 0 0;
+  background-color: #be1e2d;
+  color: #ffffff;
+  border-radius: 0;
+  height: 55px;
+  font-size: 1.2em;
+}
+.btn-success-TA {
+  margin: 3vh 0 0;
+  background-color: #0d86c6;
+  color: #ffffff;
+  border-radius: 0;
+  height: 55px;
+  font-size: 1.2em;
+}
+.botonesTASinpublicidad {
+  position:absolute !important;
+  bottom: 30px;
+  left:0;
+}
+.botonesTE {
+  position:relative;
+  left:0;
+}
+.botonTransferenciaRed {
+  position: relative;
+  bottom: 40px;
+}
+.btnEstiloTransferenciaRed
+{
+  margin-top: 0px;
+}
+
+/*
+* BOTONES ARCUS
+*/
+
+.btn-cancel-arcus
+{
+  height: 35px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-color: var(--css-general-botonesModalCancelarBG);
+  border-color: var(--css-general-botonesModalCancelarBG);
+  border-radius: 27px;
+  font-size: 1.5rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  font-weight: bold;
+  color:#FFF;
+}
+.btn-cancel-arcus:active,.btn-cancel-arcus:focus,.btn-cancel-arcus:hover
+{
+  background-color: var(--css-general-botonesModalCancelarBG);
+  border-color: var(--css-general-botonesModalCancelarBG);
+}
+.btn-success-arcus
+{
+  height: 35px;
+  width: 100%;
+  margin: 10px 0 0 0;
+  background-color:var(--css-general-botonesModalAceptarBG );
+  border-color: var(--css-general-botonesModalAceptarBG );
+  border-radius: 27px;
+  font-size: 1.5rem;
+  padding-left: 0px;
+  padding-right: 0px;
+  font-weight: bold;
+  color:#FFF;
+}
+.btn-success-arcus:active, .btn-success-arcus:focus, .btn-success-arcus:hover
+{
+  background-color:var(--css-general-botonesModalAceptarBG ) !important;
+  border-color: var(--css-general-botonesModalAceptarBG ) !important;
+}
+
+
+.btn-success-modal, .btn-success-modal:active, .btn-success-modal:focus, .btn-success-modal:hover,
+.btnAceptarAzul, .btnAceptarAzul:active, .btnAceptarAzul:focus, .btnAceptarAzul:hover
+{
+  background-color:var(--css-general-botonesModalAceptarBG ) !important;
+  border-color: var(--css-general-botonesModalAceptarBG ) !important;
+  border-radius: 27px;
+}
+.btn-cancel-modal, .btn-cancel-modal:active, .btn-cancel-modal:focus, .btn-cancel-modal:hover,
+.btnCancelarRojo, .btnCancelarRojo:active, .btnCancelarRojo:focus, .btnCancelarRojo:hover
+{
+  background-color: var(--css-general-botonesModalCancelarBG);
+  border-color: var(--css-general-botonesModalCancelarBG);
+  border-radius: 27px;
+}
+
+.autoComplete{
+  background-color: var(--css-color-secundarioSexto);
+}
+
+.optionMenu a {
+  display: flex !important;
+  align-items: center !important;
+}

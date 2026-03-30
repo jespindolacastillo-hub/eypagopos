@@ -1,0 +1,127 @@
+<!--Modal de Notificaciones-->
+
+<div class="modal fade" id="modalNotification" tabindex="-1" role="dialog" aria-labelledby="modalNotification">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header" ng-if="modalNotification.buttonCloseModal">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12" ng-if="modalNotification.title">
+            <h3 class="text-center title-modal-general">{{modalNotification.title}}</h3>
+          </div>
+          <div class="col-xs-4 col-xs-offset-4 col-sm-2 col-xs-offset-5" ng-if="modalNotification.image" Style="padding:0px">
+            <img ng-src="{{modalNotification.image}}" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12" ng-if="modalNotification.imageFull">
+            <img ng-src="{{modalNotification.imageFull}}" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 col-sm-8 col-sm-offset-2" ng-if="modalNotification.texto">
+            <p>{{modalNotification.texto}}</p>
+          </div>
+          <div class="col-xs-6 col-xs-offset-3 text-center" style="padding:0">
+            <button class="btn btnAceptarAzul" ng-if="modalNotification.functionAcept && modalNotification.paramAcept" ng-click="$eval(modalNotification.functionParamAcept)">{{modalNotification.textButtonAcept}}</button>
+            <button class="btn btnAceptarAzul" ng-if="modalNotification.functionAcept && !modalNotification.paramAcept" ng-click="modalNotification.functionAcept();">{{modalNotification.textButtonAcept}}</button>
+            <button class="btn btnAceptarAzul" ng-if="!modalNotification.functionAcept" onClick="$('#modalNotification').modal('hide');">{{modalNotification.textButtonAcept}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!--Modal de Confirmaciones-->
+
+<div class="modal fade" id="modalConfirm" tabindex="-1" role="dialog" aria-labelledby="modalConfirm">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header" ng-if="modalConfirm.buttonCloseModal">
+				<div class="modal-header text-center">
+          <button type="button" ng-if="modalConfirm.functionCancel && modalConfirm.paramCancel" class="close" ng-click="$eval(modalConfirm.functionParamCancel)"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+          <button type="button" ng-if="modalConfirm.functionCancel && !modalConfirm.paramCancel" class="close" ng-click="modalConfirm.functionCancel();"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+          <button type="button" ng-if="!modalConfirm.functionCancel" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12" ng-if="modalConfirm.title">
+            <h3 class="text-center title-modal-general">{{modalConfirm.title}}</h3>
+          </div>
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px">
+            <img ng-src="{{modalConfirm.image}}" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 col-sm-8 col-sm-offset-2 text-center" ng-if="modalConfirm.texto">
+            <p class="text-modal">{{modalConfirm.texto}}</p>
+          </div>
+          <div class="text-center" ng-class="(modalConfirm.activeButtonAcept)?'col-xs-5 col-xs-offset-1 button-cancel-modal':'col-xs-6 col-xs-offset-3 button-acept-modal'">
+            <button class="btn btn-block btn-cancel-modal" ng-if="modalConfirm.functionCancel && modalConfirm.paramCancel" ng-click="$eval(modalConfirm.functionParamCancel)">{{modalConfirm.textButtonAcept}}</button>
+            <button class="btn btn-block btn-cancel-modal" ng-if="modalConfirm.functionCancel && !modalConfirm.paramCancel" ng-click="modalConfirm.functionCancel();">{{modalConfirm.textButtonCancel}}</button>
+            <button class="btn btn-block btn-cancel-modal" ng-if="!modalConfirm.functionCancel" onClick="$('#modalConfirm').modal('hide');">{{modalConfirm.textButtonCancel}}</button>
+          </div>
+          <div class="text-center" ng-class="(modalConfirm.activeButtonCancel)?'col-xs-5 button-success-modal':'col-xs-6 col-xs-offset-3 button-acept-modal'">
+            <button class="btn btn-block btn-success-modal" ng-if="modalConfirm.functionAcept && modalConfirm.paramAcept" ng-click="$eval(modalConfirm.functionParamAcept)">{{modalConfirm.textButtonAcept}}</button>
+            <button class="btn btn-block btn-success-modal" ng-if="modalConfirm.functionAcept && !modalConfirm.paramAcept" ng-click="modalConfirm.functionAcept();">{{modalConfirm.textButtonAcept}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!--Modal generales de HTML-->
+
+<div class="modal fade" id="modalHTML" tabindex="-1" role="dialog" aria-labelledby="modalHTML">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header" ng-if="modalHTML.buttonCloseModal">
+				<div class="modal-header text-center">
+          <button type="button" ng-if="modalHTML.functionCancel && modalHTML.paramCancel" class="close" ng-click="$eval(modalHTML.functionParamCancel)"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+          <button type="button" ng-if="modalHTML.functionCancel && !modalHTML.paramCancel" class="close" ng-click="modalHTML.functionCancel();"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+					<button type="button" ng-if="!modalHTML.functionCancel" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12" ng-if="modalHTML.title">
+            <h3 class="text-center title-modal-general">{{modalHTML.title}}</h3>
+          </div>
+          <div class="col-xs-2 col-xs-offset-5" ng-if="modalHTML.image" Style="padding:0px;margin-top:2vh;">
+            <img ng-src="{{modalHTML.image}}" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+            <htmldiv class="col-xs-12" content="modalHTML.contectModalHTML"></htmldiv>
+          </div>
+          <div class="text-center" ng-if="modalHTML.activeButtonCancel" ng-class="(modalHTML.activeButtonAcept)?'col-xs-5 col-xs-offset-1 button-cancel-modal':'col-xs-6 col-xs-offset-3 button-acept-modal'">
+            <button class="btn btn-block btn-cancel-modal" ng-if="modalHTML.functionCancel && modalHTML.paramCancel" ng-click="$eval(modalHTML.functionParamCancel)">{{modalHTML.textButtonAcept}}</button>
+            <button class="btn btn-block btn-cancel-modal" ng-if="modalHTML.functionCancel && !modalHTML.paramCancel" ng-click="modalHTML.functionCancel();">{{modalHTML.textButtonCancel}}</button>
+            <button class="btn btn-block btn-cancel-modal" ng-if="!modalHTML.functionCancel" onClick="$('#modalHTML').modal('hide');">{{modalHTML.textButtonCancel}}</button>
+          </div>
+          <div class="text-center" ng-if="modalHTML.activeButtonAcept" ng-class="(modalHTML.activeButtonCancel)?'col-xs-5 button-success-modal':'col-xs-6 col-xs-offset-3 button-acept-modal'">
+            <button class="btn btn-block btn-success-modal" ng-disabled="$eval(modalHTML.disabledAcept)" ng-if="modalHTML.functionAcept && modalHTML.paramAcept" ng-click="$eval(modalHTML.functionParamAcept)">{{modalHTML.textButtonAcept}}</button>
+            <button class="btn btn-block btn-success-modal" ng-disabled="$eval(modalHTML.disabledAcept)" ng-if="modalHTML.functionAcept && !modalHTML.paramAcept" ng-click="modalHTML.functionAcept();">{{modalHTML.textButtonAcept}}</button>
+            <button class="btn btn-block btn-success-modal" ng-disabled="$eval(modalHTML.disabledAcept)" ng-if="!modalHTML.functionAcept" onClick="$('#modalHTML').modal('hide');">{{modalHTML.textButtonAcept}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal generales footer-->
+
+<div class="modal modalFooterGeneral " id="modalFooter" tabindex="-1" role="dialog" aria-labelledby="modalFooter">
+  <div class="modal-dialog modalDialogFooter" role="document">
+    <div class="modal-content hidden-bocadillo modalContentFooter">
+			<div class="modal-body">
+        <div class="row">
+          <htmldiv content="modalFooter.contectModalFooter"></htmldiv>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

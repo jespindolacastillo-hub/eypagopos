@@ -1,0 +1,58 @@
+<!-- <div class="col-xs-12 content-tabRecarga headerSaldos">
+    <div class="col-xs-8 content-bolsaTA" style="padding: 0 1vw;">
+        <div class="col-xs-6">
+            <div class="col-xs-12 .monedero-label">
+                <h3 class="monederoRecargaTA text-center">Monedero Electrónico</h3>
+                <h3 class="montoRecargaTA text-center">{{$root.saldoBE | currency}}</h3>
+            </div>
+        </div>
+        <div class="col-xs-6">
+            <div class="col-xs-12 .monedero-label">
+                <h3 class="monederoRecargaTA text-center">Monedero de Comisiones</h3>
+                <h3 class="montoRecargaTA text-center">{{$root.saldoCO | currency}}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-4 text-center" style="padding:0 8px"
+        ng-click="redirectMain('/bolsa_recargas', 'RecargaMonedero', 4);$event.stopPropagation();$event.preventDefault();">
+        <div class="col-xs-12 content-recargaMonederoTA">
+            Recargar Monedero
+        </div>
+    </div>
+</div> -->
+<div class="col-xs-12 content-tabRecarga headerSaldos">
+    <div class="col-xs-6" style="padding: 0 1vw;">
+      <div class="col-xs-12 content-bolsaTA">
+        <div class="col-xs-4 col-md-2 col-md-offset-1" style="padding: 10px 10px 0px;">
+          <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_elec.svg">
+        </div>
+        <div class="col-xs-6 monedero-label">
+          <h3 class="monederoRecargaTA text-center">Monedero Electrónico</h3>
+          <h3 class="montoRecargaTA text-center">{{$root.saldoBE | currency}}</h3>
+        </div>
+        <div class="col-xs-2 text-center radioCheck monedero-label">
+           <label title="bolsaElectronica">
+            <input type="radio" ng-model="$root.typeBolsa" ng-value="0">
+            <img />
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-6"  style="padding: 0 1vw;">
+      <div class="col-xs-12 content-bolsaTA">
+        <div class="col-xs-4 col-md-2 col-md-offset-1" style="padding: 10px 12px 0px;">
+          <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_comision.svg">
+        </div>
+        <div class="col-xs-6 monedero-label">
+          <h3 class="monederoRecargaTA text-center">Monedero de Comisiones</h3>
+          <h3 class="montoRecargaTA text-center">{{$root.saldoCO | currency}}</h3>
+        </div>
+        <div class="col-xs-2 radioCheck monedero-label">
+          <label title="bolsaComision">
+            <input type="radio" ng-model="$root.typeBolsa" ng-value="1">
+            <img />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>

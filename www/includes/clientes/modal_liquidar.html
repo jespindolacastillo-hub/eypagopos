@@ -1,0 +1,46 @@
+<style>
+	span.glyphicon.glyphicon-warning-sign.alertaModal{
+		width:100%;
+		font-size: 4em;
+   		color: #E1E1E1;
+	}
+	.negritas{
+		font-weight:bold;
+	}
+</style>
+<!-- Modal Liquidar -->
+<div class="modal fade" id="modalLiquidarAdeudo_clientes">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="mod_header">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+					<h4 class="modal-title ta_text" id="myModalLabel">Liquidar adeudo</h4>
+				</div>
+			</div>
+            
+            <div class="modal-body">	
+				<div class="row-fluid">
+					<div class="col-xs-4"><span class="glyphicon glyphicon-warning-sign alertaModal" aria-hidden="true"></span></div>
+					<div class="col-xs-8 negritas">¿Esta seguro que desea liquidar todo el adeudo del Cliente?</div>
+					<div style="clear:both;"></div>
+				</div>
+		    </div>
+		
+			<div class="modal-footer" style="background-color: #E1E1E1;">
+				<div class="col-xs-6"> 
+					<button type="button" onClick="$('#modalLiquidarAdeudo_clientes').modal('hide');" class="btn btn-danger chat-button hvr-push"  style="width: 100%;" >
+						Cancelar
+					</button>
+				</div>
+				<div class="col-xs-6">
+					<button type="button" onClick="$('#modalLiquidarAdeudo_clientes').modal('hide');" class="btn btn-primary chat-button hvr-push" style="width: 100%;">
+						Aceptar
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,243 @@
+<style>
+    .inline{
+  display: inline-block;
+}
+.inline + .inline{
+  margin-left:10px;
+}
+.radio{
+  color:#999;
+  font-size:15px;
+  position:relative;
+}
+.radio span{
+  position:relative;
+   padding-left:20px;
+   line-height: 3;
+    font-size: 0.75em;
+    color:#145798;
+}
+.radio span:after{
+  content:'';
+  width:25px;
+  height:25px;
+  border:3px solid;
+  position:absolute;
+  left:0;
+  top:1px;
+  border-radius:100%;
+  -ms-border-radius:100%;
+  -moz-border-radius:100%;
+  -webkit-border-radius:100%;
+  box-sizing:border-box;
+  -ms-box-sizing:border-box;
+  -moz-box-sizing:border-box;
+  -webkit-box-sizing:border-box;
+  color: #91B2CB;
+}
+.radio input[type="radio"]{
+   cursor: pointer;
+  position:absolute;
+  width:100%;
+  height:100%;
+  z-index: 1;
+  opacity: 0;
+  filter: alpha(opacity=0);
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)"
+}
+.radio input[type="radio"]:checked + span{
+  color:#145798;
+  line-height: 3;
+    font-size: 0.75em;
+}
+.radio input[type="radio"]:checked + span:before{
+    content:'';
+  width:11px;
+  height:11px;
+  position:absolute;
+  background:#145798;
+  left:7px;
+  top:8px;
+  border-radius:100%;
+  -ms-border-radius:100%;
+  -moz-border-radius:100%;
+  -webkit-border-radius:100%;
+}
+
+.circleImg{
+    padding: 0%;
+    height: 35px;
+    background-size: 60%;
+    position: absolute;
+    margin-left: -10px;
+    width: 34px;
+    margin-top: -6px;
+    background-repeat: no-repeat;
+    background-position:center;
+}
+
+.marginView{
+    margin-top: 65px;
+}
+
+.anuncioLector{
+    height:85px;
+    background-color:#E4EDF1;
+    margin-top:10px;
+}
+
+.equipoImg{
+    height:40px;
+    width:30px;
+}
+
+@media only screen and (min-width: 1010px) {
+    .marginView{
+       margin-top: 100px;
+    }
+
+    .radio input[type="radio"]:checked + span{
+       color:#145798;
+       line-height: 3;
+       font-size: 1em;
+    }
+
+   .radio span{
+      position:relative;
+      padding-left:20px;
+      line-height: 3;
+      font-size: 1em;
+      color:#145798;
+   }
+
+   .anuncioLector{
+    height:85px;
+    background-color:#E4EDF1;
+    margin-top:40px;
+}
+
+.equipoImg{
+    height:80px;
+    width:50px;
+}
+}
+
+</style>
+
+<div style="overflow-y: scroll;height: 100%;overflow-x: hidden;">
+<div class="row">
+    <div class="col-xs-10 col-xs-offset-1 marginView" style="height: 7%;font-size:1.45em;text-align:center;color:#222a61;">
+        <b>BENEFICIOS DE PLANES PREFERENTES VM</b>
+    </div>
+</div>
+
+<div class="row" style="font-size:1.3em;">
+    <div class="" style="text-align:center;color:#1A233A;padding: 0%;margin-top:10px;">
+            <div style="padding: 5px;background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);text-align: center;margin-top:10px;" class="col-xs-10 col-xs-offset-1 ng-scope" ng-click="openSection(1)">
+                    <div class="col-xs-2"><div class="circleImg" style="background-image:url('img/telcel/datos.svg');"></div></div>
+                    <div class="col-xs-9" style="padding: 0%;color: white;text-align:left;font-size: 0.9em;">25% MÁS DE DATOS</div>
+                     <div class="col-xs-1" style="padding: 0%;"><span class="glyphicon glyphicon-triangle-bottom" style="color:white;font-size: initial;top: 3px;"></span></div>
+
+            </div>
+            <div ng-if="sectionSelect == 1" style="text-align: center;background-color:#E4EDF1;padding:10px;margin-top: 3px;" class="col-xs-10 col-xs-offset-1 ng-scope">
+                <b style="color: #145798;">Plan VM</b> 1,500 MB te da 1,750 MB<br>
+                <b style="color: #145798;">Plan VM</b> 2,000 MB te da 2,500 MB<br>
+                <b style="color: #145798;">Plan VM</b> 3,000 MB te da 3,500 MB<br>
+            </div>
+            <div style="padding: 5px;background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);text-align: center;margin-top:10px;" class="col-xs-10 col-xs-offset-1 ng-scope" ng-click="openSection(2)">
+                    <div class="col-xs-2"><div class="circleImg" style="background-image:url('img/telcel/redes.svg');"></div></div>
+                    <div class="col-xs-9" style="padding: 0%;color: white;text-align:left;font-size: 0.9em;">REDES SOCIALES ILIMITADAS</div>
+                    <div class="col-xs-1" style="padding: 0%;"><span class="glyphicon glyphicon-triangle-bottom" style="color:white;font-size: initial;top: 3px;"></span></div>
+            </div>
+            <div ng-if="sectionSelect == 2" style="text-align: left;background-color:#E4EDF1;padding:10px;padding-left: 30px;margin-top: 3px;" class="col-xs-10 col-xs-offset-1 ng-scope">
+                <img src="img/telcel/elementos_telcel/face_logo.svg" height="20" width="20"> Facebook<br>
+                <img src="img/telcel/elementos_telcel/whatsapp_logo.svg" height="20" width="20"> Whatsapp<br>
+                <img src="img/telcel/elementos_telcel/twitter.svg" height="20" width="20"> Twitter
+            </div>
+            <div style="padding: 5px;background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);text-align: center;margin-top:10px;" class="col-xs-10 col-xs-offset-1 ng-scope" ng-click="openSection(3)">
+                    <div class="col-xs-2"><div class="circleImg" style="background-image:url('img/telcel/equipos.svg');"></div></div>
+                    <div class="col-xs-9" style="padding: 0%;color: white;text-align:left;font-size: 0.9em;">EQUIPOS PREFERENCIALES VM</div>
+                    <div class="col-xs-1" style="padding: 0%;"><span class="glyphicon glyphicon-triangle-bottom" style="color:white;font-size: initial;top: 3px;"></span></div>
+            </div>
+            <div ng-if="sectionSelect == 3" style="text-align: center;background-color:#E4EDF1;padding:10px;margin-top: 3px;" class="col-xs-10 col-xs-offset-1 ng-scope">
+                 Plazos de 12, 18 ó 24 meses<br><b style="color: #145798;">Precios Exclusivos</b><br><br>
+                 <div style="text-align: left;padding-left: 30px;">
+                    <img src="img/telcel/elementos_telcel/motorola.png" class="equipoImg" ><b>  MOTOROLA G5 XT1670</b><br>
+                    <img src="img/telcel/elementos_telcel/samsung.png"  class="equipoImg"><b>  SAMSUNG J510</b><br>
+                    <img src="img/telcel/elementos_telcel/huawei.png"  class="equipoImg"><b>  HUAWEI GX8</b><br>
+                    <img src="img/telcel/elementos_telcel/alcatel.png" class="equipoImg"><b>  ALCATEL</b><b style="color: #145798;"> (Gratis)</b><br>
+                    <!--<img src="img/telcel/elementos_telcel/lg.png" class="equipoImg"><b>  LG</b><b style="color: #145798;"> (Gratis)</b>-->
+                    <span style="font-size: small;">*Sujeto a disponibilidad.</span>
+                </div>
+            </div>
+            <div style="padding: 5px;background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);text-align: center;margin-top:10px;" class="col-xs-10 col-xs-offset-1 ng-scope" ng-click="openSection(4)">
+                    <div class="col-xs-2"><div class="circleImg" style="background-image:url('img/telcel/domicilio.svg');"></div></div>
+                    <div class="col-xs-9" style="padding: 0%;color: white;text-align:left;font-size: 0.9em;">ENTREGA A DOMICILIO</div>
+                    <div class="col-xs-1" style="padding: 0%;"><span class="glyphicon glyphicon-triangle-bottom" style="color:white;font-size: initial;top: 3px;"></span></div>
+            </div>
+            <div ng-if="sectionSelect == 4" style="text-align: center;background-color:#E4EDF1;padding:10px;margin-top: 3px;" class="col-xs-10 col-xs-offset-1 ng-scope">Área Metropolitana: 2 días hábiles Interior de la Repúbica hasta 7 días</div>
+            <div style="padding: 5px;background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);text-align: center;margin-top:10px;" class="col-xs-10 col-xs-offset-1 ng-scope" ng-click="openSection(5)" >
+                    <div class="col-xs-2"><div class="circleImg" style="background-image:url('img/telcel/llamadas.svg');"></div></div>
+                    <div class="col-xs-9" style="padding: 0%;color: white;text-align:left;font-size: 0.9em;">LLAMADAS &amp; SMS ILIMITADAS</div>
+                    <div class="col-xs-1" style="padding: 0%;"><span class="glyphicon glyphicon-triangle-bottom" style="color:white;font-size: initial;top: 3px;"></span></div>
+            </div>
+            <div ng-if="sectionSelect == 5" style="text-align: center;background-color:#E4EDF1;padding:10px;margin-top: 3px;" class="col-xs-10 col-xs-offset-1 ng-scope">Aplica en México, EUA & Cánada</div>
+    </div>
+</div>
+
+<div class="row" style="margin-top:10px;">
+    <div class="col-xs-10 col-xs-offset-1" style="height: 7%;font-size:1.45em;text-align:center;color:#145798;">
+        <b>ENCUENTRA EL PLAN QUE MEJOR SE ADAPTE A TI</b>
+    </div>
+    <div class="col-xs-12">
+        <div class="col-xs-3 text-center" Style="padding: 0px 8px;">
+            <label class="radio inline">
+                    <input type="radio" name="optionPlan" ng-model="tipoPlan" value="Hasta $399" checked>
+                    <span><br>Hasta $399</span>
+            </label>
+        </div>
+        <div class="col-xs-3 text-center" style="padding: 0px 8px;">
+            <label class="radio inline">
+                    <input type="radio" name="optionPlan" ng-model="tipoPlan"  value="$400-$799">
+                    <span><br>$400-$799</span>
+            </label>
+        </div>
+        <div class="col-xs-3 text-center" Style="padding: 0px 8px;">
+            <label class="radio inline">
+                    <input type="radio" name="optionPlan" ng-model="tipoPlan"  value="$800-$1,499">
+                    <span><br>$800-$1,499</span>
+            </label>
+        </div>
+        <div class="col-xs-3 text-center" Style="padding: 0px 8px;">
+            <label class="radio inline">
+                    <input type="radio" name="optionPlan" ng-model="tipoPlan"  value="Más de $1,500">
+                    <span><br>Más de $1,500</span>
+            </label>
+        </div>
+    </div>
+    <div class="col-xs-10 col-xs-offset-1" style="text-align:left;font-size:1.45em;">
+         <div class="col-xs-4" style="padding:0px;font-size: 0.8em;color:#222a61;"><b>NOMBRE*</b></div>
+         <div class="col-xs-8" style="padding:0px">
+             <input style=" background-color: #abd5c8;" type="text" ng-model="nombreUsuario" class="form-control" placeholder="Nombre" />
+        </div>
+         <div class="col-xs-4" style="margin-top:5px;padding:0px;font-size: 0.8em;color:#222a61;"><b>TELEFONO*</b></div>
+         <div class="col-xs-8" style="margin-top:5px;padding:0px;color:#222a61;">
+                <input style=" background-color: #abd5c8;" type="number" ng-model="telefonoUsuario" class="form-control" placeholder="10 Dígitos" />
+         </div>
+         <div class="col-xs-4" style="margin-top:5px;padding:0px;font-size: 0.8em;color:#222a61;"><b>CORREO</b></div>
+         <div class="col-xs-8" style="margin-top:5px;padding:0px">
+                <input style="background-color: #abd5c8;" type="email" ng-model="correoUsuario" class="form-control" placeholder="(Opcional)" />
+         </div>
+         <div class="col-xs-12">
+           <div class="col-xs-10 col-offset-xs-1 menu-CorteCaja activo" ng-disabled="validData" ng-click="enviarSolicitud()" style="width:100%;background-image: linear-gradient(to right, #e15b33, #b8255b);"><span style="color: white !important;">SOLICITAR</span></div>
+         </div>
+    </div>
+</div>
+
+<div ng-if="" class="row anuncioLector">
+    <div class="col-xs-2 col-xs-offset-1" style="background-image:url('img/telcel/icono_terminal.svg');background-repeat: no-repeat;background-position:center;height: 100%;"></div>
+    <div class="col-xs-8" style="font-size:1.3em;text-align:center;color:#145798;padding: 0%">
+        <b>¡Aprovecha y compra tu lector para recibir pagos con tarjeta de crédito!</b>
+    </div>
+</div>
+</div>

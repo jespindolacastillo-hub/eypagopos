@@ -1,0 +1,92 @@
+  <style type="text/css">
+
+#alert{
+  background-color:#C9C9CA;
+}
+hr{
+   margin-top: 0px;
+   margin-bottom: 0px;
+
+}
+span{
+  white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+.styled-select select {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    height: 29px;
+    padding: 5px; /* If you add too much padding here, the options won't show in IE */
+    width: 100%;
+    -webkit-appearance:none;
+}
+
+.styled-select.slate {
+    height: 34px;
+    width: 100%;
+}
+.styled-select.slate select {
+    border: 2px solid #B1B1B2;
+    font-size: 12px;
+    height: 34px;
+    width: 100%;
+    color: #868687;
+}
+
+.input-gral {
+  height:34px;
+  font-size:0.719em;
+}
+  </style>
+
+<div id="menu02" style="color:#FF680B;" class="scroller bolsas-container" >
+
+  <div class="row background-vm" id="alert" style="height:50px;padding:18px;">
+      <div class="col-xs-2 col-md-2 text-center">
+        <i class="fa fa-exclamation-triangle fa-2x" aria-hidden="true" style="font-size:2.2em;color:#FFF;"></i>
+      </div>
+      <div class="col-xs-10 col-md-7 text-center" style="color:#FFF; font-size:0.8em; margin-top:1vh;">
+        <span>FAVOR DE REPORTAR EL DEPOSITO 1 SOLA VEZ</span>
+      </div>
+</div>
+
+ <div class="row" style="height:70vh; background-color:white;margin:0;margin-top:5px; color:#222a60;">
+   <div class="col-xs-12 text-center" style="padding:3vh;">
+       <img src="img/oxxo_logo.svg" class="hidden-md" width="90vw" height="auto">
+       <img src="img/oxxo_logo.svg" class="hidden-xs" width="200vw" height="auto">
+   </div>
+   <div class="col-xs-12">
+        <div class="col-xs-3 text-center" style="border:2px;left:-15px; height:100px;">
+            <img src="img/monto_oxxo.svg" class="hidden-md" height="50vh" alt="Responsive image" style="margin-top:3vh;">
+            <img src="img/monto_oxxo.svg" class="hidden-xs" height="70vh" alt="Responsive image" style="margin-top:3vh;">
+        </div>
+
+        <div class="col-xs-8" style="padding:0px;">
+            <label style="padding:0px;">Monto</label>
+            <input id="monto_referencia_deposito" class="form-control input-gral" type="number" style="font-size: initial;" placeholder="0.00" ng-model="model_Bank.Monto"/>
+        </div>
+
+    </div>
+
+    <div class="col-xs-12 ">
+            <div class="col-xs-3 text-center" style="border:2px; left:-15px; height:22vh;">
+              <img src="img/auth_oxxo.svg" class="hidden-md" height="50vh" alt="Responsive image" style="margin-top:3vh;">
+              <img src="img/auth_oxxo.svg" class="hidden-xs" height="70vh" alt="Responsive image" style="margin-top:3vh;">
+            </div>
+
+             <div class="col-xs-8" style="border:2px; padding:0px;">
+                       <label>Número de autorización</label>
+                       <input class="form-control input-gral" type="number" style="font-size: initial;" ng-model="model_Bank.Folio"/>
+             </div>
+             <div class="col-xs-offset-1 col-xs-10 col-md-offset-1 col-md-10 text-center">
+              <button type="button" id="btn_report" class="btn btn-primary btnAceptarAzul"  ng-click="Save_deposito();$event.stopPropagation();$event.preventDefault();">
+                  <i class="fa fa-paper-plane" aria-hidden="true"></i> ENVIAR REPORTE
+              </button>
+            </div>
+
+        </div>
+      </div>
+
+  </div>

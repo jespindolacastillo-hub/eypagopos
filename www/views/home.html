@@ -1,0 +1,175 @@
+<!-- Top Navigation -->
+<div class="row-fluid">
+
+
+
+<div class="contenido_Home contenidoH">
+
+<div style=" max-height: {{$root.app_height(15)}}px !important;">
+
+</div>
+        <div class="row-fluid" style="padding:0 2% 0 2%;">
+            <div class="row ng-scope " >
+              <div class="row">
+
+                  <div class="col-xs-12 home-secc-one  " >
+                      <!--div class="col-xs-2" style="padding-right:0">
+                        <img class="img-responsive img_usuario_home foto_usuario_home" ng-src="{{imagenPerfil}}" onerror="this.src='img/general/home/picture.svg'">
+                      </div-->
+                      <div class="col-xs-9">
+                        <div class="banner_nombre">{{nombreMacario | uppercase |cortarTexto:16}}</div>
+                        <div class="banner_idTienda"><span>ID:</span> &nbsp; {{aliasDispositivoMacario}}</div>
+                      </div>
+                      <div class="col-xs-3 banner_usuario">
+                          <div class="harabara_font">{{usu}}</div>
+
+                      </div>
+                  </div>
+
+              </div>
+              <div class="col-xs-12" id="menu-journey">
+                <div class="row">
+                    <div id="journey-home-ventas" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-left botones_mosaico btnTA" ng-click="goToRecargaTA();$event.stopPropagation();$event.preventDefault();">
+                        <div class="home-secc-two-back " >
+                            <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                            <div class="harabara_font textoBotones">Tiempo aire</div>
+                        </div>
+                    </div>
+                    <div id="journey-home-negocio" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-right botones_mosaico btnVenta" ng-click="goToSales();$event.stopPropagation();$event.preventDefault();">
+                        <div class="home-secc-two-back" >
+                           <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                           <div class="harabara_font textoBotones">Venta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div id="journey-home-tiempo_aire" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-left botones_mosaico btnPS" ng-click="goToPS();$event.stopPropagation();$event.preventDefault();">
+                        <div class="home-secc-two-back" >
+                            <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                            <div class="harabara_font textoBotones">Pago de Servicios</div>
+                        </div>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-right botones_mosaico btnInventario" ng-click="goToInventory();$event.stopPropagation();$event.preventDefault();">
+                        <div class="home-secc-two-back" >
+                            <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                            <div class="harabara_font textoBotones">Inventario</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div ng-show="!$root.pedidos" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-left botones_mosaico btnTE" ng-click="goToTE();$event.stopPropagation();$event.preventDefault();">
+                        <div class="home-secc-two-back" >
+                           <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                           <div class="harabara_font textoBotones">Tarjetas electrónicas</div>
+                       </div>
+                   </div>
+                    <div ng-show="$root.pedidos && ($root.configurationOrderObj.active === undefined)" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-left botones_mosaico btnPDN" ng-click="goToOrderNuevo();$event.stopPropagation();$event.preventDefault();">
+                         <div class="home-secc-two-back" >
+                            <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                            <div class="harabara_font textoBotones">Pedidos</div>
+                        </div>
+                    </div>
+                    <div ng-show="$root.pedidos && ($root.configurationOrderObj.active != undefined)" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-left botones_mosaico btnPD" ng-click="goToOrder();$event.stopPropagation();$event.preventDefault();">
+                         <div class="home-secc-two-back" >
+                            <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                            <div class="harabara_font textoBotones">Pedidos</div>
+                        </div>
+                    </div>
+                    <div id="journey-home-retos" class="col-xs-6 col-sm-6 col-md-6 home-secc-two home-secc-two-right botones_mosaico btnNegocio" ng-click="goToBusiness();$event.stopPropagation();$event.preventDefault();">
+                        <div class="home-secc-two-back" >
+                            <div ng-class="isTPV ? 'home-icon-lg' : 'home-icon-xs'"></div>
+                            <div class="harabara_font textoBotones">Mi negocio</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--div class="row">
+                    <div class="col-xs-12 col-sm-12 col-md-12 footer_home">
+                        <img ng-if="perfilPendiente===false||perfilPendiente==='false'" src="img/arcus/home/logo.svg" ng-class="isTPV ? 'marginLogoTPV' : 'marginLogoMovil'">
+                        <div ng-if="perfilPendiente===true||perfilPendiente==='true'" class="botonPerfil">
+                            <a class="btn button-completa-perfil text-center" ng-click="$root.permisosLocation(completarPerfil);$event.stopPropagation();$event.preventDefault();">
+                                Completa tu Perfil                            </a>
+                        </div>
+
+                    </div>
+                </div-->
+              </div>
+
+            </div>
+        </div>
+    </div>
+
+	<!-- Modal GPS No Available-->
+	<div class="modal fade" id="modalSinGPS" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="row" Style="margin:0; padding:17px">
+					<div class="col-xs-12 text-center" Style="margin-top:2vh">
+						<p Style="font-size: 1.4em; color:#01405D; display:inline-block">Esta Funcionalidad requiere tener activo tu GPS <br>¿Deseas Activarlo?</p>
+					</div>
+					<div class="col-xs-5" Style="padding:2vh">
+						<button type="button" data-dismiss="modal" aria-label="Close" class="btn btn-default btn-block btn-omitir" Style="color:#7F443A">No, Gracias</button>
+					</div>
+					<div class="col-xs-5 col-xs-offset-1" Style="padding:2vh">
+						<button type="button" class="btn btn-gps btn-md" ng-click="availableGPS();$event.stopPropagation();$event.preventDefault();">Encender</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <script>
+        var nbOptions = 6;
+        var angleStart = -360;
+
+        // jquery rotate animation
+        function rotate(li, d) {
+            $({
+                d: angleStart
+            }).animate({
+                d: d
+            }, {
+                step: function(now) {
+                    $(li)
+                        .css({
+                            transform: 'rotate(' + now + 'deg)'
+                        })
+                        .find('.lab')
+                        .css({
+                            transform: 'rotate(' + (-now) + 'deg)'
+                        });
+                },
+                duration: 0
+            });
+        }
+
+        // show / hide the options
+        function toggleOptions(s) {
+            $(s).toggleClass('open');
+            var li = $(s).find('.resp1');
+            var li2 = $(s).find('.resp2');
+            var deg = $(s).hasClass('half') ? 180 / (li.length - 1) : 360 / li.length;
+            var deg2 = $(s).hasClass('half') ? 180 / (li.length - 1) : 360 / li.length;
+
+            for (var i = 0; i < li.length; i++) {
+                var d = $(s).hasClass('half') ? (i * deg) - 90 : i * deg;
+                $(s).hasClass('open') ? rotate(li[i], d) : rotate(li[i], angleStart);
+            }
+            for (var i = 0; i < li2.length; i++) {
+                var d = $(s).hasClass('half') ? (i * deg2) - 90 : i * deg2;
+                $(s).hasClass('open') ? rotate(li2[i], d) : rotate(li2[i], angleStart);
+            }
+        }
+
+        $('.selector button').click(function(e) {
+            toggleOptions($(this).parent());
+        });
+
+        setTimeout(function() {
+            toggleOptions('.selector');
+        }, 550); //@ sourceURL=pen.js
+
+        $('.carousel').carousel();
+    </script>

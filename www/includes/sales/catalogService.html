@@ -1,0 +1,62 @@
+
+<!--div id="serbar" ng-class="isTPV ? 'servicio_bar  wow' : 'servicio_bar  slideInLeft animated'" style="display: none; ">
+    <div class="row">
+            <span  aria-hidden="true" style="margin-left: 85%;color: #FFF;font-size: 1.650em;" ng-click='closePopTAButton();' >
+
+
+                <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 7%;">
+
+            </span>
+
+    </div>
+
+    <div class="row" id="banner3" style="overflow: auto; padding-left: 19px;padding-right: 17px; margin-top: 7px;">
+        <div ng-repeat="catalogSer in $root.catalogService">
+            <div  ng-class="isTPV ? 'col-xs-3' : 'col-xs-4'" style="padding: 0 0 0 1%;">
+                <a class="">
+                    <div class="cont_log_cel2 hvr-push">
+                        <img ng-if="$root.arrayImageNotFundService[catalogSer.id]!='true'" style="height: 50px;" class="center-block icono_cel" src="{{storeImages}}pagoServicios_appd00/{{catalogSer.SKU | lowercase }}.svg" alt="" ng-click="generateService(catalogSer);$event.stopPropagation();$event.preventDefault();">
+                        <div ng-if="$root.arrayImageNotFundService[catalogSer.id]=='true'" style="height: 50px;color:#FF6B0B;" class="center-block icono_cel"  ng-click="generateService(catalogSer,true);$event.stopPropagation();$event.preventDefault();">{{catalogSer.Descripcion}}</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div-->
+
+
+<div id="serbar" ng-class="isTPV ? 'servicio_bar  wow' : 'servicio_bar  slideInLeft animated'" style="display: none; ">
+  <div class="row">
+    <span  aria-hidden="true" style="margin-left: 85%;color: #FFF;font-size: 1.650em;" ng-click='closePopTAButton();' >
+      <img class="img-responsive center-block hvr-push" src="img/general/carriers/cerrar_ta_icon.svg" alt="" style="width: 7%;">
+    </span>
+  </div>
+
+  <!--Mosaico-->
+  <div class="row" id="banner3" style="overflow: auto; padding-left: 19px;padding-right: 17px; margin-top: 7px;">
+    <div ng-repeat="catalogSer in $root.catalogService">
+      <div  style="padding: 0 0 0 1%;">
+        <a class="">
+          <div class="cont_log_cel2 hvr-push">
+            <img ng-if="$root.arrayImageNotFundService[catalogSer.id]!='true'" style="height: 50px;" class="center-block icono_cel" src="{{catalogSer.urlS3}}" ng-click="generateService(catalogSer);$event.stopPropagation();$event.preventDefault();">
+            <div ng-if="$root.arrayImageNotFundService[catalogSer.id]=='true'" style="height: 50px;color:#FF6B0B;" class="center-block icono_cel"  ng-click="generateService(catalogSer,true);$event.stopPropagation();$event.preventDefault();">{{catalogSer.nombre}}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Initialize Swiper -->
+<script>
+    setTimeout(function(){
+        swiperService = new Swiper('.swiper-container', {
+            scrollbar: '.swiper-scrollbar',
+            scrollbarHide: true,
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            spaceBetween: 30,
+            grabCursor: true
+        });
+    }, 250);
+</script>

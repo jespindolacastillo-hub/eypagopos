@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+    <defs>
+        <style>
+            .cls-1,.cls-4{fill:none}.cls-1{stroke:#bc1e2d;stroke-width:4px}.cls-2{fill:#bc1e2d}.cls-3{stroke:none}
+        </style>
+    </defs>
+    <g id="Group_567" data-name="Group 567" transform="translate(-130 -1384)">
+        <g id="Ellipse_37" class="cls-1" data-name="Ellipse 37" transform="translate(130 1384)">
+            <circle cx="26" cy="26" r="26" class="cls-3"/>
+            <circle cx="26" cy="26" r="24" class="cls-4"/>
+        </g>
+        <g id="Group_565" data-name="Group 565" transform="translate(-369.596 1324.307)">
+            <g id="Group_241" data-name="Group 241" transform="translate(514.35 74)">
+                <g id="Group_239" data-name="Group 239">
+                    <path id="Path_246" d="M534.112 74a1.96 1.96 0 0 1 1.356.551 2 2 0 0 1 0 2.8l-17.75 17.792a1.977 1.977 0 0 1-2.8-2.8l17.75-17.75a1.984 1.984 0 0 1 1.444-.593z" class="cls-2" data-name="Path 246" transform="translate(-514.35 -74)"/>
+                </g>
+                <g id="Group_240" data-name="Group 240">
+                    <path id="Path_247" d="M516.32 74a2.237 2.237 0 0 1 1.4.551l17.75 17.75a1.977 1.977 0 1 1-2.8 2.8L514.922 77.3a1.994 1.994 0 0 1 0-2.8 2.106 2.106 0 0 1 1.398-.5z" class="cls-2" data-name="Path 247" transform="translate(-514.35 -74)"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

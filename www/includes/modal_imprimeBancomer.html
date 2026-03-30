@@ -1,0 +1,195 @@
+
+
+
+
+
+  <!--   Modal paynet Help  -->
+
+<!--
+
+<div class="modal fade" id="Help_paynet" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background-color:#FF680B;">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="" style="color:white;" >Referencia</h4>
+      </div>
+      <div class="modal-body" id="" style="color: black">
+
+         <div class="row">
+         <div class="col-xs-10">
+
+             <img src="img/general/monedero/paynet.svg" class="img-responsive" alt="Responsive image" />
+          <p style="padding-left: 10%;text-align:-webkit-center">REFERENCE DE PAGO</p>
+
+         </div>
+
+       </div>
+
+       <div class="row">
+          <div class="col-xs-10">
+
+            <img src="img/logo_working.png" class="img-responsive" alt="Responsive image">
+
+          </div>
+
+       </div><hr><br>
+
+      <div class="row">
+          <div class="col-xs-10">
+
+            <ul style="list-style-type: none; padding-left:10%;">
+              <li><span class="badge" >1</span> ACUDE A CUALQUIER </li>
+
+              <li><span class="badge" >2</span> MENCIONA AL CAJERO QUE REALIZARAS UN PAGO DE SERVICIO PAYNET</li>
+
+                    <li><span class="badge" >3</span> MUESTRA ESTE CODIGO PARA QUE SA IDENTIFICADA TU REFERENCIA</li>
+
+            </ul>
+
+
+
+
+
+
+              <ul style="list-style-type: none; padding-left:10%;">
+
+                <li><span class="badge" >4</span> REALIZA EL PAGO EN EFECTIVO</li>
+                <li><span class="badge" >5</span>GUARDAR TU COMPROBANTE TU SALDO SERA ABONADO AUTOMATICAMENTE</li>
+
+              </ul>
+
+
+              <hr><br>
+
+              <p style="padding-left:5%;">GRACIAS POR PERTENECER A LA RED VIRTUAL MARKET PARA CULQUIER DUDA O ACLARACION LLAMAR A : 83112076 </p>
+
+
+          </div>
+
+      </div>
+
+
+
+
+
+
+
+
+
+
+      </div>
+      <div class="modal-footer" style="text-align:center;background-color:#E1E1E1;">
+            <div class="row chat-button">
+                   <button class="btn btn-danger" data-dismiss="modal" style="width: 80%; margin-left: 5%;">Cancelar</button>
+
+            </div>
+
+      </div>
+    </div>
+ -->
+
+
+
+
+
+    <!-- /Modal Ayuda Bancomer -->
+
+<div class="modal fade" id="Help_Bancomer" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div id="bancomer_slide" class="modal-content">
+      <div id="header_bancomer" class="modal-header" style="background-color:#FF680B;">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="" style="color:white;font-weight:bold;" >Consultar su referencia</h4>
+      </div>
+      <div class="modal-body" id="alertModalContent" style="color: black">
+
+             <div class="row">
+         <div class="col-xs-10">
+             <p style="padding-left: 10%;text-align:-webkit-center">REFERENCE VALIDA PARA UN SOLO DEPOSITO</p>
+             <img id="logov" src="img/logo_working.png" class="img-responsive" alt="Responsive image" />
+
+         </div>
+
+       </div>
+
+       <div class="row">
+          <div class="col-xs-10">
+            <P style="padding-left: 10%;">PAGO REFERENCIADO</P>
+            <img id="logo_bancomer" src="img/logos_bancomer.svg" class="img-responsive" alt="Responsive image">
+
+          </div>
+
+       </div><hr><br>
+
+      <div class="row">
+          <div class="col-xs-10">
+
+              <ul style="list-style-type: none; padding-left:10%;">
+
+                <li><span class="badge" style="background-color:#FF680B;">1</span><strong style="color:#8A8A8A;"> Acude a cualquier Bancomer</li>
+                <li><span class="badge" style="background-color:#FF680B;">2</span> <strong style="color:#8A8A8A;"> Menciona al cajero que realizaras un pago de convenio CIE 1260812</li>
+
+              </ul>
+
+             <!--  <P ng-model="model_Bank.sheetbank" style="padding-left: 10%;" value="{{option.id=1}}" >A NOMBRE DE: VM VENTURE,SAPI de cv</P> -->
+                <p style="padding-left: 10%;">A NOMBRE DE: VM Ventures, SAPI de CV</p>
+
+                <p   style="padding-left: 10%;" ng-click="reference_deposito();$event.stopPropagation();$event.preventDefault();"><i class="fa fa-arrow-right" aria-hidden="true" style="color:#FF680B;"></i> REFERENCIA: {{registroResp}}<strong style="color:#FF680B;"> </strong></p>
+
+
+
+
+             <!--  <P ng-model="model_Bank.sheetbank" style="padding-left: 10%;" value="{{option.id=1}}" >A NOMBRE DE: VM VENTURE,SAPI de cv</P>
+
+                <p   style="padding-left: 10%;"> REFERENCIA: {{registroResp}}<strong style="color:#FF680B;"> </strong></p> -->
+
+
+
+              <ul style="list-style-type: none; padding-left:10%;">
+               <li><span class="badge" style="background-color:#FF680B;">3</span> <strong style="color:#8A8A8A;"> Realiza tu depósito en efectivo</li>
+                <li><span class="badge" style="background-color:#FF680B;">4</span> <strong style="color:#8A8A8A;"> Se descontará  la comisión bancaria de $9.16 IVA includo de tu bolsa electrónica </li>
+                <li><span class="badge" style="background-color:#FF680B;">5</span> <strong style="color:#8A8A8A;">No necesitas reportar el depósito en la terminal</li>
+                 <li><span class="badge" style="background-color:#FF680B;">6</span> <strong style="color:#8A8A8A;"> Horario de aplicación VM: Cada 30 minutos de 8:00 a 19:00 hrs.</li>
+                 <li><span class="badge" style="background-color:#FF680B;">7</span> <strong style="color:#8A8A8A;"> Conserva tu comprobante </li>
+
+              </ul>
+
+
+              <h3 style="padding-left:5%;color:#FF680B;font-weight:bold;">Nota:</h3>
+
+              <p style="padding-left:5%;color:#4A4A4B; ">Referencia valida para un sólo depósito.Si requieres realizar un nuevo depósito imprime otro ticket.</p><hr><br>
+
+              <p style="padding-left:5%;color:#4A4A4B; ">Gracias  por usar EyPago.Para cualquier duda o favor de comunicarse al  0155 6718 6111 EXT 119 </p>
+
+
+          </div>
+
+      </div>
+
+
+
+      </div>
+      <div class="modal-footer" style="text-align:center;background-color:#E1E1E1;">
+           <!--  <div class="row chat-button">
+                   <button class="btn btn-danger" data-dismiss="modal" style="width: 80%; margin-left: 5%;font-weight:bold;">Cancelar</button>
+
+            </div> -->
+            <div class="row chat-button"  ng-if="validarTerminalAzul()">
+              <div class="col-xs-1"></div>
+              <div class="col-xs-10">
+                <button class="col-xs-10 btn btn-danger" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" id="imprimirBancomer" ng-click="reference_deposito(true);"  >Imprimir</button>
+              </div>
+
+            </div>
+            <div class="row chat-button">
+              <div class="col-xs-1"></div>
+              <!-- <button class="col-xs-1 btn btn-danger" ng-if="validarTerminalAzul()"  data-dismiss="modal" style="width: 80%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" id="imprimirPaynet" onClick="impPay();"  >Imprimir</button> -->
+              <div class="col-xs-10">
+                <button class="btn btn-danger btn-block" data-dismiss="modal" style="font-weight:bold;">Cancelar</button>
+                <button ng-show="isTPV" class="btn btn-success btn-block" ng-click="referenciaBancomer()" style="font-weight:bold;"><i class="fa fa-file" aria-hidden="true"></i> <span> Imprimir </span></button>
+              </div>
+            </div>
+
+      </div>
+    </div>

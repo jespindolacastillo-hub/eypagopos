@@ -1,0 +1,226 @@
+<div id="div-corteCaja">
+	<div id="corteCaja-aux">
+
+		<div id="head-corteCaja">
+			<center>
+				<div class="menu-CorteCaja activo tres-en-linea" id="corteCaja-hoy" data-show="content-corteCaja">
+					<center>
+						Al d&iacute;a de hoy
+					</center>
+				</div>
+
+				<div class="menu-CorteCaja tres-en-linea" id="corteCaja-entradasalida" data-show="entradasalida-corteCaja">
+					<center>
+						Entrada-Salida
+					</center>
+				</div>
+
+				<div class="menu-CorteCaja tres-en-linea" id="corteCaja-Historial" data-show="lista-corteCaja">
+					<center>
+						Historial
+					</center>
+				</div>
+			</center>
+		</div>
+
+		<div>
+			<div class="aux-CorteCaja active" id="aux-hoy">
+				<center>
+					<!--button class="btn" id="corteCaja-guardar"><span  style="font-family:corte_caja_icons;">H</span> Generar Corte</button-->
+
+					<button class="boton btn btn-success-arcus" id="corteCaja-guardar" >Generar Corte</button>
+				<center>
+				<!--button class="btn" id="corteCaja-calcular"><span class="glyphicon glyphicon-repeat"></span> Calcular</button-->
+			</div>
+
+			<div class="aux-CorteCaja" id="aux-entradasalida">
+
+			</div>
+
+			<div class="aux-CorteCaja" id="aux-fecha">
+				<div>
+					<div class="col-xs-5 textoBlanco">
+			    		<span class="glyphicon glyphicon-calendar "></span>
+			    		<span id="porFechaCorte-fecha"></span>
+			    	</div>
+			    	<div class="col-xs-7 textoBlanco">
+			            <span class="glyphicon glyphicon-time "></span>
+			            <span id="porFechaCorte-hora"></span>
+			        </div>
+			        <div class="col-xs-2"></div>
+			        <div style="clear:both;"></div>
+			    </div>
+			</div>
+
+			<div class="aux-CorteCaja" id="aux-Historial">
+				<!--select>
+					<option value=""></option>
+				</select-->
+				<label> DE </label>
+				<input type="text" class="form-control datepicker" placeholder="dd/mm/yyyy" ng-init="$root.fechaSelectDateIni=''" id="fechaInicio-corteCaja" ng-model="$root.fechaSelectDateIni" max="{{$root.fechaLimitFin | date:'yyyy-MM-dd'}}" min="{{$root.fechaLimitIni | date:'yyyy-MM-dd'}}" ng-change="$root.validaFechasFiltro(true)"/>
+				<label> AL </label>
+				<input type="text" class="form-control datepicker" placeholder="dd/mm/yyyy" ng-init="$root.fechaSelectDateFin=''" id="fechaFin-corteCaja" ng-model="$root.fechaSelectDateFin" max="{{$root.fechaLimitFin | date:'yyyy-MM-dd'}}" min="{{$root.fechaLimitIni | date:'yyyy-MM-dd'}}" ng-change="$root.validaFechasFiltro(false)"/>
+				<button class="btn" style="background-color:transparent;">
+					<img src="img/minegocio/caja/busqueda.svg" style="position: relative; top: -7px;height: 17px;">
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<ng-include src="'includes/caja/hoy.html'"></ng-include>
+
+	<ng-include src="'includes/caja/hitorial.html'"></ng-include>
+
+	<ng-include src="'includes/caja/entrada_salidaCaja.html'"></ng-include>
+
+
+
+</div>
+
+<div class="modal fade" id="modal-distributdor">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="mod_header">
+	            <div class="modal-header text-center">
+	                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+	                <h4 class="modal-title " id="myModalLabel">Agregar Proveedor</h4>
+	            </div>
+	        </div>
+			<div class="modal-body"  style="padding-bottom:10px">
+				<div class="row text-center">
+					<div class="col-xs-12">
+
+					</div>
+				</div>
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<input id="new_distribudor" type="text" class="form-control" placeholder="Nombre del distribuidor">
+					</div>
+				</div>
+				<br/>
+				<div class="row">
+					<div class="col-xs-6">
+						<button class="btn btn-cancel-arcus btn-block" onclick="$('#modal-distributdor').modal('hide');" style=" text-transform:uppercase;border:0;">{{"Cancelar"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+						<button class="btn btn-success-arcus btn-block" style=" text-transform:uppercase;border:0;" onclick="add_distributor();" > {{"Agregar"|translate}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="guardadoExitoso" class="toast"><img src="img/{{$root.proyect}}/ps/img_exito.svg" style="width: 30%">
+<br>
+¡Se ha generado un corte de caja!</div>
+
+<!-- Confirm -->
+<div class="modal fade" id="modal-sinDatosConfirm">
+	<div class="modal-dialog">
+	    <div class="modal-content">
+	        <div class="mod_header">
+	            <div class="modal-header text-center">
+	                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+	                <h4 class="modal-title " id="myModalLabel">Alerta</h4>
+	            </div>
+	        </div>
+	        <div class="modal-body">
+				<center>
+					<p style="margin: 0 0 10px;font-size: 2em; color: gray;padding: 20px 0;">
+						¡No se puede generar un corte de caja si no se han realizado transacciones!
+					</p>
+				</center>
+			</div>
+			<div class="modal-footer" style="border-top:0;text-align:center;">
+			<div class="row">
+				<center>
+					<div class="col-xs-12">
+						<button class="btn btn-success btn-block" onclick="$('#modal-sinDatosConfirm').modal('hide');" style="background-color: #147bbb;" >
+							{{"Aceptar"|translate}}
+						</button>
+					</div>
+				</center>
+			</div>
+		</div>
+	    </div>
+	</div>
+</div>
+
+<!-- Confirm -->
+<div class="modal fade" id="modal-crearCorteConfirm">
+	<div class="modal-dialog">
+	    <div class="modal-content colorGeneral">
+	        <div class="mod_header">
+	            <div class="modal-header text-center">
+	                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+	                <h4 class="modal-title " id="myModalLabel">Generar corte de caja</h4>
+	            </div>
+	        </div>
+	        <div class="modal-body">
+				<center>
+					<img src="img/general/modales/icono_eliminar.svg" style="width:20%" />
+					<h2 style="margin-top:0;">¿Deseas generar un corte de caja?</p>
+				</center>
+			</div>
+			<div class="modal-footer" style="border-top:0;">
+			<div class="row">
+				<div class="col-xs-6">
+					<button class="btn btn-block btnCancelarRojo" onclick="$('#modal-crearCorteConfirm').modal('hide');">{{"Cancelar"|translate}}</button>
+				</div>
+				<div class="col-xs-6">
+					<button class="btn btn-block btnAceptarAzul" id="botonConfirmarCorte" >
+						{{"Aceptar"|translate}}
+					</button>
+				</div>
+			</div>
+		</div>
+	    </div>
+	</div>
+</div>
+
+<div class="modal fade" id="confirmPrintCorte">
+			<div class="modal-dialog">
+				<div class="modal-content no-radius">
+					<div class="mod_header">
+						<div class="modal-header text-center">
+							<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+							<h4 class="modal-title " id="myModalLabel" style="font-weight: bold;">Imprimir corte de caja</h4>
+						</div>
+					</div>
+
+					<div class="modal-body">
+						<div class="row text-center">
+							<div class="col-xs-12">
+								<p>¿Desea imprimir el corte de caja?</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="modal-footer" style="border-top:0;">
+						<div class="row">
+							<div class="col-xs-12 text-center">
+								<button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="imprimirCorte();$event.stopPropagation();$event.preventDefault();">Aceptar</button>
+								<button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+<script>
+	$(".menu-CorteCaja").click(function(){
+		$(".menu-CorteCaja").removeClass("activo");
+		$(this).addClass("activo");
+
+		var show=$(this).data("show");
+		$(".tab-corteCaja").hide();
+		$("#"+show).show();
+
+		/*setTimeout(function(){
+			console.log("valorDineroEnCaja",angular.element(document.getElementById("titulo-corteCaja")).scope().valorDineroEnCaja);
+			$("#cantidadDisponibleSalida").val(angular.element(document.getElementById("titulo-corteCaja")).scope().valorDineroEnCaja);
+		},500);*/
+	});
+</script>

@@ -1,0 +1,35 @@
+.contactanos {
+  height: 20px;
+  font-size: 25px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.23;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--css-general-color) !important;
+}
+
+.centro-de-contacto {
+  height: 20px;
+  font-size: 20px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.23;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--css-general-colorSecundario) !important;
+}
+
+.telefono-ayuda {
+  height: 20px;
+  font-size: 20px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: 1.23;
+  letter-spacing: normal;
+  text-align: center;
+  color: var(--css-general-color) !important;
+}

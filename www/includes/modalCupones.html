@@ -1,0 +1,169 @@
+<div class="modal fade" id="modalMapa-cupones">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" style="font-weight: bold;">Ubicaci&oacute;n</h4>
+                </div>
+            </div>
+
+            <div class="modal-body" style="padding:0px 0px 0px 0px;">
+            	<div id="mapa-cupones" style="width:100%; height:30em;"></div>
+            </div>
+
+            <div class="modal-footer" style="background-color: #E1E1E1;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalTiendas-cupones">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel" style="font-weight: bold;">Tiendas Cercanas</h4>
+                </div>
+            </div>
+
+            <div class="modal-body" style="padding:0px 0px 0px 0px;">
+            	<div id="tiendasCercanas-cupones">
+
+              </div>
+            </div>
+
+            <div class="modal-footer" style="background-color: #E1E1E1;">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="redmeAlert">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel" style="font-weight: bold;">Redimir Cupon</h4>
+                </div>
+            </div>
+
+            <div class="modal-body" style="padding:0px 0px 0px 0px;">
+            	<div id="redmeAlert-cupones">
+                <div class="col-xs-12">
+                  <h4>Usted va a redimir este cupon, ¿Desea Continuar?</h4>
+                </div>
+                <div class="col-xs-12">
+                  <center>
+                    <div class="col-xs-6">
+                      <button id="cancelRedem" class=" btn btn-primary btn-danger" style="width: 100%;" data-dismiss="modal" >Cancelar</button>
+                    </div>
+                    <div class="col-xs-6">
+                      <button id="aceptRedem" class="btn  btn-primary" style="width: 100%;" onclick="redemCoupon();" data-dismiss="modal">Redimir</button>
+                    </div>
+                  </center>
+                </div>
+
+
+              </div>
+            </div>
+
+            <div class="modal-footer" style="background-color: #E1E1E1;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+	function mostrarMapaCupones(tienda){
+    console.log("tiendaa data", tienda);
+		$("#modalMapa-cupones").modal("show");
+
+		$("#modalMapa-cupones").modal("show");
+		$('#modalMapa-cupones').on("shown.bs.modal", function () {
+			var posicion={
+				lat:tienda.lat,
+				lng:tienda.lng
+			};
+
+// <a href="geo:?z=5&q=19.458507,-99.214744"> Search for New York</a></p>
+      var refToMaps = "geo:?z=15&q="+tienda.lat+","+tienda.lng+"&navigate=yes";
+          refToMaps = "<a href ="+refToMaps+">Como llegar</a>";
+
+			console.log("tienda",tienda);
+			console.log("position",posicion);
+
+			var mapaDiv=$("#mapa-cupones");
+			mapaDiv.empty();
+			var mapa=new google.maps.Map(document.getElementById('mapa-cupones'),{
+				zoom:15,
+				center:posicion
+			});
+      var contentString;
+      if (tienda.direccion+"" == "undefined") {
+         contentString ="<div> "+tienda.ubicaciones[0].direccion+"<br>"+refToMaps+"</div>";
+
+      }else{
+
+         contentString ="<div> "+tienda.direccion+"<br>"+refToMaps+"</div>";
+      }
+
+
+      var infowindow = new google.maps.InfoWindow({
+          content: contentString
+        });
+
+
+			var maker=new google.maps.Marker({
+				position:posicion,
+				map:mapa,
+				title:tienda.nombre
+			});
+
+      maker.addListener('click', function() {
+          infowindow.open(mapa, maker);
+      });
+			//console.log("HOLA");
+	   		//google.maps.event.trigger(mapa, "resize");
+		});
+
+		$('#modalMapa-cupones').on("hide.bs.modal", function () {
+			if($("#ofertasDetalle").css("display")=="block"){
+				mostrarTiendasCercanas();
+			}
+		});
+	}
+
+	function mostrarTiendasCercanas(){
+		var data=JSON.parse($("#detalleTiendasCupon").data("tiendas"));
+		data= data.ubicaciones;
+
+
+		$("#tiendasCercanas-cupones").empty();
+		console.log("primero",data);
+
+
+    var dataString = JSON.stringify(data);
+
+    var html = '<div class="container">'
+		$.each(data,function(){
+      console.log("each this",this);
+       html = html+"<li class='list-group-item ubicacionTiendaCercana' data-tienda = '"+JSON.stringify(this)+"'> <b>Tienda: </b>"+this.nombre+'<span class="badge badgeNear"><i class="fa fa-map-marker fa-2x" aria-hidden="true" style="color: #ff6b0b;" ></i></span></li>'
+		});
+    html = html +'</ul></div> ';
+    $("#tiendasCercanas-cupones").append(html);
+
+
+		$(".ubicacionTiendaCercana").click(function(){
+			var tienda=$(this).data("tienda");
+      console.log("la tienda",tienda);
+			mostrarMapaCupones(tienda);
+			$("#modalTiendas-cupones").modal("hide");
+		});
+
+		$("#modalTiendas-cupones").modal("show");
+	}
+</script>

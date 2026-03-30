@@ -1,0 +1,247 @@
+<div class='bolsas-container'>
+  <div class="container-general-bolsa div-tabBolsa" id="tab-bolsa">
+    <center><button class="btn btn-primary btn-xs" style="margin-top:10vh;" ng-if="tarjetasArray.length === 0" disabled>No fue posible obtener la información de las tarjetas.</button></center>
+    <div class="fabricante-container" ng-repeat = "tarjeta in tarjetasArray">
+      <div class="tarjeta-fabricante">
+        <div class="row logo-container">
+
+          <div class="col-xs-3" style="padding:0%;">
+             <img ng-if="tarjeta.empresa === 'Visa'" src="img/general/monedero/tarjeta_visa.svg" alt="" class="img-fab img-fluid">
+             <img ng-if="tarjeta.empresa === 'MasterCard'" src="img/general/monedero/tarjeta_mastercard.svg" alt="" class="img-fab img-fluid">
+          </div>
+
+          <div class="col-xs-5 text-color-bf" style="font-size: 1em;padding: 3% 1% 1% 1%; text-transform:uppercase;">{{tarjeta.empresa}}
+            <br> **** **** **** {{tarjeta.tarjetaFin}}
+          </div>
+
+          <div <div class="col-xs-4" style="padding-left: 0px;">
+              <button ng-if="tarjeta.status === 3" type="button" ng-click="openRecargaModal(tarjeta);" class="btn btnAceptarAzul">Usar</button>
+          </div>
+
+        </div>
+
+        <div class="row footer-movimientos">
+          <div class="movimientos-container">
+            <div class="col-xs-5 col-xs-offset-3 btnActiveRecargaMonederoTJ" style="padding-left: 0px;margin-bottom: 10px;margin-top: 6px;">{{tarjeta.status_desc}}</div>
+            <div class="col-xs-4 btnActiveRecargaMonederoTJ" style="padding-left: 0px;margin-bottom: 10px;margin-top: 6px;text-align:right;" ng-click="confirmarBaja(tarjeta.numTarjeta);" ng-if="tarjeta.status > 2">Eliminar</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Recarga con Tarjeta-->
+<div class="modal fade" id="modalRecargaMonedero" tabindex="-1" role="dialog" aria-labelledby="modalRecargaMonedero">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">Introduce los dígitos faltantes</h3>
+          </div>
+          <div class="col-xs-8 col-xs-offset-2" Style="padding: 2vh 0 0;">
+            <img ng-if="formulario.empresa === 'Visa'" ng-src="img/general/monedero/tarjeta_visa.svg" class="img-responsive" width="100%" height="auto">
+            <img ng-if="formulario.empresa === 'MasterCard'" src="img/general/monedero/tarjeta_mastercard.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 colorGeneral" style="margin-bottom:30px;">
+          <div class="col-xs-12">
+            <h4 class="text-center title-modal-monedero" style="font-size: 0.9em;">Escribe los números faltantes de la tarjeta previamente registrada</h4>
+          </div>
+          <div class="col-xs-12" style="margin-top:20px;">
+            <div class="col-xs-5">
+              <span>{{formulario.inicioTarjeta}} ****</span>
+            </div>
+            <div class="col-xs-5" style="padding:0px;">
+              <input ng-model="formulario.digitosTarjeta" type="tel" ng-maxlength="4" maxlength="4" style="width: 100%;text-align: center;"></input>
+            </div>
+            <div class="col-xs-2">
+              <span>{{formulario.tarjetaFin}}</span>
+            </div>
+          </div>
+          <div class="col-xs-12" style="margin-top:10px;">
+            <div class="col-xs-5">
+              <span>Monto</span>
+            </div>
+            <div class="col-xs-5" style="padding:0px;">
+              <select style="text-align: center;" ng-model="formulario.monto">
+                <option value="">-Cantidad-</option>
+                <option ng-repeat="monto in catalogosArray"  value="{{monto}}" >  {{monto | currency :undefined:2}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-xs-12" style="margin-top:10px;">
+            <div class="col-xs-5">
+              <span>CVV</span>
+            </div>
+            <div class="col-xs-5" style="padding:0px;">
+              <input style="width: 100%;text-align: center;" ng-model="formulario.cvv" maxlength="4" type="tel"></input>
+            </div>
+          </div>
+          <!-- <div class="col-xs-12" style="margin-top:10px;">
+            <div class="col-xs-5">
+              <span>Nombre Completo</span>
+            </div>
+            <div class="col-xs-5" style="padding:0px;">
+              <input style="width: 100%;text-align: center;" ng-model="formulario.nombre" type="text"></input>
+            </div>
+          </div> -->
+          </div>
+          <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+            <button class="btn btn-block btn-cancel-modal" onClick="$('#modalRecargaMonedero').modal('hide');">CANCELAR</button>
+          </div>
+          <div class="text-center col-xs-5 button-success-modal">
+            <button class="btn btn-block btn-success-modal" ng-click="validarDatosCard()">RECARGAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Recarga Exitosa-->
+<div class="modal fade" id="modalRecargaMonederoSuccess" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div style="width: 100%;height: 55px;margin-top: 10px;">
+ 					 <center>
+ 					  <div style="padding: 10px;">
+ 							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+ 							  <img width="20" height="20" src="img/{{$root.proyect}}/header/closeModal.svg">
+ 						</button>
+ 					</div>
+ 					</center>
+ 			    </div>
+          <div class="col-xs-12">
+            <div class="col-xs-10 col-xs-offset-1 text-saldosTA text-center" style="font-size: 1.3em;padding:0;">
+                <div class="col-xs-12" style="padding: 4vh;">RECARGA EXITOSA!!!</div>
+              </div>
+          </div>
+
+          <div class="col-xs-12 colorGeneralTerciario" style="font-size: 1.1em;">
+                <div class="col-xs-6">RECARGA POR: <br> <span class="colorGeneralTerciario">{{formulario.monto | currency :undefined:2}}</span></div>
+                <div class="col-xs-6">COMISIÓN: <br> <span class="colorGeneralTerciario">{{comisionRecarga | currency :undefined:2}}</span></div>
+                <div class="col-xs-6" style="margin-top: 20px;">TOTAL: <br> <span class="colorGeneralTerciario">{{voucher.Total | currency :undefined:2}}</span></div>
+                <div class="col-xs-6" style="margin-top: 20px;">Fecha: <br> <span class="colorGeneralTerciario">{{voucher.Fecha}} {{voucher.Hora}}</span><br> Folio: <br> <span style="color:#006eb7;">{{voucher.idTransaccion}}</span></div>
+          </div>
+          <div class="text-center col-xs-10 col-xs-offset-1 button-success-modal">
+            <button class="btn btnAceptarAzul" data-dismiss="modal">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Error-->
+<div class="modal fade" id="modalErrorTransaction" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <center>
+           <div style="padding: 10px;">
+             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <img width="20" src="img/{{$root.proyect}}/header/closeModal.svg">
+           </button>
+         </div>
+         <div style="padding: 10px;">
+             <img width="70" src="img/{{$root.proyect}}/monedero/icono_error.svg">
+       </div>
+         </center>
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">ERROR, NO SE PUDO LLEVAR A CABO LA TRANSACCION</h3>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="margin-bottom:30px;">
+            <div class="col-xs-12">
+              <h4 class="text-center title-modal-monedero textoEliminarTarjetaRecarga" style="font-size: 0.9em;">Intenta nuevamente, da click en "Aceptar"</h4>
+            </div>
+          </div>
+          <div class="text-center col-xs-10 col-xs-offset-1 button-success-modal">
+            <button ng-click="openRecargaModal();" class="btn btn-block btn-success-modal btnOkErrorRecaraMonedero">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-eliminarConfirm">
+    <div class="modal-dialog">
+      <div class="modal-content" style="padding: 15px;">
+        <div class="mod_header">
+          <center>
+           <div style="padding: 10px;">
+             <button type="button" class="close" aria-label="Close">
+               <img width="70" src="img/{{$root.proyect}}/monedero/icono_error.svg">
+           </button>
+         </div>
+         </center>
+        </div>
+        <div class="modal-body">
+             <div class="col-xs-12">
+               <h3 class="text-center title-modal-monedero">¿Estás seguro?</h3>
+             </div>
+             <div class="col-xs-10 col-xs-offset-1" style="margin-bottom:30px;">
+               <div class="col-xs-12">
+                 <h4 class="text-center title-modal-monedero textoEliminarTarjetaRecarga" style="font-size: 0.9em;">En verdad deseas eliminar esta tarjeta.</h4>
+               </div>
+             </div>
+		     </div>
+		     <div class="modal-footer">
+
+              <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+                <button class="btn btn-block btn-cancel-modal" data-dismiss="modal">CANCELAR</button>
+              </div>
+              <div class="text-center col-xs-5 button-success-modal">
+                <button class="btn btn-block btn-success-modal" ng-click="bajaTarjeta()">ACEPTAR</button>
+              </div>
+
+	        </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Confirmar recarga monedero -->
+<div class="modal fade" id="modal-comisionRecarga" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-4 col-xs-offset-4" Style="padding:0px;margin-top:5vh;">
+            <img ng-src="img/{{$root.proyect}}/monedero/icono_confirmar_recarga.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="text-recuperarTienda">RECARGAR MONEDERO</p>
+          </div>
+
+          <div class="col-xs-10 col-xs-offset-1 textoModalRecargaMonedero" style="font-size: 1.2em;margin-top: 5vh; margin-bottom: 4vh; padding: 0;">
+            <div class="col-xs-12" style="padding:0">
+              <div class="col-xs-6" style="padding-top: 1vh;">Recarga</div>
+              <div class="col-xs-6 text-right" style="font-size: 1.4em;">{{formulario.monto | currency:undefined:2}}</div>
+            </div>
+            <div class="col-xs-12" style="padding: 1vh 0 0;">
+              <div class="col-xs-6">Comisión</div>
+              <div class="col-xs-6 text-right">{{comisionRecarga | currency}}</div>
+            </div>
+            <div class="col-xs-12" style="padding:0">
+              <div class="col-xs-6" style="padding-top: 2vh;">Total</div>
+              <div class="col-xs-6 text-right textoModalRecargaMonederoTotal" style="font-size: 1.4em; padding-top: 1vh;">{{totalRecargaME | currency:undefined:2}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding-top: 0; border-top: none;">
+           <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+             <button class="btn btn-block btn-cancel-modal" data-dismiss="modal">CANCELAR</button>
+           </div>
+           <div class="text-center col-xs-5 button-success-modal">
+             <button class="btn btn-block btn-success-modal" ng-click="recargarTarjeta();$event.stopPropagation();$event.preventDefault();">CONTINUAR</button>
+           </div>
+       </div>
+    </div>
+  </div>
+</div>

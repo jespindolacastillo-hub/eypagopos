@@ -1,0 +1,112 @@
+<style>
+    .swiper-containerAyudaRetos {
+      width: 100%;
+      height: 100%;
+    }
+    .swiper-containerAyudaRetos .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      /* Center slide text vertically */
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+
+      /*height:200px;*/
+    }
+    .swiper-containerAyudaRetos .swiper-slide img{
+    	max-height:98%;
+    	max-width:98%;
+    }
+</style>
+<div class="modal fade" id="modalAyudaRetos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+	<div class="modal-dialog modalAyuda" role="document" style="height:95%;">
+		<div id="modalAyudaContent" style="overflow:hidden;" class="text-center">
+
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity:1;font-size:30px;color:#fff;"><img src="./img/ayuda/cerrar.svg" style="height: 30px;" /></button>
+
+			<div class="swiper-containerAyudaRetos">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/retos/retos1.png" />
+						<img ng-if="isTPV" src="./img/ayuda/retos/retos1_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/retos/retos2.png" />
+						<img ng-if="isTPV" src="./img/ayuda/retos/retos2_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/retos/retos3.png" />
+						<img ng-if="isTPV" src="./img/ayuda/retos/retos3_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/retos/retos4.png" />
+						<img ng-if="isTPV" src="./img/ayuda/retos/retos4_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/retos/retos5.png" />
+						<img ng-if="isTPV" src="./img/ayuda/retos/retos5_tpv.png" />
+					</div>
+				</div>
+				<div class="paginacionNaranja swiper-paginationRetos"></div>
+				<div class="anteriorPaginacion" onClick="anteriorAyudaRetos()">Anterior</div>
+				<div class="siguientePaginacion" onClick="siguienteAyudaRetos()">Siguiente</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var swiperAyudaRetos=null;
+
+	//$('#myModal').on('show.bs.modal',pintarAyuda);
+
+	function pintarAyudaRetos(){
+		if(swiperAyudaRetos==null){
+			setTimeout(function(){
+	            swiperAyudaRetos = new Swiper('.swiper-containerAyudaRetos', {
+	                pagination: '.swiper-paginationRetos',
+	                slidesPerView: 'auto',
+	                paginationClickable: true
+	            });
+	        },1000);
+		}else{
+			//swiperAyudaRetos.init();
+		}
+	}
+
+	function anteriorAyudaRetos(){
+		var i=indexAyudaRetos();
+		if(i>0){
+			$(".swiper-paginationRetos span").eq(i-1).trigger( "click" );
+		}
+	}
+
+	function siguienteAyudaRetos(){
+		var i=indexAyudaRetos();
+		if(i<$(".swiper-paginationRetos span").length-1){
+			$(".swiper-paginationRetos span").eq(i+1).trigger( "click" );
+		}else{
+			$("#modalAyudaRetos").modal("hide");
+			swiperAyudaRetos.init();
+		}
+	}
+
+	function indexAyudaRetos(){
+		var i=null;
+		$(".swiper-paginationRetos span").each(function( index ) {
+			if($( this ).hasClass("swiper-pagination-bullet-active")){
+				i=index;
+			}
+		});
+		return i;
+	}
+</script>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+    <defs>
+        <style>
+            .cls-1{fill:none}.cls-2{fill:rgba(0,0,0,0);stroke:#7de263;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-width:4px}.cls-3,.cls-4{stroke:none}.cls-4{fill:#7de263}
+        </style>
+    </defs>
+    <g id="Group_568" data-name="Group 568" transform="translate(-130 -1466)">
+        <g id="Path_572" class="cls-1" data-name="Path 572">
+            <path d="M26 0A26 26 0 1 1 0 26 26 26 0 0 1 26 0z" class="cls-3" transform="translate(130 1466)"/>
+            <path d="M26 48a21.932 21.932 0 0 0 15.556-6.444A21.932 21.932 0 0 0 48 26a21.932 21.932 0 0 0-6.444-15.556A21.932 21.932 0 0 0 26 4a21.932 21.932 0 0 0-15.556 6.444A21.932 21.932 0 0 0 4 26a21.932 21.932 0 0 0 6.444 15.556A21.932 21.932 0 0 0 26 48m0 4C11.64 52 0 40.36 0 26S11.64 0 26 0s26 11.64 26 26-11.64 26-26 26z" class="cls-4" transform="translate(130 1466)"/>
+        </g>
+        <path id="Path_571" d="M803.5 1789.044l7.968 7.572 13.411-13.016" class="cls-2" data-name="Path 571" transform="translate(-658.129 -298.155)"/>
+    </g>
+</svg>

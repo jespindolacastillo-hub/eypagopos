@@ -1,0 +1,599 @@
+/**
+** Ajustes CSS UMS
+**/
+/* ModalLoading */
+#modalLoadingPedidos
+{
+    background-color: var(--css-color-princilarUno);
+}
+/*Mensaje modalModal*/
+#modalMessage .modal-footer
+{
+    border-top:0px;
+}
+
+.imgCategory
+{
+    height: 20vh;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.principalColorText
+{
+    color: var(--css-color-princilarUno)
+}
+
+.btnTextOriginal
+{
+    text-transform: unset;
+}
+
+.btnUMPOS
+{
+    height: 35px;
+    padding-top: 6px;
+    width: 100%;
+}
+
+.btn-outline-primary {
+    background-color: var(--css-color-secundarioUno) !important;
+    color: var(--css-color-princilarUno) !important;
+    border: 0px !important;
+    -webkit-box-shadow: 0px 10px 23px -15px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 10px 23px -15px rgba(0,0,0,0.75);
+    box-shadow: 0px 10px 23px -15px rgba(0,0,0,0.75);
+  }
+  
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active,
+.btn-outline-primary.btn-rounded.active
+{
+    color: var(--css-color-princilarUno) !important;
+    background-color: #93b2e5 !important;
+}
+
+.inptOrder
+{
+    border: 0px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.btn-danger {
+    color: #fff;
+    background-color: #c1375e;
+    border-color: #c1375e;
+}
+
+.hide, .hidden
+{
+    display: none;
+}
+.filter-group {
+    margin-right: 0px;
+}
+.wrapper, .divLoginRegister
+{
+    z-index: auto !important;
+}
+.notification 
+{
+    z-index: 1051;
+}
+.paddingModdalGeneric
+{
+    padding: 60px;
+}
+.loader-screen 
+{
+    z-index: 1052;
+}
+.listGoogleMaps
+{
+    max-height: 25vh;
+    overflow-y: auto;
+}
+.badgesListProd{
+    margin-right: 2px;
+    margin-bottom: 5px;
+    line-height: 20px !important;
+}
+
+.product-imageMap {
+    height: 21vh;
+    max-width: 100%;
+}
+
+/*
+* Apartado para modificación en
+* Lista de pedidos 
+*/
+.sectionActive
+{
+    -webkit-box-shadow: 0px 10px 23px -15px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 10px 23px -15px rgba(0,0,0,0.75);
+    box-shadow: 0px 10px 23px -15px rgba(0,0,0,0.75);
+}
+.detailOrder, .loadingOrder
+{
+    padding-top: 20px;
+}
+.loadingOrder
+{
+    padding-bottom: 30px;
+}
+
+/*
+* Productos Favoritos
+*/
+.contentImg
+{
+    top: -10px;
+}
+.favoriteImg.product-image img {
+    max-height: 100%;
+    max-width: fit-content;
+}
+
+.textCategoria
+{
+    text-transform: lowercase;
+}
+.titleModaCategoria
+{
+    font-size: larger;
+}
+
+.breadcrumbHistory {
+    background-color: transparent;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: small;
+    margin-bottom: 0;
+    margin-top: 1rem;
+}
+.breadcrumbHistory .breadcrumb-item+.breadcrumb-item {
+    padding-left: 0;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: small;
+    max-width: 88%;
+}
+.breadcrumbHistory.activeSubCategory .breadcrumb-item+.breadcrumb-item {
+    max-width: 43% !important;
+    /* max-width: 43% !important; */
+}
+
+.breadcrumbHistory .breadcrumb-item+.breadcrumb-item::before {
+    padding-right: 0;
+}
+.breadcrumbHistory .material-icons {
+    font-size: large;
+}
+.breadcrumbHistory .breadcrumb-item+.breadcrumb-item::before {
+    content: ">";
+}
+.breadcrumbHistory .breadcrumb-item.btnClean+.breadcrumb-item::before {
+    content: " ";
+}
+
+/*
+* Se agrega un important en la clase card-header para marcar notificaciones
+*/
+.card-header
+{
+    background-color: rgba(0,0,0,.03) !important;
+}
+
+/* Header UMS */
+.badgeHeader
+{
+    left: -16px;
+    top: -5px !important;
+    font-size: .6rem;
+    padding: 1px;
+    background-color: transparent;
+}
+.badgeHeaderTwoDigits
+{
+    left: -19px !important;
+}
+
+.arrowRight
+{
+    -webkit-transform: rotate(-90deg);
+    -moz-transform: rotate(-90deg);
+    -ms-transform: rotate(-90deg);
+    transform: rotate(-90deg);
+}
+
+.secondHeader
+{
+    background-color: var(--css-color-princilarCinco);
+    color: var(--css-color-princilarUno);
+}
+
+.secondHeader label
+{
+    font-size: 0.8rem;
+}
+
+.header {
+    font-size: 14px !important;
+    line-height: 1.42857143 !important;
+}
+
+.header label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: small;
+    color: var(--css-color-princilarUno);
+}
+
+.header label.addressLarch {
+    font-size: xx-small;
+}
+.header .search {
+    border-radius: 30px !important;
+    margin-top: 7px;
+    height: 40px;
+}
+.search {
+    background-color: #efefef !important;
+    border: 0px !important;
+}
+.search::placeholder {
+    text-align: right !important;
+}
+
+.header .titleHeader {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: small;
+}
+
+.header .form-control-lg {
+    height: auto;
+}
+
+/* Container */
+.header + div {
+    padding-top: 83px;
+}
+/* .header.active + div {
+    padding-top: 54px;
+} */
+
+.header.active .secondHeader{
+    max-height: 0;
+    visibility: hidden;
+}
+
+.btnIzqHeader .btn
+{
+    margin-top: 7px;
+    height: 40px;
+    line-height: 40px;
+}
+
+.btnIzqHeader .btnTotal
+{
+    min-width: 54px;
+    width: auto;
+    /* padding-right: 3px; */
+}
+
+/**Footer**/
+.footer .figure-caption {
+    font-size: 45%;
+    color: #6c757d;
+}
+.footer .figure {
+    padding-top: 6px;
+    line-height: 23px;
+}
+
+.footer .figure .cart_counter {
+    bottom: 40px;
+    left: 34px;
+    height: 15px;
+    line-height: 15px;
+    width: 15px;
+    font-size: 10px;
+    background-color: var(--css-color-secundarioUno);
+}
+
+/* LISTA DE PEDIDOS */
+.tabOrderList .nav-tabs .nav-item.show .nav-link, .tabOrderList .nav-tabs .nav-link.active
+{
+    background-color: transparent;
+    border-color: var(--css-color-princilarUno);
+    padding: 25px 15px 15px 15px;
+    font-size: larger;
+}
+.tabOrderList .nav-tabs .nav-link 
+{
+    padding: 25px 15px 15px 15px;
+    opacity: .6;
+}
+.tabOrderList .nav-tabs .nav-link p
+{
+    font-weight: bold;
+    color: var(--css-color-princilarUno);
+}
+.tabOrderList .nav-tabs .nav-link.active {
+    opacity: 1;
+    box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -webkit-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -moz-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -ms-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+}
+.tabOrderList .nav-link.active{
+    border-bottom: 4px solid var(--css-color-princilarUno);
+}
+
+.tab-content.contentOrderList .tab-pane {
+    background-color: transparent;
+    box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -webkit-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -moz-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -ms-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+}
+.btn-whatsapp
+{
+    border-radius: 15px;
+}
+
+.imgMapOrders.card-img:first-child {
+    border-radius: 10px 10px 10px 10px;
+}
+
+.imgDetailOrders.product-image img {
+    max-height: 80px;
+    max-width: 100%;
+}
+
+.card {
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* LISTA DE PEDIDOS */
+.tabOrderList .nav-tabs .nav-item.show .nav-link, .tabOrderList .nav-tabs .nav-link.active
+{
+    background-color: transparent;
+    border-color: var(--css-color-princilarDos);
+    padding: 25px 15px 15px 15px;
+    font-size: larger;
+}
+.tabOrderList .nav-tabs .nav-link 
+{
+    padding: 25px 15px 15px 15px;
+    opacity: .6;
+}
+.tabOrderList .nav-tabs .nav-link p
+{
+    font-weight: bold;
+    color: var(--css-color-princilarDos);
+}
+.tabOrderList .nav-tabs .nav-link.active {
+    opacity: 1;
+    box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -webkit-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -moz-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -ms-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+}
+.tabOrderList .nav-link.active{
+    border-bottom: 4px solid var(--css-color-princilarDos);
+}
+
+.tab-content.contentOrderList .tab-pane {
+    background-color: transparent;
+    box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -webkit-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -moz-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+    -ms-box-shadow: 0 0rem 0rem rgba(0, 0, 0, .075);
+}
+.text-dark {
+    color: #000;
+}
+
+.bntUpMenu {
+    background-color: #FBFAFC;
+}
+.dinamic-theme .bg-success, .dinamic-theme .badge-success {
+    background-color: #4c579314 !important;
+}
+
+.inputProdSearch {
+    position: relative;
+    -ms-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+    margin-bottom: 0;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.btnProdSearch {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+#confirmacionModal .small {
+    font-size: 100%;
+}
+
+.text-cancelOrder
+{
+    color: #c24b42 !important;
+}
+
+.text-pendingOrder
+{
+    color: #f88f07 !important;
+}
+
+.text-completeOrder
+{
+    color: #51c80e !important;
+}
+
+.text-colorPrincipalOrder
+{
+    color: #4168a7 !important;
+}
+
+.text-detailsOrder
+{
+    color: #222755 !important;
+}
+
+.bg-colorWhatsaap
+{
+    background-color: #25d366 !important;
+    color: #FFF !important;
+}
+
+.btn-light-grey, body a.btn-light-grey {
+    background-color: #4168a7;
+    color: #FFF;
+    border-color: #4168a7;
+}
+
+.btnListMute {
+    background-color: #ced7e6 !important;
+}
+
+.text-totalDetail
+{
+    color: #93b2e5 !important;
+}
+
+.text-totalPayment
+{
+    color: #c24b42 !important;
+}
+
+.avatarCliente {
+    background-color: #c24b42 !important;
+    border: 3px solid #c24b42 !important;
+    color: #FFF !important;
+}
+
+/*:::::::::::::SWITCH:::::::::::*/
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 85px;
+    height: 37px;
+    z-index: 0;
+    width: 55px;
+  }
+  
+  .switch input {display:none;}
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 10px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--css-cajeros-switchUserCancelBG);
+    -webkit-transition: .4s;
+    transition: .4s;
+    width: 100% !important;
+      font-size: 13px;
+      line-height: 27px;
+      color: #fff;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+  
+  input:checked + .slider {
+  
+    background-color: var(--css-cajeros-switchUserBG);
+  }
+  
+  input:focus + .slider {
+    box-shadow: 0 0 1px var(--css-cajeros-switchUserFocusBG);
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(27px);
+    -ms-transform: translateX(27px);
+    transform: translateX(27px);
+  }
+  
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+  
+  .slider.round:before {
+    border-radius: 50%;
+  }
+  
+  .switch-disabled {
+      background-color: var(--css-cajeros-switchUserDisabledBG);
+      opacity: 0.2;
+  }
+  /*:::::::::::::SWITCH:::::::::::*/
+  
+  /*:::::::::::::SWITCH-XS:::::::::::*/
+  .switch-xs {
+    position: relative;
+    display: inline-block;
+    width: 85px;
+    height: 37px;
+    z-index: 0;
+    width: 60px;
+  }
+  
+  .switch-xs input {display:none;}
+
+  .configOrder .slider:before {
+    height: 19px;
+    width: 19px;
+    top: 1px;
+  }
+
+  .configOrder .slider {
+    height: 21px;
+  }
+
+  .configOrder .slider {
+    background-color: #a7a7a7;
+}
+  /*:::::::::::::SWITCH-XS:::::::::::*/
+
+.formConfiguration {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.divListLector .switch {
+    height: 30px;
+}
+.formConfiguration.form-signin {
+    padding: 30px !important;
+    max-width: 100% !important;
+}

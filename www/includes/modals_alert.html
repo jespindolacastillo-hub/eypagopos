@@ -1,0 +1,84 @@
+<style>
+	#loading-modal {
+	    display:    none;
+	    position:   fixed;
+	    z-index:    1000000;
+	    top:        0;
+	    left:       0;
+	    height:     100%;
+	    width:      100%;
+	    background: rgba( 255, 255, 255, .8 ) 
+	                url('./img/ajax-loader.gif') 
+	                50% 50% 
+	                no-repeat;
+	}
+	#loading-modal.loading-show {
+		display:    block;
+	}
+	body.loading {
+	    overflow: hidden;   
+	}
+	body.loading #loading-modal {
+	    display: block;
+	}
+	
+	#cuerpoModalNotificaciones{
+		text-align:center;
+	}
+@media only screen and (min-width: 1010px) {
+#notit{
+	width: 70%;
+    margin-left: 15%;
+    margin-top: 30%;
+    border-radius: 10px;
+
+
+}
+.modal_footer{
+	    border-radius: 10px;
+
+}
+
+
+
+}
+
+</style>
+
+<div id="loading-modal"></div>
+
+<div class="modal fade" id="alertModal" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				<h4 class="modal-title" id="alertModalLabel" style="color: black"></h4>
+			</div>
+			<div class="modal-body" id="alertModalContent" style="color: black"></div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-primary" data-dismiss="modal">Cerrar</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Notificaciones -->
+<div class="modal fade" id="modalNotificaciones">
+    <div class="modal-dialog">
+        <div id="notit" class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header text-center">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel"><center>Notificaciones</center></h4>
+                </div>
+            </div>
+            <div class="modal-body colorGeneral">
+               <div id="cuerpoModalNotificaciones">
+		      </div>
+            </div>
+            <div class="modal-footer" style="border-top:0;text-align:center;">
+				<button id="botonNotificacionesModal" type="button" onClick="window.location.href='#/notificaciones';$('#modalNotificaciones').modal('hide');" class="btn btn-primary btn-success-modal" data-dismiss="modal" style="width: 90%;
+				">Visto</button>
+			</div>
+        </div>
+    </div>
+</div>

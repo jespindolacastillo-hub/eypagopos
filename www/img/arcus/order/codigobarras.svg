@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26.25" height="19.995" viewBox="0 0 26.25 19.995">
+    <defs>
+        <style>
+            .cls-1{fill:#fff}
+        </style>
+    </defs>
+    <g id="Codigobarras" transform="translate(0 -61)">
+        <g id="Grupo_733" transform="translate(0 61)">
+            <path id="Trazado_1464" d="M1.538 65.614H0V61h4.666v1.538H1.538z" class="cls-1" transform="translate(0 -61)"/>
+        </g>
+        <g id="Grupo_734" transform="translate(21.584 61)">
+            <path id="Trazado_1465" d="M425.666 65.614h-1.538v-3.076H421V61h4.666z" class="cls-1" transform="translate(-421 -61)"/>
+        </g>
+        <g id="Grupo_735" transform="translate(0 76.381)">
+            <path id="Trazado_1466" d="M4.666 365.614H0V361h1.538v3.076h3.128z" class="cls-1" transform="translate(0 -361)"/>
+        </g>
+        <g id="Grupo_736" transform="translate(21.584 76.381)">
+            <path id="Trazado_1467" d="M425.666 365.614H421v-1.538h3.127V361h1.538z" class="cls-1" transform="translate(-421 -361)"/>
+        </g>
+        <g id="Grupo_737" transform="translate(3.127 64.076)">
+            <path id="Trazado_1468" d="M65.614 134.843H61V121h4.614z" class="cls-1" transform="translate(-61 -121)"/>
+        </g>
+        <g id="Grupo_738" transform="translate(12.356 64.076)">
+            <path id="Trazado_1469" d="M245.614 134.843H241V121h4.614z" class="cls-1" transform="translate(-241 -121)"/>
+        </g>
+        <g id="Grupo_739" transform="translate(9.28 64.076)">
+            <path id="Trazado_1470" d="M181 121h1.538v13.843H181z" class="cls-1" transform="translate(-181 -121)"/>
+        </g>
+        <g id="Grupo_740" transform="translate(18.508 64.076)">
+            <path id="Trazado_1471" d="M361 121h1.538v13.843H361z" class="cls-1" transform="translate(-361 -121)"/>
+        </g>
+        <g id="Grupo_741" transform="translate(21.584 64.076)">
+            <path id="Trazado_1472" d="M421 121h1.538v13.843H421z" class="cls-1" transform="translate(-421 -121)"/>
+        </g>
+    </g>
+</svg>

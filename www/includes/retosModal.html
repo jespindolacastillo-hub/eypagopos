@@ -1,0 +1,819 @@
+<div class="modal fade" id="modal-reto-ventas">
+    <div class="modal-dialog">
+        <div class="modalV2-generalContent">
+            <div class="modalV2-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="./img/inventario/close-prod.svg" style="height: 30px;" /></button>
+                <div style="padding: 15px;">
+                    <img src="img/sales/retoVenta_icono.svg" class="img-responsive center-block " style="max-width: 20vw;">
+                    <h4 class="modal-title ta_text " id="myModalLabel" style="color: #0C2340;text-align: center;">Avance Reto de Venta</h6>
+                </div>
+            </div>
+
+            <div class="container-retos">
+              <div class="div-tabReto" style="display:none; background:white;"  id="avance-retos">
+                 <div class="tarjeta-acumulados backgroud-card">
+                   <div class="row title-acumulados">
+                     <center>
+                       <p style="padding-top: 2%;">Retos Vigentes</p>
+                     </center>
+
+                   </div>
+                  <div class="row backgroud-card">
+                    <div class="col-xs-9 bar-style">
+                      <center>
+                        <div class="retoAvance-progressBar" >
+                            <div class="">
+                                        <div class=" slider-comp"  style="display:{displayProgressbarType2};">
+                                 <div class="slider slider-horizontal sliderv2" id="ex1Slider">
+                                    <div class="slider-track">
+                                       <div class="slider-track-low" style="left: 0px; width: 0%;">
+                                       </div>
+                                       <div class="slider-selection" style="left: 0%; width: {{porcentajeAcumulado}}%; background: #71E374"></div>
+                                       <div class="slider-track-high" style="right: 0px; width: {{porcentajeAcumuladoFaltante}}%; background: #E37A71;"></div>
+                                    </div>
+                                    <div class="tooltip tooltip-main top in number-init" role="presentation"
+                                       style="left: 0%; margin-left: -14.5px;">
+                                       <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                       <div class="tooltip-inner" style="background:transparent;color:gray; padding-left: 7%;">0</div>
+                                    </div>
+                                    <div class="tooltip tooltip-main top in" role="presentation"
+                                       style="left: {{porcentajeAcumulado}}%; margin-left: -14.5px;">
+                                       <div class="tooltip-arrow" style="border-top-color: #71E374"></div>
+                                       <div  class="tooltip-inner" style="background:#71E374">${{montoGanado}}</div>
+                                    </div>
+                                    <div class="tooltip tooltip-main top in aplicados-bar" role="presentation"
+                                       style="left: {{porcentajeAcumulado}}%; margin-left: -14.5px;">
+                                       <div class="tooltip-arrow arrow-180" style="border-top-color: #71E374"></div>
+                                       <div  class="tooltip-inner circle-180"   >{{numAplicados}}</div>
+                                    </div>
+                                    <div class="tooltip tooltip-main top in aplicados-bar" role="presentation"
+                                       style="left: 100%; margin-left: -14.5px;">
+                                       <div class="tooltip-arrow arrow-180" style="border-top-color: #E37A71"></div>
+                                       <div  class="tooltip-inner circle-red-180"   >{{totalOportunidades}}</div>
+                                    </div>
+                                    <div class="tooltip tooltip-min top" role="presentation" style="display: none;">
+                                       <div class="tooltip-arrow"></div>
+                                       <div class="tooltip-inner" ></div>
+                                    </div>
+                                    <div class="tooltip tooltip-max top" role="presentation" style="display: none;">
+                                       <div class="tooltip-arrow"></div>
+                                       <div class="tooltip-inner"  ></div>
+                                    </div>
+                                    <div class="slider-handle min-slider-handle round" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="{{porcentajeAcumulado}}" tabindex="0" style="left: {{porcentajeAcumulado}}%; background: #71E374;border: 4px solid white;"></div>
+                                    <div class="slider-handle max-slider-handle round hide" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" tabindex="0" style="left: 0%;"></div>
+                                 </div>
+                                 <input id="ex8" data-slider-id="ex1Slider" type="text" data-slider-min="0" data-slider-max="20" data-slider-step="1" data-slider-value="{{porcentajeAcumulado}}" data-value="{{porcentajeAcumulado}}" value="{{porcentajeAcumulado}}" style="display: none;" disabled="disabled">
+
+                              </div>
+                            </div>
+                        </div>
+                      </center>
+                    </div>
+                    <div class="col-xs-3 monto-ganado-container">
+                      <p class="font-style">Puedes Ganar</p>
+                      <p class="monto-ganado" ng-if="montoMaximo != 0">${{montoMaximo}}</p>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <hr style="width: 87%;border-color: lightgray;    margin-top: 12%;"/>
+
+                    <div class="col-xs-6">
+                      <center>
+                        <div class="div-radio-green">
+                        </div>
+                        <div class="">
+                          <p class="font-style">Retos Cumplidos</p>
+                        </div>
+                        <div style="clear:both"></div>
+                      </center>
+
+                    </div>
+                    <div class="col-xs-6">
+                      <center>
+                        <div class="div-radio-red">
+                        </div>
+                        <div class="">
+                        <p class="font-style tpv-style-rpc">Retos Vigentes</p>
+                      </div>
+                      <div style="clear:both"></div>
+
+                      </center>
+                    </div>
+                  </div>
+
+                  <div class="row white-section">
+                    <div class="burbuja-ganar">
+                      <p class="bubuca-cont">${{totalGanar}}</p>
+                    </div>
+                    <center>
+                      <div class="button-go-retos tabRetos" data-mostrar="general-retos">
+                        <p style="padding-top: 4%;" class="ver-bolsa-tpv">Cumplir Retos</p>
+                      </div>
+                    </center>
+                  </div>
+                </div>
+                <div class="tarjeta-vigentes backgroud-card">
+                  <div class="tarjeta-acumulados">
+                    <div class="row title-acumulados">
+                      <center>
+                        <p style="padding-top: 2%;">Recompensas Acumuladas</p>
+                      </center>
+
+                    </div>
+                   <div class="row backgroud-card">
+                     <div class="col-xs-9 bar-style">
+                       <center>
+                         <div class="retoAvance-progressBar">
+                             <div class="">
+                                         <div class=" slider-comp"  style="display:{displayProgressbarType2};"  >
+                                  <div class="slider slider-horizontal sliderv2" id="ex1Slider">
+                                     <div class="slider-track">
+                                        <div class="slider-track-low" style="left: 0px; width: 0%;">
+                                        </div>
+                                        <div class="slider-selection" style="left: 0%; width: {{recompesaPorcentajeAcumulado}}%; background:#71E374;"></div>
+                                        <div class="slider-track-high" style="right: 0px; width: {{recompesaPorcentajeAcumuladoFaltante}}%;  background: #E37A71;"></div>
+                                     </div>
+                                     <div class="tooltip tooltip-main top in number-init tpv-in" role="presentation"
+                                        style="left: -20%; margin-left: -14.5px;">
+                                        <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                        <div class="tooltip-inner" style="background:transparent;color:gray;">Inicio</div>
+                                     </div>
+                                     <div class="tooltip tooltip-main top in  number-init" role="presentation"
+                                        style="left: 107%; margin-left: -14.5px;">
+                                        <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                        <div  class="tooltip-inner" style="background:transparent;color:gray;">Hoy</div>
+
+                                     </div>
+                                     <div class="tooltip tooltip-main top in" role="presentation"
+                                        style="left: {{recompesaPorcentajeAcumulado}}%; margin-left: -14.5px;">
+                                        <div class="tooltip-arrow arrow-back" style="border-top-color: #71E374"></div>
+                                        <div  ng-if="recompesaMontoGanado !=0" class="tooltip-inner  container" style="background:#71E374">${{recompesaMontoGanado}}</div>
+
+                                     </div>
+                                     <div class="tooltip tooltip-main top in aplicados-bar" role="presentation"
+                                        style="left: {{recompesaPorcentajeAcumulado}}%; margin-left: -14.5px;">
+                                        <div class="tooltip-arrow arrow-180" style="border-top-color: #71E374"></div>
+                                        <div  class="tooltip-inner circle-180"   >{{recompesaNumAplicados}}</div>
+                                     </div>
+                                     <div class="tooltip tooltip-main top in aplicados-bar" role="presentation"
+                                        style="left: 100%; margin-left: -14.5px;">
+                                        <div class="tooltip-arrow arrow-180" style="border-top-color: #E37A71"></div>
+                                        <div  class="tooltip-inner circle-red-180"   >{{recompesaTotalOportunidades}}</div>
+                                     </div>
+                                     <div class="tooltip tooltip-min top" role="presentation" style="display: none;">
+                                        <div class="tooltip-arrow"></div>
+                                        <div class="tooltip-inner" ></div>
+                                     </div>
+                                     <div class="tooltip tooltip-max top" role="presentation" style="display: none;">
+                                        <div class="tooltip-arrow"></div>
+                                        <div class="tooltip-inner"  ></div>
+                                     </div>
+                                     <div class="slider-handle min-slider-handle round" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="{{recompesaPorcentajeAcumulado}}" tabindex="0" style="left: {{recompesaPorcentajeAcumulado}}%; background: #71E374;border: 4px solid white;"></div>
+                                     <div class="slider-handle max-slider-handle round hide" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" tabindex="0" style="left: 0%;"></div>
+                                  </div>
+                                  <input id="ex8" data-slider-id="ex1Slider" type="text" data-slider-min="0" data-slider-max="20" data-slider-step="1" data-slider-value="{{recompesaPorcentajeAcumulado}}" data-value="{{recompesaPorcentajeAcumulado}}" value="{{recompesaPorcentajeAcumulado}}" style="display: none;" disabled="disabled">
+
+                               </div>
+                             </div>
+                         </div>
+                       </center>
+                     </div>
+                     <div class="col-xs-3 monto-ganado-container">
+                       <p class="font-style">Pudiste haber ganado</p>
+                       <p class="monto-ganado">${{recompesaObjetivo}}</p>
+                     </div>
+                   </div>
+                   <div class="row">
+                     <hr style="width: 87%;border-color: lightgray;"/>
+                     <div class="col-xs-6">
+                       <center>
+                         <div class="div-radio-green">
+
+                         </div>
+                         <p class="font-style">Retos Ganados</p>
+                       </center>
+
+                     </div>
+                     <div class="col-xs-6">
+                       <center>
+                         <div class="div-radio-red">
+                         </div>
+                         <p class="font-style tpv-style-nog">Retos Vencidos</p>
+
+                         <div style="clear:both"></div>
+                       </center>
+                     </div>
+                   </div>
+                   <div class="row  white-section">
+                     <center>
+                       <div class="button-go-retos" ng-click="goBolsaFabricante()">
+                         <p style="padding-top: 4%;" class="ver-bolsa-tpv">Ver Monedero</p>
+                       </div>
+                      </center>
+                   </div>
+                 </div>
+                </div>
+              </div>
+              <div class="div-tabReto" id="general-retos">
+                <div class="tarjetaRetos " ng-repeat="retos in retosArray" ng-if="retos.activo" id="reto{{retos.idReto}}" data-retoinfo="{{retos}}">
+
+                  <div class="tarjeta-reto-container" ng-class="retos.tipoReto == 1 &&  !retos.isGrupo ? 'headerTarjetaCompra' :  retos.tipoReto == 2 &&  !retos.isGrupo ? 'headerTarjetaEjecucion' : retos.tipoReto == 3 &&  !retos.isGrupo ? 'headerTarjetaVenta' : 'headerTarjetaGrupo'" data-fabricante="{{retos.fabId}}" data-aplicados={{retos.aplicados}}>
+                    <div ng-if="retos.status == 0 && !retos.isGrupo" class="nuevo-reto" ng-click="deselectNew({{'retos.idReto'}},{{retos}})" id="hide{{retos.idReto}}">
+                      <img src="img/{{$root.proyect}}/retos/nuevo_reto.svg" alt="" class="nuevo-reto-banda img-fluid">
+                     </div>
+                    <div ng-if="retos.status == 0 && retos.isGrupo" class="nuevo-reto" ng-click="deselectNewGrupo( {{retos}})"  id ="hide{{retos.idReto}}">
+                      <img src="img/{{$root.proyect}}/retos/nuevo_reto.svg" alt="" class="nuevo-reto-banda img-fluid">
+                     </div>
+                    <div class="row   ">
+
+                      <div  ng-class="retos.isGrupo  ? 'col-xs-9  ' : 'col-xs-8'"   style=" margin-top:2%;">
+                        <p class="tipo-reto tipo-reto-color-compra align-title" ng-if="retos.tipoReto == 1 && !retos.isGrupo" >Reto Compra</p>
+                        <p class="tipo-reto tipo-reto-color-ejecucion align-title"   ng-if="retos.tipoReto == 2 && !retos.isGrupo">Reto Ejecución</p>
+                        <p class="tipo-reto tipo-reto-color-venta align-title"  ng-if="retos.tipoReto == 3 && !retos.isGrupo">Reto Venta</p>
+                        <p class="tipo-reto tipo-reto-color-grupo align-title"  ng-if="retos.isGrupo">Bono Mensual {{monthString}}</p>
+                        <p class="tipo-reto tipo-reto-color-compra align-title" style="color:#01405D;" ng-if="!retos.isGrupo">{{retos.nombre}}</p>
+                        <p class="tipo-reto tipo-reto-color-compra align-title" style="color:#01405D;" ng-if="retos.isGrupo">{{retos.nombreGrupo}}</p>
+                        <p class="descripcion-reto" ng-if="retos.isGrupo">{{retos.descripcionGrupo}}</p>
+                        <p class="descripcion-reto" ng-if="!retos.isGrupo">{{retos.descripcion}}</p>
+                        <p ng-class="retos.tipoReto == 1 ? 'tipo-reto tipo-reto-color-compra' : (retos.tipoReto == 2 ? 'tipo-reto tipo-reto-color-ejecucion' : 'tipo-reto tipo-reto-color-venta')">Gana ${{retos.montoPremio || "0.00"}}</p><!-- ng-if="!retos.isGrupo" -->
+                        <!-- <p ng-if="retos.isGrupo" class="tipo-reto-color-bono">Gana hasta {{retos.totalGanar | number}} Puntos</p> -->
+                        <p class="descripcion-reto" ng-if="retos.isGrupo">Retos cumplidos {{retos.cumplidos}} de {{retos.retosAgrupados.length}}</p>
+                      </div>
+
+                      <div class="col-xs-4" style="  margin-top:2%;" ng-click="showImgMuestra('{{retos.imgMuestra}}')" ng-if="!retos.isGrupo">
+                        <img src="{{retos.imgMuestra}}" alt="" class="imgTReto img-fluid"  ng-click="showImgMuestra('{{retos.imgMuestra}}')">
+                      </div>
+                      <div  ng-if="retos.isGrupo" class="col-xs-3" style="margin-left: -6%; margin-top:7%;">
+                        <img src="{{retos.logoFab}}" alt="" class="imgTRetoFab img-fluid">
+                      </div>
+                    </div>
+                    <div class="row">
+                      <img   ng-if="retos.status == 3 && !retos.isGrupo" src="img/{{$root.proyect}}/retos/reto_cumplido_verde.svg" style="width: 20%;position: relative;top:10px;left: 40%;"/>
+                      <img  ng-if="retos.status == 4 && !retos.isGrupo" src="img/{{$root.proyect}}/retos/reto_vencido.svg" style="width: 20%;position: relative;top:10px;left: 40%;"/>
+                      <center>
+                        <div class="container-retos-muestra col-xs-12" ng-if="retos.isGrupo">
+                          <div ng-repeat="retosMuestra in retos.retosAgrupados" id="opacity{{retosMuestra.idReto}}" ng-click="showRetoInterno({{retosMuestra}})"  ng-class= "retosMuestra.tipoReto == 1 ? 'tarjeta-reto-muestra  tarjeta-muestra-compra col-xs-3  ' : (retosMuestra.tipoReto == 2 ? 'tarjeta-reto-muestra tarjeta-muestra-ejecucion col-xs-3  ' : 'tarjeta-reto-muestra tarjeta-muestra-venta col-xs-3  ')"   >
+                            <div  ng-class= "retosMuestra.tipoReto == 1 ? 'header-muestra-compra' :  retosMuestra.tipoReto == 2 ? 'header-muestra-ejecucion' : 'header-muestra-venta' ">
+                              <h6 ng-if="retosMuestra.tipoReto == 1" class="title-muestra">Compra</h6>
+                              <h6 ng-if="retosMuestra.tipoReto == 2" class="title-muestra">Ejecucion</h6>
+                              <h6 ng-if="retosMuestra.tipoReto == 3" class="title-muestra">Venta</h6>
+                            </div>
+                            <div class="img-muestra-container">
+                              <img src="{{retosMuestra.imgMuestra}}"   ng-class= "retosMuestra.status != 3 && retosMuestra.status != 4 ? 'imgTRetoMuestra img-fluid' :  'imgTRetoMuestraAbsolute img-fluid'" >
+                              <img src="img/{{$root.proyect}}/retos/reto_cumplido_verde.svg" ng-if="retosMuestra.status == 3" class=" img-fluid imgCumRetoMuestra">
+                              <img src="img/{{$root.proyect}}/retos/reto_vencido.svg" ng-if="retosMuestra.status == 4 "  class=" img-fluid imgCumRetoMuestra"/>
+                            </div>
+                          </div>
+                        </div>
+                        <div style="clear:both;"></div>
+
+                      <div class="progressBarContainer" ng-if ="!retos.isGrupo">
+                          <div class="retoAvance-progressBar">
+                              <div class="">
+                                          <div class=" slider-comp"  style="display:{displayProgressbarType2};"  >
+                                   <div class="slider slider-horizontal" id="ex1Slider">
+                                      <div class="slider-track">
+                                         <div class="slider-track-low" style="left: 0px; width: 0%;">
+                                         </div>
+
+                                         <div ng-if="retos.status != 3 " class="slider-selection" style="left: 0%; width: {{retos.porcentajeAvance}}%; background:rgba(113, 227, 116, 0.{{retos.porcentajeAvance}})" ></div>
+                                         <div ng-if="retos.status == 3 " class="slider-selection" style="left: 0%; width: 100%; background:rgba(113, 227, 116, 0.1)" ></div>
+                                         <div class="slider-track-high" style="right: 0px; width: {{retos.porcentajeFaltante}}%;"></div>
+                                      </div>
+                                      <div class="tooltip tooltip-main top in" role="presentation"
+                                         style="left: 0%; margin-left: -14.5px;">
+                                         <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                         <div ng-if="!retos.ejecucionDosFases" class="tooltip-inner" style="background:transparent;color:gray;">0</div>
+                                         <div ng-if="retos.ejecucionDosFases" class="tooltip-inner" style="background:transparent;color:gray;">Día 1</div>
+                                      </div>
+                                      <div ng-if="retos.status != 3 " class="tooltip tooltip-main top in" role="presentation"
+                                         style="left: {{retos.porcentajeAvance}}%; margin-left: -14.5px;">
+                                         <div class="tooltip-arrow" style="border-top-color: #71E374"></div>
+                                         <div ng-if="retos.tipoMedida != 2 && retos.oferId == 0 && !(retos.tipoReto == 2  && retos.cantidadDias > 0)" class="tooltip-inner" style="background:#71E374">{{retos.cantidadAvance}}</div>
+                                         <div ng-if="retos.tipoMedida != 2 && retos.oferId == 0 && retos.tipoReto == 2 && retos.cantidadAvance != 0 && retos.cantidadDias > 0" class="tooltip-inner" style="background:#71E374">Día {{retos.cantidadAvance}}</div>
+                                         <div ng-if="retos.tipoMedida == 2 && retos.oferId == 0" class="tooltip-inner" style="background:#71E374">${{retos.cantidadAvance}}</div>
+                                         <div ng-if="retos.tipoMedida != 2 && retos.oferId > 0" class="tooltip-inner" style="background:#71E374">{{retos.aplicados}}</div>
+                                         <div ng-if="retos.tipoMedida == 2 && retos.oferId > 0" class="tooltip-inner" style="background:#71E374">${{retos.aplicados}}</div>
+                                      </div>
+                                      <div ng-if="retos.status == 3 " class="tooltip tooltip-main top in" role="presentation"
+                                         style="left: 100%; margin-left: -14.5px;">
+                                         <div class="tooltip-arrow" style="border-top-color: #71E374"></div>
+                                         <div ng-if="retos.tipoMedida == 1 && retos.oferId == 0 && !(retos.tipoReto == 2 && retos.cantidadDias > 0)" class="tooltip-inner" style="background:#71E374">{{retos.objetivo}}</div>
+                                         <div ng-if="retos.tipoMedida == 1 && retos.oferId == 0 && retos.tipoReto == 2 && retos.cantidadDias > 0" class="tooltip-inner" style="background:#71E374">Día {{retos.objetivo}}</div>
+                                         <div ng-if="retos.tipoMedida == 2 && retos.oferId == 0" class="tooltip-inner" style="background:#71E374">${{retos.objetivo}}</div>
+
+                                      </div>
+                                      <div class="tooltip tooltip-main top in" role="presentation"
+                                         style="left: 100%; margin-left: -14.5px;">
+                                         <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                         <div ng-if="retos.tipoMedida != 2 && !retos.ejecucionDosFases && retos.oferId == 0 && retos.status != 3 " class="tooltip-inner" style="background:transparent; color:gray;">{{retos.objetivo}}</div>
+                                         <div ng-if="retos.tipoMedida == 2 && retos.oferId == 0 && retos.status != 3" class="tooltip-inner" style="background:transparent; color:gray;">${{retos.objetivo}}</div>
+                                         <div ng-if="retos.tipoMedida != 2 && retos.ejecucionDosFases && retos.status != 3" class="tooltip-inner" style="background:transparent; color:gray;">Día {{retos.cantidadDias}}</div>
+
+                                         <div ng-if="retos.tipoMedida != 2 && !retos.ejecucionDosFases && retos.oferId > 0 && retos.status != 3" class="tooltip-inner" style="background:transparent; color:gray;">{{retos.maxAplicar}}</div>
+                                         <div ng-if="retos.tipoMedida == 2 && retos.oferId > 0 && retos.status != 3" class="tooltip-inner " style="background:transparent; color:gray;">${{retos.maxAplicar}}</div>
+
+                                      </div>
+                                      <div class="tooltip tooltip-min top" role="presentation" style="display: none;">
+                                         <div class="tooltip-arrow"></div>
+                                         <div class="tooltip-inner" ></div>
+                                      </div>
+                                      <div class="tooltip tooltip-max top" role="presentation" style="display: none;">
+                                         <div class="tooltip-arrow"></div>
+                                         <div class="tooltip-inner"  ></div>
+                                      </div>
+                                      <div ng-if="retos.status != 3 " class="slider-handle min-slider-handle round" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="{{retos.porcentajeAvance}}" tabindex="0" style="left: {{retos.porcentajeAvance}}%; background: #71E374;border: 4px solid white;"></div>
+                                      <div ng-if="retos.status == 3 " class="slider-handle min-slider-handle round" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="{{retos.porcentajeAvance}}" tabindex="0" style="left: 100%; background: #71E374;border: 4px solid white;"></div>
+                                      <div class="slider-handle max-slider-handle round hide" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" tabindex="0" style="left: 0%;"></div>
+                                   </div>
+                                   <input id="ex8" data-slider-id="ex1Slider" type="text" data-slider-min="0" data-slider-max="20" data-slider-step="1" data-slider-value="{{retos.porcentajeAvance}}" data-value="{{retos.porcentajeAvance}}" value="{{retos.porcentajeAvance}}" style="display: none;" disabled="disabled">
+                                </div>
+                                  <div class="col-xs-12" ng-if="retos.ejecucionDosFases" style="padding:0px">
+                                      <div class="col-xs-1" ng-if="retos.displayFase1"><img src="./img/{{$root.proyect}}/retos/foto_stand_azul.svg" ng-click="fotoValidacionEjecucion('{{retos}}',1,{{$index}})" class="fotoVal" style="width: 40px;"></div>
+                                      <div class="col-xs-1" ng-if="retos.displayFase1success"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde.svg"  class="fotoVal" style="width: 40px;"></div>
+                                      <div class="col-xs-1 col-xs-offset-8" ng-if="!retos.displayFase2 && !retos.displayFase2success"><img src="./img/{{$root.proyect}}/retos/foto_stand_gris.svg"   class="fotoVal" style="width: 40px;"></div>
+                                      <div class="col-xs-1 col-xs-offset-8" ng-if="retos.displayFase2"><img src="./img/{{$root.proyect}}/retos/foto_stand_azul.svg"  ng-click="fotoValidacionEjecucion('{{retos}}',2,{{$index}})" class="fotoVal" style="width: 40px;"></div>
+                                      <div class="col-xs-1 col-xs-offset-8" ng-if="retos.displayFase2success"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde.svg" class="fotoVal" style="width: 40px;"></div>
+                                  </div>
+                                  <div class="col-xs-12" ng-if="retos.tipoReto == 2 && !retos.ejecucionDosFases" style="padding:0px">
+                                      <div class="col-xs-1 col-xs-offset-4 " ng-if="retos.status == 0||retos.status == 1"><img src="./img/{{$root.proyect}}/retos/foto_stand_azul.svg" ng-click="fotoValidacionEjecucion('{{retos}}',0,{{$index}})" class="fotoVal" style="width: 60px;"></div>
+                                      <div class="col-xs-1 col-xs-offset-4 " ng-if="retos.status == 2"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde.svg"  class="fotoVal" style="width: 60px;"></div>
+                                      <div class="col-xs-1 col-xs-offset-4 " ng-if="retos.status == 3"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde_selector.svg"  class="fotoVal" style="width: 60px;"></div>
+                                  </div>
+                              </div>
+
+                          </div>
+                      </div>
+                      <!-- Bloque de retos ordinarios -->
+                       <div ng-if = "retos.tipoReto == 1 || retos.tipoReto == 2 && retos.status != 3  && retos.status != 4 && !retos.isGrupo" >
+                        <div ng-if = "retos.tipoReto == 1 &&  retos.status != 3   &&  retos.status != 4 && !retos.isGrupo&& retosInternos.ticketCompra==true" class="img-validation-container">
+                          <h4 >Valida tu Compra:</h4>
+                          <div class="upload-photo-container">
+                            <div class="col-xs-1">
+                              <center>
+                                <p>1</p>
+                              </center>
+                            </div>
+                            <div class="col-xs-7">
+                              <center>
+                                <p>Comprobante de Ticket</p>
+                              </center>
+                            </div>
+                            <div class="col-xs-3" ng-click="validarFoto('{{retos.idReto}}','{{retos.status}}','{{retos.tipoReto}}')">
+                              <img src="img/icono_azul.png" alt="" class="img-fluid imgen-upload"  id="valItem{{retos.idReto}}"  >
+                            </div>
+                          </div>
+                        </div>
+                        <div class="validacion-container-compra">
+                          <div class=" validacion-container" ng-repeat = "avancesRetos in retos.avance  track by $index">
+
+                            <div class="item-validacion-container">
+                              <div   ng-class="avancesRetos.estatus == 5 ? 'col-xs-1 validacion-color-1 ' : (avancesRetos.estatus == 2 ? 'col-xs-1 validacion-color-2' : 'col-xs-1 validacion-color-3')" >
+                                <center>
+                                  <p ng-if=" retos.tipoReto == 1">{{$index+2}}</p>
+                                  <p ng-if=" retos.tipoReto == 2">{{$index+1}}</p>
+                                </center>
+
+                              </div>
+                              <div    ng-class="avancesRetos.estatus == 5|| avancesRetos.estatus == 1  ? 'col-xs-7 text-validacion  validacion-color-1 ' : (avancesRetos.estatus == 2 ? 'col-xs-7 text-validacion  validacion-color-2' : 'col-xs-7 text-validacion  validacion-color-3')" >
+                                <center data-dataas="{{avancesRetos}}">
+                                  <p style="text-align:left;" ng-if="(avancesRetos.estatus == 5 || avancesRetos.estatus == 1) && retos.tipoReto == 1 && retos.tipoMedida == 2">Validando por ${{avancesRetos.cantidad}}</p>
+                                  <p style="text-align:left;" ng-if="avancesRetos.estatus == 2 && retos.tipoReto == 1 && retos.tipoMedida == 2">Aprobado por ${{avancesRetos.cantidad}}</p>
+
+                                  <p style="text-align:left;" ng-if="(avancesRetos.estatus == 5 || avancesRetos.estatus == 1)  && retos.tipoReto == 1 && retos.tipoMedida == 1">Validando por {{avancesRetos.cantidad}} productos</p>
+                                  <p style="text-align:left;" ng-if="avancesRetos.estatus == 2 && retos.tipoReto == 1 &&  retos.tipoMedida == 1 ">Aprobado por {{avancesRetos.cantidad}} productos</p>
+
+                                  <p style="text-align:left;" ng-if="avancesRetos.estatus == 3 && retos.tipoReto == 1 ">Rechazado</p>
+
+
+                                  <p style="text-align:left;" ng-if="(avancesRetos.estatus == 5 || avancesRetos.estatus == 1|| avancesRetos.estatus == 4)  && retos.tipoReto == 2 ">Validando Imagen</p>
+                                  <p style="text-align:left;" ng-if="avancesRetos.estatus == 2 && retos.tipoReto == 2 ">Aprobada</p>
+                                  <p style="text-align:left;" ng-if="avancesRetos.estatus == 3 && retos.tipoReto == 2 ">Rechazada</p>
+                                </center>
+                              </div>
+                              <div class="col-xs-3" style="padding-bottom: 5%">
+                                <center>
+                                  <img src="img/logo_en_espera_fondo.png" alt="" ng-if="avancesRetos.estatus == 5 || avancesRetos.estatus == 1 " class="position-mask-img" ng-click="showImgMuestra(avancesRetos.imagen)">
+                                  <img src="img/logo_ok_fondo.png" alt="" ng-if="avancesRetos.estatus == 2" class="position-mask-img"  ng-click="showImgMuestra(avancesRetos.imagen)">
+                                  <img src="img/logo_rechazado.png" alt="" ng-if="avancesRetos.estatus == 3" class="position-mask-img"  ng-click="showImgMuestra(avancesRetos.imagen)">
+
+                                  <img src="{{avancesRetos.imagen}}" alt="" class = "img-validacion img-fluid">
+                                </center>
+                              </div>
+                            </div>
+                            <hr class="separador-validacion"/>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="footer-container">
+                        <div ng-if="!retos.isGrupo" class="col-xs-3" style="margin-left: 4%; margin-top: -7%;">
+                          <img src="{{retos.logoFab}}" alt="" class="imgTRetoFab img-fluid">
+                        </div>
+                        <div class="col-xs-6" ng-if="!retos.isGrupo">
+                          <p ng-if="retos.cantidadAvance >  0   && retos.tipoMedida == 2 && retos.tipoReto == 3 && retos.tipoVenta <= 1" class ="has-ganado-info">Has Vendido ${{retos.cantidadAvance }}</p>
+                          <p ng-if="retos.cantidadAvance >  0   && retos.tipoMedida == 1 && retos.tipoReto == 3 && retos.tipoVenta <= 1" class ="has-ganado-info">Has Vendido {{retos.cantidadAvance}} productos</p>
+                          <p ng-if="retos.cantidadAvance >  0   && retos.tipoMedida == 2 && retos.tipoReto == 1 && retos.tipoVenta <= 1" class ="has-ganado-info">Has Comprado ${{retos.cantidadAvance}}</p>
+                          <p ng-if="retos.cantidadAvance >  0   && retos.tipoMedida == 1 && retos.tipoReto == 1 && retos.tipoVenta <= 1 " class ="has-ganado-info">Has Comprado {{retos.cantidadAvance}} productos</p>
+                          <p ng-if="retos.cantidadAvance >  0   && retos.tipoReto == 3 && retos.tipoVenta > 1" class ="has-ganado-info">Has Vendido  {{retos.cantidadAvance}} Transacciones</p>
+
+                        </div>
+                        <div class="col-xs-3" style="float: right">
+                          <p id="detalleReto{{retos.idReto}}" class="detalle-reto-check" ng-if="!retos.isGrupo" ng-click="showDetail('{{retos.idReto}}', '{{retos}}',this)" data-retos="{{retos}}">Detalle</p>
+                          <p id="detalleReto{{retos.idReto}}" class="detalle-reto-check" ng-if="retos.isGrupo" ng-click="showDetailGrupo('{{retos.idReto}}', '{{retos}}',this)" data-retos="{{retos}}" >Detalle</p>
+                        </div>
+
+                        <div id="showDetalle{{retos.idReto}}" style= "display:none;">
+                          <div class="contenido-detalle" ng-repeat ="retosDetalle in retos.extras" >
+                            <div class="descripcion-reto">
+                              <p class="desc-reto" ng-if="!retos.isGrupo">{{retosDetalle.descripcion}}</p>
+                              <p class="desc-reto" ng-if="retos.isGrupo">{{retosDetalle.descripcionGrupo}}</p>
+
+                              <img src="{{extras}}" ng-if="retosDetalle.type == 1" ng-repeat="extras in retosDetalle.content" class="img-det  img-fluid" >
+                             </div>
+                            <div class="data-context">
+
+                            </div>
+                          </div>
+
+                          <div class="">
+
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="info-bolsa" ng-if="retos.status == 4">
+                        <div class="info-bolsa-container">
+                          <center>
+                            <p>
+                              <p class="haz-ganado-bolsa" >Pudiste Ganar  ${{retos.montoPremio * retos.maxAplicar}} </p><!-- ng-if="!retos.isGrupo" -->
+                              <!-- <p ng-if="retos.isGrupo" class="haz-ganado-bolsa" >Pudiste Ganar  {{retos.montoPremio * retos.maxAplicar}} Puntos</p> -->
+
+                            </p>
+                          </center>
+
+                        </div>
+
+                      </div>
+                      <div class="info-bolsa" ng-if="retos.status == 3" ng-click="goBolsaFabricante()" >
+                          <div class="info-bolsa-container" ng-repeat="movimientos in retos.movimientosBolsa"  ng-if="$index == 0">
+                            <center>
+                              <p class="haz-ganado-bolsa" >Has Ganado  ${{movimientos.monto * retos.aplicados}} </p>
+                              <div class="footer-container">
+                                <center>
+                                  <div class="col-xs-6">
+                                    <p class="info-ganado-bolsa">En tu Bolsa Electrónica</p>
+                                    <p class ="fecha-ganado-bolsa">{{movimientos.fecha}}</p>
+                                  </div>
+                                  <div class="col-xs-6">
+                                    <img src="{{movimientos.logoFab}}" class = " img-completadpo-bolsa img-fluid" style="max-width:25%;float: left;">
+                                  </div>
+                                </center>
+                              </div>
+                            </center>
+                          </div>
+                      </div>
+
+                    </center>
+
+                    <div class="detalle-retos-grupo-container" id="display{{retos.grupoReto}}" data-idreto = "{{retosInternos.idReto}}" ng-if ="retos.isGrupo">
+                      <!-- Inivcio de tarjeta reto -->
+                      <div class="retos-in-container" id="">
+                        <div class="tarjetaRetos retos-internos-tpv" >
+                          <div class="tarjeta-reto-container  headerTarjetaInternos " id="reto{{retosInternos.idReto}}" data-retoinfo="{{retosInternos}}" ng-class="retosInternos.tipoReto == 1 ? 'headerTarjetaCompra' : (retosInternos.tipoReto == 2 ? 'headerTarjetaEjecucion' : 'headerTarjetaVenta')">
+                            <div class="row ">
+
+                              <div class="col-xs-7" style="margin-left: 2%; margin-top:2%;">
+                                <p class="tipo-reto tipo-reto-color-compra align-title" ng-if="retosInternos.tipoReto == 1" >Reto Compra</p>
+                                <p class="tipo-reto tipo-reto-color-ejecucion align-title"   ng-if="retosInternos.tipoReto == 2">Reto Ejecución</p>
+                                <p class="tipo-reto tipo-reto-color-venta align-title"  ng-if="retosInternos.tipoReto == 3">Reto Venta</p>
+                                <p class="tipo-reto tipo-reto-color-compra align-title" style="color:#01405D;">{{retosInternos.nombre}}</p>
+                                <p class="descripcion-reto">{{retosInternos.descripcion}}</p>
+                                <p class="tipo-reto tipo-reto-color-compra align-title">Gana Hasta ${{retosInternos.montoPremio}}</p>
+                                <!--p ng-class="retosInternos.tipoReto == 1 ? 'tipo-reto tipo-reto-color-compra' : (retosInternos.tipoReto == 2 ? 'tipo-reto tipo-reto-color-ejecucion' : 'tipo-reto tipo-reto-color-venta')">Gana {{retosInternos.montoPremio || "0"}} puntos</p-->
+                              </div>
+                              <div class="col-xs-4" style="  margin-top:2%;">
+                                <img src="{{retosInternos.imgMuestra}}" alt="" class="imgTReto"  ng-click=" showImgMuestra(retosInternos.imgMuestra)">
+                              </div>
+
+                            </div>
+
+                            <div class="row">
+                              <center>
+                                <img src="img/{{$root.proyect}}/retos/reto_cumplido_verde.svg" ng-if="retosInternos.status == 3" class=" img-fluid imgCumRetoMuestra">
+                                <img src="img/{{$root.proyect}}/retos/reto_vencido.svg" ng-if="retosInternos.status == 4 "  class=" img-fluid imgCumRetoMuestra"/>
+                              </center>
+                            </div>
+
+                            <div class="row">
+                              <center>
+
+                              <div class="progressBarContainer">
+                                  <div class="retoAvance-progressBar">
+                                      <div class="">
+                                                  <div class=" slider-comp"  style="display:{displayProgressbarType2};"  >
+                                           <div class="slider slider-horizontal" id="ex1Slider">
+                                              <div class="slider-track">
+                                                 <div class="slider-track-low" style="left: 0px; width: 0%;">
+                                                 </div>
+                                                 <div ng-if="retosInternos.status != 3 "  class="slider-selection" style="left: 0%; width: {{retosInternos.porcentajeAvance}}%; background:rgba(113, 227, 116, 0.{{retosInternos.porcentajeAvance}})"></div>
+                                                 <div ng-if="retosInternos.status == 3 " class="slider-selection" style="left: 0%; width: 100%; background:rgba(113, 227, 116, 0.1)" ></div>
+                                                 <div ng-if="retosInternos.status != 3 " class="slider-track-high" style="right: 0px; width: {{retosInternos.porcentajeFaltante}}%;"></div>
+                                                 <div ng-if="retosInternos.status == 3 " class="slider-track-high" style="right: 0px; width: 0%;"></div>
+                                              </div>
+                                              <div class="tooltip tooltip-main top in" role="presentation"
+                                                 style="left: 0%; margin-left: -14.5px;">
+                                                 <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                                 <div class="tooltip-inner" style="background:transparent;color:gray;">0</div>
+                                              </div>
+                                              <div ng-if="retosInternos.status != 3 " class="tooltip tooltip-main top in" role="presentation"
+                                                 style="left: {{retosInternos.porcentajeAvance}}%; margin-left: -14.5px;">
+                                                 <div class="tooltip-arrow" style="border-top-color: #71E374"></div>
+                                                 <div ng-if="retosInternos.tipoMedida == 1" class="tooltip-inner" style="background:#71E374">{{retosInternos.cantidadAvance}}</div>
+                                                 <div ng-if="retosInternos.tipoMedida == 2" class="tooltip-inner" style="background:#71E374">${{retosInternos.cantidadAvance}}</div>
+                                              </div>
+
+
+                                      <div ng-if="retosInternos.status == 3 " class="tooltip tooltip-main top in" role="presentation"
+                                         style="left: 100%; margin-left: -14.5px;">
+                                         <div class="tooltip-arrow" style="border-top-color: #71E374"></div>
+                                         <div ng-if="retos.tipoMedida == 1" class="tooltip-inner" style="background:#71E374">{{retosInternos.objetivo}}</div>
+
+                                         <div ng-if="retos.tipoMedida == 2" class="tooltip-inner" style="background:#71E374">${{retosInternos.objetivo}}</div>
+
+                                      </div>
+
+
+                                              <div class="tooltip tooltip-main top in" role="presentation"
+                                                 style="left: 100%; margin-left: -14.5px;">
+                                                 <div class="tooltip-arrow" style="border-top-color: transparent"></div>
+                                                 <div ng-if="retosInternos.tipoMedida != 2 " class="tooltip-inner" style="background:transparent; color:gray;">{{retosInternos.objetivo}}</div>
+                                                 <div ng-if="retosInternos.tipoMedida == 2" class="tooltip-inner" style="background:transparent; color:gray;">${{retosInternos.objetivo}}</div>
+                                              </div>
+                                              <div class="tooltip tooltip-min top" role="presentation" style="display: none;">
+                                                 <div class="tooltip-arrow"></div>
+                                                 <div class="tooltip-inner" ></div>
+                                              </div>
+                                              <div class="tooltip tooltip-max top" role="presentation" style="display: none;">
+                                                 <div class="tooltip-arrow"></div>
+                                                 <div class="tooltip-inner"  ></div>
+                                              </div>
+                                              <div ng-if="retosInternos.status != 3 " class="slider-handle min-slider-handle round" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="{{retosInternos.porcentajeAvance}}" tabindex="0" style="left: {{retosInternos.porcentajeAvance}}%; background: #71E374;border: 4px solid white;"></div>
+
+                                              <div ng-if="retosInternos.status == 3 " class="slider-handle min-slider-handle round" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="100" tabindex="0" style="left: 100%; background: #71E374;border: 4px solid white;"></div>
+
+                                              <div class="slider-handle max-slider-handle round hide" role="slider" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" tabindex="0" style="left: 0%;"></div>
+                                           </div>
+                                           <input id="ex8" data-slider-id="ex1Slider" type="text" data-slider-min="0" data-slider-max="20" data-slider-step="1" data-slider-value="{{retosInternos.porcentajeAvance}}" data-value="{{retosInternos.porcentajeAvance}}" value="{{retosInternos.porcentajeAvance}}" style="display: none;" disabled="disabled">
+
+                                        </div>
+                                        <div class="col-xs-12" ng-if="retosInternos.ejecucionDosFases" style="padding:0px">
+                                            <div class="col-xs-1" ng-if="retosInternos.displayFase1"><img src="./img/{{$root.proyect}}/retos/foto_stand_azul.svg" ng-click="fotoValidacionEjecucion('{{retosInternos}}',1,{{$index}})" class="fotoVal" style="width: 40px;"></div>
+                                            <div class="col-xs-1" ng-if="retosInternos.displayFase1success"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde.svg"  class="fotoVal" style="width: 40px;"></div>
+                                            <div class="col-xs-1 col-xs-offset-8" ng-if="!retosInternos.displayFase2 && !retosInternos.displayFase2success"><img src="./img/{{$root.proyect}}/retos/foto_stand_gris.svg"   class="fotoVal" style="width: 40px;"></div>
+                                            <div class="col-xs-1 col-xs-offset-8" ng-if="retosInternos.displayFase2"><img src="./img/{{$root.proyect}}/retos/foto_stand_azul.svg"  ng-click="fotoValidacionEjecucion('{{retosInternos}}',2,{{$index}})" class="fotoVal" style="width: 40px;"></div>
+                                            <div class="col-xs-1 col-xs-offset-8" ng-if="retosInternos.displayFase2success"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde.svg" class="fotoVal" style="width: 40px;"></div>
+                                        </div>
+                                        <div class="col-xs-12" ng-if="retosInternos.tipoReto == 2 && !retosInternos.ejecucionDosFases" style="padding:0px">
+                                            <div class="col-xs-1 col-xs-offset-4 " ng-if="retosInternos.status == 0||retosInternos.status == 1"><img src="./img/{{$root.proyect}}/retos/foto_stand_azul.svg" ng-click="fotoValidacionEjecucion('{{retosInternos}}',0,{{$index}})" class="fotoVal" style="width: 60px;"></div>
+                                            <div class="col-xs-1 col-xs-offset-4 " ng-if="retosInternos.status == 2"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde.svg"  class="fotoVal" style="width: 60px;"></div>
+                                            <div class="col-xs-1 col-xs-offset-4 " ng-if="retosInternos.status == 3"><img src="./img/{{$root.proyect}}/retos/foto_stand_verde_selector.svg"  class="fotoVal" style="width: 60px;"></div>
+                                        </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="">
+                                <div class="col-xs-3">
+                                  <img style="width:80%" src="{{retosInternos.logoFab}}" alt="">
+                                </div>
+                                <div class="col-xs-6">
+                                  <p ng-if="retosInternos.cantidadAvance != 0" class ="has-ganado-info">
+                                    <b  ng-if="retosInternos.tipoReto == 1 && retosInternos.tipoMedida == 1">Has comprado {{retosInternos.cantidadAvance}} piezas</b>
+                                    <b  ng-if="retosInternos.tipoReto == 3 && retosInternos.tipoMedida == 1">Has vendido {{retosInternos.cantidadAvance}} piezas</b>
+
+                                    <b  ng-if="retosInternos.tipoReto == 1 && retosInternos.tipoMedida == 2">Has comprado ${{retosInternos.cantidadAvance}}</b>
+                                    <b  ng-if="retosInternos.tipoReto == 3 && retosInternos.tipoMedida == 2">Has vendido ${{retosInternos.cantidadAvance}}</b>
+                                  </p>
+                                </div>
+                                <div class="col-xs-3">
+                                  <p class="detalle-reto-check" ng-click="showDetail('{{retosInternos.idReto}}',retosInternos)">Detalle</p>
+                                </div>
+                                <div style="clear:both"></div>
+                                <div id="showDetalle{{retosInternos.idReto}}" style= "display:none;">
+                                  <div class="terminos-titulo">
+                                    <p class="terminos-tit">Términos y Condiciones </p>
+                                  </div>
+                                  <div class="terminos-cont" ng-bind-html="">
+                                      {{retosInternos.terminos}}
+                                  </div>
+                                  <div class="">
+
+                                  </div>
+                                </div>
+                              </div>
+                            </center>
+
+
+
+                            <div ng-if = "retosInternos.tipoReto == 1 || retosInternos.tipoReto == 2 && retosInternos.status != 3  && retosInternos.status != 4 && !retosInternos.isGrupo" >
+                             <div ng-if = "retosInternos.tipoReto == 1 &&  retosInternos.status != 3   &&  retosInternos.status != 4 && !retosInternos.isGrupo && retosInternos.ticketCompra==true" class="img-validation-container img-validation-container-interno">
+                               <h4 >Valida tu Compra:</h4>
+                               <div class="upload-photo-container">
+                                 <div class="col-xs-1">
+                                   <center>
+                                     <p>1</p>
+                                   </center>
+                                 </div>
+                                 <div class="col-xs-7">
+                                   <center>
+                                     <p>Comprobante de Ticket</p>
+                                   </center>
+                                 </div>
+                                 <div class="col-xs-3" ng-click="validarFoto('{{retosInternos.idReto}}','{{retosInternos.status}}','{{retosInternos.tipoReto}}')">
+                                   <img src="img/icono_azul.png" alt="" class="img-fluid imgen-upload"  id="valItem{{retosInternos.idReto}}"  >
+                                 </div>
+                               </div>
+                             </div>
+                             <div class="validacion-container-compra" >
+                               <div class=" validacion-container" ng-repeat = "avancesRetos in retosInternos.avance  track by $index" data-ri="retosInternos">
+
+                                 <div class="item-validacion-container">
+                                   <div   ng-class="avancesRetos.estatus == 5|| avancesRetos.estatus == 1 ? 'col-xs-1 validacion-color-1 ' : (avancesRetos.estatus == 2 ? 'col-xs-1 validacion-color-2' : 'col-xs-1 validacion-color-3')" >
+                                     <center>
+                                       <p ng-if=" retosInternos.tipoReto == 1">{{$index+2}}</p>
+                                       <p ng-if=" retosInternos.tipoReto == 2">{{$index+1}}</p>
+                                     </center>
+
+                                   </div>
+                                   <div    ng-class="avancesRetos.estatus == 5 ? 'col-xs-7 text-validacion  validacion-color-1 ' : (avancesRetos.estatus == 2 ? 'col-xs-7 text-validacion  validacion-color-2' : 'col-xs-7 text-validacion  validacion-color-3')" >
+                                     <center>
+                                       <p style="text-align:left;" ng-if="(avancesRetos.estatus == 5|| avancesRetos.estatus == 1) && retosInternos.tipoReto == 1 && retosInternos.tipoMedida == 2">Validando por ${{avancesRetos.cantidad}}</p>
+                                       <p style="text-align:left;" ng-if="avancesRetos.estatus == 2 && retosInternos. tipoReto == 1 && retosInternos.tipoMedida == 2">Aprobado por ${{avancesRetos.cantidad}}</p>
+
+                                       <p style="text-align:left;" ng-if="(avancesRetos.estatus == 5|| avancesRetos.estatus == 1) && retosInternos.tipoReto == 1 && retosInternos.tipoMedida == 1">Validando por {{avancesRetos.cantidad}} productos</p>
+                                       <p style="text-align:left;" ng-if="avancesRetos.estatus == 2 && retosInternos.tipoReto == 1 &&  retosInternos.tipoMedida == 1 ">Aprobado por {{avancesRetos.cantidad}} productos</p>
+
+                                       <p style="text-align:left;" ng-if="avancesRetos.estatus == 3 && retosInternos.tipoReto == 1 ">Rechazado</p>
+
+
+                                       <p style="text-align:left;" ng-if="(avancesRetos.estatus == 5|| avancesRetos.estatus == 1|| avancesRetos.estatus == 4) && retosInternos.tipoReto == 2 ">Validando Imagen</p>
+                                       <p style="text-align:left;" ng-if="avancesRetos.estatus == 2 && retosInternos.tipoReto == 2 ">Aprobada</p>
+                                       <p style="text-align:left;" ng-if="avancesRetos.estatus == 3 && retosInternos.tipoReto == 2 ">Rechazada</p>
+                                     </center>
+
+                                   </div>
+                                   <div class="col-xs-3" style="padding-bottom: 5%">
+                                     <center>
+                                       <img src="img/logo_en_espera_fondo.png" alt="" ng-if="avancesRetos.estatus == 5|| avancesRetos.estatus == 1" class="position-mask-img" ng-click="showImgMuestra(avancesRetos.imagen)">
+                                       <img src="img/logo_ok_fondo.png" alt="" ng-if="avancesRetos.estatus == 2" class="position-mask-img" ng-click="showImgMuestra(avancesRetos.imagen)">
+                                       <img src="img/logo_rechazado.png" alt="" ng-if="avancesRetos.estatus == 3" class="position-mask-img" ng-click="showImgMuestra(avancesRetos.imagen)">
+
+                                       <img src="{{avancesRetos.imagen}}" alt="" class = "img-validacion img-fluid">
+                                     </center>
+                                   </div>
+                                 </div>
+                                 <hr class="separador-validacion"/>
+                               </div>
+                             </div>
+                            </div>
+
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- fin tarjeta reto -->
+                    </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="clear:both"></div>
+
+              </div>
+            </div>
+
+              <div class="modalV2-footer">
+                  <center>
+                      <div class="col-xs-12">
+                        <button class="btn  btn-primary" style="width: 100%;background-color:#c9c9ca;border:0;border-radius:0;" data-dismiss="modal">CERRAR</button>
+                      </div>
+                      <div style="clear:both;"></div>
+                    </center>
+              </div>
+        </div>
+    </div>
+ </div>
+
+ <div class="modal fade" id="modal-detalle-reto">
+  <div class="modal-dialog">
+    <div class="modalV2-generalContent">
+        <div class="modalV2-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        </div>
+
+        <div class="modalV2-body">
+    <center>
+      <h3 style="color: #01405D;" ng-if="!detalleGrupo">Detalle de Reto</h3>
+      <h3 style="color: #ff751a;" ng-if="detalleGrupo">Bono Mensual {{monthString}}</h3>
+    </center>
+  <h4 style="color: #01405D;" ng-if="!detalleGrupo">Descripción de Reto</h4>
+  <h4 style="color: #01405D;" ng-if="detalleGrupo">Descripción del Bono</h4>
+
+    <p>{{descripcionReto}}</p>
+    <p style="font-weight:bolder;">vigencia: {{vigenciaReto}}</p>
+    <br>
+    <div class="extras-container"  ng-repeat="extras in extrasArray">
+      <div class="col-xs-4">
+
+        <div class="" ng-repeat ="srcs in extras.content" >
+          <div ng-if="extras.type == 1" >
+            <img src="{{srcs}}" class="img-fluid" style = "max-width:100%;" ng-click="showImgMuestra('{{srcs}}')" >
+
+          </div>
+          <div ng-if="extras.type == 2 "  ng-click="showVidMuestra('{{srcs}}')" style="background:lightgray;">
+            <video  ng-click="showVidMuestra('{{srcs}}')"  poster="" style = " width:100%; height:auto;" ng-if="extras.type == 2"  id="vide-det{{$index}}">
+            </video>
+          </div>
+
+        </div>
+
+       </div>
+      <div class="col-xs-8">
+        <p class="titulo-extra" ng-if="extras.type == 1">Imagen {{$index+1}}</p>
+        <p class="titulo-extra" ng-if="extras.type == 2">Video {{$index+1}}</p>
+        <p class="desc-extra">{{extras.descripcion}}</p>
+      </div>
+    </div>
+    <hr class="hr-detalle">
+    <div class="terminos-titulo">
+      <p class="terminos-tit">Términos y Condiciones </p>
+    </div>
+    <div class="terminos-cont" ng-bind-html="trustAsHtml(terminosReto)">
+    </div>
+        </div>
+        <div class="modalV2-footer">
+          <center>
+
+              <div class="col-xs-12">
+                <button id="enviarValidacion" class="btn  btn-primary" style="width: 100%;background-image:linear-gradient(to right,rgb(255,92,41),rgb(230,30,98));" data-dismiss="modal" >Cerrar</button>
+              </div>
+              <div style="clear:both;"></div>
+            </center>
+        </div>
+    </div>
+</div>
+ </div>
+
+ <div class="modal fade" id="modal-bigImg-reto">
+  <div class="modal-dialog">
+      <div class="modalV2-generalContent">
+          <div class="modalV2-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          </div>
+
+          <div class="modalV2-body">
+      <center>
+          <img src="" alt="" class="imgTReto img-fluid" id="src-img">
+      </center>
+
+          </div>
+          <div class="modalV2-footer">
+            <center>
+
+                <div class="col-xs-12">
+                  <button id="enviarValidacion" class="btn  btn-primary" style="width: 100%;background:#fa731b;" data-dismiss="modal" >Aceptar</button>
+                </div>
+                <div style="clear:both;"></div>
+              </center>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal-bigVid-reto">
+  <div class="modal-dialog">
+      <div class="modalV2-generalContent">
+          <div class="modalV2-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          </div>
+
+          <div class="modalV2-body">
+      <center>
+        <video src="{{bigVid}}" autoplay controls style = " width:100%; height:auto;">
+
+        </video>
+      </center>
+
+          </div>
+          <div class="modalV2-footer">
+            <center>
+
+                <div class="col-xs-12">
+                  <button id="enviarValidacion" class="btn  btn-primary" style="width: 100%;background:#fa731b;" data-dismiss="modal" >Aceptar</button>
+                </div>
+                <div style="clear:both;"></div>
+              </center>
+          </div>
+      </div>
+  </div>
+</div>

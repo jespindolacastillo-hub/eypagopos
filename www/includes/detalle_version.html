@@ -1,0 +1,21 @@
+<div class = "modal fade" id="detalleVersion" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="padding-top: 10vh;" aria-hidden="true" data-backdrop="static">
+    <div class = "modal-dialog">
+        <div class = "modal-content">
+        <div ng-if="(!$root.isTPV && !$root.isGhia)" class="modal-header" style="background-image: url(&quot;img/{{$root.proyect}}/update/actualizacion.png&quot;);height: 30vh;background-size: cover;background-repeat: no-repeat;"></div>
+        <div ng-if="($root.isTPV || $root.isGhia)" class="modal-header" style="background-image: url(&quot;img/{{$root.proyect}}/update/actualizacion.png&quot;);height: 42vh;background-size: cover;background-repeat: no-repeat;"></div>
+            <div class = "modal-body">
+              <div class="row">
+                <div class="col-sm-12 col-xs-12 fuente_modelo colorGeneral" style="text-align: center;">
+                    <h2>Mejoras en la aplicación:</h2>
+                    <h4  class="colorGeneralSecundario">{{ detalleVersion }}</h4>
+                </div>
+                <div class="col-sm-12 col-lg-12" style="text-align: center;margin-bottom: 10%;">
+                    <button ng-click="closeVersionDetalles()" class="btn-lg btn-vm-new orange-gradient fuente_modelo"
+                            style="color: white;margin-top: 3vh;height: 7vh;width: 45vw;margin-bottom: 2vh;">Aceptar
+                    </button>
+                </div>
+             </div>
+           </div>
+        </div>
+    </div>
+</div>

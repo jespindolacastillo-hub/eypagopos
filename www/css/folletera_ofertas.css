@@ -1,0 +1,291 @@
+.contadorProductosAgregados{
+  background-color: red;
+color: white;
+position: absolute;
+font-family: sans-serif;
+border-radius: 20px;
+font-size: 0.3em;
+border: 1px solid red;
+width: 16px;
+text-align: center;
+margin-left: -13%;
+margin-top: 31%;
+font-weight: bolder;
+}
+
+.tabCajaMenufolletos{
+
+}
+
+.buttons-zinzout-container{
+  display: inline-block;
+}
+
+.paginator-container{
+  display: inline-block;
+}
+
+
+.oferta-fabricante{
+  width: 151px;
+border: 1px solid lightgray;
+font-size: 0.5em;
+display: inline-block;
+margin: 4%;
+box-shadow: 2px 2px 11px gray;
+border-radius: 5px;
+}
+
+.oferta-fabricante p{
+  width: 100%;
+  text-align: center;
+  margin-top: 2%;
+  color: gray;
+  font-size: 1.5em;
+}
+.oferta-fabricante img{
+  width: 90%;
+  margin-left: 4%;
+  margin-right: 4%;
+  margin-bottom: 4%;
+}
+
+.catologos-button{
+  background: #0d8ec6;
+  height: 3em;
+  vertical-align: middle;
+  text-align: center;
+  color: white;
+}
+
+.contenedor-paginador{
+  color: black;
+}
+
+.nombreFab{
+  font-weight: bolder;
+}
+
+.contenedor-catalogos-nuevo{
+  display: none;
+}
+
+.contenedor-catalogos{
+  display: none;
+}
+#sectionImg{
+  display: none;
+      height: 99%;
+}
+
+.contenedor-info-fabricante{
+  border: 1px solid lightgray;
+  box-shadow: 1px 1px 11px gray;
+  border-radius: 7px;
+  margin: 2%;
+}
+
+.info-fabricante-cuponera div {
+    text-align: left;
+}
+
+.info-fabricante-cuponera {
+    border-bottom: 1px solid lightgray;
+}
+.seprador-tarjeta-oferta{
+  width: 78%;
+  border: 1px solid lightgray;
+}
+
+.icon_position{
+  color: #dd3834 !important;
+  display: inline-block;
+  font-size: 1.2em !important;
+}
+.text_nombreDist{
+  color: lightgray;
+  display: inline-block;
+}
+
+.toggle-dist{
+  display: inline-block;
+background-image: url(../img/selector.svg);
+background-repeat: no-repeat;
+background-position-x: right;
+background-position-y: bottom;
+background-size: 45%;
+float: right;
+width: 30%;
+height: 45px;
+}
+.container-location{
+  float: left;
+  margin-left: 4%;
+  margin-top: 2%;
+}
+.img-distribuidor{
+  width: 100%;
+}
+.info-dist-detalle{
+  padding-left: 2%;
+  padding-top: 3%;
+  color: lightgray;
+}
+
+.nombre-descripcion{
+  font-weight: bolder;
+  color: gray;
+  font-size: 1.5em;
+}
+
+.icon-nuevos-indicador{
+  font-family: vm_iconos;
+      font-size: 2em;
+      padding-top: 85%;
+}
+.delete-producto-agregado{
+  color: black !important;
+}
+
+.fechaFab{
+  margin-top: -6% !important;
+}
+
+.contenedor-ofertastontas {
+    overflow-y: scroll;
+}
+
+.contenedor-imagenes-folletos img{
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+}
+
+.catologos-button p{
+    margin-top: 10%;
+}
+#tabCajaMenu-folletos{
+  background-color: #ffffff;
+  margin-bottom: 0;
+  border-top: 1px solid lightgray;
+  font-size: 1.4em;
+  /* position: fixed; */
+  height: 10%;
+  width: 100%;
+  box-shadow: 0px 2px 3px lightgray;
+}
+
+#tabCajaMenu-folletos>div {
+    border-right: 1px solid lightgray;
+        /* margin: -13px 0px -34px 0px; */
+    height: 100%;
+}
+
+
+.prod-agregados-icon{
+  font-family: vm_iconos;
+  font-size: 1.7em;
+}
+
+#contador-folletos{
+    line-height: 2.5em;
+    margin-left: 20%;
+    }
+
+  #back-folletos{
+    float: left;
+    font-size: 2.5em;
+    line-height: 0.7em;
+    font-weight: lighter;
+    color: black;
+    margin-top: -1%;
+  }
+
+  #fow-folletos{
+    float: right;
+    font-size: 2.5em;
+    line-height: 0.7em;
+    font-weight: lighter;
+    color: black;
+    margin-top: -1%;
+    }
+
+    .zoom-out{
+      font-family: vm_iconos;
+      color: black;
+      display: inline-block;
+      font-size: 1.3em;
+      margin-right: 1%;
+    }
+
+    .zoom-in{
+      font-family: vm_iconos;
+      color: black;
+      display: inline-block;
+      font-size: 1.3em;
+    }
+
+    .my-parent{
+      height: 100% !important;
+    }
+
+    .nuevos-contador{
+      display: inline-block;
+      background: red;
+      width: 20px;
+      border-radius: 15px;
+    }
+    .modal-ayuda{
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      color: rgba(0, 0, 0, 0.34);
+      background-image: url(../img/zoom_oferts.png);
+
+    }
+    .imagen-ayuda{
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      }
+.productos-contador{
+  display: inline-block;
+  background: red;
+  width: 20px;
+  border-radius: 15px;
+  position: absolute;
+  margin-top: 32%;
+  margin-left: 28%;
+  color: white;
+}
+
+ #checkCustom:checked + label::after {
+   content: '';
+   position: absolute;
+   width: 1.2ex;
+   height: 0.4ex;
+   background: rgba(0, 0, 0, 0);
+   top: 0.9ex;
+   left: 0.4ex;
+   border: 3px solid red;
+   border-top: none;
+   border-right: none;
+   -webkit-transform: rotate(-45deg);
+   -moz-transform: rotate(-45deg);
+   -o-transform: rotate(-45deg);
+   -ms-transform: rotate(-45deg);
+   transform: rotate(-45deg);
+}
+
+.buscadorBarra{
+  border-radius: 5px;
+    border: solid white;
+    margin-top: 1%;
+}
+.icon-bar-custom{
+  font-weight: lighter !important;
+}

@@ -1,0 +1,390 @@
+<!--Montos Telcel Tiempo Aire-->
+<div class="modal fade" id="modal-telcel-airtime" tabindex="-1" role="dialog" aria-labelledby="modalHTML">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <div class="header_unefon">
+
+                <div class="row">
+                    <div class="col-xs-12">
+                        <img width="167" height="52" class="center-block" src="img/general/carriers/{{companiaTA}}_big.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="telcel_tiempo">
+              <div class="row" style="overflow: scroll;height: 60vh;" >
+                  <div class="col-xs-4" data-cc="{{catalogCompPrice}}" ng-repeat="catalogCompPrice in objCompanyTA.price" >
+                      <div class="cont_ta cerrar hvr-push" ng-click="agregarRecargaVenta({{catalogCompPrice}});$event.stopPropagation();$event.preventDefault();">
+                          <img width="72" height="23" id="ta{{catalogCompPrice.monto_TA}}"   class="logo_telcel center-block nextBtn" src="img/general/carriers/telcel_logo_icon.svg" alt="">
+                          <h2 class="precio_telcel" >${{catalogCompPrice.monto_TA}}</h2>
+                      </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--Montos Telcel Datos-->
+<div class="modal fade" id="modal-telcel-datos" tabindex="-1" role="dialog" aria-labelledby="modalHTML">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <div class="header_unefon">
+
+                <div class="row">
+                    <div class="col-xs-12">
+                        <img width="167" height="52" class="center-block" src="img/general/carriers/{{companiaTA}}_big.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="telcel_tiempo">
+              <div class="row" style="overflow: scroll;height: 62vh;">
+                  <div class="col-xs-4" ng-repeat="catalogData in catalogDatasTelcel" Style="margin-bottom: 4vh;">
+                      <div class="cont_telcel_datos hvr-push" ng-click="agregarPlanesTelcelVenta({{catalogData}});$event.stopPropagation();$event.preventDefault();" style="line-height: 0 !important;height:94px !important;">
+                          <div class="recarga_datos" style="height:70px !important;">
+                              <div class="col-xs-12" style="height:25% !important;">
+                                  <img width="72" height="23" class="center-block img-responsive" src="img/general/carriers/telcel_logo_icon.svg" alt="">
+                              </div>
+                              <br>
+                              <div class="col-xs-12" style="height:56% !important;overflow-y: auto;">
+                                  <p class="datos_cant">
+                                      <strong style="font-size:1.420em; font-weight: bold;">{{catalogData.Cantidad}}</strong>
+                                  </p>
+                              </div>
+                              <div class="col-xs-12" style="height:auto% !important;top: 7px;">
+                                  <p class="datos_cant2">
+                                      {{catalogData.Monto | currency }}
+                                  </p>
+                              </div>
+                          </div>
+                          <div class="vigencia_datos" style="padding-top: 8px;">
+                              {{catalogData.Vigencia}}
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Montos Telcel Planes-->
+<div class="modal fade" id="modal-telcel-planes" tabindex="-1" role="dialog" aria-labelledby="modalHTML">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <div class="header_unefon">
+
+                <div class="row">
+                    <div class="col-xs-12">
+                        <img width="167" height="52" class="center-block" src="img/general/carriers/{{companiaTA}}_big.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="telcel_tiempo">
+              <div class="row" style="overflow: scroll;height: 67vh;">
+                  <div class="col-xs-12" ng-repeat="catalogPlans in catalogPlansTelcel" Style="margin-bottom: 4vh;">
+                      <div class="cont_planes_amigo" ng-click="agregarPlanesTelcelVenta({{catalogPlans}});$event.stopPropagation();$event.preventDefault();">
+                          <div class="col-xs-5">
+                              <div class="contenedor_planes_amigo">
+                                  <div class="col-xs-12">
+                                      <p class="telcel_planes_txt" style="margin-left: -16px;">
+                                          <strong style="font-size: 1.400em; text-align: center;" >{{catalogPlans.Descripcion}}</strong>
+                                      </p>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="col-xs-7">
+                              <p class="telcel_planes_txt2">
+                                  {{catalogPlans.Cantidad}}
+                              </p>
+                              <p class="telcel_planes_txt2">
+                                  {{catalogPlans.Monto | currency }}
+                              </p>
+                              <div class="col-xs-4">
+                                  <br>
+                              </div>
+                              <div class="col-xs-8">
+                                  <img width="72" height="23" class="center-block img-responsive" src="img/general/carriers/telcel_logo_icon.svg" alt="">
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Montos Carrier Generico-->
+<div class="modal fade" id="modal-ta-generico" tabindex="-1" role="dialog" aria-labelledby="modalHTML">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <div class="header_unefon">
+
+                <div class="row">
+                    <div class="col-xs-12">
+                        <img width="167" height="52" class="center-block" src="img/general/carriers/{{companiaTA}}_big.svg" alt="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="telcel_tiempo">
+                <div class="row" style="overflow: scroll;height: 60vh;" >
+                    <div class="col-xs-4" ng-repeat="catalogCompPrice in objCompanyTA.price" Style="margin-bottom: 2vh;">
+                        <div class="cont_amount cont_ta_{{replaceText(companiaTA,' ','')}} cerrar hvr-push" ng-click="agregarRecargaVenta({{catalogCompPrice}});$event.stopPropagation();$event.preventDefault();">
+                            <img width="72" height="23" class="logo_telcel center-block" src="img/general/carriers/{{companiaTA}}_logo_icon.svg" alt="">
+                            <h2 class="precio_telcel">${{catalogCompPrice.monto_TA}}</h2>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Imprimir TICKET TPV-->
+<div class="modal fade" id="modal-imprimir" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div id="impreTPV" class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <br>
+      <div class="modal-body">
+        <img src="img/sales/impresion_ticket.svg" class="img-responsive center-block " style="height:20vw;">
+        <h3 class="text-center" style="font-size: 2.24375rem;color: #262c65;letter-spacing: 2px;">¿DESEA IMPRIMIR SU TICKET?</h3>
+        <br>
+        <div class="row">
+          <div class="col-xs-6">
+            <button type="button" class="btn btn-danger red hvr-push btnCancelarRojo" data-dismiss="modal">CANCELAR</button>
+          </div>
+          <div class="col-xs-6">
+            <button type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click="imprimirTicketTPV();">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal enviar ticket-->
+<div class="modal fade" id="modal-comprobante" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div id="impreTPV" class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <div class="fuente_modelo colorGeneral">
+        <div style="padding: 15px;">
+          <h6 class="modal-title textoTitulo">VENTA CERRADA</h6>
+          <h6 class="modal-title textoTitulo">EXITOSAMENTE</h6>
+          <img src="img/{{$root.proyect}}/sales/icono_envio_ticket.svg" class="img-responsive center-block " ng-style="isTPV ? { 'max-width':'11.5vw'} : { 'max-width': '21.5vw' }">
+          <br>
+          <h6 class="modal-title" id="myModalLabel" style="text-align: center;font-size:1.8125rem;">¿Envíar Ticket?</h6>
+        </div>
+      </div>
+      <br>
+      <div class="modal-body">
+        <ul class="nav nav-servicios fuente_modelo tipoEnvioCierraVenta" style="text-align:center">
+          <li ng-class="{'active':viewEnvioCorreo}" Style="border-radius: 20px 0px 0px 20px;"><a data-toggle="tab" href="javascript:void(0)" ng-click="changeEnvioCorreo()" Style="border-radius: 20px 0px 0px 20px;" class="textoDeEnvioCerrarVenta">Correo</a></li>
+          <li ng-class="{'active':viewEnvioTelefono}" Style="border-radius: 0px 20px 20px 0px;"><a data-toggle="tab" href="javascript:void(0)" ng-click="changeEnvioTelefono()" Style="border-radius: 0px 20px 20px 0px;" class="textoDeEnvioCerrarVenta">Celular</a></li>
+        </ul>
+      </div>
+      <br>
+      <div class="col-xl-12 col-lg-12 divInputsCierraVenta">
+        <div class="tab-content">
+          <div id="envio-correo" ng-if="viewEnvioCorreo">
+            <div class="form-group text-left" id="buscarEmailNavId">
+              <input ng-focus="scrollDown();" type="email" data-ng-keydown="buscarEmailFromNav()" ng-model="comprobante.correoEnvio" id="correoEnvio" class="form-control inputsCierraVenta" placeholder="nombre@dominio" />
+              <div ng-repeat="email in emailsFromDB" class="angucomplete-title ng-binding ng-scope autoComplete" ng-if="emailsFromDB.length > 0" ng-click="selectedEmail('{{email.valor}}')" style="font-size: 1em; padding-top: 2vh;height: 6vh;">{{email.valor}}</div>
+            </div>
+          </div>
+          <div id="envio-sms" ng-if="viewEnvioTelefono">
+            <div class="form-group text-left">
+              <input ng-focus="scrollDown();" ng-change="buscarPhoneFromNav()" type="tel" ng-model="comprobante.telefonoEnvio" id="telefonoEnvio" class="form-control inputsCierraVenta" placeholder="000 000 0000" />
+              <div ng-repeat="phone in phonesFromDB" class="angucomplete-title ng-binding ng-scope autoComplete" ng-if="comprobante.telefonoEnvio !== null && phonesFromDB.length > 0" ng-click="selectedPhone({{phone.valor}})" style="font-size: 1em; padding-top: 2vh;height: 6vh;">{{phone.valor}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="text-align: center;">
+        <div>
+          <div ng-if="" class="col-xs-12 text-center">
+
+            <button class="btn btn-primary blue btn-success-modal" ng-click="" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;">IMPRIMIR</button>
+
+          </div>
+        </div>
+
+        <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+          <div class="col-xs-6">
+            <button class="btn btnCancelarRojo" ng-click="closeModalComprobante();$event.stopPropagation();$event.preventDefault();">No enviar</button>
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btnAceptarAzul" ng-click="validarDatosComprobante();$event.stopPropagation();$event.preventDefault();">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Success-->
+<div class="modal fade" id="modal-successTE" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+              src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <div class="fuente_modelo">
+        <div style="padding: 25px 0px 0px 0px;">
+          <img src="img/{{$root.proyect}}/ps/icono_envio.svg" class="img-responsive center-block "
+            ng-style="isTPV ? { 'max-width':'11.5vw'} : { 'max-width': '13.5vw' }">
+        </div>
+      </div>
+      <br>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12 fondo_recarga_successTA">
+              <h3 class="title-modal-monedero-white text-center colorGeneralTerciario" style="font-size: 1.7em;">¡Venta exitosa!</h3>
+          </div>
+
+          <div class="col-xs-12" style="font-size: 1em; margin-top: 4vh;">
+            <div class="col-xs-4 col-xs-offset-4 ng-scope" style="padding: 0;">
+              <img src="{{imgCarrier}}" width="100%" height="auto">
+            </div>
+
+            <div class="col-xs-7" style="padding-right:0;margin-top: 1vh;">Código de autorización</div>
+            <div class="col-xs-5 text-left colorGeneralTerciario" style="padding-left: 0;margin-top: 1vh;">{{responseTE.codAut}}</div>
+
+            <div class="col-xs-3" style="padding-right:0;margin-top: 1vh;">Folio</div>
+            <div class="col-xs-9 text-left colorGeneralTerciario" style="padding-left: 0;margin-top: 1vh;">{{responseTE.folio}}</div>
+
+            <div class="col-xs-7" style="padding-right:0;margin-top: 1vh;">Monto Total</div>
+            <div class="col-xs-5 text-left colorGeneralTerciario h4" style="padding-left: 0;margin-top: 1vh;">{{responseTE.total | currency}}</div>
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero" ng-click="modalComprobante();$event.stopPropagation();$event.preventDefault();">Enviar Recibo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Model Success-->
+<!-- Modal Success-->
+<div class="modal fade" id="modal-successTelepeajes" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="modal-header text-center">
+  					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+  				</div>
+          <div class="col-xs-12 fondo_recarga_successTA">
+              <h3 class="title-modal-monedero-white text-center" style="margin: 15% 0 0 0;font-size: 1.7em;">¡Venta exitosa!</h3>
+          </div>
+
+          <div class="col-xs-12" style="font-size: 1em; color: #262c65; margin-top: 2vh;">
+            <div class="col-xs-4 col-xs-offset-4 ng-scope" style="padding: 0;">
+              <img src="{{imgCarrier}}" width="100%" height="auto">
+            </div>
+
+            <div class="col-xs-12" style="margin: 5px 0px;">
+              <div class="col-xs-6 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">Autorización</h3>
+              </div>
+              <div class="col-xs-6 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">{{responseTelepeaje.authCarrier}}</h3>
+              </div>
+            </div>
+
+            <div class="col-xs-12" style="margin: 5px 0px;">
+              <div class="col-xs-6 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">Folio</h3>
+              </div>
+              <div class="col-xs-6 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding" style="font-size: 1em">{{responseTelepeaje.folio}}</h3>
+              </div>
+            </div>
+
+            <div class="col-xs-12" style="margin: 5px 0px;">
+              <div class="col-xs-6 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding totalesPSExito" style="font-size: 1.6em;">Monto Total</h3>
+              </div>
+              <div class="col-xs-6 ng-scope">
+                <h3 class="text-center title-modal-general ng-binding totalesPSExito" style="font-size: 1.6em;">{{responseTelepeaje.total | currency}}</h3>
+              </div>
+            </div>
+
+            <!-- <div class="col-xs-6" style="padding-right:0;margin-top: 1vh;">Autorización</div>
+            <div class="col-xs-6 text-right" style="padding-left: 0;margin-top: 1vh;">{{responseTelepeaje.authCarrier}}</div> -->
+
+            <!-- <div class="col-xs-6" style="padding-right:0;margin-top: 1vh;">Folio</div>
+            <div class="col-xs-6 text-right" style="padding-left: 0;margin-top: 1vh;">{{responseTelepeaje.folio}}</div> -->
+
+            <!-- <div class="col-xs-6">
+              <h3 class="text-center title-modal-general ng-binding totalesPSExito">Monto Total</h3>
+            </div>
+            <div class="col-xs-6 text-right" style="padding-left: 0;margin-top: 1vh;">{{responseTelepeaje.total | currency}}</div> -->
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero" ng-click="modalComprobante();$event.stopPropagation();$event.preventDefault();">Enviar Recibo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

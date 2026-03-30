@@ -1,0 +1,378 @@
+<!--Modal Scaneo de Tarjeta-->
+<div class="modal fade" id="modalScanCard" tabindex="-1" role="dialog" aria-labelledby="modalScanCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">SACA UNA FOTO DE TU TARJETA DE CRÉDITO O DÉBITO</h3>
+          </div>
+          <div class="col-xs-6 col-xs-offset-3 col-sm-4 col-xs-offset-4" Style="padding: 8vh 0 0;">
+            <img ng-src="img/monedero/icono_scan_card.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero" ng-click="scanCard()">IR AL ESCANER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Sin Phone-->
+<div class="modal fade" id="modalNotPhone" tabindex="-1" role="dialog" aria-labelledby="modalNotPhone">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">NÚMERO CELULAR NO REGISTRADO</h3>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" Style="padding: 2vh 0 0;">
+            <h3 class="text-center text-modal-monedero">Detectamos que no has registrado tu número celular, ingresa al modulo de perfil y registralo para poder realizar este proceso.</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Confirmar Datos de Tarjeta-->
+<div class="modal fade" id="modalConfirmCard" tabindex="-1" role="dialog" aria-labelledby="modalConfirmCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">CONFIRMA LOS DATOS DE TU TARJETA</h3>
+          </div>
+          <div class="col-xs-6 col-xs-offset-3 col-sm-4 col-xs-offset-4" Style="padding: 5vh 0 0;">
+            <img ng-if="newCard.cardType == 'Visa'" ng-src="img/monedero/icono_confirm_card.svg" class="img-responsive" width="100%" height="auto">
+            <img ng-if="newCard.cardType == 'MasterCard'" ng-src="img/general/monedero/tarjeta_mastercard.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="margin-top: 8vh;">
+            <div class="col-xs-12">
+              <span class="title-confirm-card">Número de Tarjeta</span><br>
+              <span class="text-confirm-card">{{newCard.cardNumber}}</span>
+            </div>
+            <div class="col-xs-6" style="margin-top: 5vh;">
+              <span class="title-confirm-card">Vence el</span>
+            </div>
+            <div class="col-xs-6 text-right" style="margin-top: 5vh;">
+              <span class="expiry-card">{{newCard.expiryMonth}}/{{newCard.expiryYear | numberPhoneShort : "-2"}}</span>
+            </div>
+          </div>
+          <div class="col-xs-12">
+            <hr/>
+          </div>
+          <div class="col-xs-12">
+            <h3 class="text-center confirm-card-button">¿TUS DATOS SON CORRECTOS?</h3>
+          </div>
+          <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+            <button class="btn btn-block btn-cancel-modal text-center" ng-click="errorDatosScanCard();">
+              <CENTER>
+                <img ng-src="img/monedero/icono_cancel_card.svg" class="img-responsive" style="height:3vh; width:auto;">
+              </CENTER>
+            </button>
+          </div>
+          <div class="text-center col-xs-5 button-success-modal">
+            <button class="btn btn-block btn-success-modal text-center" ng-click="openAddIDCard()">
+              <CENTER>
+                <img ng-src="img/monedero/icono_success_card.svg" class="img-responsive" style="height:3vh; width:auto;">
+              </CENTER>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Error Add Card-->
+<div class="modal fade" id="modalErrorScanCard" tabindex="-1" role="dialog" aria-labelledby="modalErrorScanCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">¿LOS DATOS DE TU TARJETA NO SON CORRECTOS?</h3>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" Style="padding: 2vh 0 0;">
+            <h3 class="text-center text-modal-monedero">Regresa al escáner para tomar nuevamente la imagen de tu tarjeta</h3>
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero"  ng-click="scanCard()">REGRESAR AL ESCANER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Scaneo de INE-IFE-->
+<div class="modal fade" id="modalScanIDCard" tabindex="-1" role="dialog" aria-labelledby="modalScanIDCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">SACA UNA FOTO DE TU INE</h3>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" Style="padding: 2vh 0 0;">
+            <h3 class="text-center text-modal-monedero">Verifica que el nombre de tu tarjeta sea el mismo de tu INE</h3>
+          </div>
+          <div class="col-xs-6 col-xs-offset-3 col-sm-4 col-xs-offset-4" Style="padding: 5vh 0 0;">
+            <img ng-src="img/monedero/icono_scan_ine.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero" ng-click="getFotoIne()">IR AL ESCANER</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Confirmar Datos de INE-->
+<div class="modal fade" id="modalConfirmIDCard" tabindex="-1" role="dialog" aria-labelledby="modalConfirmIDCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">CONFIRMA LOS DATOS DE TU INE</h3>
+          </div>
+          <div class="col-xs-6 col-xs-offset-3 col-sm-4 col-sm-offset-4" Style="padding: 5vh 0 0;">
+            <img ng-src="img/monedero/icono_confirm_ine.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="margin-top: 8vh;">
+            <div class="col-xs-12">
+              <span class="title-confirm-card">Nombre</span><br>
+              <span class="text-confirm-card">{{newIDCard.name}}</span>
+            </div>
+          </div>
+          <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+            <button class="btn btn-block btn-cancel-modal text-center" onClick="$('#modalConfirmIDCard').modal('hide');">
+              <CENTER>
+                <img ng-src="img/monedero/icono_cancel_card.svg" class="img-responsive" style="height:3vh; width:auto;">
+              </CENTER>
+            </button>
+          </div>
+          <div class="text-center col-xs-5 button-success-modal">
+            <button class="btn btn-block btn-success-modal text-center" ng-click="getTokenMonedero()">
+              <CENTER>
+                <img ng-src="img/monedero/icono_success_card.svg" class="img-responsive" style="height:3vh; width:auto;">
+              </CENTER>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal GET TOKEN Monedero-->
+<div class="modal fade" id="modalGetTokenMonedero" tabindex="-1" role="dialog" aria-labelledby="modalGetTokenMonedero">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-2 col-xs-offset-5" Style="padding: 5vh 0 0;">
+            <img ng-src="img/monedero/icono_token_monedero.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">TE HEMOS ENVIADO UN TOKEN A TU NÚMERO CELULAR TERMINACIÓN</h3>
+          </div>
+          <div class="col-xs-12 text-center">
+            <span class="title-modal-monedero">{{celularToken | numberPhoneShort : "-4"}}</span>
+          </div>
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">Ingresa el Código</h3>
+          </div>
+          <div class="col-xs-8 col-xs-offset-2">
+            <input type="number" id="tokenUsuario" class="input-tokenMonedero" ng-model="sendTarjeta.tokenUsuario" onkeypress="return ((event.charCode >= 48 && event.charCode <= 57) && ( this.value.length < 6 ))">
+          </div>
+          <div class="col-xs-12 text-center" style="margin-top: 5vh;">
+            <span class="text-center title-reenviartoken-monedero" ng-click="getTokenMonedero(true)">Reenviar Código</span>
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="margin-top: 5vh;">
+            <div class="col-xs-12 text-center">
+              <label class="text-alias-monedero">Alias Tarjeta</label>
+            </div>
+            <div class="col-xs-12">
+              <input type="text" class="form-control iput-alias-monedero" ng-model="sendTarjeta.alias" />
+            </div>
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero" ng-click="sendServiceTarjeta()">ENVIAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Success Add Card-->
+<div class="modal fade" id="modalSuccessAddCard" tabindex="-1" role="dialog" aria-labelledby="modalSuccessAddCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-2 col-xs-offset-5" Style="padding: 5vh 0 0;">
+            <img ng-src="img/monedero/icono_success monedero.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">GRACIAS YA RECIBIMOS TUS DATOS Y ESTAMOS EN PROCESO DE VERIFICARLOS</h3>
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero"  data-dismiss="modal" aria-label="Close">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--Modal Error Add Card-->
+<div class="modal fade" id="modalErrorAddCard" tabindex="-1" role="dialog" aria-labelledby="modalErrorAddCard">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-monedero">{{messageErrorAddCard}}</h3>
+          </div>
+          <div class="text-center col-xs-12">
+            <button class="btn btn-block btn-modal-monedero"  data-dismiss="modal" aria-label="Close">ACEPTAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--MODAL DescargaApp-->
+<div class="modal fade" id="modal-descargarAppMonedero" tabindex="-1" role="dialog" aria-labelledby="modal-descargarAppMonedero">
+  <div class="modal-dialog" role="document">
+    <div id="impreTPV" class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <div>
+      <div style="padding: 15px;">
+        <h6 class="modal-title textoTitulo " id="myModalLabel">BAJA LA APLICACIÓN EN TU</h6>
+        <h6 class="modal-title textoTitulo " id="myModalLabel">TELÉFONO PARA PODER</h6>
+        <h6 class="modal-title textoTitulo " id="myModalLabel">REALIZAR ESTE PROCESO</h6>
+      </div>
+      <div class="modal-header text-center">
+        <button type="button" class="close"><img src="img/{{$root.proyect}}/iconos_header/descarga_icon.svg" width="60"></button>
+      </div>
+      <br>
+      <div class="form-group">
+        <div class="col-xs-10 col-xs-offset-1">
+        <input type="number" ng-model="numeroDescargaApp" id="numDescargaApp" class="form-control inputsCierraVenta" placeholder="Número de celular"/>
+        </div>
+      </div>
+            <br>
+            <br>
+        <div  class="row" style="text-align: center;">
+          <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+            <div class="col-xs-6">
+                <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+            </div>
+            <div class="col-xs-6">
+                <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="solicitarDescargaApp();$event.stopPropagation();$event.preventDefault();">ENVIAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Agregar celular-->
+<div class="modal fade" id="cambioCelular" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-general">AGREGAR CELULAR</h3>
+          </div>
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;margin-bottom:5vh;">
+            <img ng-src="./img/perfil/icono_cambiar_cel.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+            <label class="text-alias-monedero">Para activar una tarjeta es necesario corroborar tu número celular.</label>
+          </div>
+          <div class="col-xs-12" Style="margin-top: 5vh;">
+  					<div class="form-group">
+              <label class="control-label label-modal-perfil" for="celularNuevo">Ingresa tu número de Celular</label>
+  						<input type="number" ng-model="serviceTokenCel.nuevo" name="celularNuevo" class="form-control input-recuperaTienda" placeholder="10 Dígitos" onkeypress="return ( this.value.length < 10 )" />
+  					</div>
+  				</div>
+  				<div class="col-xs-5 col-xs-offset-1" Style="padding:2vh">
+  					<button type="button" data-dismiss="modal" aria-label="Close" class="btn btn-block btnCancelarRojo" >CANCELAR</button>
+  				</div>
+  				<div class="col-xs-5" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btnAceptarAzul" ng-click="sendServiceToken();$event.stopPropagation();$event.preventDefault();">GUARDAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal de validación por sms-->
+<div class="modal fade" id="verificacionSMS" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;margin-bottom:5vh;">
+            <img ng-src="./img/registro/incon_verificacion_sms.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="text-recuperarTienda">Se ha enviado un código SMS para confirmar tu cuenta</p>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-top:1.4vh">
+              <span class="tel-recuperarTienda">{{serviceTokenCel.nuevo}}</span>
+          </div>
+          <div class="col-xs-12" Style="margin-top:3vh;">
+              <div class="form-group" id="content-nombreTienda">
+                <input type="number" ng-model="serviceTokenCel.codigo" class="form-control input-recuperaTienda" Style="text-align: center;" placeholder="Introduce Código" />
+              </div>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-bottom:2vh; padding:0;">
+              <span class="reenvio-codigo" ng-click="sendServiceToken(true);$event.stopPropagation();$event.preventDefault();">¿No te llegó el código?</span>
+          </div>
+  				<div class="col-xs-6 col-xs-offset-3" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btnAceptarAzul" ng-click="sendServiceCelular();$event.stopPropagation();$event.preventDefault();">CONFIRMAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,169 @@
+	
+<div ng-if="seccion == 'corte'" class=" margen-minegocio">
+	<div class="">
+		<div class="text-center">
+			<div class="col-xs-4 vcenter" style="height: 50px;">
+				<span style="font-weight: bold;">Estado de resultados</span>
+			</div>
+			<div class="col-xs-4 vcenter" style="height: 50px;">
+				<p style="font-weight: bold; color: black; margin-top: 10px">
+					Ganancia: <span style="color: #00CFCF;">$500.00</span>
+				</p>
+			</div>
+			<div class="col-xs-4 vcenter" style="height: 50px;">
+				<button class="btn btn-primary" ng-click="cargarDatePicker(); modalDetalle();">Detalle</button>
+			</div>
+		</div>
+		<div class="">
+			<div class="col-xs-12">
+				<div class="table-responsive">
+					<table class="table table-striped">
+						<thead>
+							<tr>
+								<th>Descripción</th>
+								<th>Monto</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Ingreso del día</td>
+								<td>$9800.00</td>
+							</tr>
+							<tr>
+								<td>Proveedores</td>
+								<td>$8000.00</td>
+							</tr>
+							<tr>
+								<td>Comisiones</td>
+								<td>$400.00</td>
+							</tr>
+							<tr>
+								<td>Servicios Pagados</td>
+								<td>$9800.00</td>
+							</tr>
+							<tr>
+								<td>Nómina</td>
+								<td>$8000.00</td>
+							</tr>
+							<tr>
+								<td>Consumo Personal</td>
+								<td>$400.00</td>
+							</tr>
+							<tr>
+								<td>Otros</td>
+								<td>$8000.00</td>
+							</tr>
+							<tr>
+								<td>Ganancia del día</td>
+								<td>$8000.00</td>
+							</tr>
+							<tr>
+								<td>Acumulado del mes</td>
+								<td>$400.00</td>
+							</tr>
+							<tr>
+								<td>Acumulado del año</td>
+								<td>$8000.00</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="modal-detalle">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<h3>Detalle de corte de caja</h3>
+					</div>
+					<div class="row text-center">						
+						<div class="col-xs-6">
+							De: <input type="text" class="form-control" ng-click="test();" id="fecha3" placeholder="Fecha inicio">
+						</div>
+						<div class="col-xs-6">
+							A: <input type="text" class="form-control" id="fecha4" placeholder="Fecha fin">
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="table-responsove">
+								<table class="table table-striped">
+									<thead>
+										<tr class="text-center">
+											<th>Descripción</th>
+											<th>Cantidad</th>
+											<th>Monto</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td>Salidas</td>
+											<td></td>
+											<td class="text-right">$9800.00</td>
+										</tr>
+										<tr>
+											<td>Proveedores</td>
+											<td class="text-center" >50</td>
+											<td class="text-right">$10000.00</td>
+										</tr>
+										<tr>
+											<td>Pago promedio</td>
+											<td></td>
+											<td class="text-right">$8000.00</td>
+										</tr>
+										<tr>
+											<td>Pago comisiones</td>
+											<td></td>
+											<td class="text-right">$200.00</td>
+										</tr>
+										<tr>
+											<td>Total clientes</td>
+											<td class="text-center">50</td>
+											<td></td>
+										</tr>
+										<tr>
+											<td>Salidas</td>
+											<td></td>
+											<td class="text-right">$9800.00</td>
+										</tr>
+										<tr>
+											<td>Salidas</td>
+											<td></td>
+											<td class="text-right">$9800.00</td>
+										</tr>
+										<tr>
+											<td>Salidas</td>
+											<td></td>
+											<td class="text-right">$9800.00</td>
+										</tr>
+										<tr>
+											<td>Salidas</td>
+											<td></td>
+											<td class="text-right">$9800.00</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-12 text-center">
+							<button class="btn btn-primary" ng-click="modalDetalleClose();">Enviar</button>
+							<button class="btn btn-success" ng-click="modalDetalleClose();">Aceptar</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal -->
+	

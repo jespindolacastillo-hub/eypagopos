@@ -1,0 +1,83 @@
+	<div class="panel-body general-container">
+
+		<div class="">
+			<div class="col-xs-12 text-center">
+				<h3>Reporte de Tiempo Aire</h3>
+				<h4>Selecciona una transacción para ver el detalle</h4>
+			</div>
+		</div>
+		<div class="">
+			<div class="col-xs-6">
+				De: <input type="text" class="form-control" id="fecha1" placeholder="Fecha inicio" ng-model="fecha1">
+			</div>
+			<div class="col-xs-6">
+				<!-- A: <input type="text" class="form-control" id="fecha2" placeholder="Fecha fin"> -->
+				A: <div class="input-group">
+			      <input type="text" class="form-control" id="fecha2" placeholder="Fecha fin" ng-model="fecha2">
+			      <span class="input-group-btn">
+			        <button class="btn btn-default glyphicon glyphicon-search" type="button" ng-click="searchTicketsWithFilter()"></button>
+			      </span>
+			    </div>
+			</div>
+		</div>
+		<br>
+		<div class="">
+			<div class="col-xs-12" style="margin-top: 20px">
+				<table id="productos" class="display no-wrap" cellspacing="0" width="100%">
+					<thead>
+						<tr>
+							<th>#Ticket</th>
+							<th>Venta</th>
+							<th>Ganancia</th>
+							<th>Fecha</th>
+							<th>Cajero</th>
+							<th>Tipo Pago</th>
+							<th>Dispositivo</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr ng-repeat="detalle in detalleInventario">
+							<td>{{ detalle.ticket }}</td>
+							<td>{{ detalle.venta | currency }}</td>
+							<td>{{ detalle.profit | currency }}</td>
+							<td>{{ detalle.fecha | date:'yyyy-MM-dd HH:mm' }}</td>
+							<td>{{ detalle.atmId }}</td>
+							<td>{{ detalle.paymentTypeId }}</td>
+							<td>{{ detalle.deviceTypeId }}</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<hr>
+		<div class="row text-center">
+			<div class="col-xs-4">
+				<strong>Total Neto</strong>
+			</div>
+			<div class="col-xs-4">
+				<strong>Ganancia Neto</strong>
+			</div>
+			<div class="col-xs-4">
+				<strong>Costo Neto</strong>
+			</div>
+		</div>
+		<div class="row text-center">
+			<div class="col-xs-4">
+				<span>${{TotalNetoRep}}</span>
+			</div>
+			<div class="col-xs-4">
+				<span>${{TotalProfitRep}}</span>
+			</div>
+			<div class="col-xs-4">
+				<span>${{TotalCostRep}}</span>
+			</div>
+		</div>
+		<br>
+		<div class=" text-center">
+			<div class="col-xs-12" style="margin-top: 20px; margin-bottom: 10px">
+				<button class="btn btn-success btn-lg" ng-click="btnSuccessRep()">Aceptar</button>
+			</div>
+		</div>
+
+	</div>

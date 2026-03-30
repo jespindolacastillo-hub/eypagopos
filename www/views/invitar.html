@@ -1,0 +1,45 @@
+<div class="row invitar-view">
+    <div class="col-xs-12 text-center invitar-top-view">
+      <div ng-if="$root.configRedNivel && $root.configRedNivel.mensajeInvitacion" class="col-xs-10 col-xs-offset-1 invitar-header" ng-bind-html="$root.configRedNivel.mensajeInvitacion">
+      </div>
+      <div ng-if="!$root.configRedNivel || !$root.configRedNivel.mensajeInvitacion" class="col-xs-10 col-xs-offset-1 invitar-header">Comparte este código con tus familiares y amigos y
+         <div ng-if="montoPremio !== ''"><strong class="font_color_2_vm ng-binding">*</strong>¡Gana <span>{{montoPremio | currency}}</span> pesos!</div>
+         <div ng-if="montoPremio === ''">¡Gana!</div>
+      </div>
+      <div class="col-xs-10 col-xs-offset-1 invitar-container-top">
+        <div class="col-xs-4 col-xs-offset-4">
+          <img src="img/general/social-share/invitation_color.svg">
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 text-center invitar-bottom-view">
+      <div class="col-xs-10 col-xs-offset-1 invitar-container-bottom">Código Promocional<br>
+         <span ng-if="shareCode !== ''">{{shareCode}}</span>
+         <span ng-if="shareCode === ''">Sin código</span>
+      </div>
+      <!-- <div class="col-xs-10 col-xs-offset-1 invitar-footer">El dinero se abonará a tu monedero en el momento que tu invitado haga su primer recarga de Tiempo Aire.</div> -->
+      <div class="col-xs-12 title-share-container" ng-if="shareCode !== ''">
+      Puedes compartir el código en:
+    <div>
+    </div>
+      <div class="col-xs-12 buttons-share-container" ng-if="shareCode !== ''">
+        <!-- <div class="col-xs-3">
+          <img src="img/general/social-share/fbm.svg" ng-click="shareFBM();$event.stopPropagation();$event.preventDefault();">
+          <span>Messenger</span>
+        </div> -->
+        <div class="col-xs-4">
+          <img src="img/general/social-share/whatsapp.svg" ng-click="shareWA();$event.stopPropagation();$event.preventDefault();">
+          <span>Whatsapp</span>
+        </div>
+        <div class="col-xs-4">
+          <img src="img/general/social-share/telegram.svg" ng-click="shareTelegram();$event.stopPropagation();$event.preventDefault();">
+          <span>Telegram</span>
+        </div>
+        <div class="col-xs-4">
+          <img src="img/general/social-share/sms.svg" style="width: 25px;" ng-click="shareSMS();$event.stopPropagation();$event.preventDefault();">
+          <span>SMS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  

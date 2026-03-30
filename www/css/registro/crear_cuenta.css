@@ -1,0 +1,215 @@
+.titulo_registro
+{
+	font-size: 1.7em;
+  	padding-top: 3%;
+}
+
+.back-registro
+{
+	color: #0064ab;
+padding: 2.7vh 0px 0;
+}
+
+.header_registro2
+{
+	font-size: 1.2em;
+  padding: 8.5% 0 0;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 0.87;
+  letter-spacing: normal;
+  color: #0064ab;
+}
+
+.header_registro1
+{
+	font-size: 1em;
+	padding: 6% 0 0;
+	font-style: normal;
+	font-stretch: normal;
+	line-height: 0.87;
+	letter-spacing: normal;
+	color: var(--css-color-secundarioUno);
+}
+
+.btn-verificacion
+{
+	height: 8vh;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.23;
+  letter-spacing: normal;
+  color: #b2ddcf;
+  font-size: 1em;
+  padding: 0;
+  border-radius: 0;
+  background-image: linear-gradient(to right, #eb5c30, #c22360);
+}
+
+.btn-verificacion[disabled]
+{
+	opacity: 1;
+}
+
+.input_registro{
+	border-radius: 15px;
+	font-size: 1em;
+	text-align: left;
+	height: 30px;
+	padding: 8px 5.8vw 8px 5.8vw;
+}
+
+.input_registro::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+	font-style: normal;
+}
+.input_registro:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+	 font-style: normal;
+}
+.input_registro::-moz-placeholder { /* Mozilla Firefox 19+ */
+	 font-style: normal;
+}
+.input_registro:-ms-input-placeholder { /* Internet Explorer 10-11 */
+	 font-style: normal;
+}
+.input_registro::-ms-input-placeholder { /* Microsoft Edge */
+	 font-style: normal;
+}
+
+.registro_margen{
+  padding: 5% 17px 3vh 17px;
+}
+
+.label_registro
+{
+	margin-top: 2vh;
+	margin-bottom: 1vh;
+	height: 100%;
+	vertical-align: text-bottom;
+}
+
+.msg-error-input
+{
+	color: #fff;
+  font-size: 0.8em;
+  padding-left: 15px;
+}
+
+.view-password
+{
+	position: absolute;
+	right: 5vw;
+	color: #b0dbcd;
+	top: 2vh;
+	width: 22px;
+	/* margin-top: -1vh; */
+}
+
+.view-passPeriodico
+{
+	position: absolute;
+	right: -4vw;
+	color: #b0dbcd;
+	top: 40%;
+	width: 28px;
+}
+
+.obligatorio_form{
+	color: #c62360;
+}
+
+.footer_registro
+{
+	padding: 1% 0 5% 0;
+}
+
+.content-header-registro
+{
+	padding: 8.4% 0;
+}
+
+.content-button-registro
+{
+	margin-top: 20%;
+}
+
+.content-terminos
+{
+	margin-top: 30%;
+	color:#FFF;
+	font-size: 1em;
+}
+
+.content-button-crear
+{
+	margin-top: 8%;
+}
+
+.reglaSuccess
+{
+	font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+	color: #7de263;
+}
+
+.reglaError
+{
+	font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+	color: #bc1e2d;
+}
+
+.reglasPass
+{
+	font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+	color: #262c65;
+}
+
+@media (min-width: 768px) {
+	.titulo_registro
+	{
+		font-size: 2.7em;
+	}
+
+	.header_registro1
+	{
+    padding: 3% 0 0;
+	}
+
+	.header_registro2
+	{
+    padding: 3% 0 0;
+	}
+
+	.content-header-registro
+	{
+		padding: 3.4% 0;
+	}
+
+	.content-button-registro
+	{
+		margin-top: 15%;
+	}
+
+	.label_registro
+	{
+		margin-top: 0;
+		font-size: 1.5em;
+	}
+
+	.content-terminos,.content-button-crear
+	{
+		margin-top: 0;
+	}
+
+	.view-password
+	{
+		width: 30px;
+	}
+}

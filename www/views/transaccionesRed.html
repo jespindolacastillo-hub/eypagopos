@@ -1,0 +1,180 @@
+      <style>
+        .mosaico-pagoServicio {
+          height: 20vh !important;
+          padding: 4vh 0px;
+          border: solid 0.5px #cccccc;
+          background-color: #FFF;
+        }
+      
+        .primerInput {
+          border-radius: 4px 4px 0px 0px;
+          height: 45px;
+        }
+      
+        .centerInput {
+          border-radius: 0px 0px 0px 0px;
+          border-top: 0px;
+          height: 45px;
+        }
+      
+        .finishInput {
+          border-radius: 0px 0px 4px 4px;
+          border-top: 0px;
+          height: 45px;
+        }
+      
+        .referenciaInput {
+          border-radius: 4px;
+          height: 45px;
+        }
+      
+        .PsPlaceholder::-webkit-input-placeholder {
+          font-size: 1.5rem !important;
+          padding-left: 5px;
+          text-align: left;
+          font-weight: normal;
+        }
+      
+        htmldiv .row {
+          margin-right: 10%;
+          margin-left: 10%;
+        }
+      
+        htmldiv .row input {
+          border-radius: 4px;
+          height: 45px;
+        }
+      
+        htmldiv .row label {
+          color: #262c65 !important;
+          font-size: 1.1125em !important;
+          padding-left: 5px;
+          text-align: left;
+          font-weight: bold;
+        }
+      
+        .container {
+          background-color: #f2f2f6;
+        }
+      
+        .PsPlaceholder {
+          background-color: #ffffff;
+          color: var(--css-color-princilarDos);
+        }
+      
+        .btnConBorde {
+          background-color: #cccccc !important;
+          color: #231f20 !important;
+          height: 45px;
+          border-radius: 7.5px;
+          border: solid 1.5px #cccccc;
+          border-color: #cccccc !important;
+        }
+      
+        .divReferenceComision {
+          border-right: 1px solid #cccccc;
+          padding-top: 10px;
+          padding-bottom: 10px;
+          margin-bottom: 15px;
+        }
+        .btnEstiloServicioTEPSTA {
+            font-weight: bold;
+            font-size: 18.5px;
+        }
+        .input-servicios::-webkit-input-placeholder { /* Edge */
+           color: #262c65;
+        }
+      </style>
+
+
+
+
+      <div class="row">
+        <!--PRIMERA PANTALLA-->
+        <!-- <div class="col-xs-12"
+          ng-style="{'height':heightFormularioMosaico}" style="overflow-y: auto;height: 86vh;"> -->
+          <div class="col-xs-12" ng-init="getHeightFormulario();" style="overflow-y: auto;"
+            ng-style="{'height':heightFormulario}">
+
+            <div class="fuente_modelo row">
+                <div style="margin-top: 40px;">
+                  <div class="col-xs-5">
+                    <img src="img/general/monedero/red.svg" class="img-responsive" style="width: 69px;height:81px;margin-left:50%;">
+                  </div>
+                  <div class="col-xs-7">
+                    <h6 class="modal-title ta_text colorGeneral" style="text-align: left; font-size: 2rem;padding-top: 8%;font-weight: bold;">Transferencias</h6>
+                    <h6 class="modal-title ta_text colorGeneral" style="text-align: left; font-size: 1.7rem;font-weight: bold;color: #4c579e !important;">Tiendas afiliadas</h6>
+                  </div>
+                </div>
+            </div>
+
+            <br>
+            <br>
+      
+            <div class="col-xs-12" Style="padding-right: 10%;padding-left: 10%;">
+              <select style="padding-left: 35px;background: url(./img/arcus/menu/ventas_menu.svg) no-repeat 2px center; background-size: 20px;background-position-x: 15px;" confirminput="false" returnvalue="true" bencriptado="false" type="text" ng-model="transferencia.tienda"
+                class="PsPlaceholder input-servicios form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput"
+                placeholder="Tienda">
+                    <option value="">Selecciona la tienda</option>
+                    <option ng-repeat="option in arrayTiendasRed | orderBy : 'nombre'"  value="{{option}}">{{option.nombre}}</option>
+                </select>
+            </div>
+            <div class="col-xs-12" Style="padding-right: 10%;padding-left: 10%;">
+                <input style="padding-left: 35px;background: url(./img/general/monedero/attach-money.svg) no-repeat 2px center;background-size: 11px; background-position-x: 15px;" confirminput="false" returnvalue="true" bencriptado="false" type="number" ng-model="transferencia.monto"
+                  class="PsPlaceholder input-servicios form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput"
+                  placeholder="Monto" maxlength="50" ng-maxlength="50">
+            </div>
+      
+            <br>
+          </div>
+        <!-- </div> -->
+        <div class="col-xs-12 botonTransferenciaRed">
+          <div class="text-center col-xs-10 col-xs-offset-1" Style="padding:5px;padding-top: 0px;">
+            <button class="btn btn-block btn-success-modal btnEstiloServicioTEPSTA btnEstiloTransferenciaRed"
+              ng-click="validateForm();$event.stopPropagation();$event.preventDefault();">Realizar transferencia</button>
+          </div>
+        </div>
+      
+      </div>
+
+
+<!-- Modal Confirmar monedero -->
+<div class="modal fade" id="modal-comisionRed" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-4 col-xs-offset-4" Style="padding:0px;margin-top:5vh;">
+            <img ng-src="img/general/monedero/red.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="text-recuperarTienda">RECARGAR MONEDERO</p>
+          </div>
+
+          <div class="col-xs-10 col-xs-offset-1 textoModalRecargaMonedero" style="font-size: 1.2em;margin-top: 5vh; margin-bottom: 4vh; padding: 0;">
+            <div class="col-xs-12" style="padding:0">
+              <div class="col-xs-6" style="padding-top: 1vh;">Recarga</div>
+              <div class="col-xs-6 text-right" style="font-size: 1.4em;">{{transferencia.monto | currency:undefined:2}}</div>
+            </div>
+            <div class="col-xs-12" style="padding: 1vh 0 0;">
+              <div class="col-xs-6">Comisión</div>
+              <div class="col-xs-6 text-right">{{comisionPorTransaccion | currency}}</div>
+            </div>
+            <div class="col-xs-12" style="padding:0">
+              <div class="col-xs-6" style="padding-top: 2vh;">Total</div>
+              <div class="col-xs-6 text-right textoModalRecargaMonederoTotal" style="font-size: 1.4em; padding-top: 1vh;">{{(comisionPorTransaccion + transferencia.monto) | currency:undefined:2}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="padding-top: 0; border-top: none;">
+           <div class="text-center col-xs-5 col-xs-offset-1 button-cancel-modal">
+             <button class="btn btn-block btn-cancel-modal" data-dismiss="modal">CANCELAR</button>
+           </div>
+           <div class="text-center col-xs-5 button-success-modal">
+             <button class="btn btn-block btn-success-modal" ng-click="transferenciaSaldo();$event.stopPropagation();$event.preventDefault();">CONTINUAR</button>
+           </div>
+       </div>
+    </div>
+  </div>
+</div>

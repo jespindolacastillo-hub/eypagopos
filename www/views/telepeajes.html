@@ -1,0 +1,146 @@
+<style>
+    .btnConBorde {
+        background-color: #cccccc !important;
+        color: #231f20 !important;
+        height: 45px;
+        border-radius: 7.5px;
+        border: solid 1.5px #cccccc;
+        border-color: #cccccc !important;
+    }
+</style>
+
+<div class='bolsas-container'>
+  <div class="container-general-bolsa" style="margin-top: 0vh;">
+    <div class="col-xs-12 content-tabRecarga">
+      <div class="col-xs-4" style="padding: 0 1vw;">
+        <div class="col-xs-12 content-bolsaTA">
+          <div class="col-xs-4 col-md-2 col-md-offset-1" style="padding: 10px 6px 0px;">
+            <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_elec.svg">
+          </div>
+          <div class="col-xs-8" style="padding: 0;">
+            <h3 class="monederoRecargaTA text-center">Monedero Electrónico</h3>
+            <h3 class="montoRecargaTA text-center">{{$root.saldoBE | currency}}</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-4"  style="padding: 0 1vw;">
+        <div class="col-xs-12 content-bolsaTA">
+          <div class="col-xs-4 col-md-2 col-md-offset-1" style="padding: 10px 6px 0px;">
+            <img class="img-responsive center-block " src="img/{{$root.proyect}}/sales/ta/icon_saldo_comision.svg">
+          </div>
+          <div class="col-xs-8" style="padding: 0;">
+            <h3 class="monederoRecargaTA text-center">Monedero de Comisiones</h3>
+            <h3 class="montoRecargaTA text-center">{{$root.saldoCO | currency}}</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-4 text-center" style="padding: 0 1vw;" ng-click="redirectMain('/bolsa_recargas', 'BOLSA ELECTRONICA', 4);$event.stopPropagation();$event.preventDefault();">
+        <div class="col-xs-12 content-recargaMonederoTA">
+          RECARGAR MONEDERO
+        </div>
+      </div>
+    </div>
+
+    <div ng-if="viewForm" ng-init="getHeightFormulario();" class="col-xs-12 content-generalTA" style="background-color: #f2f2f6;padding: 0;" ng-style="{'height':heightFormulario}">
+        <div class="row" style="background-color: #fff;">
+          <div class="col-xs-4 col-xs-offset-4 text-center" style="padding: 0.5vh 1vw;">
+                  <img style="height:10vh;" src="{{imgCarrier}}">
+          </div>
+        </div>
+        <div class="col-xs-12 content-Form" style="overflow-y: scroll;height:23vh" ng-style="(isTPV || isGhia) ? {'height':'55vh'}:{'height':'57vh'}">
+          <br>
+          <div class="col-xs-offset-7 col-xs-3" Style="text-align: right;" ng-click="helpTelepeaje({{objTelepeaje}});">
+            <span class="txt-ayuda-ps" Style="font-size: 1.5rem;">Ayuda</span>
+          </div>
+          <!-- <div class="col-xs-offset-7 col-xs-3" Style="text-align: right;" ng-click="helpTelepeaje({{objTelepeaje}});">
+            <strong class="txt-ayuda-ps" Style="font-size: 1.2125em;color:#262c65;">Ayuda</strong>
+          </div> -->
+          <div class="col-xs-2" Style="padding-left:0px;">
+            <img src="img/{{$root.proyect}}/ps/icono_ayuda_pago_servicio.svg" clase="img-responsive" ng-click="helpTelepeaje({{objTelepeaje}});" Style="width:45%;margin-top:-2px;" />
+          </div>
+          <!-- <div class="col-xs-2" Style="padding-left:0px;">
+            <img src="img/{{$root.proyect}}/sales/icono_ayuda_pago_servicio.svg" class="telepeaje_btnHelp" ng-click="helpTelepeaje({{objTelepeaje}});"/>
+          </div> -->
+          <br>
+          <br>
+          <div class="col-xs-12" style="margin-top:3vh;color:#262c65;text-align: center;">
+            <div class="col-xs-6" style="border-right: solid 0.5px;">Total
+              <span style="font-size: x-large;">{{objTelepeaje.Precio | currency}}</span>
+            </div>
+            <div class="col-xs-6">Comisión
+              <span style="font-size: x-large;">{{objTelepeaje.Comision | currency}}</span>
+            </div>
+          </div>
+          <div ng-class="col-xs-12" style="margin-top: 12vh;padding: 0vh 4vh;">
+            <label class="title-formRecargaTA">TAG</label>
+            <input maxlength="{{telepeajeLongRef}}" ng-maxlength="{{telepeajeLongRef}}" type="{{telepeajeTipoRef}}" ng-model="ventaTelepeajes.codigo" class="form-control input-formRecargaTA" style="border: 1px solid #ccc;margin-bottom: 3vh;">
+            <button class="btn btn-block btnConBorde" ng-click="scanCodeReferencia();$event.stopPropagation();$event.preventDefault();">
+                <span Style="margin-left: 25%;font-size: 1.5rem;letter-spacing: 1px;">Escanear</span>
+                <img src="img/{{$root.proyect}}/ps/icono_escaner_pago_servicio.svg" clase="img-responsive" style="width:5vw;margin-left: 22%;" />
+            </button>
+          </div>
+          <!-- <div ng-if="(!isTPV && !isGhia)" class="col-xs-2 col-xs-offset-1 text-center" style="margin-top:10vh;padding:0;">
+                <div
+                    class = "telepeaje_btnScanRef"
+                    ng-click="scanCodeReferencia()">
+                        <img ng-style="(isTPV || isGhia) ? { 'width':'35%'} : { 'width': '60%' }" src="img/{{$root.proyect}}/sales/icono_escaner_pago_servicio.svg">
+                </div>
+          </div> -->
+        </div>
+        <div class="col-xs-12 text-center botonesTASinpublicidad" style="padding: 0;background-color: #f2f2f6; bottom: 68px;">
+            <div class="text-center col-xs-6" Style="padding:5px">
+                <button class="btn btn-block btn-cancel-modal btnEstiloServicioTEPSTA" ng-click="goMosaicoTelepeajes();" ng-disabled="disabledTelepeajes">CANCELAR</button>
+            </div>
+            <div class="text-center col-xs-6" Style="padding:5px">
+                <button class="btn btn-block btn-success-modal btnEstiloServicioTEPSTA" ng-click="generatePaymentTelepeajes();$event.stopPropagation();$event.preventDefault();" ng-disabled="disabledTelepeajes">SIGUIENTE</button>
+            </div>
+          <!-- <div class="col-xs-6" style="padding: 0;">
+              <button class="btn btn-primary blue" style="height: 48px;width: 100%; background-color: #be1e2d;border-radius: 0px;font-size: 1em;padding-left: 0px;padding-right: 0px;border-color: #be1e2d;letter-spacing: 2px;" ng-click="goMosaicoTelepeajes()" ng-disabled="disabledTelepeajes" >CANCELAR</button>
+          </div>
+          <div class="col-xs-6" style="padding: 0;">
+              <button class="btn btn-primary blue" style="height: 48px;width: 100%;background-color: #4cd2ce;border-radius: 0px; border-color: #0d86c6;font-size: 1em;padding-left: 0px;padding-right: 0px;letter-spacing: 2px;" ng-disabled="disabledTelepeajes" ng-click="generatePaymentTelepeajes();$event.stopPropagation();$event.preventDefault();">SIGUIENTE</button>
+          </div> -->
+        </div>
+    </div>
+
+
+<!--Mosaico-->
+<div ng-if="!viewForm" class="row" style="margin-top:1vh;height: 78vh;overflow-y: scroll;padding: 15px;" >
+  <div class="col-xs-4" style="padding: 0;text-align: center;padding: 10px;border: 1px solid #E4E4E4;" ng-repeat="catalogTelepeajes in catalogoTelepeajes">
+    <img class="img-responsive center-block" style="height:13vh;" src="{{catalogTelepeajes.urlLogo}}" ng-click="addToSaleTelepeajes({{catalogTelepeajes}});$event.stopPropagation();$event.preventDefault();">
+    <span style="font-size: small;">{{catalogTelepeajes.Precio | currency}}</span>
+  </div>
+</div>
+
+<!-- Modal Help Telepeaje -->
+  <div class="modal fade" id="modal-helpTelepeaje">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="mod_header">
+  				<div class="modal-header text-center">
+  					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+            <br>
+            <br>
+            <h4 class="modal-title" Style="font-size: 1.2125em;color:#262c65;">Ayuda</h4>
+  				</div>
+  		  </div>
+        <div class="modal-body">
+          <div class="content_modalPagoServicio">
+            <div class='row' style='margin-top: 2%;margin-bottom: 7%;'>
+              <div class='col-xs-12 text-center'>
+                <h4 id="help_telepeaje_desc" Style="font-size: 1em;color:#262c65;">{{helpDescTelepeaje}}</h4>
+                <img width="100%" src="{{helpImgTelepeaje}}" alt="" style="height: 100%;">
+                <h4 id="help_telepeaje_desc" Style="font-size: 1em;color:#262c65;">Gana $5.00 pesos de comisión por cada venta.</h4>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-include src="'modal/catalogoTA.html'"></ng-include>
+
+</div>

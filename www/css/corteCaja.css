@@ -1,0 +1,227 @@
+	
+	@font-face {
+	    font-family: 'corte_caja_icons';
+	    src: url('../fonts/corte_caja_icons.eot');
+	    src: url('../fonts/corte_caja_icons.eot?#iefix') format('embedded-opentype'),
+	         url('../fonts/corte_caja_icons.woff') format('woff'),
+	         url('../fonts/corte_caja_icons.ttf') format('truetype'),
+	         url('../fonts/corte_caja_icons.svg#corte_caja_icons') format('svg');
+	    font-weight: normal;
+	    font-style: normal;
+	}
+	.corteCaja-detalle{
+		display:none;
+		background-color: white;
+    	padding: 10px 0 10px 0;
+	}
+	.corteCaja-detalle li{
+		padding-left: 20px;
+		font-size:1em;
+	}
+	.corteCaja-detalle li:nth-child(odd){
+		background-color: #fff;
+	}
+	.corteCaja-detalle li:nth-child(even){
+		background-color: #e4e4e4;
+	}
+	
+	.aux-CorteCaja{
+		display:none;
+	}
+	
+	.aux-CorteCaja.active{
+		display:block;
+	}
+	
+	.menu-CorteCaja{
+		width:49%;
+		display: inline-block;
+		text-align: center;
+		vertical-align: middle;
+		font-size:.8em !important;
+		margin:0;
+		padding: 10px;
+		color:gray;
+	}
+	.menu-CorteCaja.activo{
+		color:#ff6b00;
+	}
+	
+	#head-corteCaja {
+	    background-color: #fff;
+	    margin-top: 31px;
+	    color: #fff;
+	    border-top: 2px solid #ff6b00;
+	    font-size: 1.4em;
+	}
+	
+	.menu-CorteCaja span{
+		font-size:1.4em;
+	}
+	
+	.corteCaja-seccion{
+		border-bottom:1px solid #5e5e5f;
+		font-size:1.2em;
+		background-color: white;
+	}
+	
+	div.descripcion-corteCaja{
+		width:65%;
+		display: inline-block;
+		background-color: #e4e4e4;
+		color:#5e5e5f;
+		padding: 12px 15px 12px 15px;
+		font-size: 1.2em;
+	}
+	div.total-corteCaja{
+		width:33%;
+		display: inline-block;
+		color:#147bbb;
+		font-weight:bolder;
+		text-align: right;
+    	padding-right: 15px;
+
+	   /*background-image: url("../img/selector.svg");
+	    background-repeat: no-repeat;
+	    background-position: bottom right;
+	    background-size: 35%;*/
+	}
+	div.desplegable-corteCaja{
+		background-image: url("../img/selector.svg");
+		background-repeat: no-repeat;
+	    background-position: bottom right;
+	    background-size: 25px;
+	}
+	li>span.descripcion-corteCaja{
+		width:69%;
+		display: inline-block;
+		list-style-type:none;
+	}
+	li>span.total-corteCaja{
+		width:29%;
+		display: inline-block;
+		list-style-type:none;
+		color:#147bbb;
+		font-weight:bolder;
+		text-align: right;
+		    padding-right: 15px;
+	}
+	.corteCaja-detalle>ul{
+		padding: 0;
+	}
+	#corteCaja-aux{
+		background-image: url("../img/back_corte_caja.png");
+	}
+	
+	#corteCaja-aux h2{
+		color: #fff;
+		margin:0;
+		padding: 20px;
+	}
+	
+	/*#corteCaja-hoy{
+		background-color: #ff6b00 !important;
+	}
+	#corteCaja-porFecha{
+		background-color: #147bbb !important;
+	}
+	#corteCaja-Historial{
+		background-color: #5e5e5f !important;
+	}*/
+
+	#aux-Historial{
+		padding: 15px 0;
+	}
+	
+	#aux-Historial label{
+		color: #fff;
+		width: 10%;
+		text-align: center;
+    	vertical-align: super;
+	}
+	#aux-Historial input{
+		width: 30%;
+		display:inline;
+		font-size: .8em;
+	}
+	#aux-Historial button,#aux-Historial button:hover,#aux-Historial button:focus{
+		color: #fff;
+		width: 15%;
+		background-color: #147bbb;
+		margin-bottom: 5px;
+	}
+	
+	#aux-hoy{
+		color: #fff;
+	}
+	#aux-hoy button,#aux-hoy button:hover,#aux-hoy button:focus{
+		background: transparent;/*#147bbb;*/
+		padding: 10px;
+		color: #fff;
+		width: 80%;
+	}
+	
+	#aux-Historial select{
+		width: 100%;
+		padding: 10px;
+		color:#fff;
+		background: rgba(20,123,187,.5);
+		border:0;
+	}
+	
+	#div-corteCaja{
+		position: fixed;
+		overflow: hidden;
+		width:100%;
+	}
+	#content-corteCaja{
+		overflow-y: scroll;
+	}
+
+	.textoNaranja{
+		color:#fe7613;
+	}
+
+	.textoGris{
+		color:#bebebe;
+	}
+
+	.textoAzul{
+		color:#147bbb;
+	}
+
+	.textoBlanco{
+		color:#fff;
+	}
+
+	.textoVerde{
+		color:#20c684 !important;
+	}
+
+	.textoRojo{
+		color:#f33726 !important;
+	}
+
+	.fondoGris{
+		background-color: #dadadc;
+	}
+
+	.corteCaja-detalle li.corteCaja-submenu{
+		background-color: #147cbb;
+		color:#fff;
+	}
+
+	#lista-corteCaja{
+		background-color:#e4e4e4;
+		overflow: scroll;
+	}
+
+	#aux-fecha{
+		padding: 25px;
+	}
+
+	@media (max-width: 350px) {
+	  div.menu-CorteCaja {
+	    font-size: 14px;
+	  }
+	}

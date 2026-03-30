@@ -1,0 +1,248 @@
+.barraProductos{
+  float: left;
+  border: solid 1px #ccc;
+  box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);
+  width:100%;
+  text-align: left;
+  height: 100%;
+  color: var(--css-inventario-inventarioTextoColor);
+  padding: 2vh 10%;
+  position: absolute;
+}
+
+.barraProductosTPV{
+  float: left;
+  border: solid 1px #ccc;
+  text-align: center;
+  box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);
+  width:100%;
+  height: 100%;
+  color: var(--css-inventario-inventarioTextoColor);
+  padding: 2% 2%;
+  position: absolute;
+  margin-top: -2%;
+}
+
+.inventario-header{
+  position:fixed;
+  overflow:hidden;
+  width:100%;
+  background-color:#EDEDED;
+  margin-top: 0px;
+}
+
+.inventario-headerJourney{
+  position:static;
+  overflow:hidden;
+  width:100%;
+  background-color:#EDEDED;
+  margin-top: 21vh;
+}
+
+.inventario-headerTPV{
+  position:fixed;
+  overflow:hidden;
+  width:100%;
+  background-color:#EDEDED;
+  margin-top: 0px;
+}
+
+.botonMasTPV{
+    border: solid 1px #ccc;
+    box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);
+    color: var(--css-inventario-btnPrincipalColor);
+    background-image: linear-gradient(to right, var(--css-inventario-btnPrincipalBG1), var(--css-inventario-btnPrincipalBG1));
+    width: 100%;
+    margin-top: -4%;
+    position: absolute;
+    font-size: 1.2em;
+}
+
+.botonMas{
+    color:var(--css-inventario-btnPrincipalColor);
+    font-size: initial;
+    border: solid 1px #ccc;
+    box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);
+    background-image: linear-gradient(to right, var(--css-inventario-btnPrincipalBG1), var(--css-inventario-btnPrincipalBG1));
+    width: 100%;
+    position: absolute;
+}
+
+.filtrosInventario{
+  box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);
+  background: var(--css-inventario-filtrosInventarioBG);
+  color: var(--css-inventario-inventarioComboTextoColor);
+  position: absolute;
+  width: 98%;
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.filtrosInventarioTPV{
+  box-shadow: 0px 3px 5px 0px rgba(50,50,50,0.23);
+  background: var(--css-inventario-filtrosInventarioBG);
+  color: var(--css-inventario-inventarioComboTextoColor);
+  position: absolute;
+  width: 98%;
+  border-radius: 5px;
+  font-size: 1.1em;
+}
+
+.iconos_barraProducto{
+   position: absolute;
+   margin-left: 2%;
+   font-size: large;
+   width: 5vw;
+   padding: 0px 3px;
+}
+
+.iconos_barraProductoTPV{
+  position: absolute;
+  margin-left: 95%;
+  font-size: large;
+  width: 2vw;
+  padding: 2px 2px;
+  margin-top: -2%;
+}
+
+.inventario-filtros{
+  width: 100%;
+  height: 11vh;
+}
+
+.inventario-filtrosTPV{
+   padding: 20px 0 10px 0;
+   margin-bottom: 5px;
+   width: 100%;
+   height: 10vh;
+}
+
+.inventario-costo-pieza{
+  color: var(--css-inventario-textoResumentColor);
+  width: 100%;
+  height: 5%;
+  font-size: 1.5em;
+  padding-top: 0.5vh;
+}
+
+.inventario-costo-piezaTPV{
+  color: var(--css-inventario-textoResumentColor);
+  width: 100%;
+  height: 5%;
+  font-size: large;
+}
+
+.inventario-filtros .row{
+  height:100%;
+  margin:0;
+  width:100%;
+}
+
+.iconos_modal{
+   font-family: vm_iconos;
+   position: absolute;
+   color:var(--css-general-color);
+   padding: 2px 2px;
+}
+
+.rowProductsTPV{
+  margin-bottom: 10px;
+}
+
+.tr-inventario{
+    border-bottom: 7px solid #ecedef;
+}
+
+.section-up p{
+  margin:0;
+}
+
+.tableTPV{
+  width: 90% !important;
+  font-size: .9em !important;
+}
+
+.txt_inventarioTPV {
+   font-size: 1.7em  !important;
+   text-align: left;
+   font-weight: normal;
+   margin-bottom: 10px !important;
+   color: gray;
+   margin-top: 1%;
+ }
+
+ .txt_inventarioDetailTPV{
+    font-size: 0.8em  !important;
+    text-align: left;
+    font-weight: normal;
+    margin-bottom: 10px !important;
+    color: gray;
+    margin-top: 1%;
+  }
+
+ .productoFavorito {
+   color:orange;
+ }
+
+ .txt_ninventario{
+   font-size: 2em;
+   text-align: left;
+   font-weight: normal;
+   margin-bottom: 5px !important;
+   color: var(--css-inventario-textoResumentColor);
+   overflow: hidden;
+   padding-left: 0px;
+ }
+
+ .tablaProductos{
+   height: 63vh;
+ }
+
+ .tablaProductosTPV{
+   height: 65vh;
+ }
+
+ .titulo-entradaInv
+ {
+   color: var(--css-general-color);
+   font-weight: bolder;
+   font-size: 1.5em;
+   text-align: center;
+   padding-right: 0;
+ }
+.menuTpvInventario
+{
+  background-image: linear-gradient(to right, var(--css-inventario-menuTPVBG1), var(--css-inventario-menuTPVBG2));padding: 5px;
+}
+.textoTotales
+{
+  color: var(--css-inventario-totalesytituloProduct);
+}
+.lineasrecuadro
+{
+  font-size: 1.7em;border: dashed 2px var(--css-inventario-textoResumentColor);border-radius: 6px;padding: 15px;
+}
+.globoInventario
+{
+  color: var(--css-inventario-globoBG);
+}
+.itemsExistByProd
+{
+  color: var(--css-inventario-entradasTotalColor);
+}
+
+select#sortColumn {
+  background-color: var(--css-inventario-ajustesBGColumn);
+}
+select#sortDescription{
+  background-color: var(--css-inventario-ajustesBGColumn);
+}
+#product_detail_name.inhabilitado{
+  color: var(--css-inventario-ajustesProductoTextColor);
+}
+.inventarioRegistroResumen>.parte2 span.azul{
+  color: var(--css-inventario-historialColorTotales);
+}
+.inventarioRegistroDetalle span.azul{
+  color: var(--css-inventario-historialColorTotalesDetalle);
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<style type="text/css">
+.imgInvMenu{
+  color: #b2ddcf;
+  height: 10.32vh;
+  width: 18.7vw;
+  padding: 1vw;
+}
+
+.titleMenu{
+  line-height: 3em;
+  font-size: 0.70em;
+  font-weight: bold;
+  padding-top: 10px;
+}
+  @media only screen and (min-width: 1010px) {
+ #MT{
+  background-size: 10% !important;
+
+ }
+  }
+
+</style>
+  <body>
+    <div class="content-menu-inventario container" id="container-menu-inventario" ng-class = "(isTPV || isGhia) ? ' ' : 'top-20' ">
+      <!--  Container menu -->
+      <div id="contenidoin" class="row colorGeneral" ng-class="(isTPV || isGhia)?'':'container-button'">
+        <div class="row button-lng" ng-click="goToProductosInventario();">
+          <div class="col-xs-4 button-menu-container"  >
+            <center><img class="imgInvMenu" src="img/{{$root.proyect}}/Inventory/inventario_productos_icono.svg"></center>
+
+          </div>
+          <div class="col-xs-8 titleMenu">
+          Carga de productos
+          </div>
+        </div>
+        <div Id="MT" class="row button-lng " ng-click="oculta();">
+          <div class="col-xs-4 button-menu-container"  >
+            <center><img class="imgInvMenu" src="img/{{$root.proyect}}/Inventory/inventario_registro_icon.svg"></center>
+          </div>
+          <div class="col-xs-8 titleMenu" style="line-height: 2em;">
+            Registro de entradas y salidas de mercancía
+          </div>
+        </div>
+        <div class="row container-button-lng menuTpvInventario" id="options">
+          <div class="col-xs-4 button-sml"  ng-click="goToEntradasInventario();">
+            <center>
+              <img width="13" src="img/{{$root.proyect}}/Inventory/entradas_inv_icon.svg">
+              <p class="middle-menu text-middle-menus" >Entradas</p>
+            </center>
+          </div>
+          <div class="col-xs-4 button-sml" ng-click='openModalMotivoBaja()'>
+            <center>
+              <img width="13" src="img/{{$root.proyect}}/Inventory/salidas_inv_icon.svg">
+              <p class="middle-menu text-middle-menus" >Salidas</p>
+            </center>
+          </div>
+           <div class="col-xs-4 button-sml" ng-click="goToAjustesInventario();">
+            <center>
+              <img width="30" src="img/{{$root.proyect}}/Inventory/ajustes_inv_icon.svg">
+              <p class="middle-menu text-middle-menus">Ajustes</p>
+            </center>
+
+          </div>
+
+        </div>
+        <div class="row button-lng"  ng-click="goToRegistrosInventario();">
+          <div class="col-xs-4 button-menu-container"  >
+            <center><img class="imgInvMenu" src="img/{{$root.proyect}}/Inventory/inventario_historial_icon.svg"></center>
+          </div>
+          <div class="col-xs-8 titleMenu">
+            Historial
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </body>
+</html>
+
+<ng-include src="'modal/general.html'"></ng-include>
+<ng-include src="'modal/inventario.html'"></ng-include>

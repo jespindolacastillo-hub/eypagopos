@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+    <defs>
+        <style>
+            .cls-2{fill:#fff}
+        </style>
+    </defs>
+    <g id="Grupo_723" transform="translate(-247 -334)">
+        <circle id="Elipse_266" cx="16" cy="16" r="16" fill="#c24b42" transform="translate(247 334)"/>
+        <g id="Desechar" transform="translate(-1264.314 225.303)">
+            <g id="Grupo_419" transform="translate(1519.587 121.364)">
+                <path id="Trazado_1455" d="M1536.49 150.03h-9.09c-2.184 0-2.933-.405-2.933-2.917V137.3a.606.606 0 0 1 1.212 0v9.811c0 1.593-.04 1.7 1.721 1.7h9.091c1.7 0 1.915-.048 1.915-1.7V137.3a.606.606 0 0 1 1.212 0v9.811c-.001 2.32-.774 2.919-3.128 2.919z" class="cls-2" transform="translate(-1524.466 -136.697)"/>
+            </g>
+            <g id="Grupo_420" transform="translate(1522.314 114.697)">
+                <path id="Trazado_1456" d="M1542.557 118.636a.606.606 0 0 1-.606-.606v-.189c0-1.751-.327-1.932-1.915-1.932h-3.636c-1.656 0-1.721.235-1.721 1.932v.189a.606.606 0 1 1-1.212 0v-.189c0-2.35.618-3.144 2.933-3.144h3.636c2.52 0 3.127 1.014 3.127 3.144v.189a.606.606 0 0 1-.606.606z" class="cls-2" transform="translate(-1533.466 -114.697)"/>
+            </g>
+            <g id="Grupo_425" transform="translate(1523.224 123.788)">
+                <g id="Grupo_421" transform="translate(0 6.667)">
+                    <path id="Trazado_1457" d="M1536.769 167.909a.3.3 0 0 1-.3-.3V167a.3.3 0 0 1 .606 0v.606a.3.3 0 0 1-.306.303z" class="cls-2" transform="translate(-1536.466 -166.697)"/>
+                </g>
+                <g id="Grupo_422" transform="translate(0 0)">
+                    <path id="Trazado_1458" d="M1536.769 150.455a.3.3 0 0 1-.3-.3V145a.3.3 0 0 1 .606 0v5.152a.3.3 0 0 1-.306.303z" class="cls-2" transform="translate(-1536.466 -144.697)"/>
+                </g>
+                <g id="Grupo_423" transform="translate(3.636 0)">
+                    <path id="Trazado_1459" d="M1548.769 152.576a.3.3 0 0 1-.3-.3V145a.3.3 0 0 1 .606 0v7.273a.3.3 0 0 1-.306.303z" class="cls-2" transform="translate(-1548.466 -144.697)"/>
+                </g>
+                <g id="Grupo_424" transform="translate(7.273 0)">
+                    <path id="Trazado_1460" d="M1560.769 152.576a.3.3 0 0 1-.3-.3V145a.3.3 0 0 1 .606 0v7.273a.3.3 0 0 1-.306.303z" class="cls-2" transform="translate(-1560.466 -144.697)"/>
+                </g>
+            </g>
+            <g id="Grupo_426" transform="translate(1517.466 117.424)">
+                <path id="Trazado_1461" d="M1537.163 126.349a2.5 2.5 0 0 1-2.5 2.5h-14.7a2.5 2.5 0 0 1-2.5-2.5v-.149a2.5 2.5 0 0 1 2.5-2.5h14.7a2.5 2.5 0 0 1 2.5 2.5zm-1.212-.152a1.288 1.288 0 0 0-1.288-1.288h-14.7a1.288 1.288 0 0 0-1.288 1.288v.152a1.288 1.288 0 0 0 1.288 1.288h14.7a1.288 1.288 0 0 0 1.288-1.288z" class="cls-2" transform="translate(-1517.466 -123.697)"/>
+            </g>
+        </g>
+    </g>
+</svg>

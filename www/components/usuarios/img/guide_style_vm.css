@@ -1,0 +1,161 @@
+
+
+
+/*html,body{
+    margin:0px;
+    height:100%;
+}*/
+
+
+.wrapper{
+  width: 100vw;
+  height:100vh;
+  /*background: #EBEDEF;*/
+}
+
+
+/*:::::::ICONOS VM:::::::::::*/
+@font-face {
+    font-family: 'vm_iconos';
+    src: url('../fonts/vm_iconos.eot');
+    src: url('../fonts/vm_iconos.eot?#iefix') format('embedded-opentype'),
+    url('../fonts/vm_iconos.woff') format('woff'),
+    url('../fonts/vm_iconos.ttf') format('truetype'),
+    url('../fonts/vm_iconos.svg#vm_iconos') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+/*:::::::ICONOS VM:::::::::::*/
+
+
+/*:::::::ICONOS BARRA OPCIONES VM:::::::::::*/
+@font-face {
+    font-family: 'vm_iconos';
+    src: url('../fonts/vm_iconos.eot');
+    src: url('../fonts/vm_iconos.eot?#iefix') format('embedded-opentype'),
+    url('../fonts/vm_iconos.woff') format('woff'),
+    url('../fonts/vm_iconos.ttf') format('truetype'),
+    url('../fonts/vm_iconos.svg#vm_iconos') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'vm_iconos';
+    src: url('../fonts/vm_iconos.eot');
+    src: url('../fonts/vm_iconos.eot?#iefix') format('embedded-opentype'),
+    url('../fonts/vm_iconos.woff') format('woff'),
+    url('../fonts/vm_iconos.ttf') format('truetype'),
+    url('../fonts/vm_iconos.svg#vm_iconos') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+.icono_menu{
+    font-family: 'vm_iconos';
+    font-size: 110%;
+    color: #fff;
+    /* vertical-align: middle; */
+    /* padding: 7% 0 0 0; */
+    text-align: right;
+}
+
+.icono_menu2{
+    font-family: 'vm_iconos';
+    font-size:130%;
+    color:  #0B75A9;
+    margin: 0 0 0 2%;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow: ellipsis;
+}
+/*:::::::ICONOS BARRA OPCIONES VM:::::::::::*/
+
+.barra_icono_negocio{
+    background: url("../img/back_cajeros.png");
+    background-size: cover;
+    width: 100%;
+    height: 10%;
+    margin: 6% 0 0 0;
+    padding:8% 0 1% 0;
+    position: fixed;
+    z-index: 90;
+    -webkit-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    -moz-box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+    box-shadow: 0px 3px 5px 0px rgba(50, 50, 50, 0.23);
+
+}
+
+/*:::::::BARRA_ICONO_NEGOCIO:::::::::::::::::*/
+
+
+
+
+
+
+
+/*:::::::::::ESTILOS LOOK AND FEEL MI NEGOCIO:::::::::*/
+
+.titulo_negocio{
+    font-family: 'harabararegular';
+    text-align: center;
+    color: #fff;
+    font-size: 110%;
+    font-weight: lighter;
+    letter-spacing: 2px;
+    /*margin: 2% 0 0 0;*/
+
+}
+
+.menu_inferior{
+    font-family: 'Ubuntu', sans-serif;
+    text-align: center;
+    /*font-style: italic;*/
+    color: #fff;
+    padding: 0% 0 0 0;
+    font-size: 90%;
+    font-size: 300;
+    letter-spacing: 2px;
+    margin: 2% 0 0 0;
+
+}
+
+
+/*:::::::::::NUEVA TIPOGRAFÍA TITULO:::::::::::*/
+@font-face {
+    font-family: 'harabararegular';
+    src: url('../fonts/harabara-webfont.eot');
+    src: url('../fonts/harabara-webfont.eot?#iefix') format('embedded-opentype'),
+    url('../fonts/harabara-webfont.woff2') format('woff2'),
+    url('../fonts/harabara-webfont.woff') format('woff'),
+    url('../fonts/harabara-webfont.ttf') format('truetype'),
+    url('../fonts/harabara-webfont.svg#harabararegular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+/*:::::::::::NUEVA TIPOGRAFÍA TITULO:::::::::::*/
+/*:::::::::::ESTILOS LOOK AND FEEL MI NEGOCIO:::::::::*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

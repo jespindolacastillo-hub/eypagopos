@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="17762.451 12289.488 167.098 167.098">
+    <defs>
+        <style>
+            .cls-1{fill:url(#linear-gradient)}.cls-2{fill:url(#linear-gradient-2)}
+        </style>
+        <linearGradient id="linear-gradient" x2="1" y1=".5" y2=".5" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#242c61"/>
+            <stop offset="1" stop-color="#242c61"/>
+        </linearGradient>
+        <linearGradient id="linear-gradient-2" x1=".001" y1=".501" y2=".501" xlink:href="#linear-gradient"/>
+    </defs>
+    <g id="Group_2004" data-name="Group 2004" transform="translate(17324.451 12022.988)">
+        <g id="Group_247" data-name="Group 247" transform="translate(438 266.5)">
+            <path id="Path_249" d="M521.549 433.6a83.549 83.549 0 1 1 83.551-83.551 83.689 83.689 0 0 1-83.551 83.551zm0-155.63a72.081 72.081 0 1 0 72.081 72.081 72.188 72.188 0 0 0-72.081-72.084z" class="cls-1" data-name="Path 249" transform="translate(-438 -266.5)"/>
+        </g>
+        <g id="Group_248" data-name="Group 248" transform="translate(460.818 317.386)">
+            <path id="Path_250" d="M511.762 407.157a9.957 9.957 0 0 1-6.8-2.7L468.923 370.3a9.851 9.851 0 1 1 13.515-14.334l29.242 27.686 53.979-52.259a9.848 9.848 0 0 1 13.679 14.171l-60.7 58.812a9.592 9.592 0 0 1-6.876 2.781z" class="cls-2" data-name="Path 250" transform="translate(-465.858 -328.623)"/>
+        </g>
+    </g>
+</svg>

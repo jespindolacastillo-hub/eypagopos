@@ -1,0 +1,1617 @@
+<div class="dinamic-theme h-100 pt-5 mt-4">
+	<!-- Configuración -->
+		<form class="h-100 w-100 form-signin pt-3 formConfiguration" ng-show="showFormConfiguration">
+			<div class="mb-3">
+				<div class="text-center pb-4">
+					<img height="60px" src="img/{{$root.proyect}}/order/iconConfigPedidos.svg" alt="">
+				</div>
+
+				<div class="row text-center">
+					<div class="col">
+						<div class="mb-1 h4 d-block principalColorText">Configuración general de pedidos</div>
+					</div>
+				</div>
+				
+				<div class="row py-4 text-center">
+					<p class="text-dark mb-2">Ingresa el costo por enviar el producto y enseguida el tiempo estimado de entrega.</p>
+				</div>
+
+				<div class="row configOrder">
+					<div class="col-12 col-md-6 col-lg-4">
+						<div class="form-group row">
+							<label for="staticEmail" class="col-xs-8 px-1 col-form-label text-secondary">Costo del servicio de entrega *</label>
+							<div class="col-xs-4 px-1">
+								<input type="number" class="form-control inptOrder" required ng-model="configurationObj.costo" my-enter="positionId('tiempoEntrega')">
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-md-6 col-lg-4">
+							<div class="form-group row">
+								<label for="staticEmail3" class="col-xs-8 px-1 col-form-label text-secondary">Tiempo de entrega (Minutos) *</label>
+								<div class="col-xs-4 px-1">
+									<input id="tiempoEntrega" type="number" class="form-control inptOrder" required ng-model="configurationObj.tiempoEntrega" my-enter="positionId('customSwitch1')">
+								</div>
+							</div>
+					</div>
+
+					<div class="row text-center mt-2">
+						<div class="col">
+							<div class="mb-1 h4 d-block principalColorText">Permisos de pedidos</div>
+						</div>
+					</div>
+					
+					<div class="row">
+
+						<div class="form-group">
+							<span for="inputEmail3" class="col-9 col-xs-9 col-md-9 col-sm-9  control-label txt-cut text-mute pt-2 text-dark">Habilitar pedidos</span>
+							<div class="col-3 col-xs-3 col-md-3 col-sm-3 text-center px-0">
+								<label class="switch" ng-click="configurationObj.active = !configurationObj.active;">
+									<input type="checkbox" ng-model="configurationObj.active"
+										ng-true-value="true" ng-false-value="false">
+
+									<div class="slider round" ng-if="configurationObj.active"></div>
+									<div class="slider round" ng-if="!configurationObj.active"></div>
+								</label>
+
+							</div>
+						</div>
+					</div>
+
+					<div class="row" ng-show="configurationObj.active">
+
+						<div class="form-group">
+							<span for="inputEmail3" class="col-9 col-xs-9 col-md-9 col-sm-9  control-label txt-cut text-mute pt-2 text-dark">Pagos con tarjeta</span>
+							<div class="col-3 col-xs-3 col-md-3 col-sm-3 text-center px-0">
+								<label class="switch" ng-click="configurationObj.qPay = !configurationObj.qPay;">
+									<input type="checkbox" ng-model="configurationObj.qPay"
+										ng-true-value="true" ng-false-value="false">
+
+									<div class="slider round" ng-if="configurationObj.qPay"></div>
+									<div class="slider round" ng-if="!configurationObj.qPay"></div>
+								</label>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="row text-center divListLector" ng-show="configurationObj.qPay">
+						<div class="col-10 px-4">
+							<div class="col-12 col-md-6 col-lg-4" ng-repeat="dispositivo in arrayLectores">
+								<div class="form-group row">
+									<label for="staticEmail" class="col-xs-8 px-1 col-form-label text-secondary">{{ dispositivo.nombre }}</label>
+									<div class="col-xs-4 px-1">
+										<label class="switch" ng-click="configurationObj.arrayLectores[dispositivo.id] = !configurationObj.arrayLectores[dispositivo.id];">
+											<input type="checkbox" ng-model="configurationObj.arrayLectores[dispositivo.id]"
+												ng-true-value="true" ng-false-value="false">
+		
+											<div class="slider round" ng-if="configurationObj.arrayLectores[dispositivo.id]"></div>
+											<div class="slider round" ng-if="!configurationObj.arrayLectores[dispositivo.id]"></div>
+										</label>
+									</div>
+								</div>
+							</div>
+						</div>		
+					</div>
+
+
+				</div>
+
+				<div class="row py-4" ng-if="!showBtnCloseSetting">
+					<div class="col-12 col-lg-12 col-xs-12 text-center">
+						<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+							ng-click="saveConfiguration();$event.stopPropagation();$event.preventDefault();"><span>Guardar</span></a>
+					</div>
+				</div>
+
+				<div class="row py-4" ng-if="showBtnCloseSetting">
+					<div class="col-6 col-lg-6 col-xs-6 text-center">
+						<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+							ng-click="closeSettings();$event.stopPropagation();$event.preventDefault();"><span>Cancelar</span></a>
+					</div>
+					<div class="col-6 col-lg-6 col-xs-6 text-center">
+						<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+							ng-click="saveConfiguration();$event.stopPropagation();$event.preventDefault();"><span>Guardar</span></a>
+					</div>
+				</div>
+			</div>
+
+		</form>
+
+	<!-- Listado activos	 -->
+		<div class="h-100 w-100 py-5" ng-show="!showFormConfiguration && !showDetailOrder && !showDetailOrderHistory" style="overflow-y: auto;">
+
+			<nav class="tabOrderList">
+				<div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+					<a class="nav-item nav-link text-center col-6 col-lg-6 col-xs-6 pt-3 pb-2" id="nav-enCurso-tab"
+						ng-click="tabActiveOrderList = 'activos'" ng-class="(tabActiveOrderList == 'activos')?'active':''">
+						<div class="col pl-2">
+							<div class="col-4 col-lg-4 col-xs-4 pl-4 pr-2">
+								<img src="img/{{$root.proyect}}/order/tab_activos{{((tabActiveOrderList == 'activos')?'-active':'')}}.svg" class="img-responsive"
+									style="width: 25px;">
+							</div>
+							<div class="col-8 col-lg-8 col-xs-8 pl-0">
+								<p class="mb-0 small text-truncate">
+									Activos
+								</p>
+							</div>
+						</div>
+					</a>
+					<a class="nav-item nav-link text-center col-6 col-lg-6 col-xs-6 pt-3 pb-2" id="nav-historial-tab"
+						ng-click="tabActiveOrderList = 'historial';loadOrderActiveHistory();$event.stopPropagation();$event.preventDefault();"
+						ng-class="(tabActiveOrderList == 'historial')?'active':''">
+						<div class="col pl-2">
+							<div class="col-4 col-lg-4 col-xs-4 pl-4 pr-2">
+								<img src="img/{{$root.proyect}}/order/tab_historial{{((tabActiveOrderList == 'historial')?'-active':'')}}.svg" class="img-responsive"
+									style="width: 25px;">
+							</div>
+							<div class="col-8 col-lg-8 col-xs-8 pl-0">
+								<p class="mb-0 small text-truncate">
+									Historial
+								</p>
+							</div>
+						</div>
+					</a>
+				</div>
+			</nav>
+
+			<div class="tab-content contentOrderList pt-3">
+				<div ng-show="tabActiveOrderList == 'activos'">
+					<!-- Lista Activos		 -->
+					<div class="row mx-1 text-center pt-5">
+						<div ng-show="orderList.length == 0">
+							<div class="mb-2 h3 d-block text-mute">
+								Sin pedidos activos.
+							</div>
+						</div>
+						<div class="col-12 col-lg-6 mb-4" ng-repeat="ord in orderList" style="padding-right: 14px;">
+							<div class="card shadow-sm">
+								<div class="card-body">
+									<div class="row">
+										<div class="col-10 col-lg-10 col-xs-10 text-left">
+											<div class="mb-2 h4 d-block principalColorText">
+												{{(ord.nombreCliente && ord.nombreCliente != "") ? ord.nombreCliente : "Cliente "+ord.idCliente}}
+											</div>
+										</div>
+										<div class="col-2 col-lg-2 col-xs-2 float-right">
+											<div class="float-right" ng-click="showModalAddress(ord)">
+												<img src="img/{{$root.proyect}}/order/location.svg" alt="logo" style="width: 20px;">
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-6 col-lg-6 col-xs-6 text-left">
+											<p class="small" style="font-weight: bold;" ng-class="'text-'+getImageByStatusOrder(ord)" ><img width="15px"
+													height="15px"
+													src="img/{{$root.proyect}}/order/{{getImageByStatusOrder(ord)}}.svg"
+													alt="">{{ord.status}}</p>
+										</div>
+										<div class="col-6 col-lg-6 col-xs-6 text-right pt-1">
+											<p class="text-secondary small" style="font-weight: bold;">Pedido
+												{{ord.idPedido}}</p>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-8 col-lg-8 col-xs-8 text-left">
+											<p class="text-secondary small"><img class="mr-1" width="12px"
+												height="12px"
+												src="img/{{$root.proyect}}/order/calendar.svg"
+												alt="">{{ord.fecha}}</p>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 text-right">
+											<p class="text-secondary mb-0" style="font-weight: 900;"><span
+													class="text-colorPrincipalOrder font-weight-normal mb-0">{{ord.total |
+													currency}}</span></p>
+										</div>
+									</div>
+									<div class="row mt-4">
+										<div class="col-4 col-lg-4 col-xs-4 text-left px-3">
+											<a href="javascript:void(0)" class="text-cancelOrder mt-1 mt-1 h5 d-block"
+												style="font-size: 16px;"
+												ng-click="showCancel(ord, $index)"><img width="15px"
+												height="15px"
+												src="img/{{$root.proyect}}/order/cancelar.svg"
+												alt="" class="mr-1">Cancelar</a>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 text-center px-3">
+											<a ng-show="ord.idStatus == 5" href="javascript:void(0)" class="text-colorPrincipalOrder mt-1 mt-1 h5 d-block"
+												style="font-size: 16px;"
+												ng-click="showPayment(ord, $index)"><img width="15px"
+												height="15px"
+												src="img/{{$root.proyect}}/order/payment.svg"
+												alt="" class="mr-1">Cobrar</a>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 text-right pl-0 pr-2">
+											<a href="javascript:void(0)" class="text-detailsOrder mt-1 mt-1 h5 d-block"
+												style="font-size: 16px;"
+												ng-click="showDetail(ord, $index)"><img width="15px"
+												height="15px"
+												src="img/{{$root.proyect}}/order/detalles.svg"
+												alt="" class="mr-1">Ver detalle</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="pt-5" ng-show="tabActiveOrderList == 'historial'">
+					<!-- Lista Historial -->
+					<div class="row mx-1">
+						<!-- <div class="col-3 col-xs-3 mx-1 px-1">
+							<button type="button" class="mb-2 btn btn-outline-primary btn-rounded">7 días</button>
+						</div> -->
+						<div class="col-4 col-xs-4">
+							<button style="font-size: 13px;font-weight: 500;line-height: inherit;text-transform: none;width: 100%;" type="button" class="mb-2 btn btn-outline-primary btn-rounded" ng-class="activeFilterHistory == 2 ? 'active':''" ng-click="loadOrderActiveHistory(2);$event.stopPropagation();$event.preventDefault();">Mes actual</button>
+						</div>
+						<div class="col-4 col-xs-4 px-1">
+							<button style="font-size: 13px;font-weight: 500;line-height: inherit;text-transform: none;width: 100%;" type="button" class="mb-2 btn btn-outline-primary btn-rounded" ng-class="activeFilterHistory == 3 ? 'active':''" ng-click="loadOrderActiveHistory(3);$event.stopPropagation();$event.preventDefault();">Mes anterior</button>
+						</div>
+						<div class="col-4 col-xs-4">
+							<button style="font-size: 13px;font-weight: 500;line-height: inherit;text-transform: none;width: 100%;" type="button" class="mb-2 btn btn-outline-primary btn-rounded" ng-class="activeFilterHistory == 4 ? 'active':''" ng-click="loadOrderActiveHistory(4);$event.stopPropagation();$event.preventDefault();">2 meses</button>
+						</div>
+					</div>
+					<div class="row mx-1">
+						<div class="col-12 col-lg-6 mb-4" ng-repeat="ord in orderListHistory">
+							<div class="card shadow-sm">
+								<div class="card-body">
+									<div class="row">
+										<div class="col-lg-12 col-xs-12">
+											<div class="mb-2 h4 d-block principalColorText">
+												{{(ord.nombreCliente && ord.nombreCliente != "") ? ord.nombreCliente : "Cliente "+ord.idCliente}}
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-6 col-lg-6 col-xs-6">
+											<p class="small" style="font-weight: bold;" ng-class="'text-'+getImageByStatusOrder(ord)" ><img width="15px"
+												height="15px"
+												src="img/{{$root.proyect}}/order/{{getImageByStatusOrder(ord)}}.svg"
+												alt="">{{ord.status}}</p>
+										</div>
+										<div class="col-6 col-lg-6 col-xs-6 text-right pt-1">
+											<p class="text-secondary small" style="font-weight: bold;">Pedido
+												{{ord.idPedido}}</p>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-8 col-lg-8 col-xs-8 text-left">
+											<p class="text-secondary small"><img class="mr-1" width="12px"
+												height="12px"
+												src="img/{{$root.proyect}}/order/calendar.svg"
+												alt="">{{ord.fecha}}</p>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 text-right">
+											<p class="text-secondary mb-0" style="font-weight: 900;"><span
+													class="text-colorPrincipalOrder font-weight-normal mb-0">{{ord.total |
+													currency}}</span></p>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-lg-6 col-xs-12 text-right">
+											<a href="javascript:void(0)" class="text-detailsOrder mt-1 mt-1 h5 d-block"
+												style="font-size: 16px;"
+												ng-click="showDetailHistory(ord, $index)"><img width="15px"
+												height="15px"
+												src="img/{{$root.proyect}}/order/detalles.svg"
+												alt="" class="mr-1">Ver detalle</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<div class="h-100 w-100 px-5 pb-5" ng-show="!showFormConfiguration && showDetailOrder" style="overflow-y: auto;">
+
+			<div class="row pt-5 text-center">
+				<div class="align-self-center">
+					<div class="avatar avatar-50 avatarCliente">
+						<a class="d-block">
+							<h3 class="text-template mb-0 mt-3 pt-0" style="color: #FFF;">{{getInicialesNombre((orderDetail.nombreCliente)?orderDetail.nombreCliente:'Pedidos')}}</h3>
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-12 text-center">
+				<h6 class="modal-title ta_text colorGeneral" style="font-size: 2rem;padding-top: 2%;font-weight: normal;">
+					{{orderDetail.nombreCliente}}</h6>
+
+				<h6 class="modal-title text-mute" style="font-size: 1.2rem;padding-top: 1%;font-weight: bold;">
+					Pedido: {{orderDetail.idPedido}}</h6>			
+			</div>
+
+			<div class="col-12 col-lg-6 my-3 px-0 text-center">
+				<a href="javascript:void(0)" ng-click="whatsAppHelp();$event.stopPropagation();$event.preventDefault();"
+					class="btn btn-lg bg-colorWhatsaap text-white btn-rounded shadow btn-whatsapp"><img width="100%" height="100%"
+					style="margin-right: 8px;" src="img/{{$root.proyect}}/order/whatsapp.svg" alt=""><span
+						class="btnTextOriginal" style="text-transform: none;">Hablar con el cliente</span></a>
+			</div>
+			
+			<div class="row py-4" ng-if="orderDetail.idStatus != 5">
+				<div class="col-10 col-xs-10 pl-0 text-right pt-2">
+					<p class="text-secondary mb-1">Agregar producto</p>
+				</div>
+				<div class="col-2 col-xs-2 pl-0 text-left" ng-click="addProdModal();">
+					<img src="img/{{$root.proyect}}/order/addNewProd.svg" alt="" class="header-logo">				
+				</div>
+			</div>
+
+			<!-- Lista de productos -->
+			<div class="row">
+				<!-- ng-init="getHeightHeaderPorcentageCenter(40, 'h40');" -->
+				<!-- Con edición -->
+				<div class="col-12 px-0" ng-repeat="prod in orderDetail.productos" ng-if="orderDetail.idStatus != 5">
+					<div class="card border-0 shadow-sm mb-2">
+						<div class="card-body p-0">
+							<div class="row py-3">
+								<div class="col-3 col-lg-3 col-xs-3 align-self-center">
+									<figure class="product-image h-auto my-0 align-self-center ">
+										<div class="loadItemProd_{{$index}} text-center vm">
+											<div class="circulo_download">
+												<img width="100%" height="100%" src="img/circle_download.svg" alt="">
+											</div>
+										</div>
+										<img src="https://s3.amazonaws.com/prod-images-vmtechmex.net/productos/{{prod.codigoBarras}}.png"
+											alt="" onerror="angular.element(this).scope().imgProdError(this)"
+											indexProd={{$index}} onload="angular.element(this).scope().imgProdReady(this)"
+											class="imgProd_{{$index}} hide vm">
+										<img src="img/{{$root.proyect}}/order/prodIcon.svg"
+											class="nameProd_{{$index}} hide vm">
+									</figure>
+								</div>
+								<div class="col-9 col-lg-9 col-xs-9 pl-0 align-self-center">
+									<div class="row">
+										<div class="col-9 col-lg-9 col-xs-9 px-0 pt-2">
+											<span class="text-mute mb-1 h6 d-block">{{prod.nombre}}</span>
+										</div>
+										<div class="col-3 float-right pt-2">
+											<div class="float-right pr-5" ng-click="removeProdBook($index)">
+												<img src="img/{{$root.proyect}}/order/delete.svg" alt="logo">
+											</div>
+										</div>
+									</div>
+									<div class="row pt-2">
+										<div class="col-3 col-lg-3 col-xs-3 px-0 pt-3 text-left">
+											<span class="text-template font-weight-normal mb-0 h5">{{prod.precio |
+												currency }}</span>
+										</div>
+										<div class="col-5 col-lg-5 col-xs-5 px-0 pt-2 text-center">
+											<div class="input-group input-group-sm">
+												<div class="input-group-prepend">
+													<button class="btn btn-light-grey px-1" type="button"
+														ng-click="addOrSubtractProd($index, false);"
+														id="imgSubstractProd_{{$index}}" ng-class="(prod.cantidad <= 0)?'btnListMute':''"><i
+															class="material-icons">remove</i></button>
+												</div>
+												<input type="text" class="form-control w-45" placeholder=""
+													ng-model="prod.cantidad" ng-change="totalInputLoad(prod);">
+												<div class="input-group-append">
+													<button class="btn btn-light-grey px-1" type="button"
+														ng-click="addOrSubtractProd($index, true); totalSumar(ven);"><i
+															class="material-icons">add</i></button>
+												</div>
+											</div>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 px-0 pt-3 text-left">
+											<span class="text-totalDetail font-weight-normal mb-0 h4">{{ (prod.precio * prod.cantidad) |
+												currency }}</span>
+										</div>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+				<!-- Sin edición -->
+				<div class="col-12 px-0" ng-repeat="prod in orderDetail.productos" ng-if="orderDetail.idStatus == 5">
+					<div class="card border-0 shadow-sm mb-2">
+						<div class="card-body p-0">
+							<div class="row py-3">
+								<div class="col-4 col-lg-4 col-xs-4 align-self-center py-3">
+									<figure class="product-image h-auto my-0">
+										<div class="loadItemProd_{{$index}} text-center vm">
+											<div class="circulo_download">
+												<img width="100%" height="100%" src="img/circle_download.svg" alt="">
+											</div>
+										</div>
+										<img src="https://s3.amazonaws.com/prod-images-vmtechmex.net/productos/{{prod.codigoBarras}}.png"
+											alt="" onerror="angular.element(this).scope().imgProdError(this)"
+											indexProd={{$index}} onload="angular.element(this).scope().imgProdReady(this)"
+											class="imgProd_{{$index}} hide vm">
+										<img src="img/{{$root.proyect}}/order/prodIcon.svg"
+											class="nameProd_{{$index}} hide vm">
+									</figure>
+								</div>
+								<div class="col-8 col-lg-8 col-xs-8 pl-0 align-self-center pt-4">
+									<div class="row px-0 pt-2 text-left">
+										<span class="text-mute mb-1 h6 d-block">{{prod.nombre}}</span>
+									</div>
+									<div class="row pt-2">
+										<div class="col-3 col-lg-3 col-xs-3 px-0 pt-3 text-left">
+											<span class="text-template font-weight-normal mb-0 h5">{{prod.precio |
+												currency }}</span>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 px-0 pt-3 text-center">
+												<!-- <label class="text-mute" 
+													ng-model="prod.cantidad">{{prod.cantidad }}</label> -->
+												<input type="text" class="form-control w-45 inptOrder"
+													ng-model="prod.cantidad" disabled="disabled">
+										</div>
+										<div class="col-5 col-lg-5 col-xs-5 px-0 pt-3 text-left">
+											<span class="text-totalDetail font-weight-normal mb-0 h4">{{ (prod.precio * prod.cantidad) |
+												currency }}</span>
+										</div>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<br>
+
+			<!-- Resumen totales -->
+
+			<div class="row">
+				<!-- ng-init="getHeightHeaderPorcentageCenter(40, 'h40');" -->
+				<div class="card border-0 shadow-sm">
+					<div class="card-body">
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2">
+								<p class="text-secondary mb-1 small">Número de productos:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right">
+								<h5 class="mb-0 h4">{{orderDetail.productos.length}}</h5>
+							</div>
+						</div>
+
+						<div class="row ">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2">
+								<p class="text-secondary mb-1 small">Sub total:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalDetail">
+								<h5 class="mb-0 h4">{{orderDetail.subtotal| currency}}</h5>
+							</div>
+						</div>
+						<div class="row ">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2">
+								<p class="text-secondary mb-1 small">Servicio de entrega:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalPayment">
+								<h5 class="mb-0 h4">{{orderDetail.costoEnvio | currency}}</h5>
+							</div>
+						</div>
+
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row pb-2 text-center">
+							<p class="text-secondary my-1">Método de pago</p>
+							<span class="mb-0 text-template h5"><img width="20px" height="20px" src="img/{{$root.proyect}}/order/payment-{{(orderDetail.idTipoPago == 2 ) ? 'tarjeta' : ((orderDetail.idTipoPago == 5 ) ? 'efectivo' : 'efectivo')}}.svg" alt="" class="mr-3">{{orderDetail.tipoPago}}</span>
+						</div>
+
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row pb-2 text-center">
+							<p class="text-secondary my-1">Total</p>
+							<span class="mb-0 text-totalPayment h2">{{(orderDetail.total) | currency}}</span>
+						</div>
+
+						<div class="row py-3" ng-if="orderDetail.idStatus != 5">
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<!-- <a href="javascript:void(0)" class="text-secondary h5"
+									ng-click="closeDetails();$event.stopPropagation();$event.preventDefault();">Cancelar</a> -->
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+									ng-click="closeDetails();$event.stopPropagation();$event.preventDefault();"><span>Cancelar</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center" ng-show="!showBtnReportChange">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow disabled btnUMPOS" ng-show="orderDetail.idStatus == 3"><span>Continuar</span></a>
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS" ng-show="orderDetail.idStatus != 3"
+									ng-click="confirmOrder();$event.stopPropagation();$event.preventDefault();"><span>Continuar</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center" ng-show="showBtnReportChange">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS px-0 text-center"
+									ng-click="modalConfirmChangeOrder();$event.stopPropagation();$event.preventDefault();" style="font-size: 13px;font-weight: 500;line-height: inherit;"><span>Reportar
+										cambios</span></a>
+							</div>
+						</div>
+
+						<div class="col pb-3"  ng-if="orderDetail.idStatus == 5">
+							<div class="col-12 col-lg-12 col-xs-12 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="closeDetails();$event.stopPropagation();$event.preventDefault();"><span>Aceptar</span></a>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	<!-- Detalle historial -->
+		<div class="h-100 w-100 px-5 pb-5" ng-show="!showFormConfiguration && showDetailOrderHistory"
+			style="overflow-y: auto;">
+
+			<div class="row no-gutters w-100 pt-5">
+				<div class="col text-center"><img src="img/{{$root.proyect}}/order/detallepedido.svg" alt=""
+						class="header-logo" style="max-height: 80px;"></div>
+			</div>
+
+			<div class="row no-gutters w-100">
+				<h4 class="text-template mb-1 text-center p-3">Pedido {{orderDetailHistory.idPedido}}</h4>
+			</div>
+
+			<div class="row py-3">
+				<div class="col-6 col-lg-6 col-xs-6 text-left">
+					<img width="15px" height="15px" src="img/{{$root.proyect}}/order/clienteDetail.svg" alt="" class="mr-1"> {{(orderDetailHistory.nombreCliente) ? orderDetailHistory.nombreCliente : 'Cliente '+orderDetailHistory.idCliente}}
+				</div>
+				<div class="col-6 col-lg-6 col-xs-6 text-left">
+					<img width="15px" height="15px" src="img/{{$root.proyect}}/order/telefonoDetail.svg" alt="" class="mr-1"> {{orderDetailHistory.celularCliente}}
+				</div>
+
+				<p class="col-12 col-lg-12 col-xs-12 text-secondary mb-1 small text-justify pt-2">
+					<img width="15px" height="15px" src="img/{{$root.proyect}}/order/direccionDetail.svg" alt="" class="mr-1">
+					{{orderDetailHistory.calle}} {{(orderDetailHistory.noExt) ? 'No. Ext: ' + orderDetailHistory.noExt:''}}
+					{{(orderDetailHistory.noExt) ? 'No. Int: ' + orderDetailHistory.noInt:''}}
+					{{orderDetailHistory.colonia}} {{orderDetailHistory.ciudad}} {{orderDetailHistory.estado}}
+					{{(orderDetailHistory.noExt) ? 'CP: ' + orderDetailHistory.cp:''}}</p>
+			</div>
+			<!-- Lista de productos -->
+			<div class="row mt-4">
+
+				<div class="col-12 px-0" ng-repeat="prod in orderDetailHistory.productos">
+					<div class="card border-0 shadow-sm mb-2">
+						<div class="card-body p-0">
+							<div class="row py-3">
+								<div class="col-4 col-lg-4 col-xs-4 align-self-center py-3">
+									<figure class="product-image h-auto my-0">
+										<div class="loadItemProd_{{$index}} text-center vm">
+											<div class="circulo_download">
+												<img width="100%" height="100%" src="img/circle_download.svg" alt="">
+											</div>
+										</div>
+										<img src="https://s3.amazonaws.com/prod-images-vmtechmex.net/productos/{{prod.codigoBarras}}.png"
+											alt="" onerror="angular.element(this).scope().imgProdError(this)"
+											indexProd={{$index}} onload="angular.element(this).scope().imgProdReady(this)"
+											class="imgProd_{{$index}} hide vm">
+										<img src="img/{{$root.proyect}}/order/prodIcon.svg"
+											class="nameProd_{{$index}} hide vm">
+									</figure>
+								</div>
+								<div class="col-8 col-lg-8 col-xs-8 pl-0 align-self-center pt-4">
+									<div class="row px-0 pt-2 text-left">
+										<span class="text-mute mb-1 h6 d-block">{{prod.nombre}}</span>
+									</div>
+									<div class="row pt-2">
+										<div class="col-3 col-lg-3 col-xs-3 px-0 pt-3 text-left">
+											<span class="text-template font-weight-normal mb-0 h5">{{prod.precio |
+												currency }}</span>
+										</div>
+										<div class="col-4 col-lg-4 col-xs-4 px-0 pt-3 text-center">
+												<input type="text" class="form-control w-45 inptOrder"
+													ng-model="prod.cantidad" disabled="disabled">
+										</div>
+										<div class="col-5 col-lg-5 col-xs-5 px-0 pt-3 text-left">
+											<span class="text-totalDetail font-weight-normal mb-0 h4">{{ (prod.precio * prod.cantidad) |
+												currency }}</span>
+										</div>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<br>
+
+			<!-- Resumen totales -->
+
+			<div class="row">
+				<div class="card border-0 shadow-sm">
+					<div class="card-body">
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2">
+								<p class="text-secondary mb-1 small">Número de productos:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right">
+								<h5 class="mb-0 h4">{{orderDetailHistory.productos.length}}</h5>
+							</div>
+						</div>
+
+						<div class="row ">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2">
+								<p class="text-secondary mb-1 small">Sub total:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalDetail">
+								<h5 class="mb-0 h4">{{orderDetailHistory.subtotal| currency}}</h5>
+							</div>
+						</div>
+						<div class="row ">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2">
+								<p class="text-secondary mb-1 small">Servicio de entrega:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalPayment">
+								<h5 class="mb-0 h4">{{orderDetailHistory.costoEnvio | currency}}</h5>
+							</div>
+						</div>
+
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row pb-2 text-center">
+							<p class="text-secondary my-1">Método de pago</p>
+							<span class="mb-0 text-template h5"><img width="20px" height="20px" src="img/{{$root.proyect}}/order/payment-{{(orderDetailHistory.idTipoPago == 2 ) ? 'tarjeta' : ((orderDetailHistory.idTipoPago == 5 ) ? 'efectivo' : 'efectivo')}}.svg" alt="" class="mr-3">{{orderDetailHistory.tipoPago}}</span>
+						</div>
+
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row pb-2 text-center">
+							<p class="text-secondary my-1">Total</p>
+							<span class="mb-0 text-totalPayment h2">{{(orderDetailHistory.total) | currency}}</span>
+						</div>
+
+
+						<div class="col pb-3">
+							<div class="col-12 col-lg-12 col-xs-12 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="closeDetails();$event.stopPropagation();$event.preventDefault();"><span>Aceptar</span></a>
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+				
+			</div>
+		</div>
+
+
+	<!-- Modal confirmar cambios -->
+		<div class="modal fade" id="confirmChangeModal" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+				<div class="modal-content shadow">
+					<div class="modal-body text-center pr-4 pl-4 py-4">
+
+						<div class="row no-gutters w-100 pt-3 pb-2">
+							<div class="col text-center"><img src="img/{{$root.proyect}}/order/cambioProducto.svg" alt=""
+									class="header-logo" style="max-height: 80px;"></div>
+						</div>
+
+						<div class="row text-center px-5">
+							<div class="col-12 text-template h4">
+								Se enviarán los cambios al cliente
+							</div>
+						</div>
+						
+						<div class="row no-gutters w-100">
+							<h4 class="text-mute mb-1 text-center p-3 small">Es necesario esperar confirmación para continuar con el pedido.</h4>
+						</div>
+
+
+						<div class="row py-3 text-center">
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+								data-dismiss="modal"><span>Cancelar</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="confirmChangeOrder();$event.stopPropagation();$event.preventDefault();"><span>Continuar</span></a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal confirmación del pedido -->
+		<div class="modal fade" id="confirmacionModal" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+				<div class="modal-content shadow">
+					<div class="modal-body text-center pr-4 pl-4 py-4">
+
+						<div class="row no-gutters w-100">
+							<div class="col text-center"><img src="img/{{$root.proyect}}/order/pedidoConfirmar.svg" alt=""
+									class="header-logo" style="max-height: 80px;"></div>
+						</div>
+						<div class="row no-gutters w-100">
+							<h4 class="text-template mb-1 text-center p-3">Confirmación del pedido</h4>
+						</div>
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2 text-left">
+								<p class="text-secondary mb-1 small">Número de productos:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right">
+								<h5 class="mb-0 h4">{{orderDetail.productos.length}}</h5>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2 text-left">
+								<p class="text-secondary mb-1 small">Sub Total:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalDetail">
+								<h5 class="mb-0 h4">{{orderDetail.subtotal| currency}}</h5>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2 text-left">
+								<p class="text-secondary mb-1 small">Servicio de entrega:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalPayment">
+								<h5 class="mb-0 h4">{{orderDetail.costoEnvio | currency}}</h5>
+							</div>
+						</div>
+						
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row pb-2 text-center">
+							<p class="text-secondary my-1">Total a pagar</p>
+							<span class="mb-0 text-totalPayment h2">{{(orderDetail.total) | currency}}</span>
+						</div>
+
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row text-center">
+							<div class="col-12 text-template h4">
+								¿Estás seguro que el pedido está completo?
+							</div>
+							<div class="col-12 text-mute small pb-1 text-center" style="line-height: initial;">
+								Una vez confirmado, ya no se podrán hacer cambios y se notificará al cliente que el pedido va en camino.
+							</div>
+						</div>
+
+						<div class="row py-3 text-center">
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+									data-dismiss="modal"><span>Cancelar</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="sendOrderConfirm();$event.stopPropagation();$event.preventDefault();"><span>Continuar</span></a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal Ubicación del pedido -->
+		<div class="modal fade" id="direccionModal" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+				<div class="modal-content shadow">
+					<div class="modal-body text-center pr-4 pl-4 py-4">
+
+						<div class="row no-gutters w-100">
+							<div class="col-12 col-lg-12 col-xs-12 text-center"><img src="img/{{$root.proyect}}/order/iconLocation.svg" alt=""
+									class="header-logo" style="max-height: 80px;"></div>
+							<div class="col-12 col-lg-12 col-xs-12 text-center pt-1">
+								<p class="text-secondary small" style="font-weight: bold;">Pedido
+									{{orderLocation.idPedido}}</p>
+							</div>
+						</div>
+						<div class="row no-gutters w-100">
+							<h4 class="text-template mb-1 text-center pb-3">Dirección de entrega:</h4>
+						</div>
+
+						<div class="row">
+							<div class="col-12 text-dark h5 text-center pb-2" style="font-weight: 300;">
+								{{orderLocation.calle}} {{(orderLocation.noExt) ? 'No. Ext: ' + orderLocation.noExt:''}}
+								{{(orderLocation.noExt) ? 'No. Int: ' + orderLocation.noInt:''}} {{orderLocation.colonia}}
+								{{orderLocation.ciudad}} {{orderLocation.estado}} {{(orderLocation.noExt) ? 'CP: ' +
+								orderLocation.cp:''}}
+							</div>
+							<div class="col-12 col-sm-12" ng-show="!showSharedAddress">
+								<div id="mapNewAddress" class="card-img" style="height: 40vh;"></div>
+							</div>
+							<!-- apartado para compartir -->
+							<div class="col-12 col-xs-12" ng-show="showSharedAddress" style="height: 40vh;">								
+									<div class="ol-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mx-auto text-center px-5">
+										<div class="col-xs-12 title-share-container text-template h5 pt-4">
+											Envía el enlace de ubicación en:
+											<div class="row buttons-share-container">
+											<div class="col-xs-3">
+												<img src="img/general/social-share/fbm.svg"
+												ng-click="shareFBMLocation();$event.stopPropagation();$event.preventDefault();">
+											</div>
+											<div class="col-xs-3">
+												<img src="img/general/social-share/whatsapp.svg"
+												ng-click="shareWALocation();$event.stopPropagation();$event.preventDefault();">
+											</div>
+											<div class="col-xs-3">
+												<img src="img/general/social-share/telegram.svg"
+												ng-click="shareTelegramLocation();$event.stopPropagation();$event.preventDefault();">
+											</div>
+											<div class="col-xs-2">
+												<img src="img/general/social-share/sms.svg" style="width: 25px;"
+												ng-click="shareSMSLocation();$event.stopPropagation();$event.preventDefault();">
+											</div>
+											</div>
+										</div>
+									</div>
+							</div>
+
+
+						</div>
+
+						<div class="row py-3 text-center mt-1">
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+									ng-click="sendAddressCancel();"><span>Cerrar</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="sendAddressConfirm(orderLocation);"><span>Compartir</span></a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal metodo de pago -->
+		<div class="modal fade" id="showTypePyments" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+				<div class="modal-content shadow">
+					<div class="modal-body text-center pr-4 pl-4 py-4">
+
+						<div class="row pt-3">
+							<div class="col-lg-12 col-xs-12">
+								<div class="mb-2 h4 d-block principalColorText">Selecciona tu medio de pago</div>
+							</div>
+						</div>
+						<div style="height: 55%">
+							<div class="row text-center my-5 py-5 px-3">
+								<div class="col-4 col-lg-4 col-xs-4 px-2">
+									<div class="bntUpMenu card shadow-sm border-0 mb-2"
+										ng-click="effectiveMethodPayment();">
+										<div class="card-body pt-3">
+											<img src="img/{{$root.proyect}}/order/formasPago-efectivo.svg" alt="logo"
+												class="" style="height: 55px;">
+											<p class="text-template pt-1">Efectivo</p>
+										</div>
+									</div>
+								</div>
+								<div class="col-4 col-lg-4 col-xs-4 px-2" ng-show="configurationObj.qPay"  ng-repeat="dispositivo in showTypesTarjectPayments()">
+									<div class="bntUpMenu card shadow-sm border-0 mb-2" ng-click="showSelectedDevices(dispositivo);$event.stopPropagation();$event.preventDefault();">
+										<div class="card-body pt-3">
+											<img src="img/{{$root.proyect}}/order/formasPago-Tarjeta.svg" alt="logo"
+												class="" style="height: 55px;">
+											<p class="text-template pt-1">{{dispositivo.nombre}}</p>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal autorización de lectores-->
+		<div class="modal fade" id="modal-autoTarjectExtern" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="colorGeneral">
+					<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+					</div>
+					<div class="col-xs-12 text-center">
+					<h3 style="font-weight: bold;">Registrar lector de tarjetas</h3>
+					</div>
+				</div>
+		
+				<div class="modal-body colorGeneral">
+					<div class="row subtitle">
+					<div class="col-xs-12 text-center ">
+						Anote a continuación el número de autorización
+					</div>
+					</div>
+		
+					<div class="row">
+					<div class="col-xs-12">
+						<input type="number" ng-model="lectorExterno.auth" class="form-control inputValoresVentaRapida" placeholder=""/>
+					</div>
+					</div>
+		
+				</div>
+		
+				<div class="modal-footer" style="border:0;">
+					<div class="col-xs-6 col-xs-offset-3">
+					<button type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click="saveSaleTarjectExtern();$event.stopPropagation();$event.preventDefault();">INGRESAR</button>
+					</div>
+				</div>
+				
+			</div>
+			</div>
+		</div>
+
+	<!-- Modal Calculadora pago efectivo  -->
+		<div class="modal fade" id="showPymentsEffective" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+				<div class="modal-content shadow">
+					<div class="modal-body text-center pr-4 pl-4 py-4" style="height: 90vh;">
+
+						<div class="row bg-success" style="height: 15%">
+							<div class="col-lg-12 col-xs-12 text-right">
+								<div class="mb-2 h1 d-block principalColorText">{{amountCalculator | currency}}</div>
+							</div>
+						</div>
+						<div class="row py-2">
+							<div class="col-6 col-lg-6 col-xs-6 text-left">
+								<div class="mb-2 h4 d-block text-mute">Pago:<span class="ml-3 text-template">{{ orderDetail.total | currency}}</span></div>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-right">
+								<div class="mb-2 h4 d-block text-mute">Cambio:<span class="ml-3 totalCambio">{{ efectivoCambio | currency}}</span></div>
+							</div>
+						</div>
+						<div class="row m-3 mt-5">
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(1);$event.stopPropagation();$event.preventDefault();">1</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(2);$event.stopPropagation();$event.preventDefault();">2</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(3);$event.stopPropagation();$event.preventDefault();">3</a>
+							</div>
+						</div>
+						<div class="row m-3">
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(4);$event.stopPropagation();$event.preventDefault();">4</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(5);$event.stopPropagation();$event.preventDefault();">5</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(6);$event.stopPropagation();$event.preventDefault();">6</a>
+							</div>
+						</div>
+						<div class="row m-3">
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(7);$event.stopPropagation();$event.preventDefault();">7</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(8);$event.stopPropagation();$event.preventDefault();">8</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(9);$event.stopPropagation();$event.preventDefault();">9</a>
+							</div>
+						</div>
+						<div class="row m-3">
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator('.');$event.stopPropagation();$event.preventDefault();">.</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculator(0);$event.stopPropagation();$event.preventDefault();">0</a>
+							</div>
+							<div class="col-4 col-xs-4 col-ls-12">
+								<a href="javascript:void(0)"
+									class="btn btn-default button-rounded-54 shadow text-white pt-1"
+									ng-click="changeValueCalculatorDelete();$event.stopPropagation();$event.preventDefault();">
+									<-
+								</a>
+							</div>
+						</div>
+
+						<div class="row pt-4">
+							<div class="col pb-3">
+								<div class="col-5 col-lg-5 col-xs-5 align-self-center text-center pt-2">
+									<a href="javascript:void(0)" class="text-secondary h5" data-dismiss="modal">Cancelar</a>
+								</div>
+								<div class="col-7 col-lg-7 col-xs-7 text-center">
+									<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow"
+										ng-click="saveSaleEfective();$event.stopPropagation();$event.preventDefault();"><span>Guardar</span><i
+											class="pl-1 material-icons">arrow_forward</i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	<!-- Modal confirmación del pago Efectivo -->
+		<div class="modal fade" id="confirmPaymentEffectiveModal" tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+				<div class="modal-content shadow">
+					<div class="modal-body text-center pr-4 pl-4 py-4">
+
+						<div class="row no-gutters w-100">
+							<div class="col text-center"><img src="img/{{$root.proyect}}/order/pagoExitoso.svg" alt=""
+									class="header-logo" style="max-height: 80px;"></div>
+						</div>
+						<div class="row no-gutters w-100">
+							<h4 class="text-template mb-1 text-center p-3">Pago exitoso</h4>
+						</div>
+
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2 text-left">
+								<p class="text-secondary mb-1 small">Número de productos:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right">
+								<h5 class="mb-0 h4">{{orderDetail.productos.length}}</h5>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2 text-left">
+								<p class="text-secondary mb-1 small">Sub Total:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalDetail">
+								<h5 class="mb-0 h4">{{orderDetail.subtotal| currency}}</h5>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-8 col-lg-8 col-xs-8 pt-2 text-left">
+								<p class="text-secondary mb-1 small">Servicio de entrega:</p>
+							</div>
+							<div class="col-4 col-lg-4 col-xs-4 text-right text-totalPayment">
+								<h5 class="mb-0 h4">{{orderDetail.costoEnvio | currency}}</h5>
+							</div>
+						</div>
+						
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row pb-2 text-center">
+							<p class="text-secondary my-1">Total</p>
+							<span class="mb-0 text-totalPayment h2">{{(orderDetail.total) | currency}}</span>
+						</div>
+
+						<hr class="row border-top-dashed my-3">
+
+						<div class="row py-3 text-center">
+							<div class="col-12 col-lg-12 col-xs-12 text-center">
+								<a data-dismiss="modal" href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"><span>Cerrar</span></a>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal para seleccionar un lector -->
+		<div class="modal fade" id="modalCargaDispositivos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-body colorGeneral">
+						<div class="row no-gutters w-100 py-3">
+							<div class="col text-center"><img src="img/{{$root.proyect}}/order/lectortarjeta.svg" alt=""
+									class="header-logo" style="max-height: 80px;">
+							</div>
+						</div>
+					
+						<div class="row text-center">
+							<div class="col-xs-12">
+								<h3>{{"Selecciona el lector de tarjetas"|translate}}</h3>
+							</div>
+						</div>
+						<br>
+						<ul class="list-items my-5">
+							<li ng-click="seleccionarDispositivo(dispositivo);" ng-repeat="dispositivo in dispositivosEncontrados">
+								<div class="row">
+									<div class="col">{{ dispositivo.name }}</div>
+								</div>
+							</li>
+						</ul>
+						<div ng-show="dispositivosEncontrados.length == 0" style="padding:10px;">
+							No hay Dipositivos bluetooth
+						</div>
+						<div class="row py-3 my-2 text-center">
+							<div class="col-12 col-lg-12 col-xs-12 text-center">
+								<a data-dismiss="modal" href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"><span>Cerrar</span></a>
+							</div>
+						</div>
+					</div>
+		
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal para realizar cobro con tarjeta qpay -->
+		<div class="modal fade" id="modalPagoTDCqPay" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="">
+					<div class="modal-header text-center">
+					</div>
+					</div>
+					<div class="modal-body colorGeneral" id="cuerpoPagoTDC">
+					<br>
+					<h4 class="modal-title" id="myModalLabel" style="font-size:1.84375rem;">{{"Cargo a Tarjeta de Crédito o Débito"|translate}}</h4>
+						<div class="row" id = "mensajesPagoTDC">
+							<div class="col-xs-6 col-sm-3" style="font-size:1.275rem;">{{"Total"|translate}}:</div>
+							<div class="col-xs-6 col-sm-3" id = "totalModalqPay" style="font-size:1.8125rem;"></div>
+							<br>
+		
+						</div>
+						<div class="col-xl-12" id = "mensajesTDCProcessqPay" style="font-size:1.275rem;"> {{"Procesando... "|translate}}</div>
+						<div id="progressTDCqPay" style="position:relative;width: 100%;height: 30px;background-color: grey;">
+							<div id="barTDCqPay" style="position: absolute;width: 1%;height: 100%;background-color: rgba(0, 0, 0, 0.7);">
+							</div>
+						</div>
+					</div>
+
+					<div class="modal-footer" style="border:0;">
+						<div class="col-6 col-lg-6 col-xs-6 text-center">
+							<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+								ng-disabled="transaccionQpayEnProceso && !bndshowPagar" data-dismiss="modal" ng-click="$event.stopPropagation();$event.preventDefault();desconectarQpay();$root.blockBackkeyDownImportant = false;"><span>CANCELAR</span></a>
+						</div>
+						<!-- <div class="col-xs-6">
+							<button ng-disabled="transaccionQpayEnProceso && !bndshowPagar" type="button" class="btn btn-danger red hvr-push btnCancelarRojo" data-dismiss="modal" ng-click="$event.stopPropagation();$event.preventDefault();desconectarQpay();$root.blockBackkeyDownImportant = false;">CANCELAR</button>
+						</div> -->
+						<div class="col-6 col-lg-6 col-xs-6 text-center">
+							<a ng-if="bndshowPagar" href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+								data-dismiss="modal" ng-click='btnIniciaRealizaTransaccion();'><span>PAGAR</span></a>
+							<a ng-if="!bndshowPagar" ng-disabled="transaccionQpayEnProceso" href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+								data-dismiss="modal" ng-click='reintentarTransaccion();'><span>{{"REINTENTAR"|translate}}</span></a>
+						</div>
+						<!-- <div class="col-xs-6">
+							<button ng-if="bndshowPagar" type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click='btnIniciaRealizaTransaccion();' >PAGAR</button>
+							<button ng-if="!bndshowPagar" ng-disabled="transaccionQpayEnProceso" type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click='reintentarTransaccion();' >{{"REINTENTAR"|translate}}</button>
+						</div> -->
+					</div>
+		
+				</div>
+			</div>
+		</div>
+
+		<div class="modal fade" id="modalEnvioVoucher" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+			  <div class="modal-content">
+				<br>
+				<div class="modal-body">
+				  <div class="row text-center">
+					  <div class="col-xs-12">
+						  <h3 style="color:#262c65;">{{"¿Desea imprimir copia del voucher?"|translate}}</h3>
+					  </div>
+				  </div>
+				  <br>
+				</div>
+				<div class="modal-footer" style="border: 0;">
+					<div class="row pt-3 pb-2">
+						<div class="col-6 col-lg-6 col-xs-6 text-center">
+							<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+							data-dismiss="modal" ng-click="openModalTicketTPVqpay()"><span>{{"NO"|translate}}</span></a>
+						</div>
+						<div class="col-6 col-lg-6 col-xs-6 text-center">
+							<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+							ng-click="imprimirVoucherQpay();$event.stopPropagation();$event.preventDefault();"><span>{{"SI"|translate}}</span></a>
+						</div>
+					</div>
+					
+					
+					
+					<!-- <div class="row">
+					<div class="col-xs-6">
+					  <button class="btn btn-danger btn-block btnCancelarRojo" data-dismiss="modal" aria-label="Close" ng-click="openModalTicketTPVqpay();">{{"NO"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+					  <button class="btn btn-success btn-block btnAceptarAzul" ng-click="imprimirVoucherQpay();$event.stopPropagation();$event.preventDefault();">{{"SI"|translate}}</button>
+					</div>
+				  </div> -->
+				</div>
+		  
+			  </div>
+			</div>
+		</div>
+
+		<div class="modal fade" id="modal-imprimirQpay" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+			  <div id="impreTPV" class="modal-content">
+				<div class="">
+				  <div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+				  </div>
+				</div>
+				<br>
+				<div class="modal-body">
+				  <img src="img/sales/impresion_ticket.svg" class="img-responsive center-block " style="height:20vw;">
+				  <h3 class="text-center" style="font-size: 2.24375rem;color: #262c65;letter-spacing: 2px;">¿DESEA IMPRIMIR SU TICKET?</h3>
+				  <br>
+
+				  <div class="row pt-3 pb-2">
+					<div class="col-6 col-lg-6 col-xs-6 text-center">
+						<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+						data-dismiss="modal"><span>CANCELAR</span></a>
+					</div>
+					<div class="col-6 col-lg-6 col-xs-6 text-center">
+						<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+							data-dismiss="modal" ng-click="imprimirTicketQpay();"><span>ACEPTAR</span></a>
+					</div>
+				  </div>
+
+
+				  <!-- <div class="row">
+					<div class="col-xs-6">
+					  <button type="button" class="btn btn-danger red hvr-push btnCancelarRojo" data-dismiss="modal">CANCELAR</button>
+					</div>
+					<div class="col-xs-6">
+					  <button type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click="imprimirTicketQpay();">ACEPTAR</button>
+					</div>
+				  </div> -->
+				</div>
+			  </div>
+			</div>
+		</div>
+		<!-- Modal imprimit-->
+
+		<div class="modal fade" id="modalValidacionEnvioVoucher" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="z-index: 10001;">
+			<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="">
+				<div class="modal-header text-center">
+				</div>
+				</div>
+
+				<br>
+				<div class="modal-body">
+				<div class="row text-center">
+					<div class="col-xs-12">
+						<h3 style="color:#262c65;">{{"¿Envio de voucher electrónico?"|translate}}</h3>
+					</div>
+				</div>
+				<br>
+				<div class="row">
+					<div class="col-xs-12">
+					<div class="form-group text-left" style="margin-top: 15px;">
+						<input type="email" id="correoClienteEnvioVoucher" class="form-control" style="text-align: left;border:0;border-radius:15px;" placeholder="Email" ng-model="correoClienteEnvioVoucher">
+					</div>
+					</div>
+				</div>
+				</div>
+				<div class="modal-footer" style="border: 0;">
+
+
+					<div class="row pt-3 pb-2">
+						<div class="col-6 col-lg-6 col-xs-6 text-center">
+							<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+								data-dismiss="modal" ng-click="enviarVoucher(false)"><span>{{"NO"|translate}}</span></a>
+						</div>
+						<div class="col-6 col-lg-6 col-xs-6 text-center">
+							<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+								ng-click="enviarVoucher(true)"><span>{{"SI"|translate}}</span></a>
+						</div>
+					</div>
+
+
+				<!-- <div class="row">
+					<div class="col-xs-6">
+					<button class="btn btn-danger btn-block btnCancelarRojo" data-dismiss="modal" aria-label="Close" ng-click="enviarVoucher(false)">{{"NO"|translate}}</button>
+					</div>
+					<div class="col-xs-6">
+					<button class="btn btn-success btn-block btnAceptarAzul" ng-click="enviarVoucher(true)">{{"SI"|translate}}</button>
+					</div>
+				</div> -->
+				</div>
+		
+			</div>
+			</div>
+		</div>
+
+
+		<div class="modal fade" id="modalFirmaCliente" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="z-index: 10000;">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+				<div class="">
+					<div class="modal-header text-center">
+					<!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button> -->
+					</div>
+				</div>
+				<br>
+				<div class="modal-body">
+					<div class="row text-center">
+						<div class="col-xs-12">
+							<h3 style="color:#262c65;">{{"Favor de firmar su voucher electrónico"|translate}}</h3>
+						</div>
+					</div>
+					<br>
+						<div class="row">
+						<canvas id="watermark" class="hide"></canvas>
+		
+							<div id="signature-pad" class="m-signature-pad">
+								<div class="m-signature-pad--body">
+									<div class="col-md-12 text-center wrapper-de-canvas">
+										<canvas id="canvasFirma">
+										</canvas>
+										<hr style="max-width: 300px; margin-top:0px;">
+										<h3 class="text-center" style="color:#262c65;font-size:1.46875rem;">Firma</h3>
+									</div>
+								</div>
+								<div class="m-signature-pad--footer">
+		
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer" style="border: 0;">
+						<!-- <div class="row">
+							<div class="col-xs-6">
+								<button class="btn btn-block btnAgregarOtroProductoVentaRapida" style="height: 35px;letter-spacing: 2px;" ng-click="borrarFirma()">{{"LIMPIAR"|translate}}</button>
+							</div>
+							<div class="col-xs-6">
+								<button class="btn btn-success btn-block btnAceptarAzul" style="background-color: #147bbb; border-color: #147bbb;" ng-click="validacionEnvioDeVoucher()">{{"Aceptar"|translate}}</button>
+							</div>
+						</div> -->
+
+						<div class="row pt-3 pb-2">
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+									ng-click="borrarFirma()"><span>{{"LIMPIAR"|translate}}</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="validacionEnvioDeVoucher()"><span>{{"Aceptar"|translate}}</span></a>
+							</div>
+						</div>
+					</div>
+		
+				</div>
+			</div>
+		</div>
+
+
+	<!-- Modal coonfirmación de canceclación -->
+	
+		<div class="modal fade" id="confirmCancel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog modal-lg" role="document">
+				<div class="modal-content">
+					<div class="mod_header">                
+					</div>
+					<div class="modal-body">
+
+						<form class="form-signin" style="padding: 5px;">
+							
+							<div class="row no-gutters w-100">
+								<div class="col text-center"><img src="img/{{$root.proyect}}/order/cancelOrder.svg" alt=""
+										class="header-logo" style="height: 80px;"></div>
+							</div>
+							<div class="text-center">
+								<p class="text-template mb-2 h3 text-center">¿Desea cancelar el pedido?</p>
+								<div class="px-1 text-secondary">
+									Se mandará una notificación al cliente de que su pedido fue cancelado y no se le dará seguimiento.
+								</div>
+							</div>
+						
+							<div class="row pt-5 pb-3">
+								<div class="col-6 col-lg-6 col-xs-6 text-center">
+									<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+										data-dismiss="modal"><span>Cancelar</span></a>
+								</div>
+								<div class="col-6 col-lg-6 col-xs-6 text-center">
+									<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+										ng-click="cancelOrder();$event.stopPropagation();$event.preventDefault();"><span>Continuar</span></a>
+								</div>
+							</div>
+						</form> 
+
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- Modal para agregar nuevo producto -->
+		<div class="modal fade" id="modalSearchProd" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-body">
+
+						<div class="row no-gutters w-100 pt-5">
+							<div class="col text-center"><img src="img/{{$root.proyect}}/order/agregarproducto.svg" alt=""
+									class="header-logo" style="max-height: 80px;"></div>
+						</div>
+						<form class="form-signin p-0 my-0">
+							<div class="form-group float-label p-0">
+								<p class="text-template mb-2 h3 text-center">Agregar otro producto</p>
+							</div>
+
+							<div class="col-12 col-xs-12 px-0">
+								<div class="input-group mb-3">
+									<input type="text" ng-change="searchProductOrder()" ng-model="textSearchProductOrder" class="text-right text-template form-control form-control-lg search inputProdSearch" placeholder="Buscar producto">
+									<button class="btn btn-lg btn-default btn-rounded shadow btnProdSearch pb-1 pt-0" type="button" ng-click="scanBarCode()"><img style="margin:auto;" src="img/{{$root.proyect}}/order/codigobarras.svg" alt=""></button>
+								</div>
+							</div>
+							
+							<div class="col-12 col-xs-12 px-0 py-3" ng-show="objSearchResult.length == 0 && textSearchProductOrder.length > 2">
+								<div class="mb-2 h4 text-center d-block text-mute">
+									{{msgRespSearchProd}}
+								</div>
+							</div>
+							<div class="col-12 px-0" ng-repeat="prod in objSearchResult">
+								<div class="card border-0 shadow-sm mb-2">
+									<div class="card-body p-0">
+										<div class="row">
+											<div class="col-4 col-lg-4 col-xs-4 align-self-center py-3">
+												<figure class="product-image h-auto my-0">
+													<div class="loadItemProd_{{$index}} text-center vm">
+														<div class="circulo_download">
+															<img width="100%" height="100%" src="img/circle_download.svg" alt="">
+														</div>
+													</div>
+													<img src="https://s3.amazonaws.com/prod-images-vmtechmex.net/productos/{{prod.codigoBarras}}.png"
+														alt="" onerror="angular.element(this).scope().imgProdError(this)"
+														indexProd={{$index}} onload="angular.element(this).scope().imgProdReady(this)"
+														class="imgProd_{{$index}} hide vm">
+													<img src="img/{{$root.proyect}}/order/prodIcon.svg"
+														class="nameProd_{{$index}} hide vm">
+												</figure>
+											</div>
+											<div class="col-8 col-lg-8 col-xs-8 pl-0 align-self-center">
+													<div class="row pt-2 pl-3">
+														<div class="col-9 col-lg-9 col-xs-9 px-0 pt-3">
+															<span class="text-mute mb-1 h5 d-block">{{prod.nombre}}</span>
+														</div>
+														<div class="col-3 float-right pt-2">
+															<div class="float-right pr-5" ng-click="selectedProdAdd(prod)">
+																<img src="img/{{$root.proyect}}/order/addNewProd.svg" alt="" class="header-logo">
+															</div>
+														</div>
+													</div>
+													<div class="row pt-2 pl-3">
+														<div class="col-12 col-lg-12 col-xs-12 px-0 pt-3 text-left">
+															<span class="text-totalDetail font-weight-normal mb-0 h4">{{ (prod.precioVenta) |
+																currency }}</span>
+														</div>
+													</div>
+											</div>
+				
+										</div>
+				
+									</div>
+								</div>
+				
+							</div>
+							
+
+
+						</form> 
+
+						<div class="row py-5">
+							<div class="col-12 col-lg-12 col-xs-12 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+								data-dismiss="modal"><span>Cerrar</span></a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!-- Modal granel -->
+		<div class="modal fade" id="modal-granel">
+			<div id="contenon" class="modal-dialog">
+				<div class="modal-content">
+					<div class="">
+						<div class="modal-header text-center">
+							<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img
+									src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+						</div>
+					</div>
+					<br>
+					<div class="modal-body colorGeneral">
+						<h4 class="modal-title" id="myModalLabel" style="font-size:1.875rem;text-align:center">PRODUCTO A GRANEL
+						</h4>
+						<div class="row text-center">
+							<div class="col-xs-6">
+								<p id="product_detail_id"></p>
+								<img ng-src="https://s3.amazonaws.com/prod-images-vmtechmex.net/productos/{{productWithGranel.codigoBarras}}.png"
+									onerror="this.src='img/general/inventory/productos_1.png'">
+							</div>
+		
+							<div class="col-xs-6" style="padding: 6% 5% 0 0px;">
+								<label rows="3" class="nombre_producto inhabilitado" id="product_detail_name">
+									<h4 style="font-size:1.7rem;"><strong> {{nameBulkProduct}} </strong></h4>
+								</label>
+							</div>
+						</div>
+						<br />
+						<div class="row">
+							<div class="col-xs-8 col-xs-offset-2 text-center">
+								<label style="font-size:1.5rem;"><strong>UNIDAD DE MEDIDA</strong></label>
+								<select ng-class="(units.length == 1)?'hidden':''" id="detail_product_unit" class="form-control"
+									ng-model="select_medidas" ng-change="changeGranelValue()"
+									style="font-size:1.46875rem;border-radius: 15px;border:0;">
+									<option id="first_detail_measurement" value="">Unidad de medida</option>
+									<option ng-repeat="unit in units" value="{{ unit.cantidad }}" rId="{{unit.id}}">{{
+										unit.descripcion }}</option>
+								</select>
+								<br ng-if="units.length == 1">
+								<label ng-if="units.length == 1">{{units[0].descripcion}}</label>
+							</div>
+							<br />
+							<div class="col-xs-8 col-xs-offset-2 text-center" style="text-align: center">
+								<label style="font-size:1.5rem;"><strong>CANTIDAD</strong></label>
+								<div class="" style="margin-right: 0px">
+									<div class="col-xs-3">
+										<img width="22" height="22" src="img/{{$root.proyect}}/Inventory/minus_mod_icon.svg"
+											class="operation-icon hvr-push" ng-click="cambioValorGranel('-');">
+									</div>
+									<div class="col-xs-6" style="padding: 0px;">
+										<input id="valor_medida" type="number" class="form-control intpuGeneralPlaceholder"
+											ng-model="valor_medida" ng-change="changeGranelValue()" placeholder="0"
+											onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 "
+											style="font-size:1.46875rem;border-radius: 15px;border:0;">
+									</div>
+									<div class="col-xs-3">
+										<img width="22" height="22" src="img/{{$root.proyect}}/Inventory/plus_mod_icon.svg"
+											class="operation-icon hvr-push input" ng-click="cambioValorGranel('+');">
+									</div>
+								</div>
+							</div>
+		
+							<br />
+							<div class="col-xs-8 col-xs-offset-2 text-center">
+								<br />
+								<label style="font-size:1.875rem;text-align:center">
+									<h4><strong>Total: </strong>{{valorCostoXmedida | currency }}</h4>
+								</label>
+							</div>
+							<br />
+							<br>
+						</div>
+		
+						<div class="row py-3">
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-danger btn-rounded shadow btnUMPOS"
+									data-dismiss="modal"><span>Cancelar</span></a>
+							</div>
+							<div class="col-6 col-lg-6 col-xs-6 text-center">
+								<a href="javascript:void(0)" class="btn btn-lg btn-default btn-rounded shadow btnUMPOS"
+									ng-click="agregarProductoVentaGranel();$event.stopPropagation();$event.preventDefault();"><span>ACEPTAR</span></a>
+							</div>
+						</div>
+					</div>
+		
+				</div>
+			</div>
+		</div>
+	  <!-- End Model granel -->
+
+</div>

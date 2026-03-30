@@ -1,0 +1,168 @@
+<style type="text/css">
+
+
+
+ @media only screen and (min-width: 1010px) {
+ #call2{
+    width: 80%;
+    margin-top: 20%;
+    margin-left: 10%;
+
+ }
+ .mod_header{
+        border-radius: 4px;
+
+
+ }
+
+
+
+
+ }
+
+
+
+ </style>
+
+
+
+
+
+<div class="modal fade" id="answer-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content" style="background-color: #e5e5e5;">
+		  <div class="modal-body">
+			<div class="chat-title">
+				<span class="pull-left"></span>
+				<span class="pull-right"><center>Soluciones VM</center></span>
+			</div>
+			<div class="chat-info">
+				{{answer_CallMe}}
+			</div>
+		  </div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="chat-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+
+
+    <div class="modal-dialog">
+        <div id="call2" class="modal-content content_2">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel"><center>Soluciones VM</center></h4>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="chat-title">
+                    <!-- <span class="pull-left"></span>-->
+                    <!--<span class="pull-right">Soluciones VM</span>-->
+                </div>
+                <div class="chat-info">
+                    <div id="chat-options-1">
+                                                <span class="row">
+                                                    <strong style="text-align: center; font-size: 23px; color:#717175;">
+                                                        <p style="margin: -40px 0 18px 0;">¡HOLA!</p>
+                                                    </strong>
+                                                    <p style="margin: -50px 0 0 0; text-align: center; color:#717175;">
+                                                        Un asesor del equipo de Soluciones VM se
+                                                        comunicará contigo en un lapso de <strong>20:00 min.</strong>
+                                                    </p>
+                                                </span>
+                        <div class="row center-block">
+                            <input type="number" id="phoneNumberCallMe" placeholder="55 55 55 55 55" class="form-control" ng-model="phoneNumberCallMe">
+                        </div>
+
+                        <span style="font-size: 14px; color:#717175; margin-top:1px;" class="row" ng-if="phoneNumberCallMe != ''">Por favor verifica el número donde te contactaremos.</span>
+                        <span style="font-size: 14px; color:#717175;" class="row" ng-if="phoneNumberCallMe == ''">Por favor indica en que número te contactaremos.</span>
+
+                        <div class="row">
+                            <div class="recarga_back">
+                                <div class="container">
+                                    <div class="row-fluid">
+                                        <div class="col-xs-12 center-block">
+                                            <div class="row buttons-chat-container">
+                                                <!-- <div class="col-xs-3" style="width: 45%;">
+                                               <button class="btn vm-btn-blue start-chat-btn" ng-click="iniciarChat();">
+                                               <p>Iniciar Chat</p>
+                                               <img src="images/message-icon.svg" class="keyboard-tab-icon">
+                                               </button>
+                                               </div> -->
+                                                <!-- <div class="col-xs-12" style="width: 52.666667%;"> -->
+                                                <br>
+                                                <div class="col-xs-6">
+                                                    <button style="background: #5573a5; width:100%; color:#fff; border: #5573a5 solid 1px" class="btn vm-btn-blue chat-button hvr-push" ng-click="send_callme();$event.stopPropagation();$event.preventDefault();"> Llámame </button>
+                                                </div>
+                                                <div class="col-xs-6">
+                                                    <button style="width: 100%;" class="btn btn-danger chat-button hvr-push" ng-click="modal_callmeHide();$event.stopPropagation();$event.preventDefault();"> Cancelar </button>
+                                                </div>
+                                                <hr>
+
+                                                <!-- </div> -->
+
+                                                <div id="chat-options-2" class="chat-messages-container">
+
+                                                    <div class="chat-messages" id="chat-messages">
+                                                    </div>
+                                                    <div class="input-message">
+                                                        <div class="col-xs-12">
+                                                            <div class="center-block message-input-container">
+                                                                <div class="input-message-area">
+                                                                    <input type="text" placeholder="Mensaje" class="form-control message-box">
+                                                                </div>
+
+                                                                <div class="send-message-btn message-btn-icon">
+                                                                    <button style="margin: 5px 0 0 0;" class="btn vm-btn-blue center-block ">
+                                                                        <img src="images/plane.svg">
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-xs-9 center-block">
+                            <!--<div class="row buttons-chat-container">
+                            &lt;!&ndash; <div class="col-xs-3" style="width: 45%;">
+                                               <button class="btn vm-btn-blue start-chat-btn" ng-click="iniciarChat();">
+                                                   <p>Iniciar Chat</p>
+                                                   <img src="images/message-icon.svg" class="keyboard-tab-icon">
+                                               </button>
+                                          </div> &ndash;&gt;
+
+
+                                                        &lt;!&ndash; <div class="col-xs-12" style="width: 52.666667%;"> &ndash;&gt;
+                                                        <div class="col-xs-6">
+                                                            <button class="btn vm-btn-blue chat-button " ng-click="send_callme();$event.stopPropagation();$event.preventDefault();"> Llámame </button>
+                                                        </div>
+                                                        <div class="col-xs-6">
+                                                            <button class="btn btn-danger chat-button" ng-click="modal_callmeHide();$event.stopPropagation();$event.preventDefault();"> Cancelar </button>
+                                                        </div>
+                                                        &lt;!&ndash; </div> &ndash;&gt;
+                                                    </div>-->
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+	// $("#chat-messages").height(dev_height - 158 - 50);
+</script>

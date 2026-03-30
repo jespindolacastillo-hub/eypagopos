@@ -1,0 +1,135 @@
+<style type="text/css">
+ .renglon1{
+  color : white;
+  width: 150px;
+  height: 25px;
+  background-color: #070719;
+  border-radius: 10px; 
+ }
+
+ .formato{
+  color : white;
+  width: 150px;
+  height: 25px;
+ }
+
+ .renglon3{
+  color : white;
+  width: 150px;
+  height: 25px;
+  background-color: #070719;
+  border-radius: 10px; 
+ } 
+
+
+.dropdown{
+  color : white;
+  margin-left: 500px;
+  
+ }
+
+
+ .dropdown{
+  color : white;
+  margin-left: 500px;
+  
+ }
+
+
+  .col-md-2{
+  color : black;
+  width: 150px;
+  height: 25px;
+  margin-left: 25px;
+ 
+ } 
+
+ .mensaje{
+   margin-top: 3px;
+   margin-left: 5px;
+   color: #FFFFFF;
+   font-family: "Arial";
+   font-size: 13px;
+   font-weight: normal;
+ }
+
+
+  .row{
+   margin-top: 3px;
+   margin-left: 10px;
+   color: black;
+   font-family: "Arial";
+   font-size: 13px;
+   font-weight: normal;
+ }
+
+</style>
+
+
+
+
+<div class="container2">
+  <div class="row">
+
+      <div class="col-xs-6">
+
+         <ng-include src="'includes/banner.html'"></ng-include>
+
+         Search: <input type="text" ng-model="query">
+         Sort by:
+
+         <select ng-model="orderProp">
+         <option value="name" style="font-color:black">Alphabetical</option>
+         <option value="age" style="font-color:black">Newest</option>
+
+         </select>
+
+
+        <ul class="phones">
+          <li ng-repeat="phone in phones | filter:query | orderBy:orderProp" class="thumbnail">
+          <button class="btn vm-btn-blue" style="margin: 0 5px;" type="button" class="btn btn-primary btn-lg" ng-click="muestramodal(phone.id);">
+              Muestra Modal
+           </button>   
+            <a href="#/phones/{{phone.id}}" class="thumb"><img ng-src="{{phone.imageUrl}}"></a>
+            <a href="#/phones/{{phone.id}}">{{phone.name}}</a>
+            <p>{{phone.snippet}}</p>
+          </li>
+        </ul>
+
+
+      </div>
+    
+      <div class="col-xs-6">
+          
+         
+          <button class="btn vm-btn-blue" style="margin: 0 5px;" type="button" class="btn btn-primary btn-lg" ng-click="buscar();">
+              Buscar
+          </button> 
+
+
+          <ng-include src="'includes/modals_sales.html'"></ng-include> <!-- Modal Pagos 2-->
+
+
+
+          <div class="modal fade" id="close-sale3" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+
+             <p class="subject-modal">Div de prueba que aparece y desaparece</p>  
+
+          </div>
+              
+      </div>  
+
+
+      
+
+
+
+   </div>
+</div>
+
+
+
+
+
+     
+  

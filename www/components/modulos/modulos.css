@@ -1,0 +1,8 @@
+/***** Header Directive***/
+.wrapper-header-tools{
+    background: #fff;
+    border-top: 3px solid #ff6b0b;
+    box-shadow: 0px -2px 8px 0px rgba(50, 50, 50, 0.2);
+    padding: 0.7% 0 0.5% 0;
+    -moz-box-shadow: 0px -2px 8px 0px rgba(50, 50, 50, 0.2);
+}

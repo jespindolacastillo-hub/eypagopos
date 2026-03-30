@@ -1,0 +1,151 @@
+<div class="panel-body general-container" style="height:100%;">
+
+	<h4 class="text-center">Elige la opción que deseas ver</h4>
+
+	<div class="center-block saldos-container">
+		<div class="center-block" >
+			<div class="col-xs-6 circleDiv yellow-circle">
+				<p class="text-center">Saldo: $10000</p>
+			</div>
+
+			<div class="col-xs-6 circleDiv blue-circle">
+				<p class="text-center">Saldo: $10000</p>
+			</div>
+		</div>
+
+		<div class="center-block" >
+			<div class="col-xs-6">
+				<p class="text-center">Bolsa Electrónica</p>
+			</div>
+			<div class="col-xs-6">
+				<p class="text-center">Bolsa de comisiones</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="bolsa-tabs-container center-block">
+		<div class="btn-group btn-group-justified" role="group" aria-label="...">
+		  <div class="btn-group active-offer-tab-color" role="group" id="tarjeta-tab">
+		    <a type="button" class="btn btn-default" ng-click="tarjeta = true" ng-class="{'boton-selec' : tarjeta}">
+			    <p><strong>Tarjeta</strong></p>
+			</a>
+		  </div>
+		  <div class="btn-group" role="group" id="ficha-tab">
+		    <a type="button" class="btn btn-default" ng-click="tarjeta = false" ng-class="{'boton-selec' : !tarjeta}">
+			    <p><strong>Ficha Dep.</strong></p>
+			</a>
+		  </div>
+		</div>
+	</div>
+
+	<!-- Tarjeta -->
+	<div ng-if="tarjeta">
+		<div class="">
+			<div class="col-xs-12">
+				<strong><h5 class="text-center">Selecciona con que tarjeta quieres pagar</h5></strong>
+				<p class="text-center">
+					<button type="button" class="btn btn-primary btn-xs">xxxx xxxx xxxx <br><img src="" alt="Tarjeta"> 1897</button>
+					<button type="button" class="btn btn-primary btn-xs">xxxx xxxx xxxx <br><img src="" alt="Tarjeta"> 1954</button>
+					<button type="button" class="btn btn-default btn-xs" id="tarjetita" ng-click="agregarModal();">Agregar <br>+</button>
+				</p>
+			</div>
+		</div>
+		
+		<div class="card-info-container center-block">
+			<div class="col-xs-6">
+				<div class="form-group">
+					<input type="text" class="form-control" placeholder="CVV">
+				</div>
+			</div>
+			<div class="col-xs-6">
+				<div class="form-group">
+					<input type="text" class="form-control" placeholder="Monto">
+				</div>
+			</div>
+		</div>
+
+		<div class="col-xs-12">
+			<p class="text-center">
+				<button type="button" class="btn btn-danger">Cancelar</button>
+				<button type="button" class="btn btn-success">Aceptar</button>
+			</p>
+		</div>
+
+	</div>
+
+	<!-- Ficha Dep. -->
+	<div ng-if="!tarjeta">
+		<div class="card-info-container center-block">
+			<br>
+			<div class="form-group">
+				<select class="form-control">
+					<option disabled selected>Selecciona el banco</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<input type="text" class="form-control" placeholder="Número de referencia">
+			</div>
+			<div class="form-group">
+				<input type="text" class="form-control" placeholder="Monto">
+			</div>
+
+			<div class="col-xs-12">
+				<p class="text-center">
+					<button type="button" class="btn btn-success">Aceptar</button>
+				</p>
+			</div>
+
+		</div>
+	</div>
+
+</div>
+
+<!-- Modal Agregar-->
+<div class="modal fade" id="ModalAgregar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+			 	<h4 class="text-center">Agregar una tarjeta para recargar tu bolsa:</h4>
+			 	<div class="row">
+			 		<div class="col-xs-12 text-center">
+			 			<button class="btn btn-default"><img src="" alt="VISA"></button>
+			 			<button class="btn btn-default"><img src="" alt="Am_Ex"></button>
+			 			<button class="btn btn-default"><img src="" alt="M_Card"></button>
+			 		</div>
+			 	</div>
+			 	<br>
+			 	<div class="row fuente">
+			 		<div class="col-xs-12">
+			 			<div class="form-group">
+			 				Número de tarjeta
+							<input type="text" class="form-control" placeholder="XXXX XXXX XXXX XXXX">
+						</div>
+						<div class="row">
+							<div class="col-xs-6">
+								<div class="form-group">
+									Código de seguridad
+									<input type="text" class="form-control" placeholder="CVV">
+								</div>
+							</div>
+							<div class="col-xs-6">
+								<div class="form-group">
+									Fecha de vencimiento
+									<input type="text" class="form-control" placeholder="MM/AA">
+								</div>
+							</div>
+			 			</div>
+			 		</div>
+		 		</div>
+			 	<div class="row">
+					<div class="col-xs-12">
+						<p class="text-center">
+							<button type="button" class="btn btn-danger">Cancelar</button>
+							<button type="button" class="btn btn-success">Aceptar</button>
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal Agregar-->

@@ -1,0 +1,94 @@
+<div class="modal fade" id="modal-agregar-monedero" data-backdrop="static">
+    <div class="modal-content modal-dialog">
+        <div class="modalV2-generalContent colorGeneral">
+          <div class="modal-header text-center">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+          </div>
+      <div style="margin-top:10px;">
+          <center>
+            <img src="img/{{$root.proyect}}/monedero/icono_agregar_monedero.svg" alt="" style="width:30%;">
+            <p style="font-size: 1.15em;margin-top:10px;" class="bolsa-title-modal">AGREGAR MONEDERO</p>
+            <p class="bolsa-title-modal">DE FABRICANTE</p>
+
+          <div class="col-xs-12" style="font-size: 1.2em;">
+              <div class="col-xs-12" style="padding:0%;"><b>1. Selecciona Fabricante</b></div>
+              <div class="col-xs-10 col-xs-offset-1" style="padding:0%;">
+                <select ng-disabled="disableFab" ng-model="monedero.idFabricante" style="width: 100%;text-align-last:center;border-radius: 10px;font-size: 1em;" class="input-gral">
+                  <option value="1"> BAT</option>
+                   <option value="2"> MODELO</option>
+                  <!--<option value="3"> Grupo Modelo</option>-->
+                </select>
+              </div>
+              <div class="col-xs-12" style="padding:0%;margin-top: 4%;"><b>2. Introduce Número SAP</b></div>
+              <div class="col-xs-10 col-xs-offset-1" style="padding:0%;">
+                  <input style="border-radius: 10px;margin-top: 2%;text-align: center;width: 100%;border-color: transparent;font-size: 1em;" type="tel" ng-model="monedero.numeroSAP"/>
+              </div>
+            </div>
+            </center>
+      </div>
+              <div style="margin-top:10px;">
+                <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                        <div class="col-xs-6">
+                            <button class="btn btn-primary blue btn-cancel-modal" ng-click="closeModalAgregarMonedero();$event.stopPropagation();$event.preventDefault();" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;">CANCELAR</button>
+                        </div>
+                       <div class="col-xs-6">
+                            <button class="btn btn-primary blue btn-success-modal" style="height: 35px;width: 100%; margin: 10px 0 0 0;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="agregarFabricante();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                        </div>
+                </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+    <div class="modal fade" id="modal-sap-ticket">
+        <div class="modal-dialog">
+            <div class="modalV2-generalContent">
+                <div class="modalV2-header">
+                    <button type="button" class="close" ng-click="closeModalSAPticket();" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modalV2-body">
+            <center>
+              <img src="img/monedero/ticketSAP.jpg" alt="" style="width:100%;">
+            </center>
+              </div>
+                <div class="modalV2-footer">
+                    <center>
+                      <div class="col-xs-12">
+                        <button   class="btn  btn-primary" style="width: 100%;background:#fa731b;" ng-click="closeModalSAPticket();" >Aceptar</button>
+                      </div>
+                      <div style="clear:both;"></div>
+                    </center>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-terminos-modelo" data-backdrop="static">
+        <div class="modal-content modal-dialog">
+            <div class="modalV2-generalContent">
+              <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" ng-click="closeModalTerminosModelo();" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+              </div>
+          <div style="margin-top:10px;">
+              <center>
+                <p class="bolsa-title-modal" style="color:#262c65;">Revisa el Aviso de Privacidad de Grupo Modelo en:</p>
+
+                <u style="font-size: 1.15em;margin-top:10px;" ng-click="openTerminosModelo();">Aviso de Privacidad</u>
+                </center>
+                <div style="font-size: 1.15em;margin-top:10px;color:#262c65;margin-left:10px;">
+                    <input type="checkbox" ng-model="$root.checkTerminosModelo"> He leído el aviso</input>
+                </div>
+          </div>
+                  <div style="margin-top:10px;">
+                    <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                            <div class="col-xs-6">
+                                <button class="btn btn-primary blue" ng-click="closeModalTerminosModelo();" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+                            </div>
+                           <div class="col-xs-6">
+                                <button ng-disabled="!$root.checkTerminosModelo" class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="agregarFabricante();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                            </div>
+                    </div>
+              </div>
+          </div>
+      </div>
+    </div>

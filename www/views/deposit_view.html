@@ -1,0 +1,362 @@
+<style>
+/*input.ng-invalid {
+    background-color:pink;
+}
+input.ng-valid {
+    background-color:lightgreen;
+}*/
+#alert{
+  background-color:#C9C9CA;
+}
+hr{
+   margin-top: 0px;
+   margin-bottom: 0px;
+
+}
+span{
+  /*white-space: nowrap;*/
+
+    /*text-overflow: ellipsis;*/
+}
+.styled-select select {
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    height: 29px;
+    padding: 5px; /* If you add too much padding here, the options won't show in IE */
+    width: 100%;
+    -webkit-appearance:none;
+}
+
+.styled-select.slate {
+    background: url(img/boton_select_03.png) no-repeat right center;
+    height: 34px;
+    width: 100%;
+}
+.styled-select.slate select {
+    border: 2px solid #B1B1B2;
+    font-size: 12px;
+    height: 34px;
+    width: 100%;
+    color: #868687;
+}
+@media (min-width: 396px) and (max-width: 397px) {
+.bare_code
+    {
+
+  display: none !important;
+
+     }
+
+}
+</style>
+<style>
+	.mt {
+		margin-top: 20px;
+	}
+
+	.extra-large {
+		width: 360px;
+	}
+
+	.diagonal {
+		position: relative;
+		line-height: 50px;
+		background: #2C4059;
+		color: white;
+		border: none;
+		overflow: hidden;
+		z-index: 1;
+		padding: 0px;
+	}
+	.diagonal:after {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 1000%;
+		background: #FF751A;
+		z-index: -1;
+		transform-origin: 0% 0%;
+		transform: translateX(calc(20% - 25px)) translateY(10%) rotate(-35deg);
+	  transform: translateY(10%) translateX(16%) rotate(-45deg);
+		transition: transform .3s;
+	}
+</style>
+
+<ng-include src="'includes/modal_imprimeBancomer.html'"></ng-include>
+<ng-include src="'includes/modal_imprimePaynet.html'"></ng-include>
+
+<body ng-app="" ng-controller="depositController" style="background-color:#B1B1B2;">
+
+
+<div class="panel-body general-container_negocio scroller" style="margin-top:0px;">
+
+
+
+
+
+<div class="tab-content" id="myTabContent">
+
+  <!-- Tab consulta de cuenta -->
+    <div id="menu01" class="tab-pane  active" style="color:#FF680B">
+		<div class="row">
+
+			<div class="col-xs-12" style="color:white;" id="aux-hoy">
+				<center>
+					<button class="boton btn btn-4 btn-4e" ng-click="actualizar_saldo()" style="background-color:#E65B00; padding: 7px; width: 100%; margin: 5px 5px 10px 0px; padding-bottom: 15px; padding-top: 17px;"> &nbsp; <img ng-class="isTPV ? 'pull-left img-responsive' : 'pull-left'" src="img/bolsa_electronicaRecarga-01.svg" alt="" width="30px" height="auto" Style="margin: 0px 15px;">&nbsp; <span>Actualizar Saldo</span></button>
+				<center>
+			</center></center></div>
+		</div>
+
+		<div class="row" style="background-color:white;" >
+            <div class="col-xs-12" >
+				<div class="col-xs-3">
+                    <img src="img/bolsa_menu2.svg" alt="" ng-class="isTPV ? 'size-img-tpv img-responsive' : 'img-responsive'">
+                </div>
+                <div class="col-xs-9" style="margin-top: 2%;">
+                    <strong style="color:#B1B1B2;font-size:1.3em;">{{"Sal_BE"|translate}} <strong style="color:#FF680B;"> {{$root.saldoBE | currency}}</strong></strong>
+                </div>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-xs-12">
+				<div class="col-xs-3" style="width:22%;margin-top:2%;margin-left: 2%;">
+                    <img  src="img/saldo_comisiones-01 (1).svg" alt="" ng-class="isTPV ? 'size-img-tpv img-responsive' : 'img-responsive'">
+				</div>
+                <div class="col-xs-9" style="margin-top: 2%;font-size:1.3em;">
+                    <strong style="color:#B1B1B2;" >  {{"Sal_CO" | translate }} : <strong style="color:#FF680B;">{{$root.saldoCO | currency}}</strong></strong>
+                </div>
+            </div>
+		</div>
+
+       <div class="row" id="alert" style=" background-color:#FF680B;" >
+			<div class="col-xs-12" style="color:white;">
+				<div class="col-xs-9 col-xs-offset-2" style="margin-top: 3%;padding-left:0px;">
+					<p style="text-align:center;font-size: 1.03em;font-weight: bold;">{{"Recar_BE" | translate }}</p>
+				</div>
+            </div>
+		</div><br>
+
+
+
+
+
+
+
+
+
+            <!-- //acordion Bancomer -->
+
+
+            <div class="btn_head col-xs-12 cn_graficas2" numberDiv = "1" bnd="false" style="border-radius: 5px 5px 0px 0px;height:4%;">
+              <div class="row">
+                      <div class="col-offset-xs-1 col-xs-9">
+
+                        <img class="imgmitad" src="img/logos_bancomer.svg" class="img-responsive" alt="Responsive image"/>
+
+                      </div>
+
+                      <div class="col-xs-2">
+                              <span class="plus_icon">
+                               <i class="fa fa-question-circle fa-2x hvr-push "  style="color: #FF6B0B;" ng-click="modal_Bancomer();"></i>
+                            </span>
+                          </div>
+
+               </div>
+
+
+                  <div class="row">
+
+                      <ul style="">
+                        <li ng-click="reference_deposito();$event.stopPropagation();$event.preventDefault();"><strong style="color:#727275;">{{"x_gen"|translate}}:</strong>
+                        <strong style="color:#B1B1B2;padding-left: 10%; font-size:1.40em;"> {{registroResp}}</strong></li>
+                      </ul>
+
+                  </div>
+
+             </div>
+
+
+
+
+<!-- //acordion Banorte -->
+
+<div class="btn_head col-xs-12 cn_graficas2" numberDiv = "2" bnd="false" style="border-radius: 5px 5px 0px 0px;height:4%;"  >
+
+      <div class="row">
+          <div class="col-offset-xs-1 col-xs-9">
+
+            <img class="imgmitad" src="img/general/monedero/banortenew.svg" class="img-responsive" alt="Responsive image" ng-cilck="showAlert();"/>
+
+          </div>
+
+          <div class="col-xs-2">
+                  <span class="plus_icon">
+                   <i class="fa fa-plus-circle fa-2x hvr-push verDetalle" style="color: #FF6B0B;"></i>
+                </span>
+              </div>
+
+   </div>
+
+
+
+      <div class="row">
+          <div class="col-xs-12" style="padding-left: 0px;padding-right: 0px;">
+              <div class="col-xs-4" style="padding-left: 0px;padding-right: 0px;">
+                <ul style="margin-left: -3px;">
+                  <li>
+                    <strong style="color:#727275;">Cuenta:</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-xs-8" style="padding-left: 10px;padding-right: 0px;">
+                <strong style="color:#B1B1B2; font-size:1.40em;">0895462545</strong>
+              </div>
+          </div>
+          <div class="col-xs-12" style="padding-left: 0px;padding-right: 0px;">
+              <div class="col-xs-4" style="padding-left: 0px;padding-right: 0px;">
+                <ul style="margin-left: -3px;">
+                  <li>
+                    <strong style="color:#727275;">A nombre de:</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-xs-8" style="padding-left: 10px;padding-right: 0px;">
+                <strong style="color:#B1B1B2; font-size:1.40em;">VM VENTURES SAPI DE CV</strong> </li>
+              </div>
+          </div>
+          <div class="col-xs-12" style="padding-left: 0px;padding-right: 0px;">
+              <div class="col-xs-4" style="padding-left: 0px;padding-right: 0px;">
+                <ul style="margin-left: -3px;">
+                  <li>
+                    <strong style="color:#727275;">Referencia:</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="col-xs-8" style="padding-left: 10px;padding-right: 0px;">
+                <strong style="color:#B1B1B2; font-size:1.40em;">{{$root.aliasDispositivoMacario}}</strong>
+              </div>
+          </div>
+      </div>
+
+</div>
+                   <div class="content_2" style="display:none;">
+                            <ul style="list-style-type: none; padding-left:10%;line-height:2;">
+                               <li><span class="badge" style="background-color:#FF680B;">1</span><strong style="color:#8A8A8A;"> Imprime el Ticket si es posible.</strong>  </li>
+                               <li><span class="badge" style="background-color:#FF680B;">2</span> <strong style="color:#8A8A8A;"> Acude a tu sucursal Banorte. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">3</span> <strong style="color:#8A8A8A;"> Entrega al cajero el Ticket o la siguiente información: cuenta, a nombre de y la referencia. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">4</span> <strong style="color:#8A8A8A;"> Realiza tu pago en efectivo. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">5</span> <strong style="color:#8A8A8A;"> Reporta tu depósito. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">6</span> <strong style="color:#8A8A8A;">Tu depósito se reflejará en tu bolsa electrónica en un periodo máximo de 2 horas.</strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">7</span> <strong style="color:#8A8A8A;"> Se descontará la comisión bancaria </strong></li>
+                                <li><span class="badge" style="background-color:#FF680B;">8</span><strong style="color:#8A8A8A;"> Conserva tu comprobante.</strong></li>
+                            </ul>
+                            <!-- <ul style="list-style-type: none; padding-left:10%;line-height:2;">
+                               <li><span class="badge" style="background-color:#FF680B;">1</span><strong style="color:#8A8A8A;" > {{"Imp_tick" | translate }}.</strong>  </li>
+                               <li><span class="badge" style="background-color:#FF680B;">2</span> <strong style="color:#8A8A8A;" > {{"Acud_banort" | translate }}. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">3</span> <strong style="color:#8A8A8A;" > {{"Ent_tick" | translate }}. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">4</span> <strong style="color:#8A8A8A;" > {{"Real_pago" | translate }}. </strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">5</span> <strong style="color:#8A8A8A;" > {{"Report_deposit" | translate }}. </strong></li>
+
+                               <li><span class="badge" style="background-color:#FF680B;">6</span> <strong style="color:#8A8A8A;">{{"vigencia_deposit" | translate }}.</strong></li>
+                               <li><span class="badge" style="background-color:#FF680B;">7</span> <strong style="color:#8A8A8A;" > {{"comis_bank" | translate }} </strong></li>
+                                <li><span class="badge" style="background-color:#FF680B;">8</span><strong style="color:#8A8A8A;" translate="Conserva tu comprobante">{{"Con_comprobante" | translate}} .</strong></li>
+                            </ul> -->
+                          <hr style="border:1px solid #B1B1B2;" />
+
+
+                           <h3 style="padding-left:5%;" >{{"Nota" | translate }} :</h3>
+
+                      <p style="color:#4A4A4B; padding-left:5%;">{{"deposito_txtTicket"| translate}}.</p>
+
+                           <p style="color:#000;padding-left:5%;"><strong>{{"Consult_hours" | translate}}.</strong></p>
+
+
+                          <button type="button"  class="btn"  style="background-color:#FF680B;width:90%;margin-left:4%; padding-left:5%; margin-bottom: 3%;" >
+                                  <a href="#/reporte-deposito">
+                                           <p style="color:white;font-size: 1.4em;font-weight: bold;" ><i class="fa fa-file" aria-hidden="true"></i> <span> {{"Reporte_deposit" | translate}} </span></p>
+                                 </a>
+                          </button>
+                          <button type="button"  class="btn"  style="background-color:#FF680B;width:90%;margin-left:4%; padding-left:5%; margin-bottom: 3%;" id="refBanorte">
+                              <p style="color:white;font-size: 1.4em;font-weight: bold;" ><i class="fa fa-file" aria-hidden="true" ></i> <span> {{"deposito_BtnImprimir" | translate}} </span>     </p>
+                          </button>
+
+                          <button type="button"  ng-show="isTPV" class="btn"  style="background-color:#FF680B;width:90%;margin-left:4%; padding-left:5%; margin-bottom: 3%;" ng-click="referenciaBanorte()">
+                              <p style="color:white;font-size: 1.4em;font-weight: bold;" ><i class="fa fa-file" aria-hidden="true" ></i> <span> Imprimir </span></p>
+                          </button>
+
+                   </div><br>
+
+
+
+                        <!-- //acordion paynet -->
+
+                        <div class="btn_head col-xs-12 cn_graficas2" numberDiv = "3" bnd="false" style="border-radius: 5px 5px 0px 0px;height:4%; " ng-click="modal_barreCode();">
+
+                            <div class="row">
+                                  <div class="col-offset-xs-1 col-xs-9" style="" >
+
+                                    <img class="imgmitad" src="img/paynetnew.svg" class="img-responsive " alt="Responsive image"/>
+
+
+                                  </div>
+
+                                  <div class="col-xs-2 ">
+                                          <span class="plus_icon">
+                                           <i class="fa fa-arrow-down fa-2x "  style="color: #FF6B0B;" ></i>
+                                        </span>
+                                      </div>
+
+                           </div>
+
+
+
+
+          <ul style="">
+            <li><strong style="color:#727275;" > {{"Ref" | translate }}:</strong> </li>
+          </ul>
+<!--
+                             <div class="row " style="" style="padding-left:8%;">
+                                <!--  <div class="col-xs-12" style="padding-left: 0%; padding-right: 0%;"> -->
+
+                                <div class="row row-centered">
+                                  <div class="col-offset-xs-2 col-xs-12 col-centered" id="" style="width: 100%;">
+
+
+                                      <div id="bcTarget" class="hide" style="" ng-click="modal_barreCode();generate_barcode();$event.stopPropagation();$event.preventDefault();">
+
+                                    <!--   margin-left: 15%; -->
+                                              </div>
+
+
+
+                                         <htmldiv content="bardCodeReference" class="col-centered" ng-click="generate_barcode();$event.stopPropagation();$event.preventDefault();" style="margin-left: 20%;"></htmldiv>
+
+
+                                               <!--  margin-left: 15%; -->
+                                              <br>
+
+
+
+
+                                  </div>
+
+                                </div>
+
+                                              <!-- <div style="margin-left: 15%;" ng-click="modal_barreCode();generate_barcode();$event.stopPropagation();$event.preventDefault();">
+                                                  {{bardCodeReference}}
+                                              </div> -->
+
+
+                        </div>
+
+
+
+
+  </div>
+</div>
+</div>
+</body>

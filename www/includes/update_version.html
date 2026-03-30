@@ -1,0 +1,67 @@
+<div class = "modal fade" id="updateAvailable" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="padding-top: 10vh;" aria-hidden="true" data-backdrop="static">
+    <div class = "modal-dialog">
+        <div class = "modal-content">
+        <div ng-if="!$root.isTPV" class="modal-header" style="background-image: url(&quot;img/{{$root.proyect}}/update/actualizacion.png&quot;);height: 30vh;background-size: cover;background-repeat: no-repeat;"></div>
+        <div ng-if="$root.isTPV" class="modal-header" style="background-image: url(&quot;img/{{$root.proyect}}/update/actualizacion.png&quot;);height: 42vh;background-size: cover;background-repeat: no-repeat;"></div>
+            <div class = "modal-body">
+              <div class="row">
+                <div class="col-sm-12 col-xs-12 fuente_modelo colorGeneral" style="text-align: center;">
+                    <h3>Actualiza tu aplicación</h3>
+                    <h5 class="colorGeneralSecundario">y sigue disfrutando de la mejor experiencia</h5>
+                </div>
+                <div ng-if="!$root.isTPV" class="col-sm-12 col-lg-12" style="text-align: center;margin-bottom: 10%;">
+					<div ng-if="lastVersion.masTarde" class="col-xs-5" Style="margin-top: 4vh">
+						<span class="fuente_modelo"  ng-click="lastUpdateAvailable()">Más tarde</span>
+					</div>
+					<div class="" ng-class="(lastVersion.masTarde)?'col-xs-7':' col-xs-8 col-xs-offset-2'" Style="padding-left:0px">
+						<button ng-click="openPlaystore()" class="btn btn-vm-new orange-gradient "
+								style="color: white;margin-top: 3vh;margin-bottom: 2vh; font-size: 1em; width:100%;">Obtener actualización
+						</button>
+					</div>
+                </div>
+                <div ng-if="$root.isTPV" class="col-sm-12 col-lg-12" style="text-align: center;">
+					<div ng-if="lastVersion.masTarde" class="col-xs-5" Style="margin-top: 4vh">
+						<span class="fuente_modelo"  ng-click="lastUpdateAvailable()">Más tarde</span>
+					</div>
+					<div class="" ng-class="(lastVersion.masTarde)?'col-xs-7':' col-xs-8 col-xs-offset-2'" Style="padding-left:0px">
+						<button ng-click="openPlaystore()" class="btn btn-block btn-vm-valida"
+								style="color: white;margin-top: 3vh;margin-bottom: 2vh; font-size: 1em;border-radius:0px;">{{updateMessage}}
+						</button>
+					</div>
+                </div>
+             </div>
+           </div>
+        </div>
+    </div>
+</div>
+
+<div class = "modal fade" id="updateAvailableBlock" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="padding-top: 10vh;" aria-hidden="true" data-backdrop="static">
+    <div class = "modal-dialog">
+        <div class = "modal-content">
+        <div ng-if="!$root.isTPV" class="modal-header" style="background-image: url(&quot;img/{{$root.proyect}}/update/actualizacion.png&quot;);height: 30vh;background-size: cover;background-repeat: no-repeat;"></div>
+        <div ng-if="$root.isTPV" class="modal-header" style="background-image: url(&quot;img/{{$root.proyect}}/update/actualizacion.png&quot;);height: 42vh;background-size: cover;background-repeat: no-repeat;"></div>
+            <div class = "modal-body">
+              <div class="row">
+                <div class="col-sm-12 col-xs-12 fuente_modelo" style="text-align: center;color: #262c65;">
+                    <h3>Actualiza tu aplicación</h3>
+                    <h5 class="colorGeneralSecundario">y sigue disfrutando de la mejor experiencia</h5>
+                </div>
+                <div ng-if="!$root.isTPV" class="col-sm-12 col-lg-12" style="text-align: center;margin-bottom: 10%;">
+        					<div class="col-xs-8 col-xs-offset-2" Style="padding-left:0px">
+        						<button ng-click="openPlaystore()" class="btn btn-vm-new orange-gradient "
+        								style="color: white;margin-top: 3vh;margin-bottom: 2vh; font-size: 1em; width:100%;">Obtener actualización
+        						</button>
+        					</div>
+                </div>
+                <div ng-if="$root.isTPV" class="col-sm-12 col-lg-12" style="text-align: center;">
+        					<div class="col-xs-8 col-xs-offset-2" Style="padding-left:0px">
+        						<button ng-click="openPlaystore()" class="btn btn-block btn-vm-valida"
+        								style="color: white;margin-top: 3vh;margin-bottom: 2vh; font-size: 1em;border-radius:0px;">{{updateMessage}}
+        						</button>
+        					</div>
+                </div>
+             </div>
+           </div>
+        </div>
+    </div>
+</div>

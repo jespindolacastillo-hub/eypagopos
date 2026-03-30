@@ -1,0 +1,104 @@
+.ng-joyride .pull-left{
+    float: left;
+}
+.ng-joyride .pull-right{
+    float:right;
+}
+.ng-curtain-class{
+    position: fixed;
+    background: black;
+    opacity: 0.5;
+    top: 0px;
+    left: 0px;
+    height: 100%;
+    width: 100%;
+    z-index: 9998;
+    display: none;
+}
+
+.ng-joyride-title{
+    /*left:13%;
+    width:200px;*/
+    color:#FFF;
+    background-image: linear-gradient(to right, #1064a0, #325294 26%, #423f88 58%, #493281 84%, #4c2c7f);
+    border-radius: 10px 10px 10px 10px;
+    box-shadow: 0px 0px 28px 0px rgba(50, 50, 50, 0.75);
+    margin: 0px 10px 0px 10px;
+    /*width: 35em;*/
+    z-index: 9999;
+    position:absolute;
+    top:20%;
+}
+
+.ng-joyride .skip-class{
+    padding-top: 7px;
+}
+
+.ng-joyride-element-non-static{
+    z-index: 9999 !important;
+    box-shadow:         0px 0px 28px 0px rgba(50, 50, 50, 0.75);
+}
+
+.ng-joyride-element-static{
+    position: relative;
+    z-index: 9999 !important;
+    background: #F3F3F3;
+    box-shadow:         0px 0px 28px 0px rgba(50, 50, 50, 0.75);
+}
+.ng-joyride.popover{
+    z-index: 9999;
+    background: transparent !important;
+    line-height: 1.5;
+}
+.ng-joyride.popover .popover-content{
+    background-image: linear-gradient(to right, #1064a0, #325294 26%, #423f88 58%, #493281 84%, #4c2c7f);
+    padding-left: 10px;
+    width: 17em;
+        border-radius: 10px;
+}
+.ng-joyride .popover-title{
+    color: white;
+    background-image: linear-gradient(to right, #1064a0, #325294 26%, #423f88 58%, #493281 84%, #4c2c7f);
+    border-radius: 10px 10px 0px 0px !important;
+}
+.sharp-borders{
+    border-radius: 10px !important;
+}
+
+.ng-joyride h3.popover-title{
+    line-height: 18px;
+    padding-bottom: 8px
+}
+.ng-joyride-modal.modal{
+    z-index:9999 !important;
+}
+
+.ng-joyride .btn{
+    border-radius: 0px !important;
+    background-image: linear-gradient(to right, #ee5c30, #c42360);
+}
+
+
+.backgroud-vm{
+    color: white;
+    background-image: linear-gradient(to right, #1064a0, #325294 26%, #423f88 58%, #493281 84%, #4c2c7f);
+}
+
+.nicanor-title-right{
+   /* margin-left:-43vw !important; */
+  /* height:30vh; */
+  /* margin-left: -17vw !important;
+height: 24vh; */
+max-width: 100%;
+}
+
+.nicanor-title-left{
+  /* margin-left:-20vw !important; */
+  /* height:30vh; */
+  max-width: 100%;
+}
+
+.text-align-journey{
+  text-align: left;
+  line-height: 1.5;
+}

@@ -1,0 +1,206 @@
+<style>
+    .swiper-containerAyudaHome {
+      width: 100%;
+      height: 100%;
+    }
+    .swiper-containerAyudaHome .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      /* Center slide text vertically */
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+
+      /*height:200px;*/
+    }
+    .swiper-containerAyudaHome .swiper-slide img{
+    	max-height:98%;
+    	max-width:98%;
+    }
+</style>
+<div class="modal fade" id="modalAyudaHome" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+	<div class="modal-dialog modalAyuda" role="document" style="height:95%;">
+		<div id="modalAyudaContent" class="text-center" style="overflow:hidden;">
+
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity:1;font-size:30px;color:#fff;"><img src="./img/ayuda/cerrar.svg" style="height: 30px;" /></button>
+
+			<div class="swiper-containerAyudaHome">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/bienvenido1.png" />
+						<img ng-if="isTPV" src="./img/ayuda/bienvenido1_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/bienvenido2.png" />
+						<img ng-if="isTPV" src="./img/ayuda/bienvenido2_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/bienvenido3.png" />
+						<img ng-if="isTPV" src="./img/ayuda/bienvenido3_tpv.png" />
+					</div>
+				</div>
+				<div class="paginacionNaranja swiper-paginationHome"></div>
+				<div class="anteriorPaginacion" onClick="anteriorAyudaHome()">Anterior</div>
+				<div class="siguientePaginacion" onClick="siguienteAyudaHome()">Siguiente</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalNuevoModuloPedidos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+	<div class="modal-dialog modalAyuda" role="document" style="height:95%;">
+		<div id="modalAyudaContent" class="text-center" style="overflow:hidden;">
+
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity:1;font-size:30px;color:#fff;"><img src="./img/ayuda/cerrar.svg" style="height: 30px;" /></button>
+
+			<div class="swiper-containerNuevoModulo">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide ayudaSlide" >
+						<img src="./img/{{$root.proyect}}/order/info-pedidos-1.svg" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img src="./img/{{$root.proyect}}/order/info-pedidos-2.svg" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img src="./img/{{$root.proyect}}/order/info-pedidos-3.svg" />
+					</div>
+					<div class="swiper-slide ayudaSlide" >
+						<img src="./img/{{$root.proyect}}/order/info-pedidos-4.svg" />
+					</div>
+				</div>
+				<div class="paginacionNaranja swiper-paginationNuevoModulo"></div>
+				<div class="anteriorPaginacion" onClick="anteriorCarruselNuevoModulo()">Anterior</div>
+				<div class="siguientePaginacion nextPaginationOrder" onClick="siguienteCarruselNuevoModulo()">Siguiente</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var swiperAyudaHome=null;
+
+	//$('#myModal').on('show.bs.modal',pintarAyuda);
+
+	function pintarAyudaHome(){
+		if(swiperAyudaHome==null){
+			setTimeout(function(){
+	            swiperAyudaHome = new Swiper('.swiper-containerAyudaHome', {
+	                pagination: '.swiper-paginationHome',
+	                slidesPerView: 'auto',
+	                paginationClickable: true
+	            });
+	        },1000);
+		}else{
+			//swiperAyudaHome.init();
+		}
+	}
+
+	function anteriorAyudaHome(){
+		var i=indexAyudaHome();
+		if(i>0){
+			$(".swiper-paginationHome span").eq(i-1).trigger( "click" );
+		}
+	}
+
+	function siguienteAyudaHome(){
+		var i=indexAyudaHome();
+		if(i<$(".swiper-paginationHome span").length-1){
+			$(".swiper-paginationHome span").eq(i+1).trigger( "click" );
+		}else{
+			$("#modalAyudaHome").modal("hide");
+			swiperAyudaHome.init();
+		}
+	}
+
+	function indexAyudaHome(){
+		var i=null;
+		$(".swiper-paginationHome span").each(function( index ) {
+			if($( this ).hasClass("swiper-pagination-bullet-active")){
+				i=index;
+			}
+		});
+		return i;
+	}
+
+	//Carrusel de nuevo modulo
+	//Control de carrusel de nuevo modulo Pedidos
+    var swiperNuevoModuloPedidos = null;
+    function pintarCarruselNuevoModulo(){
+		if(swiperNuevoModuloPedidos==null){
+			swiperNuevoModuloPedidos = new Swiper('.swiper-containerNuevoModulo', {
+				pagination: '.swiper-paginationNuevoModulo',
+				slidesPerView: 'auto',
+				paginationClickable: true,
+				onTouchEnd: function(){
+					var i=indexCarruselNuevoModulo();
+					if(i == $(".swiper-paginationNuevoModulo span").length-1){
+						window.location.href="#/pedidos";
+						$("#modalNuevoModuloPedidos").modal("hide");
+						swiperNuevoModuloPedidos.init();
+					} else if(i == $(".swiper-paginationNuevoModulo span").length-2){
+						$(".nextPaginationOrder").html("Configurar");
+					} else{
+						$(".nextPaginationOrder").html("Siguiente");
+					}
+				},
+				// onTap:function(swiper,event){
+					// 	//some code
+					// }
+                });
+			setTimeout(function(){
+				swiperNuevoModuloPedidos.init();
+            },750);
+		}else{
+			swiperNuevoModuloPedidos.updatePagination();
+			setTimeout(function(){
+				swiperNuevoModuloPedidos.init();
+            },750);
+			$(".nextPaginationOrder").html("Siguiente");
+      }
+    }
+
+	function anteriorCarruselNuevoModulo() {
+		var i=indexCarruselNuevoModulo();
+		$(".nextPaginationOrder").html("Siguiente");
+		if(i>0){
+			$(".swiper-paginationNuevoModulo span").eq(i-1).trigger( "click" );
+		}
+	}
+
+	function siguienteCarruselNuevoModulo(){
+		var i=indexCarruselNuevoModulo();
+		if(i<$(".swiper-paginationNuevoModulo span").length-1){
+			$(".swiper-paginationNuevoModulo span").eq(i+1).trigger( "click" );
+			if(i == $(".swiper-paginationNuevoModulo span").length-2){
+				$(".nextPaginationOrder").html("Configurar");
+			}else{
+				$(".nextPaginationOrder").html("Siguiente");
+			}
+		}else{
+			window.location.href="#/pedidos";
+			$("#modalNuevoModuloPedidos").modal("hide");
+			swiperNuevoModuloPedidos.init();
+		}
+	}
+
+	function indexCarruselNuevoModulo(){
+		var i=null;
+		$(".swiper-paginationNuevoModulo span").each(function( index ) {
+			if($( this ).hasClass("swiper-pagination-bullet-active")){
+				i=index;
+			}
+		});
+		return i;
+	}
+
+
+</script>

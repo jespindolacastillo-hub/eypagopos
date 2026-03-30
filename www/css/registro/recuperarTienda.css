@@ -1,0 +1,72 @@
+.text-recuperarTienda
+{
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+  text-align: center;
+  margin-top: 10%;
+  font-size: 1.3em;
+}
+
+.input-recuperaTienda{
+  border-radius: 15px;
+  font-size: 1.1em;
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+
+.input-recuperaTienda[disabled], .input-recuperaTienda[readonly], fieldset[disabled] .input-recuperaTienda {
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+  opacity: 1;
+}
+
+.input-recuperaTienda::-webkit-input-placeholder {
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+
+.input-recuperaTienda:-moz-placeholder { /* Firefox 18- */
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+
+.input-recuperaTienda::-moz-placeholder {  /* Firefox 19+ */
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+
+.input-recuperaTienda:-ms-input-placeholder {
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+
+.tel-recuperarTienda
+{
+  color: #606060;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  font-size:1.4em;
+}
+
+.reenvio-codigo
+{
+  font-size: 1em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+}
+
+.label-recuperarTienda
+{
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+  margin-top: 5%;
+  font-size: 1.3em;
+}
+
+.label-password-recTienda
+{
+  color: var(--css-monedero-recargaMonederoModalTextoColor);
+  margin-top: 3%;
+  font-size: 1.3em;
+}

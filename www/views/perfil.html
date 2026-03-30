@@ -1,0 +1,352 @@
+ <Style>
+input[type="file"] {
+    display: none;
+}
+#map{ height: 100%; }
+
+.modal{
+  padding: 0px 15px!important;
+}
+</Style>
+
+<div  class="container fondoPerfil">
+	<section class="fondo_header_perfil">
+		<div class="row" style="margin: 0; padding: 2.4vh 1.4vh;">
+			<div class="col-xs-3" Style="padding:0">
+				<img src="img/general/monedero/saldo_be_vm.svg" class="logo-perfil">
+			</div>
+			<div class="col-xs-8 col-xs-offset-1 titulo_editar_perfil">
+				<b>Editar Perfil</b>
+				<br ng-if="sincronizacionPendiente!=0"><a ng-if="sincronizacionPendiente!=0" href="javascript:void(0)" style="color:#fff;text-decoration:underline;" ng-click="sincronizarPendientes()">Sincronización pendiente:{{sincronizacionPendiente}} <span class="glyphicon glyphicon-cloud-upload" aria-hidden="true"></span></a>
+			</div>
+		</div>
+	</section>
+	<div class="scroll content-scroll-perfil" id="scrollPerfil">
+		<section class="main">
+			<div class="col-xs-12 ligth-blue-aqua back-perfil">
+				<div class="col-xs-2 centrado_vertical text-right" ng-click="backHeaderPerfil();$event.stopPropagation();$event.preventDefault();" Style="color:#FFF; font-size: 1.7em;">
+					<img src="img/perfil/back-perfil.svg" class="img-back-perfil">
+				</div>
+				<div class="col-xs-10 txt-obligatorio-perfil text-right">
+					*Campos obligatorios</span>
+				</div>
+			</div>
+			<div class="col-xs-12" Style="margin-top:4.5%">
+				<div class="col-xs-5 text-center">
+					<div class="form-group">
+						<label ng-if="!perfil.previewFoto" ng-click="abriCamara()" class="fondo_foto_perfil_form text-center">
+							Imagen<br>
+              <img src="img/perfil/camera_blanco.svg" style="width: 11vw; padding: 3vh 0;">
+						</label>
+						<label ng-if="perfil.previewFoto" ng-click="abriCamara()" class="preview_foto_perfil_form text-center" ng-style="perfil.styleFotoPerfil">
+						</label>
+					</div>
+				</div>
+				<div class="col-xs-7">
+					<div class="form-group" id="content-usuario">
+						<label class="control-label" for="usuario">Usuario<span class="obligatorio-perfil">*</span></label>
+						<input type="text" ng-model="perfil.usuario" name="usuario" ng-focus="scrollTopInput('usuario')" class="inputLogin form-control input-perfil" ReadOnly placeholder="Usuario"/>
+					</div>
+					<div class="form-group" id="content-password">
+						<label class="control-label" for="password">Contraseña<span class="obligatorio-perfil">*</span></label>
+						<input type="password" ng-model="perfil.password" name="password" ng-focus="scrollTopInput('password')" class="inputLogin form-control input-perfil" ReadOnly placeholder="Máximo 5 caracteres" />
+            <button type="button" class="btn btnAceptarAzul pull-right" ng-click="activeServicePassword()" style=" width:70% !important;">CAMBIAR</button>
+					</div>
+				</div>
+				<div class="col-xs-12">
+					<div class="form-group" id="content-celular">
+						<label class="control-label" for="celular">Celular (10 Dígitos)<span class="obligatorio-perfil">*</span></label>
+						<input type="text" ng-model="perfil.celular" name="celular" ng-focus="scrollTopInput('celular')" class="inputLogin form-control input-perfil" ReadOnly placeholder="10 Dígitos" />
+            <button type="button" class="btn btnAceptarAzul pull-right" ng-click="activeServiceToken()" style="width:38% !important;">CAMBIAR</button>
+					</div>
+				</div>
+				<div class="col-xs-12">
+					<div class="form-group" id="content-correo">
+						<label class="control-label" for="correo">Correo Electrónico</label>
+						<input type="text" ng-model="perfil.correo" name="correo" ng-focus="scrollTopInput('correo')" class="inputLogin form-control input-perfil" placeholder="nombre@ejemplo.com" />
+					</div>
+				</div>
+				<div class="col-xs-12">
+					<div class="form-group" id="content-nombre">
+						<label class="control-label" for="nombre">Nombre</label>
+						<input type="text" ng-model="perfil.nombre" name="nombre" ng-focus="scrollTopInput('nombre')" class="inputLogin form-control input-perfil" placeholder="Nombre" />
+					</div>
+				</div>
+				<div class="col-xs-12">
+					<div class="form-group" id="content-paterno">
+						<label class="control-label" for="paterno">Apellido Paterno</label>
+						<input type="text" ng-model="perfil.paterno" name="paterno" ng-focus="scrollTopInput('paterno')" class="inputLogin form-control input-perfil" placeholder="Apellido Paterno" />
+					</div>
+				</div>
+				<div class="col-xs-12">
+					<div class="form-group" id="content-materno">
+						<label class="control-label" for="materno">Apellido Materno</label>
+						<input type="text" ng-model="perfil.materno" name="materno" ng-focus="scrollTopInput('materno')" class="inputLogin form-control input-perfil" placeholder="Apellido Materno" />
+					</div>
+				</div>
+				<div class="col-xs-12">
+					<div class="form-group" id="content-nombreTienda">
+						<label class="control-label" for="nombreTienda">Nombre de Tienda</label>
+						<input type="text" ng-model="perfil.nombreTienda" name="nombreTienda" ng-focus="scrollTopInput('nombreTienda')" class="inputLogin form-control input-perfil" placeholder="Nombre de la Tienda" />
+					</div>
+				</div>
+				<div class="col-xs-8">
+					<label class="control-label">Dirección de Tienda</label>
+				</div>
+				<div class="col-xs-4">
+					<label class="control-label">Editar</label><button class="btn btn-xs btn-default btn-vm" ng-click="$root.permisosLocation(editarUbicacionPerfil)" Style="margin-left: 10px; padding: 1px 10px; border-radius: 5px;"><img src="./img/perfil/tienda_ubicacion_icono_white.svg" height="20px" width="auto" /></button>
+				</div>
+				<div class="col-xs-6" Style="padding:0px; margin-top:2vh">
+					<div class="form-group" id="content-direccion">
+						<label class="control-label col-xs-4" Style="margin-top:1.4vh" for="calle">Calle:</label>
+						<div class="col-xs-8" Style="padding-right:0px; margin-top:1.4vh">
+							<input type="text" ng-model="direccionTienda.calle" name="calle" ng-focus="scrollTopInput('direccion')" class="inputLogin form-control input-direccion" placeholder="Calle" />
+						</div>
+						<label class="control-label col-xs-4" Style="margin-top:1.4vh" for="numero">Número:</label>
+						<div class="col-xs-8" Style="padding-right:0px; margin-top:1.4vh">
+							<input type="text" ng-model="direccionTienda.numeroExt" name="numero" ng-focus="scrollTopInput('direccion')" class="inputLogin form-control input-direccion" placeholder="Número" />
+						</div>
+						<label class="control-label col-xs-4" Style="margin-top:1.4vh" for="colonia">Colonia:</label>
+						<div class="col-xs-8" Style="padding-right:0px; margin-top:1.4vh">
+							<input type="text" ng-model="direccionTienda.colonia" name="colonia" ng-focus="scrollTopInput('direccion')" class="inputLogin form-control input-direccion" placeholder="Colonia" />
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-6" Style="padding:0px; margin-top:2vh">
+					<div class="form-group">
+						<label class="control-label col-xs-4" Style="padding-left:5px; margin-top:1.4vh" for="cp">CP:</label>
+						<div class="col-xs-8" Style="padding-left:0px; margin-top:1.4vh">
+							<input type="number" ng-model="direccionTienda.cp" name="cp" ng-focus="scrollTopInput('direccion')" class="inputLogin form-control input-direccion" placeholder="Código Postal" />
+						</div>
+						<label class="control-label col-xs-4" Style="padding-left:5px; margin-top:1.4vh" for="ciudad">Ciudad:</label>
+						<div class="col-xs-8" Style="padding-left:0px; margin-top:1.4vh">
+							<input type="text" ng-model="direccionTienda.ciudad" name="ciudad" ng-focus="scrollTopInput('direccion')" class="inputLogin form-control input-direccion" placeholder="Ciudad" />
+						</div>
+						<label class="control-label col-xs-4" Style="padding-left:5px; margin-top:1.4vh" for="estado">Estado:</label>
+						<div class="col-xs-8" Style="padding-left:0px; margin-top:1.4vh">
+							<input type="text" ng-model="direccionTienda.estado" name="estado" ng-focus="scrollTopInput('direccion')" class="inputLogin form-control input-direccion" placeholder="Estado" />
+						</div>
+					</div>
+				</div>
+				<div class="col-xs-6" Style="margin-top:2vh">
+					<div class="form-group">
+						<label class="col-xs-12">Sexo:</label>
+						<label class="radio-inline label-genero"><input ng-model="perfil.genero" type="radio" name="genero" value="hombre" />Hombre</label>
+						<label class="radio-inline label-genero"><input ng-model="perfil.genero" type="radio" name="genero" value="mujer" />Mujer</label>
+					</div>
+				</div>
+				<div class="col-xs-6" Style="margin-top:2vh">
+					<div class="form-group">
+						<label class="control-label" for="fechaNacimiento">Fecha de Cumpleaños :</label>
+						<input ng-model="perfil.fechaNacimiento" type="text" name="fechaNacimiento" class="form-control select-perfil datepicker" id="fechaNacimiento" placeholder="dd/mm/yyyy"/>
+					</div>
+				</div>
+				<div class="col-xs-6">
+					<button type="button" ng-click="backHeaderPerfil();$event.stopPropagation();$event.preventDefault();" class="btn btnCancelarRojo">CANCELAR</button>
+				</div>
+				<div class="col-xs-6">
+					<button type="button" class="btn btnAceptarAzul" ng-click="guardarPerfil();$event.stopPropagation();$event.preventDefault();">GUARDAR</button>
+				</div>
+			</div>
+		</section>
+	</div>
+</div>
+
+<!-- Modal cambio de ubicacion GoogleMaps-->
+<div class="modal fade" id="mapaUbicacion" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+  				<div class="col-xs-12" Style="height: 35vh;">
+  					<div id="map"></div>
+  				</div>
+        </div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal cambio de celular-->
+<div class="modal fade" id="cambioCelular" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-general" ng-if="!notPhone">CAMBIAR CELULAR</h3>
+            <h3 class="text-center title-modal-general" ng-if="notPhone">AGREGAR CELULAR</h3>
+          </div>
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;margin-bottom:5vh;">
+            <img ng-src="./img/perfil/icono_cambiar_cel.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+  					<div class="form-group">
+  						<label class="control-label label-modal-perfil" for="celularActual">Actual</label>
+  						<input type="number" ng-model="serviceToken.actual" ng-if="!notPhone" name="celularActual" class="form-control input-recuperaTienda" placeholder="10 Dígitos" onkeypress="return ( this.value.length < 10 )" />
+  					</div>
+  					<div class="form-group">
+  						<label class="control-label label-modal-perfil" for="celularNuevo" ng-if="!notPhone">Nuevo</label>
+              <label class="control-label label-modal-perfil" for="celularNuevo" ng-if="notPhone">Ingresa tu número de Celular</label>
+  						<input type="number" ng-model="serviceToken.nuevo" name="celularNuevo" class="form-control input-recuperaTienda" placeholder="10 Dígitos" onkeypress="return ( this.value.length < 10 )" />
+  					</div>
+  				</div>
+  				<div class="col-xs-5 col-xs-offset-1" Style="padding:2vh">
+  					<button type="button" data-dismiss="modal" aria-label="Close" class="btn btn-block btnCancelarRojo" >CANCELAR</button>
+  				</div>
+  				<div class="col-xs-5" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btnAceptarAzul" ng-click="$root.permisosSMSReceive(sendServiceToken);$event.stopPropagation();$event.preventDefault();">GUARDAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal cambio de password-->
+<div class="modal fade" id="cambioPassword" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-general">CAMBIAR CONTRASEÑA</h3>
+          </div>
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;margin-bottom:5vh;">
+            <img ng-src="./img/perfil/icono_cambiar_password.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+  					<div class="form-group" id="content-nombreTienda">
+  						<label class="control-label label-modal-perfil" for="passwordActual">Actual</label>
+  						<input type="password" ng-model="servicePassword.actual" name="passwordActual" class="form-control input-recuperaTienda" placeholder="Contraseña" />
+  					</div>
+  				</div>
+  				<div class="col-xs-12">
+  					<div class="form-group" id="content-nombreTienda">
+  						<label class="control-label label-modal-perfil" for="passwordNuevo">Nueva</label>
+  						<input type="password" ng-model="servicePassword.nuevo" name="passwordNuevo" class="form-control input-recuperaTienda" placeholder="Contraseña" />
+  					</div>
+  				</div>
+  				<div class="col-xs-5 col-xs-offset-1" Style="padding:2vh">
+  					<button type="button" data-dismiss="modal" aria-label="Close" class="btn btn-block btnCancelarRojo" >CANCELAR</button>
+  				</div>
+  				<div class="col-xs-5" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btnAceptarAzul" ng-click="sendServicePassword();$event.stopPropagation();$event.preventDefault();">GUARDAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal de validación por sms-->
+<div class="modal fade" id="verificacionSMS" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;margin-bottom:5vh;">
+            <img ng-src="./img/registro/incon_verificacion_sms.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="text-recuperarTienda">Se ha enviado un código SMS para confirmar tu cuenta</p>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-top:1.4vh">
+              <span class="tel-recuperarTienda">{{serviceToken.nuevo}}</span>
+          </div>
+          <div class="col-xs-12" Style="margin-top:3vh;">
+              <div class="form-group" id="content-nombreTienda">
+                <input type="number" ng-model="serviceToken.codigo" class="form-control input-recuperaTienda" Style="text-align: center;" placeholder="Introduce Código" />
+              </div>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-bottom:2vh; padding:0;">
+              <span class="reenvio-codigo" ng-click="sendServiceToken(true);$event.stopPropagation();$event.preventDefault();">¿No te llegó el código?</span>
+          </div>
+  				<div class="col-xs-6 col-xs-offset-3" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btnAceptarAzul" ng-click="sendServiceCelular();$event.stopPropagation();$event.preventDefault();">CONFIRMAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal GPS No Available-->
+<div class="modal fade" id="modalSinGPS" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="row" Style="margin:0; padding:17px">
+				<div class="col-xs-12 text-center" Style="margin-top:2vh">
+					<p Style="font-size: 1.4em; color:#01405D; display:inline-block">Esta Funcionalidad requiere tener activo tu GPS <br>¿Deseas Activarlo?</p>
+				</div>
+				<div class="col-xs-5 col-xs-offset-1" Style="padding:2vh">
+					<button type="button" data-dismiss="modal" aria-label="Close" class="btn btn-default btn-block btnCancelarRojo" >NO, GRACIAS</button>
+				</div>
+				<div class="col-xs-5" Style="padding:2vh">
+					<button type="button" class="btn btnAceptarAzul btn-block" ng-click="availableGPS();$event.stopPropagation();$event.preventDefault();">ENCENDER</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!--MODAL CONFIRMAR-->
+<div class="modal fade" id="modal-descargarApp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div id="impreTPV" class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <div>
+      <div style="padding: 15px;">
+        <h6 class="modal-title textoTitulo " id="myModalLabel">BAJA LA APLICACIÓN EN TU</h6>
+        <h6 class="modal-title textoTitulo " id="myModalLabel">TELÉFONO PARA CAMBIAR</h6>
+        <h6 class="modal-title textoTitulo " id="myModalLabel">LA FOTO DE PERFIL</h6>
+      </div>
+      <div class="modal-header text-center">
+        <button type="button" class="close"><img src="img/{{$root.proyect}}/iconos_header/descarga_icon.svg" width="60"></button>
+      </div>
+      <br>
+      <div class="form-group">
+        <div class="col-xs-10 col-xs-offset-1">
+        <input type="number" ng-model="numeroDescargaApp" class="form-control inputsCierraVenta" placeholder="Número de celular"/>
+        </div>
+      </div>
+            <br>
+            <br>
+        <div  class="row" style="text-align: center;">
+          <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+            <div class="col-xs-6">
+                <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+            </div>
+            <div class="col-xs-6">
+                <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="solicitarDescargaApp();$event.stopPropagation();$event.preventDefault();">ENVIAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

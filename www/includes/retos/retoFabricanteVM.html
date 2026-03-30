@@ -1,0 +1,50 @@
+<div class="retoFabricante">
+	<div class="retoFabicante-top">
+		<img class="imagenRetoFabricante" src="{logoFab}"/>
+		<div class="total-retoFabricante">
+			<div id='{id}'>${saldo}</div>
+			<!--p class="fechaReto">
+				&Uacute;ltima transacci&oacute;n: {ultTransaccion}
+			</p-->
+		</div>
+	</div>
+	<hr style="height: 0; margin: 2px 15px; border: solid 1px #e7e7e7;" />
+	<div class="retoFabicante-bottom">
+		<div class="retoFabricante-queja">
+			<button onclick="if(angular.element(document.getElementById('trigger')).scope().isTPV){$('#modal-descargarApp').modal('show');}else{modalQueja('{nombre}',{id})}">Reportar Queja</button>
+		</div>
+		<div class="accionesRetoFabricante">
+			<div class="compartirRetoFabricante dropdown">
+				<b style="font-family:'inventario_icons'; font-size: 1.8em; color: gray;" class="dropdown-toggle" data-toggle="dropdown" >J</b>
+				<ul class="dropdown-menu  dropdown-menu-right">
+					<h3 style="border-bottom: solid 1px lightgray;padding-bottom: 10%;">
+						<center>
+							<li id="compartirWhats{id}"  onclick="window.plugins.socialsharing.shareViaWhatsApp('{mensajeCompartir}', null /* img */, null /* url */, function(){console.log('share ok')}, null)" style="color: gray;">
+								<span style="font-family:Glyphter; color:#007ec1"> 5</span> Whatsapp
+							</li>
+						</center>
+					</h3>
+					<h3>
+						<li id="compartirEmail{id}" onclick="window.plugins.socialsharing.shareViaEmail('{mensajeCompartir}',  'Retos',[],[],[],null,function(success){console.log('enviado correctamente',success)},function(error){console.log('error',error);});" style="color: gray;">&nbsp;<span style="font-family:Glyphter; color:#007ec1"> # </span > Correo
+						</li>
+					</h3>
+				</ul>
+			</div>
+			<div class="infoRetoFabricante" onClick='$("#detalleRetoFabicante{id}").toggle();if($("#detalleRetoFabicante{id}").is(":visible"))$("#misRetos-retos").scrollTop($("#misRetos-retos").scrollTop() + 50);'> &nbsp; </div>
+		</div>
+	</div>
+	<div class="detalleRetoFabicante" id="detalleRetoFabicante{id}">
+		<center class="dropdown">
+			<button class="dropdown-toggle" data-toggle="dropdown" style="width: 80%; background-color: white;border-radius: 5px; border: 1px solid lightgrey;margin: 3px;">
+				Ver
+			</button>
+			<ul class="dropdown-menu  dropdown-menu-right">
+				<li class="filtroStatus filtroStatusActivo" data-status="0"> &nbsp; Todos</li>
+				<li class="filtroStatus" data-status="1"> &nbsp; Activos</li>
+				<li class="filtroStatus" data-status="2"> &nbsp; En validación</li>
+				<li class="filtroStatus" data-status="3"> &nbsp; Cumplidos</li>
+			</ul>
+		</center>
+		{retos}
+	</div>
+</div>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="153.705" height="119.636" viewBox="0 0 153.705 119.636">
+    <defs>
+        <clipPath id="clip-path">
+            <path id="Trazado_12380" d="M47.878 31.688v-8.621H20.517v35.688h27.361v-8.716h-18.6v-4.911h17.937v-8.386H29.279v-5.054z" transform="translate(-20.517 -23.067)"/>
+        </clipPath>
+        <clipPath id="clip-path-2">
+            <path id="Trazado_12381" d="M79.268 23.067H69.76l-8.077 12.551-7.73-12.551H43.234l14.019 21.118v14.57h8.81V44.2l14.564-21.13z" transform="translate(-43.234 -23.067)"/>
+        </clipPath>
+        <clipPath id="clip-path-3">
+            <path id="Rectángulo_9447" d="M0 0H14.406V17.207H0z"/>
+        </clipPath>
+        <clipPath id="clip-path-4">
+            <path id="Rectángulo_9448" d="M0 0H18.951V17.183H0z"/>
+        </clipPath>
+        <clipPath id="clip-path-5">
+            <path id="Rectángulo_9449" d="M0 0H17.651V17.919H0z"/>
+        </clipPath>
+        <clipPath id="clip-path-6">
+            <path id="Rectángulo_9450" d="M0 0H87.836V118.2H0z"/>
+        </clipPath>
+        <clipPath id="clip-path-7">
+            <path id="Trazado_12386" d="M110.724 47.5c-6.426-1.157-13.607.144-15.758 7.141-2.727 8.866 4.342 12.5 11.717 15.7 4.788 2.115 8.827 4.76 7.742 8.286-1.281 4.166-6.223 4.46-11.032 2.981-4.432-1.363-8.513-5.015-8.905-8.877l-7.124.732c.7 6.647 5.423 11.08 11.24 13.453l-1.56 5.073 6.785 2.086 1.641-5.34c6.772 1.556 14.055-.649 16.271-7.86 2.891-9.4-5.014-13.351-12.518-16.71-4.321-1.915-8.345-3.852-7.26-7.377 1.15-3.739 5.6-3.773 10.037-2.409 3.685 1.133 7.1 4.111 7.779 6.835l6.589-.9c-.892-5.653-4.533-8.643-8.86-10.734l1.428-4.648-6.783-2.086z" class="cls-1" transform="translate(-87.364 -42.85)"/>
+        </clipPath>
+        <linearGradient id="linear-gradient" x1="-19.5" x2="-19.493" y1="23.403" y2="23.403" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#e25c33"/>
+            <stop offset="1" stop-color="#ba275c"/>
+        </linearGradient>
+        <linearGradient id="linear-gradient-2" x1="-15.09" x2="-15.085" y1="23.419" y2="23.419" xlink:href="#linear-gradient"/>
+        <style>
+            .cls-1{fill:#ba275c}.cls-6{fill:#f9fafd}
+        </style>
+    </defs>
+    <g id="Grupo_15474" transform="translate(5913 8377.654)">
+        <g id="Grupo_15436" transform="translate(-5910.322 -8376.11)">
+            <g id="Grupo_15435" clip-path="url(#clip-path)">
+                <path id="Rectángulo_9445" fill="url(#linear-gradient)" d="M0 0H27.361V35.688H0z"/>
+            </g>
+        </g>
+        <g id="Grupo_15438" transform="translate(-5881.13 -8376.11)">
+            <g id="Grupo_15437" clip-path="url(#clip-path-2)">
+                <path id="Rectángulo_9446" fill="url(#linear-gradient-2)" d="M0 0H37.395V35.688H0z"/>
+            </g>
+        </g>
+        <g id="Grupo_15455" transform="translate(-5910.62 -8376.219)">
+            <path id="Trazado_12382" d="M28.386 69.586h-4.86v5.058h-3.241V57.459c2.7 0 5.4-.024 8.1-.024 8.395 0 8.419 12.151 0 12.151m-4.86-2.971h4.86a3.044 3.044 0 1 0 0-6.087h-4.86z" class="cls-6" transform="translate(-20.285 -13.163)"/>
+            <path id="Trazado_12383" d="M48.65 71.4h-8.985l-1.473 3.239h-3.51l7.709-17.184h3.535l7.707 17.184H50.1zm-4.492-10.337l-3.191 7.315h6.383z" class="cls-6" transform="translate(-16.182 -13.158)"/>
+            <path id="Trazado_12384" d="M66.038 61.455a6.588 6.588 0 0 0-4.369-1.718c-3.683 0-5.916 2.8-5.916 6.332 0 2.823 1.645 5.744 5.916 5.744a5.711 5.711 0 0 0 3.878-1.375v-3.044h-4.393V64.5h7.363v7.24a8.556 8.556 0 0 1-6.848 3.093c-6.456 0-9.082-4.247-9.082-8.764 0-4.835 3.02-9.3 9.082-9.3a9.081 9.081 0 0 1 6.383 2.627z" class="cls-6" transform="translate(-11.079 -13.354)"/>
+            <path id="Trazado_12385" d="M85.916 65.914c-.048 4.444-2.774 8.886-8.816 8.886s-8.837-4.345-8.837-8.861 2.9-9.058 8.837-9.058c5.917 0 8.863 4.54 8.813 9.032m-14.459.073c.075 2.823 1.595 5.842 5.646 5.842s5.573-3.044 5.622-5.866c.049-2.9-1.572-6.137-5.622-6.137s-5.72 3.264-5.646 6.162" class="cls-6" transform="translate(-6.61 -13.321)"/>
+        </g>
+        <g id="Grupo_15457" transform="translate(-5824.423 -8350.689)">
+            <g id="Grupo_15456" clip-path="url(#clip-path-7)">
+                <path id="Rectángulo_9451" d="M0 0H39.003V51.228H0z" class="cls-1" transform="translate(.003 .003)"/>
+            </g>
+        </g>
+        <path id="Trazado_12391" d="M149.289 35.406c-14.779-4.076-29.424-8.633-44.123-13-5.186-1.542-8.449.221-9.991 5.4-1.393 4.683-7.553 25.145-9.93 33.11l6.687 2.069C93.494 57.653 99 39 99.992 35.657L147.869 49.9c-1.146 3.85-17.768 61.81-18.611 64.738-16.043-4.617-31.915-9.185-48-13.816.4-1.4 2.312-8.116 2.714-9.513L77.037 89.3c-2.15 7.65-4.961 18.631-7.256 26.608-1.6 5.556.632 9.518 6.305 11.155 14.1 4.066 28.227 8.024 42.28 12.234 4.408 1.321 8.206 1.173 11.526-2.258 3.228-11.214 25.168-87.448 27.22-94.342-1.254-3.886-3.603-6.128-7.823-7.291zm-13.982 4.873q-9.855-2.733-19.608-5.827c-.677-.215.2-3.2.915-3.03 2.484.595 17.195 4.97 19.6 5.826.761.269-.145 3.243-.907 3.031zm-29.182 83.428c-.808 2.584-3.451 4.249-5.755 3.621-2.376-.645-3.887-3.738-3.111-6.365a5.033 5.033 0 0 1 6.025-3.066c2.099.603 3.543 3.56 2.84 5.81z" class="cls-6" transform="translate(-5918.876 -8399.52)"/>
+        <text id="POS" fill="#ba275c" font-family="WorkSans-Bold, Work Sans" font-size="26px" font-weight="700" transform="translate(-5913 -8290.121)">
+            <tspan x="0" y="0">POS</tspan>
+        </text>
+    </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="2635.7 632.1 64.403 51">
+    <defs>
+        <style>
+            .cls-1{fill:url(#linear-gradient)}.cls-2{fill:url(#linear-gradient-2)}.cls-3{fill:none;stroke:#707070;stroke-miterlimit:10;stroke-width:1.999px}.cls-4{fill:url(#linear-gradient-3)}.cls-5{fill:url(#linear-gradient-4)}.cls-6{fill:url(#linear-gradient-5)}.cls-7{fill:url(#linear-gradient-6)}
+        </style>
+        <linearGradient id="linear-gradient" x1="-.019" x2=".956" y1=".501" y2=".501" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#242c61"/>
+            <stop offset="1" stop-color="#242c61"/>
+        </linearGradient>
+        <linearGradient id="linear-gradient-2" x1="-.021" x2=".955" y1=".501" y2=".501" xlink:href="#linear-gradient"/>
+        <linearGradient id="linear-gradient-3" x1=".001" x2="1.001" y1=".502" y2=".502" xlink:href="#linear-gradient"/>
+        <linearGradient id="linear-gradient-4" x1=".007" x2="1.004" y1=".498" y2=".498" xlink:href="#linear-gradient"/>
+        <linearGradient id="linear-gradient-5" x1=".002" x2="1.004" y1=".504" y2=".504" xlink:href="#linear-gradient"/>
+        <linearGradient id="linear-gradient-6" x1=".005" x2="1.001" y1=".494" y2=".494" xlink:href="#linear-gradient"/>
+    </defs>
+    <g id="Group_57" data-name="Group 57" transform="translate(2577 156)">
+        <path id="Rectangle_35" d="M0 0h2v24.5H0z" class="cls-1" data-name="Rectangle 35" transform="translate(81.9 489.4)"/>
+        <path id="Rectangle_36" d="M0 0h2v24.5H0z" class="cls-2" data-name="Rectangle 36" transform="translate(98.2 489.4)"/>
+        <path id="Path_16" d="M115.4 516.6H66.5v-29.9h48.9z" class="cls-3" data-name="Path 16"/>
+        <path id="Path_17" d="M118.1 527.1H63.8a5.121 5.121 0 0 1-5.1-5.1v-40.8a5.121 5.121 0 0 1 5.1-5.1h54.3a5.037 5.037 0 0 1 5 5.1V522a4.915 4.915 0 0 1-5 5.1zm-54.3-48.9a3.116 3.116 0 0 0-3.1 3.1v40.8a3.116 3.116 0 0 0 3.1 3.1h54.3a3.116 3.116 0 0 0 3.1-3.1v-40.8a3.116 3.116 0 0 0-3.1-3.1H63.8z" class="cls-4" data-name="Path 17"/>
+        <path id="Path_18" d="M110.6 500.5a4.785 4.785 0 0 1-5 5.1h-3.9v-9.9h3.9a4.611 4.611 0 0 1 5 4.8zm-7 3.3h2a2.885 2.885 0 0 0 3.1-3.3 2.985 2.985 0 0 0-3.1-3.1h-2z" class="cls-5" data-name="Path 18"/>
+        <path id="Path_19" d="M94.4 498.6l-3.2 4.3h-.4l-3.2-4.3v7.2h-1.9v-9.9h2.2l3.1 4.3 3.1-4.3h2.1v9.9h-1.9v-7.2z" class="cls-6" data-name="Path 19"/>
+        <path id="Path_20" d="M78.2 504H73l-.9 1.9h-2l4.5-9.9h2l4.5 9.9h-2zm-2.6-6l-1.8 4.2h3.7z" class="cls-7" data-name="Path 20"/>
+    </g>
+</svg>

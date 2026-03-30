@@ -1,0 +1,503 @@
+<style>
+/*:::::::::::::INICIA HEADER::::::::::::*/
+    .tab-header{
+        width: 100%;
+        background: #1A233A;
+        height: 5%;
+        position: initial;
+        padding: 3% 0 0 0;
+        -webkit-box-shadow: 0px -2px 8px 0px rgba(50, 50, 50, 0.2);
+        -moz-box-shadow: 0px -2px 8px 0px rgba(50, 50, 50, 0.2);
+        box-shadow: 0px -2px 8px 0px rgba(50, 50, 50, 0.2);
+        z-index: 500;
+        /* margin: 0 0 20% 0; */
+        bottom: 0;
+    }
+
+    .tab-header .txt-sel{
+        font-size: 1.113em;
+        text-align: center;
+        color:#fff;
+        font-weight: bold;
+    }
+
+    .tab-header .txt{
+        font-size: 1.113em;
+        text-align: center;
+        color:lightgray;
+    }
+
+    .select{
+         border-bottom: 4px solid #01405D;
+    }
+
+    .caja_contenido_kubo{
+    background: #fff;
+    border: solid 1px #ccc;
+    height: 40%;
+    margin: 2% 0 0 0;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    -moz-box-shadow:    0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    box-shadow:         0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    }
+/*:::::::::::::TERMINA HEADER:::::::::::*/
+    div.borde-credito{
+       border: 0;
+       height: 0;
+       border-top: 1px solid rgba(0, 0, 0, 0.1);
+       border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+       margin-top: 5px;
+       margin-bottom: 5px;
+    }
+
+    div.liquidar{
+         background-image: url('img/creditos/elemento_credito/back_circulos2.svg');
+         height: 56%;
+         width: 100%;
+         background-repeat: no-repeat;
+         background-size: 90%;
+         margin: 0 5% 0 5%;
+    }
+
+    div.logo{
+            height: 100%;
+            background-image: url("img/creditos/elemento_credito/logo_fincaja1.jpg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            -moz-background-size: contain;
+            -o-background-size: contain;
+            background-position: center;
+            top: 2vh;
+    }
+
+    div.modal-footer-creditos{
+            padding: 2%;
+            border-top: 1px solid #e5e5e5;
+    }
+
+    .menu-PagoConsulta{
+    color: #fff;
+    border-bottom: 3px solid #03355d;
+    width: 45%;
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    padding: 8px;
+    }
+
+    .menu-PagoConsulta.activo{
+    font-weight: bolder;
+    border-bottom: 3px solid #ff751a;
+    }
+
+    .miBolsa{
+      text-align: center;
+      color: #147bbb;
+      height:100%;
+      padding: 30px 0 42px 10px;
+    }
+
+    .fincajaLiq{
+          padding: 30px 15px 42px 0;
+          text-align: center;
+          color: #147bbb;
+          height:100%;
+    }
+
+    .montoTotal{
+      height: 50%;
+      text-align: center;
+      padding-top: 2%;
+      font-size: smaller;
+    }
+
+    .pagosSemanales{
+      height: 30%;
+      text-align: center;
+      padding-top: 2%;
+      border-bottom: 1px solid #e15b33;
+      font-size: smaller;
+    }
+
+    .tasaInteres{
+    height: 55%;
+    text-align: center;
+    width: 100%;
+    padding-top: 15%;
+    }
+
+    .confirmarModal{
+      margin-top: 50%;
+    }
+
+     .pagoView{
+      height: 100%;
+      margin-top: 14vh;
+    }
+
+    .consultaView{
+      height: 100%;
+      margin-top: 14vh;
+       display: none;
+    }
+     @media only screen and (min-width: 1010px) {
+       div.liquidar{
+         background-image: url('img/creditos/elemento_credito/back_circulos2.svg');
+         height: 78%;
+         width: 90%;
+         background-repeat: no-repeat;
+         background-size: 100%;
+      }
+
+      .caja_contenido_kubo{
+         background: #fff;
+         border: solid 1px #ccc;
+         height: 70%;
+         margin: 2% 0 0 0;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+         border-radius: 3px;
+        -webkit-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+        -moz-box-shadow:    0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+         box-shadow:         0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    }
+
+    .miBolsa{
+      text-align: center;
+      color: #147bbb;
+      height:100%;padding: 120px 0 45px 30px;
+    }
+
+   .fincajaLiq{
+          padding: 45px 10px 42px 0;
+          text-align: center;
+          color: #147bbb;
+          height:100%;
+          padding: 120px 15px 45px 0;
+    }
+
+    div.logo{
+            height: 70%;
+            background-image: url("img/creditos/elemento_credito/logo_fincaja1.jpg");
+            position: absolute;
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-size: 15%;
+    }
+
+    .montoTotal{
+      height: 50%;text-align: center;
+      padding-top: 1%;
+    }
+
+    .pagosSemanales{
+     height: 30%;
+      text-align: center;
+      padding-top: 1%;
+      border-bottom: 1px solid #e15b33;
+    }
+
+    .tasaInteres{
+     height: 55%;
+      text-align: center;
+      width: 100%;
+      padding-top: 8%;
+    }
+
+    .pagoView{
+      height: 100%;
+      margin-top: 12vh;
+    }
+
+    .consultaView{
+      height: 100%;
+      margin-top: 12vh;
+       display: none;
+    }
+
+    .confirmarModal{
+      margin-top: 20%;
+    }
+     }
+</style>
+
+  <!--COMIENZA HEADER-->
+  <div style="height: 12px;" ></div>
+  <!--TERMINA HEADER-->
+  <!--COMIENZA TABS-->
+<div class="scroller" style="overflow-y: scroll;color: #222a61;" id="general-container_negocio_panel-body" style="margin-top: 11vh;">
+  <div style="background-color:#2196F3;" ng-class="isTPV ? 'topCorteCajaTpv' : ''">
+    <div style="position: fixed;width: 100%;z-index: 10000;top: 19vh;background-color:#E1E1E1;">
+      <div>
+        <center>
+                <div id="pagoButton" class="menu-CorteCaja activo" ng-click="changeSectionPago()">
+                  <center>
+                    <span style="color: white !important;">PAGO</span>
+                  </center>
+                </div>
+                <div id="saldoButton" class="menu-CorteCaja" ng-click="changeSectionConsulta()">
+                  <center>
+                    <a style="color: white !important;">SALDO</a>
+                  </center>
+                </div>
+        </center>
+      </div>
+    </div>
+  </div>
+	<!--TERMINA TABS-->
+
+ <!--MODAL CONFIRMAR-->
+ <div class="modal fade" id="confirmarModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+     <div class="modal-dialog" role="document">
+         <div id="impreTPV" class="modal-content">
+           <div class="">
+             <div class="modal-header text-center">
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+             </div>
+           </div>
+             <div class="fuente_modelo">
+                 <div style="padding: 15px;">
+                   <h6 class="modal-title textoTitulo " id="myModalLabel">LIQUIDAR CRÉDITO</h6>
+                     <br>
+                     <h6 class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">Confirme si desea liquidar la cantidad de: <b>{{datos.para_liquidar | currency :undefined:2}}</b></h6>
+                 </div>
+             </div>
+             <br>
+             <div  class="row" style="text-align: center;">
+                   <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                           <div class="col-xs-6">
+                                 <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+                             </div>
+                             <div class="col-xs-6">
+                                 <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="lck();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                             </div>
+                   </div>
+             </div>
+         </div>
+     </div>
+ </div>
+  <!-- TERMINA MODAL CONFIRMAR-->
+
+   <!--MODAL LIQUIDACION-->
+   <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+       <div class="modal-dialog" role="document">
+           <div id="impreTPV" class="modal-content">
+             <div class="">
+               <div class="modal-header text-center">
+                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+               </div>
+             </div>
+               <div class="fuente_modelo">
+                   <div style="padding: 15px;">
+                     <h6 class="modal-title textoTitulo " id="myModalLabel">OPERACIÓN EXITOSA</h6>
+                       <br>
+                       <h6 class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">
+                         <b>Nombre:</b> {{recibo.nombre}}
+                             <br><b>Cliente:</b> {{recibo.idCliente}}
+                             <br><b>RFC:</b> {{recibo.rfc}}
+                             <br><b>Operación:</b> {{recibo.operacion}}
+                             <br><b>Número de crédito:</b> {{recibo.idCredito}}
+                             <br><b>Importe:</b> {{recibo.importe | currency :undefined:2}}
+                             <br><b>Transacción:</b> {{recibo.idTransaccion}}
+                       </h6>
+                   </div>
+               </div>
+               <br>
+               <div  class="row" style="text-align: center;">
+                     <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                               <div class="col-xs-6 col-xs-offset-3">
+                                   <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="backCreditos();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                               </div>
+                     </div>
+               </div>
+           </div>
+       </div>
+   </div>
+
+  <!-- TERMINA MODAL LIQUIDACION-->
+
+   <div style="background: #E1E1E1; width: 100%;height: 100%" class="ng-scope">
+   <div class="row" style="height: 2%"></div>
+
+   <!--VISTA PAGO-->
+   <div class="row pagoView" id="pagoView">
+      <div class="col-xs-1" style="height: 100%"></div>
+      <div class="col-xs-10 caja_contenido_kubo" style="background-color: #fff;">
+          <div class="row" style="height: 100%;">
+            <div ng-if="!$root.isTPV" style="height: 26%;" class="row">
+                 <div class="col-xs-1" style="height: 100%;"></div>
+                 <!--Logo-->
+                 <div class="col-xs-10 col-md-12 logo"></div>
+                 <!--Fin Logo-->
+             </div>
+
+              <div ng-if="$root.isTPV" style="height: 10%;" class="row">
+                 <div class="col-xs-1" style="height: 100%;"></div>
+                 <!--Logo-->
+                 <div class="col-xs-10 col-md-12 logo"></div>
+                 <!--Fin Logo-->
+             </div>
+
+<!--Liquidar-->
+             <div class="img-responsive liquidar">
+                 <div class="col-xs-4 col-md-4 miBolsa">
+                     <h6 ng-if="!$root.isTPV">{{bolsa | currency :undefined:0}}<br><small> MONEDERO</small></h6>
+                     <h2 ng-if="$root.isTPV">{{bolsa | currency :undefined:2}}<br><small>MONEDERO</small></h2>
+                 </div>
+                 <div class="col-xs-4 col-xs-offset-3 col-md-4 col-md-offset-4 fincajaLiq">
+                     <h6 ng-if="!$root.isTPV">{{datos.para_liquidar | currency :undefined:0}}<br><small>FINCAJA</small></h6>
+                     <h2 ng-if="$root.isTPV">{{datos.para_liquidar | currency :undefined:2}}<br><small>FINCAJA</small></h2>
+                 </div>
+             </div>
+<!--FIN Liquidar-->
+             <div ng-if="!$root.isTPV" class="row" style="height: 18%;">
+                 <div class="row" style="height: 100%;">
+                     <center><button type="button" style="box-shadow: 0px 9px 12px -2px rgba(0,0,0,0.31);width: 85%;top: 0vh; border-color:#FF751A;border-radius:0px;" ng-click="confirmar()" class="btn btn-primary btn-block menu-CorteCaja activo">PAGO PARA LIQUIDAR</button></center>
+                 </div>
+             </div>
+             <div ng-if="$root.isTPV" class="row" style="height: 13%;">
+                 <div class="row" style="height: 100%;">
+                     <center><button type="button" style="box-shadow: 0px 9px 12px -2px rgba(0,0,0,0.31);background-color: #FF751A;width: 94%;margin-top: 4vh; border-color:#FF751A;" ng-click="confirmar()" class="btn btn-primary btn-block menu-CorteCaja activo">PAGO PARA LIQUIDAR</button></center>
+                 </div>
+             </div>
+             <div class="row" style="height: 5%;"></div>
+             <div class="col-xs-12" style="background-color: #fff">
+                 <div ng-if="!$root.isTPV" style="border-bottom: 1px solid #e15b33;padding-top: 3%;text-align: center;" class="col-xs-12">
+                     <h5><b>Importante</b></h5>
+                 </div>
+                 <div ng-if="$root.isTPV" style="border-bottom: 1px solid #e15b33;padding-top: 1%;text-align: center;" class="col-xs-12">
+                     <h5><b>Importante</b></h5>
+                 </div>
+                 <div ng-if="!$root.isTPV" style="margin-top: 20%;">
+                  <small><p align="justify">*Para liquidar el financiamiento, debes pagar el 100% del saldo (no hay pagos parciales).
+                      <br><br>*Una vez liquidado el financiamiento puedes volver a disponer del mismo contactando a FinCaja.
+                      <br><br>*El monto que aparece arriba a la derecha, es el importe total para liquidar.</p>
+                  </small>
+                  </div>
+                  <div ng-if="$root.isTPV" style="margin-top: 7%;">
+                  <small><p align="justify">*Para liquidar el financiamiento, debes pagar el 100% del saldo (no hay pagos parciales).
+                      <br><br>*Una vez liquidado el financiamiento puedes volver a disponer del mismo contactando a FinCaja.
+                      <br><br>*El monto que aparece arriba a la derecha, es el importe total para liquidar.</p>
+                  </small>
+                  </div>
+             </div>
+         </div>
+      </div>
+   </div>
+ <!--VISTA PAGO FIN-->
+
+<!--VISTA CONSULTA-->
+   <div id="consultaView" class="consultaView">
+     <!--MONTO TOTAL-->
+      <div class="row" style="height: 12%">
+         <div class="col-xs-1" style="height: 100%;"></div>
+
+         <div class="col-xs-10 caja_contenido_kubo" style="height: 100%;background: white;padding: 0;">
+            <div class="col-xs-12 montoTotal">
+                <b>MONTO TOTAL DE FINANCIAMIENTO</b>
+            </div>
+            <div ng-if="!$root.isTPV" class="col-xs-12" style="height: 50%;text-align: center;padding-top: 2%;border-top: 1px solid #e15b33;font-size: 15px;">
+              <b>{{datos.monto  | currency :undefined:0}}</b>
+            </div>
+            <div ng-if="$root.isTPV" class="col-xs-12" style="height: 50%;text-align: center;padding-top: 1%;border-top: 1px solid #e15b33;font-size: 15px;">
+              <b>{{datos.monto  | currency :undefined:0}}</b>
+            </div>
+        </div>
+      </div>
+   <!--MONTO TOTAL FIN-->
+   <!--PAGOS SEMANALES-->
+      <div class="row" style="height: 3%"></div>
+      <div class="row" style="height: 15%">
+         <div class="col-xs-1" style="height: 100%;"></div>
+         <div class="col-xs-10 caja_contenido_kubo" style="height: 100%;background: white;padding: 0;">
+            <div class="col-xs-12 pagosSemanales">
+               <b>PAGOS SEMANALES AUTOMÁTICOS</b>
+            </div>
+            <div class="col-xs-4" style="padding: 0% 4% 0% 4%;text-align: center;border-right: 1px solid #e15b33;height: 70%;">
+                <small>Pagos Restantes</small><br><b>{{datos.pagos_pendientes || "0"}}/{{datos.total_amortizaciones || "0"}}</b>
+            </div>
+            <div class="col-xs-4" style="padding: 0% 6% 0% 6%;text-align: center;    height: 70%;">
+                <small>Pago Semanal</small><br><b>{{datos.total_pagar | currency :undefined:2}}</b>
+            </div>
+            <div style="padding: 0% 5% 0% 5%;text-align: center;border-left: 1px solid #e15b33;height: 70%;" class="col-xs-4">
+               <small>Siguiente Pago</small><br><b>{{datos.fecha_siguiente_pago || "-"}}</b>
+            </div>
+         </div>
+      </div>
+      <!--PAGOS SEMANALES FIN-->
+      <!--INTERESES-->
+      <div  class="row" style="height: 3%"></div>
+      <div  ng-if="!$root.isTPV" class="row-fluid" style="height: 15%;">
+         <div class="col-xs-4 " style="height: 100%;">
+	          <div class="caja_contenido_kubo" style="height: 100%;">
+                <div style="height: 45%;width:100%;text-align: center;padding: 5px;"><small>PARA LIQUIDAR</small></div>
+                <div class="tasaInteres"><b>{{datos.para_liquidar | currency :undefined:0}}</b></div>
+            </div>
+         </div>
+         <div class="col-xs-4 " style="height: 100%;">
+	          <div class="caja_contenido_kubo" style="height: 100%;">
+               <div style="height: 45%;width:100%;text-align: center;padding: 5px;"><small>TASA DE INTERÉS</small></div>
+               <div  class="tasaInteres"><b>{{datos.tasa_mensual || "0"}}%</b></div>
+            </div>
+         </div>
+         <div class="col-xs-4 " style="height: 100%;">
+	          <div class="caja_contenido_kubo" style="height: 100%;">
+               <div style="height: 45%;width:100%;text-align: center;padding: 10px;"><small>CAT</small></div>
+               <div  class="tasaInteres"><b>{{datos.moratorio_mensual || "0"}}%</b></div>
+           </div>
+         </div>
+      </div>
+
+       <div  ng-if="$root.isTPV" class="row-fluid" style="height: 15%;">
+         <div class="col-xs-4 " style="height: 100%;">
+	          <div class="caja_contenido_kubo" style="height: 100%;">
+                <div style="height: 45%;width:100%;text-align: center;font-size: large;padding-top: 2%;padding: 5px;"><small>PARA LIQUIDAR</small></div>
+                <div class="tasaInteres"><b>{{datos.para_liquidar | currency :undefined:0}}</b></div>
+            </div>
+         </div>
+         <div class="col-xs-4 " style="height: 100%;">
+	          <div class="caja_contenido_kubo" style="height: 100%;">
+               <div style="height: 45%;width:100%;text-align: center;font-size: large;padding-top: 2%;padding: 5px;"><small>TASA DE INTERÉS</small></div>
+               <div  class="tasaInteres"><b>{{datos.tasa_mensual || "0"}}%</b></div>
+            </div>
+         </div>
+         <div class="col-xs-4 " style="height: 100%;">
+	          <div class="caja_contenido_kubo" style="height: 100%;">
+               <div style="height: 45%;width:100%;text-align: center;font-size: large;padding-top: 2%;padding: 10px;"><small>CAT</small></div>
+               <div  class="tasaInteres"><b>{{datos.moratorio_mensual || "0"}}%</b></div>
+           </div>
+         </div>
+      </div>
+      <!--INTERESES FIN-->
+      <!--BOTON VER PAGOS-->
+      <div class="row" style="height: 3%"></div>
+      <div class="row">
+         <div class="col-xs-12" style="text-align: center">
+            <button style="background-color:#FF751A;border-radius: 0px;background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);width: 90%;" type="button" class="btn btn-primary" ng-click="verPagos()">VER PAGOS</button>
+         </div>
+      </div>
+      <div class="row" style="height: 2%"></div>
+      <!--BOTON VER PAGOS FIN-->
+      <!--IMPORTANTE-->
+      <div class="row">
+         <div class="col-xs-1"></div>
+         <div class="col-xs-10 caja_contenido_kubo" style="background: white;">
+            <div class="col-xs-12" style="text-align: center;padding-top: 2%;">
+               <b ng-if="!$root.isTPV">Importante</b>
+               <b ng-if="$root.isTPV" style="font-size:inherit;">Importante</b>
+            </div>
+            <div class="col-xs-12" style="margin-bottom: 10px;padding-left: 0%;border-top: 1px solid #e15b33;">
+                <small ng-if="!$root.isTPV"><p align="justify">
+                    <br>*Cualquier duda comunícate a FinCaja financiero marcando al (55)52508887 o al 5215 5475 71824, indicando tu número de cliente.</p></small>
+                    <p ng-if="$root.isTPV" align="justify" style="font-size:inherit;">
+                    <br>*Cualquier duda comunícate a FinCaja financiero marcando al (55)52508887 o al 5215 5475 71824, indicando tu número de cliente.</p>
+            </div>
+         </div>
+      </div>
+      <!--IMPORTANTE FIN-->
+   </div>
+<!--VISTA CONSULTA FIN-->
+</div>

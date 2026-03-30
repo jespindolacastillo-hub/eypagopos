@@ -1,0 +1,489 @@
+<div class="col-xs-12 hidden" id="codigoVerificacionRecTienda">
+  <div class="col-xs-12 text-center" Style="margin-top:2vh">
+    <p ng-if = "!bndEnvioCorreoRecuperar" class="text-recuperarTienda">Se ha enviado un código por SMS para confirmar tu cuenta</p>
+    <p ng-if = "bndEnvioCorreoRecuperar" class="text-recuperarTienda">Se ha enviado un código por correo para confirmar tu cuenta</p>
+  </div>
+  <div class="col-xs-12 text-center" Style="margin-top:1.4vh">
+      <span class="tel-recuperarTienda">{{recuperaTienda.telefonoUsuario}}</span>
+  </div>
+  <div class="col-xs-12" Style="margin-top:2vh; margin-bottom:3vh;padding:0;">
+      <input type="number" ng-model="recuperaTienda.codigoRT" ng-change="validarCodigoRT();" class="form-control input-recuperaTienda" Style="text-align: center;" placeholder="Introduce Código" />
+  </div>
+  <div class="col-xs-12 text-center" Style="margin-bottom:2vh; padding:0;">
+      <span class="reenvio-codigo" ng-click="recuperarTienda(1,true);">¿No te llegó el código?</span>
+  </div>
+</div>
+
+
+<div class="col-xs-12 hidden" id="codigoVerificacionCrearCuenta">
+  <div class="col-xs-12 text-center" Style="margin-top:2vh">
+      <p class="text-recuperarTienda">Se ha enviado un código por SMS o correo electrónico para confirmar tu cuenta</p>
+  </div>
+  <div class="col-xs-12 text-center" Style="margin-top:1.4vh">
+      <span class="tel-recuperarTienda">{{registro.celular}}</span>
+  </div>
+  <div class="col-xs-12" Style="margin-top:2vh; margin-bottom:3vh;padding:0;">
+      <input type="number" ng-model="registro.codigo" class="form-control input-recuperaTienda" Style="text-align: center;" placeholder="Introduce Código" />
+  </div>
+  <div class="col-xs-12 text-center" Style="margin-bottom:2vh; padding:0;">
+      <span class="reenvio-codigo" ng-click="getTokenRegister(true);">¿No te llegó el código?</span>
+  </div>
+</div>
+
+<div class="col-xs-12 hidden" id="datosRecuperarTienda">
+  <div class="row">
+    <div class="col-xs-6 label-recuperarTienda" >ID de Tienda</div>
+    <div class="col-xs-6" style="padding:0;margin-top: 5%;">
+      <input ng-model="recuperaTienda.idTiendaRT" class="form-control input-recuperaTienda" disabled/>
+    </div>
+    <div class="col-xs-6 label-recuperarTienda" >Usuario</div>
+    <div class="col-xs-6" style="padding:0;margin-top: 5%;">
+      <input ng-model="recuperaTienda.idUsuarioRT" class="form-control input-recuperaTienda" disabled/>
+    </div>
+    <div class="col-xs-9" Style="margin-top: 5%;">
+      <h6 class="modal-title ta_text " style="color: #262c65;text-align: center;font-size: 1em;">Por seguridad establece una nueva contraseña</h6>
+    </div>
+    <div class="col-xs-12 label-password-recTienda">Nueva Contraseña</div>
+    <div class="col-xs-12"  style="color: #4A4A4B;margin-top: 5px;">
+      <input type="password" ng-change="validarPasswordRT();" ng-model="recuperaTienda.passwordRT" class="form-control input-recuperaTienda text-center" placeholder="Mínimo 6 caracteres"/>
+    </div>
+    <div class="col-xs-12 label-password-recTienda">Confirmar Contraseña</div>
+    <div class="col-xs-12" style="color: #4A4A4B;margin-top: 5px;">
+      <input type="password" ng-change="validarPasswordRT();" ng-model="recuperaTienda.passwordRT2" class="form-control input-recuperaTienda text-center" placeholder="Mínimo 6 caracteres"/>
+    </div>
+  </div>
+</div>
+
+<div class="col-xs-12 hidden" id="terminos-condiciones">
+  <div class="col-xs-12" >
+    <p align="justify"><b>
+      PROGRAMA DE AFILIACIÓN, PRESTACIÓN DE SERVICIOS Y EN SU CASO VENTA DE EQUIPO DE COMPUTO PACTADO ENTRE ULTIME MOBILE SOLUTIONS S.A.P.I. DE C.V, (EN ADELANTE “UMS”) Y EL DUEÑO DE LA TIENDA MINORISTA, DE ABARROTES O ESTABLECIMIENTO SIMILAR (EN ADELANTE “EL DETALLISTA”) CUYOS DATOS APARECEN AL FRENTE DEL PRESENTE CONVENIO, POR SU PROPIO DERECHO, BAJO LAS SIGUIENTES:
+    </b></p><br><br>
+    <p align="center"><b>CLAUSULAS</b></p>
+    <br><br><b>1.- OBJETO DEL CONTRATO.</b><br>
+    <p align="justify">
+      El propósito del presente contrato es afiliarse y formar parte de la “Red EyPago”, la cual es una red comercial conformada por múltiples tiendas detallistas y/o puntos de venta afiliados bajo la dirección y control de UMS con el propósito de profesionalizar su desempeño, y de esta forma estar en posibilidad de usar la “Solución <b>EyPago</b>, diseñada para controlar mejor tu negocio, comprar mejor (promociones, descuentos y pedidos) y vender mejor (descuentos y promociones a comprador final) a través de dispositivos moviles, el cual opera por medio de una aplicación de software denominada "<b>EyPago</b>" propiedad exclusiva de UMS, en adelante “EyPago” y sus subsecuentes versiones (ej. APP01, 02, 03, etc) con el propósito de que El Detallista pueda, entre diversas cosas, realizar directamente sus pedidos, de acuerdo a la necesidad real de la tienda.
+    </p>
+    <br><br>
+    <p align="justify">
+      Entre los beneficios que “El Detallista” de la tienda obtendrá por utilizar “la Solución EyPago” incluyendo la aplicación <b>EyPago</b>, dichos beneficios dependerán de las funcionalidades a las que tenga acceso “EL DETALLISTA”, se encuentran:
+    </p>
+  </div>
+  <div class="col-xs-10 col-xs-offset-1">
+    1.- Recibir pagos por medio de tarjetas de crédito y/o débito;<br>
+
+    2.- Vender tiempo aire para telefonía celular;<br>
+
+    3.- Recibir pagos de servicios (luz, teléfono, televisión por cable, etc.), en adelante “Servicios”;<br>
+
+    4.- Realizar pedidos a los Fabricantes y/o  Distribuidores;<br>
+
+    5.- Registrar la venta de productos y administrar de manera eficiente su negocio; y<br>
+
+    6.- Manejo y control de inventarios.<br>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      “El Detallista” se obliga a respetar y cumplir cabalmente con las políticas, lineamientos, procedimientos, tarifas dirigidas a sus clientes y en general con todos los términos y condiciones que al efecto UMS establezca para la realización de las operaciones y comercialización de los “Servicios” mencionados con anterioridad, y que se vayan adicionando y/o cancelando, a través de la aplicación <b>EyPago</b>, todo lo cual se encuentra publicado y actualizado en la página web <a href="www.eypago.com">www.eypago.com</a><br><br>
+
+      UMS se obliga con el El Detallista a respetar y cumplir cabalmente con las políticas, lineamientos, procedimientos, tarifas, y
+      en general con todos los términos y condiciones del presente Contrato.<br><br>
+
+      <b>La afiliación a la Red <b>EyPago</b> no puede transferirse a ninguna otra persona o establecimiento por parte de El
+      Detallista.</b><br><br>
+
+      El Detallista estará en posibilidad de realizar los “Servicios”, o bien pagar a sus distintos proveedores, siempre y cuando
+      cuente con el saldo  necesario en su correspondiente bolsa electrónica.
+
+    </p>
+
+    <br><br><b>2.- BOLSA ELECTRÓNICA DE COMPENSACIÓN.</b><br>
+
+    <p align="justify">
+      Las formas a través de las cuales se puede aumentar el saldo de la Bolsa Electrónica son:
+    </p>
+  </div>
+  <div class="col-xs-10 col-xs-offset-1">
+    1.-	Pre-pagos realizados por el El Detallista a través de depósitos directos en sucursales Banorte, Sucursales BBVA Bancomer, cualquier otra institución bancaria que UMS notifique para tal efecto, o vía Paynet;<br>
+    2.-	Comisiones ganadas por venta de Tiempo Aire y tarjetas electrónicas, así como la recepción de pago de servicios;<br>
+    3.-	Redimiendo promociones y bonificaciones otorgadas por UMS.<br>
+    4.-	Recibiendo pagos de sus clientes, realizados con tarjetas de crédito y/o débito, a través de la aplicación <b>EyPago</b>; y<br>
+    5.-	Redimiendo bonificaciones y descuentos directos de fabricantes;<br>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      Las formas a través de las cuales se puede disminuir el saldo de la Bolsa Electrónica son:
+    </p>
+  </div>
+  <div class="col-xs-10 col-xs-offset-1">
+    1.-	Venta de tiempo aire;<br>
+    2.-	Recepción de pago de servicios por parte de los clientes de El Detallista;<br>
+    3.-	Cuotas de afiliación a la Red EyPago;<br>
+    4.-	Pago de renta mensual por el uso de la Red EyPago;<br>
+    5.-	Retiros en efectivo a solicitud de El Detallista por baja de la Red EyPago;<br>
+    6.-	Pago a proveedores o cualquier miembro de la Red EyPago a solicitud de El Detallista;<br>
+    7.-	Pago a los fabricantes por la compra de la mercancía; y<br>
+    8.-	Partidas en disputa no aclaradas por  El Detallista<br>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      Una vez que El Detallista reciba un pago a través de una tarjeta de crédito y/o débito de algún cliente (previamente
+      autorizada por parte del banco o la institución financiera correspondiente) a través de la Solución EyPago; UMS le
+      entregará a El Detallista, vía Bolsa Electrónica, en un plazo no mayor a 24 horas hábiles, la cantidad correspondiente a la
+      operación menos la comisión pactada.<br><br>
+
+      <b>El saldo a favor</b> que exista en la Bolsa Electrónica de El Detallista será considerado como un fondo para contar con
+      saldo suficiente para realizar recargas de celular y/o para recibir pagos de servicios, así como para pagar a fabricantes por
+      las mercancías cobradas. El Detallista solicitará vía la aplicación <b>EyPago</b> a UMS cargar el saldo a favor bajo la
+      modalidad de fondo de Bolsa Electrónica.<br><br>
+
+      El Detallista deberá tener saldo suficiente en su Bolsa Electrónica bajo la modalidad de pre-pago para estar en posibilidad
+      de vender tiempo aire (recargas para celular), recibir pagos de servicios, realizar abonos y descuentos y pagar a sus
+      proveedores.<br><br>
+
+      El Detallista podrá generar comisiones, (pactadas previamente con UMS), con las cuales podrá hacer la venta de tiempo aire
+      (recargas de celular), recepción de pago de servicios, etc. Estas comisiones serán notificadas por medio de la aplicación
+      <b>EyPago.</b><br><br>
+    </p>
+    <br><br><b>3.- TESORERÍA.</b><br>
+    <p align="justify">
+      Las partes acuerdan que, durante la vigencia de este Contrato, UMS mediante mandato otorgado por El Detallista,  le
+      proporcionará a esté ultimo el servicio de gestión de tesorería, por el cual  UMS se obliga a administrar por cuenta y orden de
+      El Detallista, los fondos de la Bolsa Electrónica, así como de cualquier fondo originado en virtud del Programa de afiliación,
+      según lo establecido en el presente Contrato.<br><br>
+
+      Los fondos a los que se hace referencia en la presente cláusula, no serán considerados como ingresos para UMS, ya que los
+      mismos solo serán administrados por UMS a nombre, representación y autorización de El Detallista.<br><br>
+
+      <b>UMS</b> se obliga a desempeñar sus funciones de acuerdo a lo que en cada caso aplique conforme a las operaciones que se
+      deriven de este contrato:<br><br>
+    </p>
+  </div>
+  <div class="col-xs-10 col-xs-offset-1">
+    a)	Custodiará los fondos de El Detallista;<br>
+    b)	Previa notificación de El Detallista, recibirá todo tipo de ingresos pertenecientes a El Detallista en la cuenta bancaria que para dichos efectos designe UMS;<br>
+    c)	Informará de manera periódica el saldo y movimientos de la Bolsa Electrónica;<br>
+    d)	Efectuará todos los pagos generados por las operaciones derivadas del Programa de Afiliación, tales como pago de proveedores, de bienes y servicios y pagos remunerados a todo el personal o cumplimiento de contratos, por orden y cuenta de El Detallista. <br>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      <b>El Detallista</b> mediante la firma del presente mandato de gestión de tesorería, acepta que los pagos a los que se hace
+      referencia en la presente cláusula, deberán realizarse a la cuenta bancaria que para dichos efectos designe  <b>UMS.</b>
+    </p>
+    <br><br><b>4.- CUENTA BANCARIA.</b><br>
+    <p align="justify">
+      Los depósitos que por cualquier concepto establecido en el presente Contrato, El Detallista deba realizar a la tesorería
+      administrada por UMS, deberán  realizarse a la siguientes cuenta bancarias:
+
+      <b>Banorte </b>
+      Cuenta: 0895462545<br>
+      A nombre de: UMS Ventures SAPI de CV<br>
+      Referencia: La generada por la aplicación, la cual depende de cada usuario <br>
+      Una vez realizado el deposito es necesario reportarlo dentro de la aplicación para que se vea reflejado en la Bolsa Electrónica.<br><br>
+
+      <b>BBVA Bancomer</b>
+      Convenio CIE: 1260812 <br>
+      A nombre de: UMS Ventures SAPI de CV<br>
+      Referencia: La generada por la aplicación, la cual depende de cada usuario<br><br>
+
+      <b>Paynet</b>
+      Los pagos se pueden recibir en Seven Eleven®, Farmacias del Ahorro®, Farmacias Benavides® o Extra®.<br>
+      Referencia: La generada por la aplicación, la cual depende de cada usuario<br><br>
+
+      UMS es el único autorizado a realizar operaciones a través de dicha cuenta bancaria.<br><br>
+
+      En caso de que El Detallista requiera fondos de sus respectivos saldos administrados por UMS, deberá solicitarlo mediante la
+      aplicación <b>EyPago. </b><br><br>
+
+      Cualquier modificación en las cuentas bancarias actuales o apertura de nuevas cuentas bancarias, serán notificados por
+      medio de la aplicación <b>EyPago.</b>
+    </p>
+    <br><br><b>5.- REMUNERACIÓN Y GASTOS.</b><br>
+    <p align="justify">
+      El Detallista acuerda pagar de manera diaria por concepto de membresía, la cantidad que él elija de acuerdo con los
+      beneficios que reciba por ser parte de la Red EyPago. <br><br>
+
+      Este pago será realizado en varias exhibiciones durante el transcurso del mes calendario por “El Detallista” a través de
+      aplicación <b>EyPago</b>, aplicado mediante un descuento directo al saldo de su “Bolsa Electrónica”, por lo que “El
+      Dueño” se compromete a contar con el saldo disponible para tal efecto.<br><br>
+
+      Estos precios están sujetos a cambio, los cuales serán previamente notificados vía la aplicación <b>EyPago.</b><br><br>
+    </p>
+    <br><br><b>6.- INFORMACIÓN.</b><br>
+    <p>
+      El Detallista podrá solicitar via la aplicación <b>EyPago</b> cuando así lo requiera, cualquier tipo de información
+      respecto a sus movimientos, transferencias, pagos, cobros y demás actividades que lleve a cabo <b>UMS</b> en cumplimiento de
+      sus funciones de tesorera.
+    </p>
+    <br><br><b>7.- FACTURACIÓN.</b><br>
+    <p align="justify">
+      <b>En caso de que El Detallista requiera la factura correspondiente, tendrá que solicitarla a UMS únicamente dentro del
+      mes en que haya realizado algún pago </b>a UMS, por cualquiera de los medios de pago señalados en la cláusula anterior. UMS
+      enviará a El Detallista la(s) factura(s) electrónica(s) que correspondan al correo electrónico proporcionado por El Detallista.
+    </p>
+    <br><br><b>8.- DIFERENCIAS O CONTROVERSIAS.</b><br>
+    <p align="justify">
+      Se usará y prevalecerá el sistema contable de UMS para resolver cualquier diferencia o controversia que surja entre las
+      Partes, con motivo de cualquiera de los conceptos que se enlistan a continuación: número de transacciones electrónicas
+      efectuadas por medio de la aplicación <b>EyPago</b>, saldo, liquidación y/o renovación de la línea de crédito, entre
+      otros. <br><br>
+      Para efectos de lo anterior, El Detallista reconoce que la información contenida en el sistema contable de UMS es correcta,
+      así como en los reportes que UMS emita respecto a la actividad de El Detallista a través de la aplicación <b>EyPago.</b>
+    </p>
+    <br><br><b>9.- VENTA Y ENTREGA DEL EQUIPO DE CÓMPUTO.</b><br>
+    <p align="justify">
+      En caso de aplicar; En este acto UMS vende a favor de “El dueño” el equipo de computo que se describe en el Anexo “A” del
+      presente Contrato, en el precio que quedo establecido y desglosado en el mencionado Anexo “A”<br><br>
+
+      En este acto UMS realiza la entrega física del equipo de cómputo a que hace referencia el párrafo anterior, por su parte El
+      Detallista, lo recibe a su entera satisfacción, y con la firma del presente Contrato se extiende el recibo más amplio que en
+      derecho proceda respecto de dicho equipo de cómputo.<br><br>
+
+      El equipo objeto de la venta tendrá una garantía de un año contado a partir de su recepción,  cubriendo desperfectos de
+      fabricación.<br><br>
+
+      El Detallista se obliga a no aceptar otra solución que directa o indirectamente compita con la “Solución EyPago”
+      incluyendo la aplicación EyPago. La violación a esta obligación, implicará la inmediata resición del presente
+      Contrato.<br><br>
+
+      <b>9.1 ENTREGA DE LA CLAVE UNICA DE IDENTIFICACION PERSONAL “CUIP” EN FAVOR DE EL DETALLISTA</b><br>
+      UMS en este acto hace entrega a favor de El Detallista de su clave única de identificación personal “CUIP”, el cual ambas
+      partes acuerdan que su uso y conocimiento es personal e intransferible, y servirá como medio de identificación y firma
+      electrónica para expresar su consentimiento y realizar operaciones de manera electrónica. El Detallista en este acto se hace
+      responsable del mal uso que se le de al “CUIP”, ya sea de manera personal o por medio de una tercera persona.
+    </p>
+    <br><br><b>10.- LICENCIA DE USO DE LA APLICACIÓN DE CÓMPUTO (SOFTWARE).</b><br>
+    <p align="justify">
+      Para el logro satisfactorio del objeto del presente contrato, UMS se compromete a otorgar una licencia de uso tempral e intransferible a favor de El Detallista, por el periodo de vigencia del presente Contrato. UMS se reserva el derecho de cobro por el uso de la aplicación <b>EyPago.</b><br><br>
+
+      UMS no se hace responsable del optimo funcionamiento de la aplicación <b>EyPago</b>, toda vez que dicho desempeño depende de las características físicas <span Style="text-decoration:underline">del  dispositivo</span> (hardware) en el cual se instale.
+
+      <b>SOPORTE TÉCNICO:</b> UMS se compromete a proporcionar el soporte técnico vía telefónica o por medio de chat, en caso de ser necesario, que ayude a El Detallista con cualquier inquietud o problema referente a la operación de la aplicación <b>EyPago. </b>
+    </p>
+    <br><br><b>11.- USO DE LA SOLUCIÓN EyPago.</b><br>
+    <p align="justify">
+      Para el logro satisfactorio del propósito del presente contrato, El Detallista se compromete a:
+    </p>
+  </div>
+  <div class="col-xs-10 col-xs-offset-1">
+    I.	Hacer uso regular y frecuente de las funcionalidades de  la  aplicación <b>EyPago</b> y la “Solución EyPago”.<br>
+    II.	Realizar los pedidos de los fabricantes directos y/o indirectos y/o mayoristas afiliados a la “Red EyPago”, mediante la aplicación <b>EyPago</b> y de la “Solución EyPago”.<br>
+    III.	Realizar las transacciones de tiempo aire, pago de servicios, etc., por medio de la aplicación <b>EyPago.</b> <br>
+    IV.	Respetar la propiedad intelectual y derechos de autor de UMS respecto de la aplicación EyPago y de la Solución UMS.<br>
+    V.	Hacer un uso adecuado de la aplicación <b>EyPago</b> y de la “Solución EyPago”, exclusivamente para los fines establecidos en el presente Contrato.<br>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      En caso de que el uso de la aplicación <b>EyPago</b> no cubra el mínimo de transacciones solicitadas; UMS hará una
+      rescisión o terminación anticipada del presente Contrato y El Detallista se obliga a devolver de manera inmediata a “UMS”
+      todos los softwares, materiales, e insumos que le hayan sido proporcionados por “UMS”. Así mismo, El Detallista se obliga a
+      cumplir y observar cabalmente las disposiciones establecidas en la Ley Federal para la Prevención e Identificación de
+      Operaciones con Recursos de Procedencia Ilicita.
+    </p>
+    <br><br><b>12.- OBLIGACIONES DEL DETALLISTA</b><br>
+    <p align="justify">
+      Serán obligaciones de El Detallista las siguientes:<br>
+      1.- Asignar un espacio en el exterior o interior del establecimiento comercial donde se encuentra ubicada su establecimiento  para la colocación del material promocional y publicitario relacionado con la venta de Tiempo Aire (recargas de celular) y/o productos y servicios adicionales;<br>
+      2.- Verificar los datos que el consumidor final proporcione para que la recarga de Tiempo Aire y/o la recepción del pago y/o productos y servicios adicionales sean comercializados correctamente;<br>
+      3.- Contar a su costa con conectividad a Internet para acceder a la funcionalidades de la aplicación EyPago, durante el periodo que guarde vigencia y aplicabilidad el presente Contrato;<br><br>
+
+      4.- En caso de aceptación a llevar a cabo servicios financieros a través de la aplicación <b>EyPago</b>, El Detallista se obliga a dar total cumplimiento a los términos y condiciones que se señalen en el Contrato de Procesamiento de Transacciones que celebre con UMS por separado al presente Contrato, motivo por el cual se obliga a: <br>
+    </p>
+  </div>
+  <div class="col-xs-11 col-xs-offset-1">
+    <p align="justify">
+      (i) Usar la contraseña que le proporcione UMS para operar la aplicación EyPago, seguir el menú que despliegue el mismo para realizar la transacción electrónica y elaborar un registro reproducible en papel (“Voucher”) y verificar que el nombre y firma del cliente final (“tarjetahabiente”) estampada en el “Voucher” concuerde con el nombre y firma que aparece en la tarjeta de crédito o débito y que los dígitos de cuenta de la tarjeta de crédito o débito y la fecha de expiración impresa en el “Voucher” concuerden con dichos datos plasmados en la tarjeta de débito o crédito, <br>
+      (ii) Imprimir por duplicado el “Voucher” y conservar el ejemplar original debidamente firmado por el “tarjetahabiente” durante 6 meses para cualquier aclaración solicitada por UMS con independencia de conservar su información contable fiscal por los cinco años siguientes. <br>
+      (iii) Abstenerse de realizar actos tendientes a alterar o alterar el sistema de la aplicación EyPago de cualquier manera, <br>
+      (iv) Abstenerse de almacenar información de los “tarjetahabientes”, incluyendo información sensible, valiéndose de cualquier medio para ello, sea o no electrónico, <br>
+      (v) Abstenerse de hacer uso de los datos personales de los “tarjetahabientes”, ni de los datos de las tarjetas de crédito o débito de los mismos, para fines distintos a proveerle de un producto y/o servicio, incluyendo para fines propios o ilícitos, de acuerdo con la Ley de Protección de Datos Personales, así como del aviso de privacidad que se anexa al presente documento como Anexo 1, <br>
+      (vi) Abstenerse de realizar transacciones electrónicas en las que El Detallista utilice para sí mismo el pago con las tarjetas de crédito o débito que sean expedidas en su nombre, <br>
+      (vii) Abstenerse de realizar transacciones electrónicas de negocios ilegales ni cargos a las tarjetas de crédito o débito de los “tarjetahabientes”, cuando se presenten todos o cualquiera de los siguientes supuestos: <br>
+    </p>
+  </div>
+  <div class="col-xs-10 col-xs-offset-2">
+    <p align="justify">
+      (a) Si la firma autógrafa estampada en la tarjeta de crédito o débito no coincide o no corresponde con la firma del “tarjetahabiente”, <br>
+      (b) Cuando El Detallista detecte que se pretende realizar una transacción electrónica con una tarjeta de crédito o débito que no es vigente al momento de ejecutar dicha transacción o de cuya autenticidad tenga dudas o no reúne las características de seguridad, <br>
+      (c) Cuando detecte que el “tarjetahabiente” presenta cualesquiera de las siguientes conductas irregulares: 1.- Que el mismo “tarjetahabiente” efectúe varios consumos utilizando tarjetas de crédito o débito de diferentes emisores (se entiende por Emisor a la institución de crédito o entidad financiera facultada para emitir y operar tarjetas de crédito o débito, 2.- Que el mismo “tarjetahabiente” se presente en diversas ocasiones ante su establecimiento comercial (NEGOCIO O PUNTO DE VENTA AFILIADO) en diferentes horarios, 3. - Que personas diferentes al “tarjetahabiente”, cuyo nombre aparece en la tarjeta de crédito o débito, según corresponda, realicen cualquier compra utilizando esa tarjeta de crédito o débito. Por lo anterior, en caso de aceptación de servicios financieros, incumpliendo con lo señalado en el presente inciso 4), El Detallista será ilimitada e individualmente responsable frente a UMS por todo acto ilícito, así como por toda aquella multa, sanción, infracción, penalidad y/o daños y perjuicios a los que se haga acreedor UMS con motivo de incumplimientos o inobservancias a lo señalado en el presente inciso 4).<br>
+    </p>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      5.- Responsabilizarse de su “contraseña de acceso” relativo a la aplicación EyPago, así como a la “Solución EyPago” y abstenerse a divulgarla. El Detallista libera desde este momento a UMS de cualquier responsabilidad derivada de (1) el uso que se dé a su contraseña de acceso, (2) del no cumplimiento de El Detallista a lo señalado en el inciso 4) anterior.
+    </p>
+    <br><br><b>13.- CAUSAS DE CANCELACIÓN DEL PRESENTE CONTRATO</b><br>
+    <p align="justify">
+      El presente Contrato podrá ser cancelado sin imputación a UMS, en los siguientes casos:
+    </p>
+
+  </div>
+  <div class="col-xs-11 col-xs-offset-1">
+    <p align="justify">
+      I.	Mal uso de “La Solución EyPago”, esto es, con actividades no descritas en este Contrato;<br>
+      II.	Cambio de Detallista; e<br>
+      III.	Incumplimiento a cualquiera de las obligaciones pactadas en el presente Contrato por parte de El Detallista.<br>
+    </p>
+  </div>
+  <div class="col-xs-12">
+    <br><br><b>14.- CONFIDENCIALIDAD Y USO DE LA INFORMACIÓN</b><br>
+    <p align="justify">
+      Las partes convienen en informar a sus empleados, representantes, subcontratistas o consultores que puedan tener acceso o recibir la información confidencial de la otra parte o de cualquier otro tercero al que éste preste servicios, de todas las obligaciones que cada una de las partes tiene respecto de la protección de la información confidencial de la que se allegue de conformidad con este contrato.<br>
+
+      Ninguna de las partes deberá revelar información confidencial propiedad de la otra parte o de cualesquier tercero al que se presten servicios, sin la autorización previa y por escrito respectiva, siempre y cuando a la entrega de la información, se le haga saber a la parte que recibe la misma que dicha información es de carácter confidencial; no obstante lo anterior, ninguna de las partes será responsable de la revelación de la información señalada como confidencial por la otra parte, si la misma:<br>
+    </p>
+  </div>
+  <div class="col-xs-11 col-xs-offset-1">
+    <p align="justify">
+      a.	Es del dominio público al momento de la revelación.<br>
+      b.	La llega a conocer otra parte a través de un tercero que no tiene obligación de guardarla confidencialmente.<br>
+      c.	Llega a ser pública, aunque no por incumplimiento de quien la recibe conforme a este Contrato.<br>
+      d.	Ya la conocía de antemano la parte que la recibe, o la parte que la recibe la desarrolló en forma independiente sin tener referencia de la información de la otra parte, tal como lo señale en documento probatorio; o<br>
+      e.	Se requiere que se revele por orden de tribunal o autoridad gubernamental (siempre y cuando, la parte que recibe la información se haya esforzado por hacer la revelación con sujeción a una orden de protección o contrato para guardar la confidencialidad).<br>
+    </p>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      Si a fin de cumplir con el  objeto de este Contrato se necesita que la parte que recibe la información confidencial, la copie total o parcialmente, la parte que la recibe podrá hacerlo, pero sólo para los fines que le permitan a dicha parte cumplir con este Contrato.<br><br>
+
+      Cuando por cualquier motivo termine la relación comercial aquí pactada, cada una de las partes entregarán a la otra parte toda la documentación que en original o copia pertenezca o esté relacionada con negocios de dicha parte y que se encuentren en su poder.<br><br>
+
+      Así mismo, El Detallista se compromete a guardar absoluta confidencialidad, respecto de toda aquella información propiedad de UMS a la que tenga acceso con motivo de su participación en el Programa EyPago, el uso de la Red EyPago, el uso de la aplicación <b>EyPago</b> así como de la Solución EyPago.<br><br>
+
+      En virtud de que el espíritu de la aplicación <b>EyPago</b> y de la Solución EyPago, es el aprovechamiento inteligente de la información de mercado. El Detallista y UMS acuerdan que toda la información que alimente, se procese, se capture, y/o se trasmita a través de la aplicación <b>EyPago</b> y/o de la Solución EyPago, será propiedad de UMS, y respecto de aquella información que por disipación legal sea considerada como propiedad exclusiva de El Detallista, en este acto El Detallista autoriza expresamente a UMS y/o los socios de negocios e integrantes de la Red EyPago para que haga(n) uso amplio de dicha información, incluyendo su comercialización en la forma de inteligencia de negocios. <br><br>
+    </p>
+    <br><br><b>15.- PROTECCIÓN DE DATOS PERSONALES</b><br>
+    <p align="justify">
+      UMS y El Detallista reconocen que con motivo de la relación comercial, que los une, le serán requeridos a El Detallista datos personales como lo son su domicilio, teléfonos, datos de contacto de terceros que administren la tienda, entre otros datos de carácter personal (los “Datos Personales”), mismos que serán tratados de conformidad con lo señalado en el Aviso de Privacidad que ha sido puesto a disposición de El Detallista por parte de UMS, mismo que se adjunta al presente contrato como parte integral del mismo,  y en general, por las disposiciones de la LFPDPPP, el Reglamento y demás legislación aplicable.  <br><br>
+
+      Reconoce El Detallista que, en términos de lo establecido en la LFPDPPPP y su Reglamento, autoriza a UMS a utilizar los Datos Personales citados en este contrato, así como en el Aviso de Privacidad que se ha puesto a su disposición, para los fines previstos en dicho Aviso de Privacidad, en el entendido que dichos datos se encontrarán debidamente protegidos y su acceso estará limitado a aquellas personas debidamente autorizadas para manejarlos. <br><br>
+
+      Los Datos Personales proporcionados podrán incluir lo siguiente:<br><br>
+    </p>
+  </div>
+  <div class="col-xs-11 col-xs-offset-1">
+    <p align="justify">
+      a.	Nombre, domicilio, números telefónicos de contactos.<br>
+      b.	Información financiera de El Detallista y de la tienda, así como los datos relativos a su cuenta bancaria, ingresos netos y brutos de la tienda, entre otros.<br>
+    </p>
+  </div>
+  <div class="col-xs-12">
+    <p align="justify">
+      UMS manifiesta que la información que sea proporcionada por El Detallista será tratada con estricta confidencialidad y su manejo será realizado en estricto cumplimiento a las disposiciones establecidas en la LFPDPPP y el Reglamento.<br><br>
+
+      Reconoce El Detallista haber entendido este consentimiento y estar de acuerdo en que su información personal pueda ser procesada y transferida bajo las condiciones indicadas en el presente y en el Aviso de Privacidad correspondiente, mismo que puede ser consultado en cualquier momento en la página web <a href="https://www.eypago.com">https://www.eypago.com</a>.
+    </p>
+    <br><br><b>16.- NATURALEZA CONTRACTUAL</b><br>
+    <p align="justify">
+      Las Partes convienen y aceptan que la naturaleza de este instrumento no crea subordinación, sociedad o asociación entre las partes, por ende cada una de ellas es responsable de sus obligaciones de carácter civil, fiscal, laboral, penal y de cualquier otra naturaleza. <br><br>
+
+      Este Contrato no constituye a ninguna de las Partes en agente o representante de la otra o de sus proveedores. A ninguna de las Partes se le otorga, en forma expresa o implícita, derecho o facultad alguna para asumir o crear obligaciones en nombre o representación de la otra, o para recibir notificaciones en nombre de la otra o para representarlas judicialmente ni de ninguna otra forma.
+    </p>
+    <br><br><b>17.- AUTONOMÍA</b><br>
+    <p align="justify">
+      Si, de acuerdo a lo establecido en el presente Contrato, alguna cláusula de este acuerdo es declarada nula o resulta inaplicable, las partes negociarán de buena fe una cláusula alternativa que refleje la intención de su acuerdo original.<br><br>
+
+      Sin perjuicio de ello, la nulidad de una cláusula o disposición de este Contrato, no implica la necesaria nulidad de todas las otras disposiciones del mismo, las que permanecerán válidas y vigentes, siempre que pueda asumirse que las partes, sin la cláusula nula o inaplicable, igualmente habrían celebrado este Contrato.
+    </p>
+    <br><br><b>18.- CESIÓN DE DERECHOS</b><br>
+    <p align="justify">
+      Ambas partes acuerdan que UMS podrá ceder libremente los derechos inherentes al presente Contrato en favor de terceras personas (físicas o morales), sin necesidad de formalidad alguna.
+    </p>
+    <br><br><b>19.- DOMICILIO, JURISDICCIÓN Y LEY APLICABLE</b><br>
+    <p align="justify">
+      Las partes acuerdan que, en todo aquello no previsto en el presente contrato, serán de aplicación las leyes de los Estados Unidos Mexicanos, y estipulan expresamente la competencia de los Juzgados de la Ciudad de México, para la resolución de cualquier controversia que pudiera derivarse del presente Contrato.<br><br>
+
+      El Detallista señala como domicilio para todos los efectos a que diere lugar este contrato, el mencionado en al calce del presente Contrato.
+    </p>
+    <br><br><b>20.- VIGENCIA</b><br>
+    <p align="justify">
+      El presente Contrato entrará en vigor a partir del día en que se acepta el documento de manera electrónica, con una vigencia indefinida, siempre y cuando las partes no manifiesten su voluntad en contrario. <br><br>
+
+      A tales efectos, la parte que no desee su renovación, deberá comunicarlo por escrito a todas las partes, en los domicilios indicados en el presente Contrato, dentro del término de 30 días naturales antes de su vencimiento.<br><br>
+
+      La falta de uso de la aplicación <b>EyPago</b> y/o de la  Solución EyPago para los propósitos establecidos en el presente Contrato, por un periodo de 15  días naturales, sin causa justificable, es motivo de baja automática, previa notificación de <b>UMS</b>; Así mismo, las Partes acuerdan una pena convencional a favor de UMS consistente en el equivalente al 25% del saldo existente en la Bolsa Electronica del <b>Detallista</b>, en caso de falta de uso de acuerdo a lo establecido en el presente Contrato.<br><br>
+
+      Sin perjuicio de lo anterior, cualquiera de las partes podrá, en todo momento, sin expresión de causa o motivo, rescindir el presente contrato sin que ello diere lugar a reclamo o indemnización alguna.  <br><br>
+
+      Enteradas las partes del alcance y contenido del presente Contrato, lo firman de conformidad conservando un ejemplar original cada una de las partes.
+    </p>
+
+  </div>
+  <div class="col-xs-6 text-center">UMS</div>
+  <div class="col-xs-6 text-center">EL DETALLISTA</div>
+  <div class="col-xs-12 text-center"><b>
+    Luis Rubén Rodas Martínez.	<br>
+    Apoderado Legal	<br>
+    Calle Laguna de Terminos N°221 L04<br>
+    Colonia Granada<br>
+    C.P. 11520, Miguel Hidalgo, CDMX, México
+    </b>
+  </div>
+</div>
+<!-- Modal para ingresar el token de seguridad -->
+<div class="modal fade" id="verificateLoginSecurity" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+				<!-- <div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div> -->
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;margin-bottom:5vh;">
+            <img ng-src="./img/registro/incon_verificacion_sms.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="text-recuperarTienda">Se ha enviado un código SMS y un Correo para validar tu nuevo dispositivo</p>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-top:1.4vh">
+              <span class="tel-recuperarTienda">{{serviceToken.nuevo}}</span>
+          </div>
+          <div class="col-xs-12" Style="margin-top:3vh;">
+              <div class="form-group" id="content-nombreTienda">
+                <input type="number" id="serviceToken_codigo" ng-model="serviceToken.codigo" class="form-control input-recuperaTienda" Style="text-align: center;" placeholder="Introduce Código"/>
+              </div>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-bottom:2vh; padding:0;">
+              <span class="reenvio-codigo" ng-click="sendLoginWithToken(true);$event.stopPropagation();$event.preventDefault();" ng-style="{ 'opacity' : (reenvioTokenBan) ? '1' : '0.5' }">¿No te llegó el código?</span>
+          </div>
+  				<div class="col-xs-6 col-xs-offset-3" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btnAceptarAzul" ng-click="sendLoginWithToken();$event.stopPropagation();$event.preventDefault();" ng-disabled="serviceTokenProccess">CONFIRMAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="reintentoPrimerLogin" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"  >
+  <div class="modal-dialog" role="document">
+		<div class="modal-content">
+      <div class="mod_header">
+		  </div>
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:5vh;">
+            <img ng-src="./img/arcus/ps/icono_ayuda_pago_servicio.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="text-recuperarTienda">Ocurrió un error en el inicio de sesión</p>
+          </div>
+          <div class="col-xs-12 text-center">
+              <p class="reenvio-codigo">Tu tienda se ha creado correctamente con el  ID: <strong>{{registroIdTienda}}</strong>.</p>
+          </div>
+          <div class="col-xs-12 text-center" Style="margin-bottom:2vh; padding:0;">
+              <span class="reenvio-codigo">¿Deseas reintentar el inicio de sesión?</span>
+          </div>
+          <div class="col-xs-6" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btn-cancel-modal" ng-click="cancelServiceRegister();$event.stopPropagation();$event.preventDefault();" ng-disabled="serviceTokenProccess">Cancelar</button>
+  				</div>
+  				<div class="col-xs-6" Style="padding:2vh">
+  					<button type="button" class="btn btn-block btn-success-modal" ng-click="loginRegistro();$event.stopPropagation();$event.preventDefault();" ng-disabled="serviceTokenProccess">CONFIRMAR</button>
+  				</div>
+        </div>
+      </div>
+		</div>
+	</div>
+</div>

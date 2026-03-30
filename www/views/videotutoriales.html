@@ -1,0 +1,11 @@
+
+<div class="container col-xs-12" id="div-videotutoriales" ng-style="contentHeightVT">
+  <center>
+    <div class="col-xs-9 row tarjeta-container" ng-repeat=" root in videosRoot"  ng-click="openYouTube('{{root.url}}')">
+      <span>{{root.titulo}} <i class="fa fa-play-circle"></i></span>
+
+    </div>
+
+  </center>
+
+</div>

@@ -1,0 +1,276 @@
+<style>
+	div#general-container_negocio_panel-body {
+	    /*padding-top: 60px;
+	    padding-bottom: 60px;*/
+	}
+	.detalle-actividad{
+		padding: 20px;
+		display:none;
+	}
+	.detalle-bolsaElectronica{
+        padding-top: 10px;
+        padding-bottom: 15px;
+        /* padding: 4px 40px 20px 40px; */
+        margin-bottom: 10px;
+        text-align: left !important;
+	}
+    .datepicker {
+        padding: 0px 23px 0px 37px !important;
+    }
+	#lista_edoCuenta{
+		list-style: none;
+	    padding: 0;
+	    margin: 0;
+	    width: 100%;
+	    text-align: left;
+	}
+	#lista_edoCuenta li.list{
+		width: 100%;
+	    background: #fff;
+	    padding: 20px;
+	    margin: 0 0 5px 0;
+	    -webkit-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    -moz-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	}
+    input[id="fechaCuenta"]::placeholder {
+        position: fixed;
+        margin: 1vh 1vh 1vh -7vh;
+    }
+	span.cant_venta.green{
+		color:var(--css-color-secundarioTres);
+	}
+    .styleTargetSelected span.cant_venta.ng-binding.green {
+        color: var(--css-color-princilarUno)!important;
+    }
+	span.cant_venta.red{
+		color:var(--css-color-princilarTres);
+		background: transparent;
+	}
+	span.cant_venta.saldoBolsa{
+		font-size:15px;
+		color:#5B5B5E;
+	}
+	span.vent_desc.nombreBolsa{
+		font-size:12px;
+	}
+	.c{
+		clear:both;
+	}
+	li.slider_menu{
+		width:33%;
+	}
+	li.option{
+		width:33%;
+	}
+
+	.lista-interna {
+		background-color:#D8D9DD;
+		height:10vh;
+		padding:2vh;
+		margin:2vh;
+	}
+
+	.list{
+	  margin-left: 2% !important;
+	  margin-right: 2% !important;
+	  margin-bottom: 2% !important;
+	  background: white !important;
+	  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44) !important;
+	  padding: 0px;
+      border-radius:10px;
+	 }
+
+	.wrapper-lista-interna {
+	    list-style: none !important;
+	    padding: 0;
+	    padding: 0;
+	    width: 100%;
+	    text-align: center;
+	}
+    .styleTarget {
+        padding: 2%;
+        border-radius: 10px;
+        margin: 0px;
+    }
+    .styleTargetSelected {
+        box-shadow: 0 4px 4px rgb(165 165 165 / 40%);
+        background: #dcddea !important;
+    }
+    .rowDetailsMark {
+        background: #dcddea !important;
+    }
+</style>
+
+<script src="js/jquery.endless-scroll.js"></script>
+
+
+<div class="panel-body general-container_negocio scroller" id="general-container_negocio_panel-body">
+
+    <div id="edoCuenta">
+        <div class="row row-centered">
+            <div>
+                <div>
+                    <center>
+                        <input type="text" class="inputSearchActivity datepicker" id="fechaCuenta" ng-model="fechaFiltro" ng-change="changeDateFilter();" placeholder="dd/mm/yyyy" style="margin-bottom: 10px;"/>
+                    </center>
+                    <!-- <input type="date" ng-model="fechaFiltro" id="fechaCuenta" class="form-control" style="height:0;padding:0;margin:0;border:0;font-size: 0;" ng-change="changeDateFilter();">
+
+                    <div style="position:fixed;bottom:15px;right:20px;z-index:1;">
+                        <a href="javascript:$('#fechaCuenta').trigger('click');" class="btn btn-default btn-lg btn-circle btnDateReport" id="btn-calendarioEdoCuenta" ><img src="img/general/monedero/calendar_icon.svg" class="mini-icon-calendario"  style="margin-bottom:5px;"></a>
+                    </div> -->
+
+                    <div  class="col-md-12">
+                        <ul id="lista_edoCuenta_html" class="wrapper-lista-interna">
+
+                            <li class="list" ng-repeat="mov in movimientoBolsaRed">
+                                <div class="col styleTarget" ng-class="(mov.showDetails)? 'styleTargetSelected':''">
+
+                                    <div class="row">
+                                        <div class="head_graficas">
+                                            <div class="col-xs-4">
+                                                <ul class="list-inline" ng-if="!mov.error">
+                                                    <li>
+                                                        <img src="img/{{$root.proyect}}/negocio/reloj_icon.svg" class="mini-icon-reportes" style="margin-bottom:8px;">
+                                                    </li>
+                                                    <li>
+                                                        <p class="ing" style="color:#a5a7aa;">{{obtenerHora(mov.fecha)}}</p>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="col-xs-6">
+                                                <ul class="list-inline">
+                                                    <li>
+                                                        <img src="img/{{$root.proyect}}/negocio/calendario_icon.svg" class="mini-icon-calendario" style="margin-bottom:8px;">
+                                                    </li>
+                                                    <li>
+                                                        <p class="ing" style="color:#a5a7aa;">{{obtenerFecha(mov.fecha)}}</p>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                
+                                            <div class="col-xs-2">
+                                                <span class="plus_icon" ng-show="!mov.error">
+                                                    <i class="fa fa-plus-circle fa-2x hvr-push verDetalleBolsaElectronica"  style="color: #c33353;" ng-click="((mov.showDetails) ? mov.showDetails=false : mov.showDetails=true)"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row"  ng-show="mov.error">
+                                        <div class="col-xs-3" style="padding:0">
+                                            <img src="img/general/monedero/red.svg" class="img-responsive" style="padding: 5px 15px;margin-left: 20px;">
+                                       </div>
+                                       <div class="col-xs-9">
+                                            <ul class="list-inline">
+                                                <li>
+                                                    <br>
+                                                    <span class="cant_venta saldoBolsa" style="font-weight: bold;color: #222a61;">Sin movimientos</span>
+                                                </li>
+                                            </ul>
+                                       </div>
+                                    </div>
+                                    <div class="row"  ng-show="!mov.error">
+                                        <div class="col-xs-3" style="padding:0">
+                                            <img src="img/general/monedero/red.svg" class="img-responsive" style="padding: 5px 15px;margin-left: 20px;">
+                                       </div>
+                                       <div class="col-xs-9">
+                                            <div class="row">
+                                                <div class="col-xs-7">
+                                                    <ul class="list-inline">
+                                                        <li>
+                                                            <span class="cant_venta" style="font-size: x-large;font-weight: bold;" ng-class="(mov.monto>0)?'green':'red'">{{formatoMonto(mov.monto)}}</span>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                 <div class="col-xs-5" style="line-height:90%;padding:0px;">
+                                                     <span class="vent_desc nombreBolsa" style="color:#939599">{{mov.nombre}}</span>
+                                                 </div>
+                                            </div>
+                                            
+                                            <!-- Segundo renglon -->
+                                            <div class="row">
+                                                <div class="col-xs-7">
+                                                    <span class="cant_venta saldoBolsa" style="font-weight: bold;color: #222a61;">Saldo Final<br />{{mov.saldoNuevo | currency}}</span>
+                                                </div>
+                                                <div class="col-xs-5">
+                                                    <ul class="list-inline">
+                                                        <li>
+                                                            <p class="ing" style="color:#a5a7aa;">{{mov.nombre_tienda}}</p>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                       </div>
+                                    </div>
+                                </div>
+                                <div class="detalle-bolsaElectronica" ng-show="mov.showDetails">
+                                    <div class="col-xs-12">
+                                        <div class="col-xs-6">
+                                            Tienda:
+                                        </div>
+                                        <div class="col-xs-6">
+                                            {{mov.idHijo}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 rowDetailsMark">
+                                        <div class="col-xs-6">
+                                            Alias:
+                                        </div>
+                                        <div class="col-xs-6">
+                                            {{mov.alias}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <div class="col-xs-6">
+                                            Transacción:
+                                        </div>
+                                        <div class="col-xs-6">
+                                            {{mov.id_Transaccion}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 rowDetailsMark">
+                                        <div class="col-xs-6">
+                                            Respuesta:
+                                        </div>
+                                        <div class="col-xs-6">
+                                            {{mov.responseText}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <div class="col-xs-6">
+                                            Saldo anterior:
+                                        </div>
+                                        <div class="col-xs-6">
+                                            {{mov.saldoAnterior | currency}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12 rowDetailsMark">
+                                        <div class="col-xs-6">
+                                            Saldo nuevo:
+                                        </div>
+                                        <div class="col-xs-6">
+                                            {{mov.saldoNuevo | currency}}
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <br>
+                                    </div>
+                                </div>
+                                <div class="c"></div>
+                            </li>
+
+                        </ul>
+                    </div>
+                    <div  class="col-md-offset-4 col-md-4 col-xs-offset-2 col-xs-8">
+                            <div>
+                                    <a class="btn  btn-primary btnAceptarAzul" id="masCuenta" style="margin-top: 10px" disabled>
+                                        <i class="fa fa-spinner" aria-hidden="true"></i> Cargando ...
+                                    </a>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

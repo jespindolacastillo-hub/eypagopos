@@ -1,0 +1,241 @@
+<style>
+	div#general-container_negocio_panel-body {
+	    /*padding-top: 60px;
+	    padding-bottom: 60px;*/
+	}
+	.detalle-actividad{
+		padding: 20px;
+		display:none;
+	}
+	.detalle-bolsaElectronica{
+		padding: 20px 40px;
+	}
+
+  .datepicker {
+    padding: 0px 23px 0px 37px !important;
+  }
+
+	#lista_edoCuenta{
+		list-style: none;
+	    padding: 0;
+	    margin: 0;
+	    width: 100%;
+	    text-align: left;
+	}
+
+	#lista_edoCuenta li.list{
+		width: 100%;
+	    background: #fff;
+	    padding: 20px;
+	    margin: 0 0 5px 0;
+	    -webkit-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    -moz-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	}
+
+  input[id="fechaInicio"]::placeholder {
+    position: fixed;
+    margin: 1vh 1vh 1vh -7vh;
+  }
+
+	span.cant_venta.green{
+		color:#00E570;
+	}
+	span.cant_venta.red{
+		color:#EF3732;
+		background: transparent;
+	}
+	span.cant_venta.saldoBolsa{
+		font-size:15px;
+		color:#5B5B5E;
+	}
+	span.vent_desc.nombreBolsa{
+		font-size:12px;
+	}
+	.c{
+		clear:both;
+	}
+	li.slider_menu{
+		width:33%;
+	}
+	li.option{
+		width:33%;
+	}
+</style>
+<style>
+        .mt {
+            margin-top: 20px;
+        }
+
+        .extra-large {
+            width: 85px;
+        }
+
+        .diagonal {
+            position: relative;
+            line-height: 25px;
+            background: #0C2340;
+            color: white;
+            border: none;
+            overflow: hidden;
+            z-index: 1;
+            padding: 0px;
+        }
+        .diagonal:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 180%;
+            height: 1000%;
+            background: #FF6B0B;
+            z-index: -1;
+            transform-origin: 0% 0%;
+            transform: translateX(calc(20% - 25px)) translateY(10%) rotate(-35deg);
+        transform: translateY(10%) translateX(16%) rotate(-45deg);
+            transition: transform .3s;
+        }
+		hr.linea-tenua {
+			border: 0;
+			height: 0;
+			border-top: 1px solid rgba(0, 0, 0, 0.1);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+			margin: 0px;
+			margin-top: 5px;
+		}
+    </style>
+<script src="js/Charts/Chart.bundle.js"></script>
+<script src="js/jquery.endless-scroll.js"></script>
+<script>
+	function verDetalleBolsaElectronica(id){
+		$(".verDetalleBolsaElectronica").removeClass("fa-minus-circle");
+		$(".verDetalleBolsaElectronica").addClass("fa-plus-circle");
+		if($("#detalle-bolsaElectronica"+id).css("display")=="block"){
+			$(".detalle-bolsaElectronica").hide();
+			return;
+		}
+		$("#verDetalleBolsaElectronica"+id).removeClass("fa-plus-circle");
+		$("#verDetalleBolsaElectronica"+id).addClass("fa-minus-circle");
+		$(".detalle-bolsaElectronica").hide();
+		$("#detalle-bolsaElectronica"+id).show();
+	}
+
+</script>
+
+<div ng-class="isTPV ? 'topCorteCajaTpv' : ''">
+	<div style="width: 100%;height:12vh;background-color: #ffffff;">
+		<div>
+			<center>
+							<div class="menu-CorteCaja activo" data-show="content-corteCaja">
+								<center>
+									<span style="color: white !important;">Actividad</span>
+								</center>
+							</div>
+							<div class="menu-CorteCaja" data-show="content-corteCaja">
+								<center>
+									<a style="color: white !important;" href="#/mi-negocio">Mí negocio</a>
+								</center>
+							</div>
+			</center>
+		</div>
+        <div>
+            <center>
+                <input type="text" class="inputSearchActivity datepicker" id="fechaInicio" ng-model="fechaInicio" ng-change="infoActividad('calendario')" placeholder="dd/mm/yyyy">
+            </center>
+        </div>
+	</div>
+</div>
+
+<div class="scroller" id="general-container_negocio_panel-body" >
+
+    <div class="active_sec" Style="overflow-x: hidden;height:75vh;padding-bottom: 45px;">
+        <div class="row row-centered">
+            <div>
+                <div id="wrapper" >
+                    <div id="scroller" >
+                        <ul id="thelist"></ul>
+                        	<button class="btn btn-primary btn-xs" ng-click="infoActividad();$event.stopPropagation();$event.preventDefault();" id="masActividad">Cargando ...</button>
+
+                        <!--<div>
+
+		                    <input type="date" id="fechaInicio" ng-model="fechaInicio" ng-change="infoActividad('calendario')" class="form-control" style="height:0;padding:0;margin:0;border:0;font-size: 0;">
+
+		                    <div style="position:fixed;bottom:15px;right:20px;z-index:1;">
+		                        <a href="javascript:$('#fechaInicio').trigger('click');" class="btn btn-default btn-lg btn-circle btnDateReport"><img src="img/general/monedero/calendar_icon.svg" class="mini-icon-calendario"></a>
+	                    </div> -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="toastExito" class="toast" style="margin: 5%;padding: 5%;z-index: 10000;">
+   <h4 class="text-center title-modal-general" style="font-size:0.9em; color: #fff;">¡En un momento enviaremos un comprobante de pago!</h4>
+</div>
+
+		<!-- Modal enviar ticket-->
+		    <div class="modal fade" id="modal-comprobante" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+		        <div class="modal-dialog" role="document">
+		            <div id="impreTPV" class="modal-content">
+		              <div class="">
+		                <div class="modal-header text-center">
+		                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+		                </div>
+		              </div>
+		                <div class="fuente_modelo">
+		                    <div style="padding: 15px;">
+													<h6 ng-if="tipoReenvioComprobante == 1"  class="modal-title textoTitulo " id="myModalLabel">Envíar Ticket TC</h6>
+	                        <h6 ng-if="tipoReenvioComprobante != 1"  class="modal-title textoTitulo " id="myModalLabel">Envíar Ticket</h6>
+		                        <img src="img/{{$root.proyect}}/ps/icono_envio.svg" class="img-responsive center-block " style="max-width: 21.5vw;">
+		                        <br>
+		                        <h6 class="modal-title ta_text " id="myModalLabel" style="text-align: center;font-size:1.8125rem;">¿Envíar Ticket?</h6>
+		                    </div>
+		                </div>
+		                <br>
+		                <div class="modal-body">
+		                  <ul class="nav nav-servicios fuente_modelo tipoEnvioCierraVenta" style="text-align:center">
+		                                            <li ng-class="{'active':viewEnvioCorreo}" Style="border-radius: 20px 0px 0px 20px;"><a data-toggle="tab" href="javascript:void(0)" ng-click="changeEnvioCorreo()" Style="border-radius: 20px 0px 0px 20px;" class="textoDeEnvioCerrarVenta">Correo</a></li>
+		                                            <li ng-class="{'active':viewEnvioTelefono}" Style="border-radius: 0px 20px 20px 0px;"><a data-toggle="tab" href="javascript:void(0)" ng-click="changeEnvioTelefono()" Style="border-radius: 0px 20px 20px 0px;" class="textoDeEnvioCerrarVenta">Celular</a></li>
+		                                        </ul>
+		                </div>
+		                <br>
+		                 <div class="col-xl-12 col-lg-12 divInputsCierraVenta">
+		                   <div  class="tab-content">
+		                     <div id="envio-correo" ng-if="viewEnvioCorreo">
+		                       <div class="form-group text-left" id="buscarEmailNavId">
+		                         <input ng-focus="scrollDown();" type="email" data-ng-keydown="buscarEmailFromNav()" ng-model="comprobante.correoEnvio" id="correoEnvio" class="form-control inputsCierraVenta" placeholder="nombre@dominio"/>
+		                         <div ng-repeat="email in emailsFromDB" class="angucomplete-title ng-binding ng-scope" ng-if="emailsFromDB.length > 0" ng-click="selectedEmail('{{email.valor}}')" style="color:#262c65;font-size: 1em; padding-top: 2vh;height: 6vh;background-color: #b2ddcf;">{{email.valor}}</div>
+		                       </div>
+		                     </div>
+		                     <div id="envio-sms" ng-if="viewEnvioTelefono">
+		                       <div class="form-group text-left">
+		                         <input ng-focus="scrollDown();" ng-change="buscarPhoneFromNav()" type="tel" ng-model="comprobante.telefonoEnvio" id="telefonoEnvio" class="form-control inputsCierraVenta" placeholder="000 000 0000"/>
+		                         <div ng-repeat="phone in phonesFromDB" class="angucomplete-title ng-binding ng-scope" ng-if="comprobante.telefonoEnvio !== null && phonesFromDB.length > 0" ng-click="selectedPhone({{phone.valor}})" style="color:#262c65;font-size: 1em; padding-top: 2vh;height: 6vh;background-color: #b2ddcf;">{{phone.valor}}</div>
+		                       </div>
+		                     </div>
+		                   </div>
+		                </div>
+		                <div  class="row" style="text-align: center;">
+		                                <div>
+		                                    <div ng-if="" class="col-xs-12 text-center">
+
+		                                        <button class="btn btnAceptarAzul" ng-click="" style="height: 35px;width: 100%; margin: 10px 0 0 0;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;">IMPRIMIR</button>
+
+		                                    </div>
+		                                </div>
+
+		                                <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+		                                        <div class="col-xs-6">
+		                                            <button class="btn btnCancelarRojo" ng-click="closeModalComprobante();$event.stopPropagation();$event.preventDefault();" style="height: 35px;width: 100%; margin: 10px 0 0 0; font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 1px;">NO ENVIAR</button>
+		                                        </div>
+												<div class="col-xs-6">
+		                                            <button class="btn btnAceptarAzul" style="height: 35px;width: 100%; margin: 10px 0 0 0;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 1px;" ng-click="validarDatosComprobante();$event.stopPropagation();$event.preventDefault();">ENVIAR</button>
+		                                        </div>
+		                                </div>
+		                </div>
+		            </div>
+		        </div>
+		    </div>

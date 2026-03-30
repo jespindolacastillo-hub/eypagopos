@@ -1,0 +1,206 @@
+<style type="text/css">
+.labelLogin, .bienvenidoLogin, .recuperaLogin
+{
+	color: #231f20;
+}
+.inicioButton{
+   min-height: 14.5vh;
+   padding-top: 4.8vh;
+}
+
+.btnLoginIngresar{
+    font-size: large;
+    border: transparent;
+    font-weight: bold;
+    background-image: linear-gradient(to right, var(--css-login-btnBG1), var(--css-login-btnBG2));
+    outline:none; border-radius: 0;
+    height: 8vh;
+  }
+
+@media only screen and (min-width: 1010px) {
+    #registroc{
+    width: 70%;
+    margin-left: 15%;
+
+
+
+    }
+#ingresot{
+    width: 55%;
+    margin-left: 14%;
+
+
+
+}
+#registrot{
+    width: 55%;
+    margin-left: 14%;
+}
+
+.inicioButton{
+   min-height: 14.5vh;
+   padding-top: 2vh;
+}
+
+.btnLoginIngresar{
+    font-size: large;
+    border: transparent;
+    font-weight: bold;
+    background-image: linear-gradient(to right, var(--css-login-btnBG1), var(--css-login-btnBG2));
+    outline:none; border-radius: 0;
+    height: 6.5vh;
+  }
+
+}
+</style>
+
+<div id="ip-container" class="ip-container fondoLogin">
+	<div style="width: 100%; min-height:65vh !important; padding-top: 5.4vh;">
+		<div id="registroc" class="container">
+			<div class="row-fluid">
+				<div class="col-xs-6 col-xs-offset-3">
+					<img src="img/registro/logo.svg" class="img-responsive" alt="VirtualMarket" style="margin-top: 10%;">
+				</div>
+				<div class="col-xs-6 col-xs-offset-3 text-center bienvenidoLogin">
+					¡Bienvenido!
+				</div>
+				<div class="col-xs-10 col-xs-offset-1" Style="padding:0px">
+					<div class="col-xs-12 labelLogin">
+						ID Tienda
+					</div>
+					<div class="col-xs-12">
+						<span class="iconform"><img class="iconimg" src="img/nuevo_home/id_icon.svg" alt=""></span>
+						<input type="number"  id="nTienda" class="form-control2 inputLogin ng-pristine ng-untouched ng-valid" placeholder="" ng-model="lTienda" ng-trim="true">
+					</div>
+					<div class="col-xs-12 labelLogin">
+						Usuario
+					</div>
+					<div class="col-xs-12">
+						<span class="iconform"><img class="iconimg" src="img/nuevo_home/user_icon.svg" alt=""></span>
+						<input type="text" id="nUsuario" class="form-control2 inputLogin ng-pristine ng-untouched ng-valid" placeholder="" ng-model="lUsr" my-enter="positionId('nPin')" ng-trim="true">
+					</div>
+					<div class="col-xs-12 labelLogin">
+						Contraseña
+					</div>
+					<div class="col-xs-12">
+						<span class="iconform"><img class="iconimg" src="img/nuevo_home/password_icon.svg" alt=""></span>
+						<input type="password" id="nPin" class="form-control2 inputLogin ng-pristine ng-untouched ng-valid" placeholder="" ng-model="lPin" my-enter="startLogin();$event.stopPropagation();$event.preventDefault();" ng-trim="true">
+					</div>
+				</div>
+				<div class="col-xs-12 text-center recuperaLogin" ng-click="$root.permisosSMSReceive(showModalRecuperarTienda);">¿Olvidaste ID Tienda, usuario ó contraseña?</div>
+			</div>
+		</div>
+	</div>
+
+  <div class="row inicioButton">
+		<div class="col-xs-10 col-xs-offset-1 col-md-6 col-md-offset-3">
+			<button ng-if="!loginProccess" ng-click="startLogin();$event.stopPropagation();$event.preventDefault();" class="btn btn-primary btn-block text-center btn-success-arcus">
+				Iniciar sesión
+			</button>
+			<button ng-if="loginProccess" class="loadingLogin btn btn-block text-center" disabled="disabled">Cargando .....</button>
+			<span ng-if="!existUser" ng-click="startRegister();$event.stopPropagation();$event.preventDefault();" class="btn btn-block text-center bienvenidoLogin" style="margin-top:2vh;font-size: 1.5rem;">
+				Crear cuenta
+			</span>
+		</div>
+	</div>
+
+<div class="modal fade" id="modal_Callme">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="modal-header" style="">
+
+            <h4 class="modal-title" id="" style="color: #949494;font-weight:bold;text-align: center;">Ayuda</h4>
+            </div>
+                        <div class="row text-center">
+                                            <div class="col-xs-12">
+
+                                            </div>
+                                        </div>
+                    <div class="row text-center">
+                        <div class="col-xs-12">
+                          <p style="font-size: 1.1em;">
+                          Dudas y aclaraciones, comunicate a Soluciones VM
+                          </p>
+                        <p style="font-size: 1.5em;">
+                        01 800 18 00 180</p>
+                     </div>
+                </div>
+            <br>
+        <div class="row">
+    <div class="col-xs-10" style="position: center;margin-left: 24px;">
+                        <button class="btn btn-danger btn-block" ng-click="Modal_callMeClose();">Cerrar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Modal  Recuperar tienda -->
+
+<div class="modal fade" id="recuperaTienda" tabindex="-1" role="dialog" aria-labelledby="modalHTML">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="mod_header">
+				<div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+		  </div>
+			<div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-general">RECUPERAR ID TIENDA, USUARIO O CONTRASEÑA</h3>
+          </div>
+          <div class="col-xs-2 col-xs-offset-5" Style="padding:0px;margin-top:2vh;">
+            <img ng-src="img/registro/icono_recuperar_tienda.svg" class="img-responsive" width="100%" height="auto">
+          </div>
+          <div class="col-xs-12">
+              <div style="col-xs-12" Style="padding:0;">
+                <h6 class="text-recuperarTienda">Introduce el número de celular o correo registrado con la cuenta para recuperar tus datos.</h6>
+              </div>
+              <div class="col-xs-12 text-center" Style="margin-top:2%; padding:0">
+                <div class="form-group text-left">
+                  <br>
+                  <div class="col-xl-12 col-lg-12">
+                    <ul class="nav nav-servicios fuente_modelo tipoEnvioCierraVenta" Style="text-align:center">
+                        <li ng-class="{'active':!bndEnvioCorreoRecuperar}" Style="border-radius: 20px 0px 0px 20px;" ng-click="bndEnvioCorreoRecuperar = false"><a data-toggle="tab" href="javascript:void(0)" Style="border-radius: 20px 0px 0px 20px;" class="textoDeEnvioCerrarVenta">Celular</a></li>
+                        <li ng-class="{'active':bndEnvioCorreoRecuperar}" Style="border-radius: 0px 20px 20px 0px;" ng-click="bndEnvioCorreoRecuperar = true"><a data-toggle="tab" href="javascript:void(0)" Style="border-radius: 0px 20px 20px 0px;" class="textoDeEnvioCerrarVenta">Correo</a></li>
+                    </ul>
+                  </div>
+                  <br>
+                   <div class="col-xl-12 col-lg-12">
+                     <div>
+                       <div ng-if="!bndEnvioCorreoRecuperar">
+                         <input ng-change="validarTelefonoRT();" type="tel" ng-model="recuperaTienda.telefonoUsuario" class="form-control input-recuperaTienda" placeholder="Celular 10 Dígitos" />
+                       </div>
+                       <div ng-if="bndEnvioCorreoRecuperar">
+                         <input data-ng-keydown="buscarEmailFromNav()" type="email" ng-model="recuperaTienda.correoUsuario" class="form-control input-recuperaTienda" placeholder="nombre@dominio" />
+                       </div>
+                     </div>
+                  </div>
+
+
+                </div>
+              </div>
+
+          </div>
+          <div style = "margin-right: 10px;margin-left: 10px;">
+            <div class="col-xs-6">
+              <button class="btn btn-block btn-cancel-modal btnCancelarRojo" data-dismiss="modal" aria-label="Close">CANCELAR</button>
+            </div>
+            <div class="col-xs-6">
+              <button class="btn btn-block btn-success-modal btnAceptarAzul" ng-click="validateInfoRecoverStore(1,false);$event.stopPropagation();$event.preventDefault();">RECUPERAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<ng-include src="'modal/general.html'"></ng-include>
+<ng-include src="'modal/registro.html'"></ng-include>

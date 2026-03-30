@@ -1,0 +1,264 @@
+<style type="text/css">
+@media only screen and (min-width: 1010px){
+#back2{
+	width: 3% !important;
+}
+#barra{
+
+    width: 66% !important;
+    float: right;
+    left: -167px !important;
+
+
+}
+#abrict {
+    margin-top: 2%;
+    margin-left: 2%;
+}
+.size-img-lg{
+	width: 25%;
+}
+
+.size-img-xs{
+	width: 100%;
+}
+
+.container-general-bolsa{
+	margin-top: 0vh;
+}
+
+}
+
+@media only screen and (min-width: 1025px) and (orientation: landscape){
+
+	#back2{
+		width: 3% !important;
+	}
+
+	#barra{
+
+	    width: 66% !important;
+	    float: right;
+	    left: -167px !important;
+	}
+
+	#abrict {
+	    margin-top: 2%;
+	    margin-left: 2%;
+	}
+
+	.size-img-lg{
+		width: 25%;
+	}
+
+	.size-img-xs{
+		width: 20%;
+	}
+
+	.header{
+	    height: 5em;
+	}
+
+	.container-general-bolsa{
+    margin-top: 0vh;
+  }
+
+}
+
+@media only screen and (min-width: 700px) and (orientation: portrait){
+
+	#back2{
+		width: 3% !important;
+	}
+
+	#barra{
+
+	    width: 66% !important;
+	    float: right;
+	    left: -167px !important;
+	}
+
+	#abrict {
+	    margin-top: 2%;
+	    margin-left: 2%;
+	}
+
+	.size-img-lg{
+		width: 25%;
+	}
+
+	.size-img-xs{
+		width: 20%;
+	}
+
+	.container-general-bolsa{
+    margin-top: 0vh;
+  }
+
+}
+
+</style>
+
+
+<div class="dinamicNavBar navbar-inverse virtual-nav wow fadeInDown animated header wow fadeInDown" data-wow-delay="0.3s">
+	<div class="container-fluid" style="padding:0;">
+        <div class="row-fluid">
+             <div id="trigger" class="col-xs-2 "  style="padding-top: 1.5vh; padding-bottom: 1vh">
+					<span class="menu-trigger " style="font-family:vm_iconos;font-size: 1.6em;color: white;padding-top: 3%; padding-right: 2vh;">h</span>
+
+					<!-- <img src="img/arcus/home/menu_hamburguesa.svg" ng-class="(isTPV || isGhia) ? 'size-img-lg' : 'size-img-xs '" height="40vh" id="menuJourney"> -->
+	        </div>
+
+			<div ng-if="direccion == '/home'" class="col-xs-8 text-center" style="height: 6vh;position: relative;">
+				<img src="./img/{{$root.proyect}}/home/logo_header.svg" class="header-txt" style="margin: 0;position: absolute;top: 40%;left: 50%;-ms-transform: translate(-50%, -50%);transform: translate(-50%, -50%);height: 5vh;" />
+			</div>
+
+			<div class="col-xs-2" Style="padding-top: 17px; padding-bottom: 11px" ng-if="direccion=='/compraLector' || direccion=='/barabaras' || direccion=='/retos'  || direccion=='/ofertas_tontas' || direccion=='/ofertas' || direccion=='/recargaTA' || direccion=='/pagoServicio' || direccion=='/tarjetas-electronicas' || direccion=='/telepeajes' || direccion=='/shareApp'"  ng-click="backHeader();">
+				<img src="./img/arcus/header/back.svg" ng-class="(isTPV || isGhia) ? 'size-img-lg' : 'size-img-xs'" style="height: 2.150em;" />
+			</div>
+			<div class="col-xs-2" Style="padding-top: 17px; padding-bottom: 11px" ng-if="direccion=='/pedidos'"  ng-click="$root.backHeaderOrder();">
+				<img src="./img/arcus/header/back.svg" ng-class="(isTPV || isGhia) ? 'size-img-lg' : 'size-img-xs'" style="height: 2.150em;" />
+			</div>
+
+			<div class="col-xs-2" Style="padding-top: 17px; padding-bottom: 11px" ng-if="direccion=='/shareAppO2go'"  ng-click="$root.backHeaderOrderInvitacion();">
+				<img src="./img/arcus/header/back.svg" ng-class="(isTPV || isGhia) ? 'size-img-lg' : 'size-img-xs'" style="height: 2.150em;" />
+			</div>
+			
+			<div class="col-xs-2" Style="padding-top: 17px; padding-bottom: 11px" ng-if="direccion =='/chat-bot'"  ng-click="backToback();">
+				<img src="./img/arcus/header/back.svg" ng-class="(isTPV || isGhia) ? 'size-img-lg' : 'size-img-xs'" height="auto" />
+				<!-- <img src="./img/back.svg" style="margin-top: 21%;width: 65%;float:left; " /> -->
+			</div>
+			<div class="col-xs-1 header-txt " ng-if="direccion=='/fiado'">
+				<img src="./img/arcus/header/back.svg" id="backFromFiados" style="width:50%;float:left;padding-top:8px;color: #fff;" ng-click="backToMybussines()"/>
+			</div>
+
+			<!-- TITULO / BUSCADOR -->
+		    <div class="col-xs-7 header-txt icono_txt titulo-header" id="buscarReto" ng-if="direccion=='/retos'">
+		    	<span style="margin-left: 10%;font-size: 0.8em;">Retos</span>
+		    	<input type="text" placeholder="Retos" ng-keyup="buscarReto()" style="display:none;margin-right: 40px"/>
+		    </div>
+
+			<div class="col-xs-7 header-txt icono_txt titulo-header" id="buscarClienteNavId" ng-if="direccion=='/fiado'">
+				<span>Clientes Fiados</span>
+				<input type="text" ng-keyup="buscarClienteFromNav()" placeholder="Buscar Cliente por nombre" class="ventas-search ng-touched ng-pristine ng-untouched ng-valid" style="display:none;width: 90%;font-size: 0.5em;margin-left: 25px;">
+			</div>
+
+
+		    <div class="col-xs-6 header-txt icono_txt titulo-header" id="buscarOferta" ng-if="direccion=='/ofertas'">
+		    	<span>Ofertas</span>
+		    </div>
+
+			<div class="col-xs-6 header-txt icono_txt titulo-header" id="buscarOferta" ng-if="direccion=='/ofertas_tontas'">
+		    	<span>Folletos</span>
+		    	<input type="text" ng-keyup="buscarOferta()" style="display:none;float:left;" class="buscadorBarra"  />
+		    </div>
+
+			<div class="col-xs-8 header-txt icono_txt titulo-header" ng-if="direccion=='/recargaTA' || direccion=='/pagoServicio' || direccion=='/tarjetas-electronicas' || direccion=='/shareApp' || direccion=='/pedidos'" style="text-align:left;">
+		    	<span style="font-size: 0.7em;">{{getTitleHeader()}}</span>
+		  </div>
+
+			<div class="col-xs-8 header-txt icono_txt titulo-header" ng-if="direccion=='/telepeajes'" style="text-align:left;">
+		    	<span style="font-size: 0.7em;">TELEPEAJES</span>
+		  </div>
+
+				<div class="col-xs-6 header-txt icono_txt titulo-header" ng-if="direccion=='/compraLector'">
+			    	<span style="margin-left: 10%;font-size: 0.8em;">Compra tu lector</span>
+		    </div>
+
+			<div class="col-xs-7 header-txt icono_txt titulo-header" ng-if="direccion=='/perfiles'">
+		    	<span style="margin-left: 10%;font-size: 0.8em;">Perfiles</span>
+		    </div>
+
+		    <!-- LUPA -->
+		    <div class="col-xs-1 header-txt icon-bar-custom" style="font-family:vm_iconos;margin-left:-40px !important;padding-top: 1%;" ng-click="habilitarBusqueda()" ng-if="direccion=='/retos' || direccion=='/ofertas_tontas'" >&</div>
+
+		    <!-- SCANNER -->
+		    <div class="col-xs-1 header-txt iconos_txt hidden-md" style =" padding-top: 1%;   font-weight: lighter;"ng-click="buscarScan()" ng-if="direccion=='/retos' || direccion=='/ofertas_tontas'">g</div>
+			<div class="col-xs-1 header-txt icon-bar-custom" style="font-family:vm_iconos" ng-click="habilitarBusquedaCliente()" ng-if="direccion=='/fiado'">&</div>
+
+	        <div ng-if=" (direccion != '/sales') && (direccion != '/inventario') &&(direccion != '/salidas-inventario') && (direccion != '/entradas-inventario') && (direccion != '/inventario2') && (direccion != '/inventario_ajustes') && (direccion != '/inventario_registro') && direccion != '/inventario_registro' && direccion !='/mi-negocio' && direccion !='/mi-negocio-movimientos-bolsa' && direccion !='/mi-negocio-actividad' && direccion !='/mi-negocio-detalle' && direccion !='/mi-negocio-detalle-history' && direccion !='/mi-negocio-repTA' && direccion !='/mi-negocio-repBE' && direccion != '/corteCaja'  && direccion !='/credito' && direccion !='/pagoConsulta-kubo' && direccion !='/tablaPagos-kubo' && direccion !='/transacciones-tc' && direccion!='/retos' && direccion!='/fiado' && direccion!='/ofertas_tontas'" class="col-xs-4">
+	        </div>
+
+	        <div ng-if=" (direccion != '/sales') && (direccion != '/inventario') && (direccion != '/salidas-inventario') && (direccion != '/entradas-inventario') && (direccion != '/inventario2') && (direccion != '/inventario_ajustes') && (direccion != '/inventario_registro') && direccion != '/inventario_registro' && direccion !='/mi-negocio' && direccion !='/mi-negocio-movimientos-bolsa' && direccion !='/mi-negocio-actividad' && direccion !='/mi-negocio-detalle' && direccion !='/mi-negocio-detalle-history' && direccion !='/mi-negocio-repTA' && direccion !='/mi-negocio-repBE' && direccion != '/corteCaja' && direccion !='/credito' && direccion !='/pagoConsulta-kubo' && direccion !='/tablaPagos-kubo' && direccion !='/transacciones-tc' && direccion!='/retos' && direccion!='/fiado' && direccion!='/ofertas_tontas'" class="col-xs-3">
+
+
+	            <span class="pull-right nav-text chat-icon" id="chat-nav" ng-click="modal_callme();">
+					<img width="65px" height="42px" class="phone hvr-bounce-in center-block" src="img/phone_icon.svg" alt="" style="display:none;">
+				</span>
+	        </div>
+
+
+  			<div ng-if=" (direccion == '/sales')" class="col-xs-8">
+
+			    <div ng-class="isTPV ? 'cont_buscador_salesTPV' : 'cont_buscador_sales'">
+			        <div class="center-block">
+			            <div class="input-search-box">
+			                <input type="text" ng-change="searchProduct()" ng-model="$root.textSearchProduct" placeholder="BUSCAR PRODUCTO POR NOMBRE" class="ventas-search ng-touched"/>
+			            </div>
+			            <div id="abrict" class="submit-cashdrawer-box" ng-if="isCashDrawerAvailable();">
+			                <button class="btn submit-cashdrawer-button vm-btn-blue  barcode-search hvr-push" ng-click="openCashDrawer();document.activeElement.blur();">
+			                    <img width="70%" src="img/{{$root.proyect}}/header/box-addb.svg" style="margin:auto;" alt="" height="40px">Cajón
+			                </button>
+			            </div>
+			            <div class="submit-search-box" ng-if="!isTPV && !isGhia">
+			                <button class="btn submit-search-button vm-btn-blue bm_scanner barcode-search hvr-push btn_escaner_ventas"  id="scannerJourney"style="width:55px;" ng-click="scanCode();">
+			                    <img width="70%" style="margin:auto;" src="img/{{$root.proyect}}/sales/escaner.svg" alt="">Escaner
+											</button>
+			            </div>
+			        </div>
+			    </div>
+
+	      </div>
+
+
+
+	        <!-- SOLO BACK -->
+	        <div ng-if=" direccion == '/inventario_registro' ||direccion =='/mi-negocio' || direccion =='/mi-negocio-movimientos-bolsa' || direccion =='/mi-negocio-actividad' || direccion =='/mi-negocio-detalle' || direccion =='/mi-negocio-detalle-history' || direccion =='/mi-negocio-repTA' || direccion =='/mi-negocio-repBE' || direccion == '/corteCaja' || direccion =='/transacciones-tc' || direccion =='/credito' || direccion =='/pagoConsulta-kubo' || direccion =='/tablaPagos-kubo'" class="col-xs-10" style="padding-left:0;">
+	        	<img src="./img/arcus/header/back.svg" id="back1" style="width:8%;float:left;padding-top:15px;" ng-click="backHeader();" />
+
+	        	<span class="pull-right nav-text chat-icon" id="chat-nav" ng-click="modal_callme();">
+					<img width="65px" height="42px" class="phone hvr-bounce-in center-block" src="img/phone_icon.svg" alt="" style="display:none;">
+				</span>
+	        </div>
+
+	        <!-- CON BACK -->
+			<div ng-if=" (direccion == '/inventario') || (direccion == '/inventario2') || (direccion == '/salidas-inventario') || (direccion == '/entradas-inventario') || (direccion == '/inventario_ajustes')" class="col-xs-1" style="padding: 17px 0px 11px 0px;margin-left:-15px">
+				<img src="./img/arcus/header/back.svg" class="pull-left" id="back2" style="width: 25px;height: 25px;" ng-click="backHeader();">
+			</div>
+	        <div ng-if=" (direccion == '/inventario') || (direccion == '/inventario2') || (direccion == '/salidas-inventario') || (direccion == '/entradas-inventario') || (direccion == '/inventario_ajustes')" class="col-xs-8">
+
+			        <div class="center-block">
+			            <div class="input-search-box">
+
+			            	<input  id="barra" type="text" ng-change="searchProduct()" ng-model="$root.textSearchProduct" placeholder="BUSCAR PRODUCTO POR NOMBRE" class="ventas-search ng-touched"/>
+
+			            </div>
+			            <div class="submit-search-box" ng-if="!isTPV && !isGhia">
+			                <button class="btn submit-search-button vm-btn-blue barcode-search hvr-push" ng-click="scanCode();">
+			                    <img width="100%" src="img/{{$root.proyect}}/sales/escaner.svg" alt="">
+								Escaner
+			                </button>
+						</div>
+			        </div>
+	        </div>
+
+			<!-- Pedidos -->
+			<div class="col-xs-2 header-txt iconos_txt hidden-md" style =" padding-top: 1%;   font-weight: lighter;"ng-click="buscarScan()" ng-if="direccion=='/retos' || direccion=='/ofertas_tontas'">g
+			</div>
+
+
+        </div>
+
+    </div>
+</div>
+    <script src="js/classie.js"></script>
+    <script src="js/mlpushmenu.js"></script>
+    <script>
+    	setTimeout(function(){
+       		menuPrincipal = new mlPushMenu( document.getElementById( 'mp-menu' ), document.getElementById( 'trigger' ) );
+    	},500);
+    </script>
+
+<!-- Modal Chat-->
+<ng-include ng-if="direccion != '/'" src="'includes/callme.html'"></ng-include>
+<!-- Modal Chat-->

@@ -1,0 +1,76 @@
+.mod_header_nuevo{
+  color: #1e2867;
+  text-align: center;
+}
+
+.menu-motivos{
+  height: 100%;
+  color: white;
+}
+
+.modal-footer-menu{
+  border: 0px !important;
+}
+
+.modal-header-menu{
+    border: 0px !important;
+}
+
+.buttons-footer{
+  color: white;
+  height: 6vh;
+  padding:5px;
+    font-weight: lighter !important;
+}
+
+.menu_footer_new {
+    width: 100%;
+     position: fixed;
+    z-index: 1000;
+    left: 0px;
+    bottom: 10px;
+  }
+
+  .center-middle-menu{
+   vertical-align: middle;
+    line-height: 40px;
+  }
+
+  .img-close{
+    width: 7%;
+    margin-bottom: 5%;
+    margin-top: 2%;
+  }
+
+
+  .modal-product-new {
+    /* margin-top: 15%; */
+    max-width: 25%;
+}
+
+.input-new{
+  border-radius: 10px !important;
+}
+
+.indicador_entrada_new{
+  position: fixed;
+    margin-top: 0%;
+    z-index: 4;
+    display: block;
+    width: 100%;
+    background: white;
+}
+.img-ajustes-desc{
+  width: 50%;
+  margin-left: 11%;
+margin-top: -15%;
+}
+.img-ajustes-desc-tool{
+  width: 30%;
+  margin-left: 11%;
+margin-top: -30%;
+}
+
+.img-hist-icon{
+    width: 15px;
+}

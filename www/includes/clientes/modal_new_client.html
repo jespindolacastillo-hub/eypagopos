@@ -1,0 +1,121 @@
+<!--MODAL PARA NUEVO CLIENTE-->
+<div class="modal fade" id="alertModalNewClient" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="cleanClient();"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+                <h4 class="modal-title modal-title-color" style="color: #262c65 !important;" >Afiliar Nuevo Cliente</h4>
+            </div>
+            <div class="modal-body" style="color: black">
+
+                <div class="row" style="color: #262c65 !important;">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Nombre*</label>
+                            <input ng-model="objectClient.nombre" type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Apellido paterno*</label>
+                            <input ng-model="objectClient.apPaterno" type="text" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="color: #262c65 !important;">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Apellido materno</label>
+                            <input ng-model="objectClient.apMaterno" type="text" class="form-control" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Alias</label>
+                            <input ng-model="objectClient.alias" type="text" class="form-control" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="color: #262c65 !important;">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Fecha de Nacimiento</label>
+                            <a href="javascript:$('#fechaCuenta').trigger('click');">
+                                <div class="input-group">
+                                  <div class="input-group-addon flechaInputSelecFechaFiado">
+                                    <img src="img/sales/img-nuevoClienteFecha.svg" style="width:20px;">
+                                  </div>
+                                  <!-- ng-change="validarFechaSeleccionada()" -->
+                                    <input type="text" hidden="true" class="form-control datepicker" placeholder="(Opcional)" ng-model="objectClient.fecha_nacimiento" style="text-align:left;">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input ng-model="objectClient.direccion" type="text" class="form-control" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="color: #262c65 !important;">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Correo Electrónico</label>
+                            <input ng-model="objectClient.email" type="text" class="form-control" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Número de celular*</label>
+                            <input ng-model="objectClient.telefonoUno" type="number" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="color: #262c65 !important;">
+                    <div class="col-xs-6">
+                        <div class="form-group">
+                            <label>Límite de crédito</label>
+                            <input ng-model="objectClient.credito" type="number" class="form-control" placeholder="(Opcional)">
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="col-sm-3">Sexo</div>
+                        <div class="col-sm-9">
+                            <div class="btn-group">
+                                <label>
+                                    <input ng-model="objectClient.sexo" type="radio" id="nuevoGeneroM" name="quality[25]" value="1"  style="background-color: #b2ddcf;"/> Masculino
+                                </label>
+                                <label>
+                                    <input ng-model="objectClient.sexo" type="radio" id="nuevoGeneroF" name="quality[25]" value="2"  style="background-color: #b2ddcf;"/> Femenino
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row" style="margin-top:10px; color: #262c65 !important;">
+                    <div class="col-xs-12">
+                        <div class="form-group text-right">
+                            <label>* Campos Obligatorios</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="border-top:0;">
+                <div class="col-xs-6" style="padding-right:5px;">
+                    <button class="col-xs-10 btn btnCancelarRojo" data-dismiss="modal" ng-click="cleanClient();">Cancelar</button>
+                </div>
+                <div class="col-xs-6" style="padding-right:5px;">
+                    <button class="col-xs-10 btn btnAceptarAzul" data-dismiss="modal" ng-click="insertNewClient();">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

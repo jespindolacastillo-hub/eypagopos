@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18090 -21363 70.199 70.199">
+    <defs>
+        <style>
+            .cls-1{fill:url(#linear-gradient)}.cls-2,.cls-3{stroke:#fff;stroke-miterlimit:10;stroke-width:3px}.cls-2{fill:none}.cls-3{fill:rgba(0,0,0,0)}
+        </style>
+        <linearGradient id="linear-gradient" x2=".999" y1=".5" y2=".5" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#c33353"/>
+            <stop offset="1" stop-color="#c33353"/>
+        </linearGradient>
+    </defs>
+    <g id="Group_10480" data-name="Group 10480" transform="translate(-18898 -22475)">
+        <circle id="Ellipse_697" cx="35.1" cy="35.1" r="35.1" class="cls-1" data-name="Ellipse 697" transform="translate(808 1112)"/>
+        <g id="Group_10209" data-name="Group 10209" transform="translate(-24.484 -373.34)">
+            <path id="Path_10487" d="M25.293 29.1h1.1a2.426 2.426 0 0 1 2.393 2.393v3.49a2.426 2.426 0 0 1-2.393 2.393h-1.1a2.426 2.426 0 0 1-2.393-2.393v-3.39a2.449 2.449 0 0 1 2.393-2.493zm13.262 11.766h1.1a2.426 2.426 0 0 1 2.393 2.393v3.39a2.426 2.426 0 0 1-2.393 2.393h-1.1a2.426 2.426 0 0 1-2.393-2.393v-3.39a2.426 2.426 0 0 1 2.393-2.393z" class="cls-2" data-name="Path 10487" transform="translate(834.454 1487.859)"/>
+            <path id="Path_10488" d="M37.905 28.351L26.937 49.789M15.769 23.465h32.108a3.787 3.787 0 0 1 3.789 3.789v2.393a10.239 10.239 0 0 1 0 19.344v2.393a3.787 3.787 0 0 1-3.789 3.789H15.769a3.787 3.787 0 0 1-3.789-3.789v-2.393a10.239 10.239 0 0 1 0-19.344v-2.393a3.787 3.787 0 0 1 3.789-3.789zm39.785 8.575a10.2 10.2 0 0 0-8.974-16.253l-.9-2.194A3.738 3.738 0 0 0 40.8 11.6L14.872 22.667" class="cls-3" data-name="Path 10488" transform="translate(835.384 1487.032)"/>
+        </g>
+    </g>
+</svg>

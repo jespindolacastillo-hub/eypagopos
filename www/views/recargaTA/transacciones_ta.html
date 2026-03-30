@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+
+<div class="contenedor-transacciones-gen">
+  <div class="row">
+    <div class="hist-recargas-container row container-items-trans">
+      <div class="col-xs-12">
+        <p class="title-text-his-rec">Historial de Recargas</p>
+      </div>
+    </div>
+    <div class="date-picker-recargas-container row container-items-trans" ng-click="showCalendar()">
+      <div class="col-xs-12">
+        <img src="img/{{$root.proyect}}/negocio/calendario_icon.svg" class="img-trans-calendar img-fluid">
+        <p class="text-today ">{{today}}</p>
+      </div>
+    </div>
+    <div class="carrier-recargas-container row container-items-trans">
+      <div class="col-xs-4">
+        <p class="title-text-his-rec">Compañía</p>
+        <div class="">
+          <button class="btn btn-secondary dropdown btn-success-arcus" ng-click="grantToggle();" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <p class="todas-trans dropdown-toggle " id="carrier-filter"  ng-click="searchText = ''">TODAS</p>
+          </button>
+          <div class="dropdown-menu color-wblue" id="filter-container" aria-labelledby="dropdownMenuButton">
+
+            <p class="dropdown-item carrirer-text" ng-repeat="catalogComp in $root.catalogCompany" ng-click=" carrierFilter('{{catalogComp.carrier}}')">{{catalogComp.carrier | capitalize }} <br> </p>
+            <p class="dropdown-item carrirer-text" ng-click=" carrierFilter('TODAS')">TODAS<br> </p>
+
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-8">
+        <p class="title-text-his-rec">Buscar por número</p>
+        <input type="tel"    placeholder="Ingresar Número" class="input-number-trans intpuGeneralPlaceholder" ng-model="searchText">
+      </div>
+    </div>
+    <div class="header-hist-recargas-container row container-items-trans">
+      <div class="col-xs-12 table-cont"  >
+        <table class="table table-trans">
+          <thead class="head-table-data">
+            <tr>
+              <th scope="col">Hora</th>
+              <th scope="col">Compañia</th>
+              <th scope="col">Número</th>
+              <th scope="col">Cantidad</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody ng-repeat="transaction in transactions | filter:searchText" ng-init="changePlus()">
+
+            <tr  >
+              <td class="align-content-trans">{{transaction.fecha | date:"HH:mm:ss"}}</td>
+              <td class="align-content-trans">{{transaction.carrier}}</td>
+              <td class="align-content-trans">{{transaction.celular}}</td>
+              <td class="align-content-trans">${{transaction.monto}}</td>
+              <td class="cel-btn-trans"> <img src="img/{{$root.proyect}}/ta/plus_button.svg"  id="image-plus-{{$index}}" data-toggle="collapse" data-target="#toggle-{{$index}}" class="accordion-toggle img-fluid img-toggle-trans img-toggle"    > </td>
+
+            </tr>
+            <tr  colspan="6" class="hiddenRow accordian-body collapse"  id="toggle-{{$index}}">
+              <td class="align-content-trans-more">
+                <p>Comision<br>${{transaction.comision | number : 2}}</p>
+               </td>
+               <td class="align-content-trans-more">
+                    <p>Autorizacion<br>{{transaction.autorizacion}}</p>
+               </td>
+               <td class="align-content-trans-more">
+                    <p>Fecha<br>{{transaction.fecha | date:"shortDate"}}</p>
+               </td>
+               <td></td>
+               <td></td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+</html>
+
+<div class="modal fade" id="modal-calendar-trans" style="margin-top: 10vh;" tabindex="-1" role="dialog" aria-labelledby="modalCalendarTrans">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row paddinFooter-modal">
+          <div style="width: 100%;height: 55px;margin-top: 10px;">
+ 					 <center>
+ 					  <div style="padding: 10px;">
+ 							<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+ 							  <img width="20" height="20" src="img/{{$root.proyect}}/header/closeModal.svg">
+ 						</button>
+ 					</div>
+ 					</center>
+ 			    </div>
+          <div class="col-xs-12">
+            <h3 class="text-center colorGeneral">Selecciona una fecha</h3>
+          </div>
+          <div class="col-xs-12 colorGeneral">
+            <center>
+               <uib-datepicker ng-model='activeDate' multi-select='selectedDates' select-range='true'></uib-datepicker>
+            </center>
+          </div>
+
+          <div class="text-center col-xs-12 colorGeneral">
+            {{(selectedDates | orderBy)[0] | date:"dd/MM/y"}}
+            <span ng-if='selectedDates.length > 1'>
+                - {{(selectedDates | orderBy : '-')[0] | date:"dd/MM/y"}}
+              </span>
+            <button class="btn btn-block btn-modal-monedero" ng-click="searchTransactions()">Buscar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

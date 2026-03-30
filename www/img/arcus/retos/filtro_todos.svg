@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2779 1228 310 212">
+    <defs>
+        <style>
+            .cls-1{fill:none;opacity:.75}.cls-2{fill:url(#linear-gradient)}.cls-3{fill:#b2ddcf}
+        </style>
+        <linearGradient id="linear-gradient" x2="1" y1=".5" y2=".5" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#f05c30"/>
+            <stop offset="1" stop-color="#c62360"/>
+        </linearGradient>
+    </defs>
+    <g id="Group_170" data-name="Group 170" transform="translate(2390.425 109)">
+        <g id="Group_190" data-name="Group 190">
+            <path id="Rectangle_92" d="M0 0h310v212H0z" class="cls-1" data-name="Rectangle 92" transform="translate(388.575 1119)"/>
+            <g id="Group_189" data-name="Group 189">
+                <path id="Path_297" d="M417.9 1272.7h114l10.3 24.2 7.5-24.2h112.2c1.4 0 2.6-.5 2.6-1v-125.2c0-.6-1.2-1-2.6-1h-244c-1.4 0-2.6.5-2.6 1v125.2c0 .6 1.2 1 2.6 1z" class="cls-2" data-name="Path 297"/>
+            </g>
+        </g>
+        <g id="Group_191" data-name="Group 191">
+            <path id="Path_298" d="M532.6 1183.4h-24.4v-13.2h63.3v13.2h-24.4v63.9h-14.5z" class="cls-3" data-name="Path 298"/>
+        </g>
+    </g>
+</svg>

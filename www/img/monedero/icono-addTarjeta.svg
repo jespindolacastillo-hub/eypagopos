@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="11841 10848 68 68">
+    <defs>
+        <style>
+            .cls-1{fill:none}.cls-2{fill:url(#linear-gradient)}.cls-3{fill:url(#linear-gradient-2)}
+        </style>
+        <linearGradient id="linear-gradient" x1="-.001" x2=".999" y1=".499" y2=".499" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#c33353"/>
+            <stop offset="1" stop-color="#c33353"/>
+        </linearGradient>
+        <linearGradient id="linear-gradient-2" x1=".001" x2=".999" y1=".501" y2=".501" xlink:href="#linear-gradient"/>
+    </defs>
+    <g id="Group_1839" data-name="Group 1839" transform="translate(11840.95 10847.95)">
+        <g id="Ellipse_55_1_" transform="translate(562.25 875.25)">
+            <g id="Group_1837" data-name="Group 1837">
+                <circle id="Ellipse_60" cx="34" cy="34" r="34" class="cls-1" data-name="Ellipse 60" transform="translate(-562.2 -875.2)"/>
+            </g>
+            <g id="Group_1838" data-name="Group 1838">
+                <path id="Path_1181" d="M-528.2-807.2a34.1 34.1 0 0 1-34-34 34.1 34.1 0 0 1 34-34 34.1 34.1 0 0 1 34 34 34.1 34.1 0 0 1-34 34zm0-64a30.088 30.088 0 0 0-30 30 30.088 30.088 0 0 0 30 30 30.088 30.088 0 0 0 30-30 30.088 30.088 0 0 0-30-30z" class="cls-2" data-name="Path 1181"/>
+            </g>
+        </g>
+        <g id="Path_932_1_">
+            <path id="Path_1182" d="M49.9 32.2H35.7V18h-4.2v14.1H17.3v4.3h14.2v14.1h4.2V36.4h14.1z" class="cls-3" data-name="Path 1182"/>
+        </g>
+    </g>
+</svg>

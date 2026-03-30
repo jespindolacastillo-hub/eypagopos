@@ -1,0 +1,549 @@
+<style type="text/css">
+	.small-btn {
+		width: 20%;
+	}
+	.auto-height {
+		height: auto;
+	}
+	.row {
+		margin-top: 5px;
+    	margin-bottom: 5px;
+	}
+	.inventario-td3{
+		width:34%;
+	}
+	.inventario-td3{
+		width:44%;
+	}
+	.tr-inventario{
+	    border-bottom: 7px solid #ecedef;
+	}
+	#botonMasInventario{
+		background-color: #ff6b0b;
+		border-color: #ff6b0b;
+		float:right;
+		margin-right:10px;
+	}
+    #botonRefreshInventario{
+    	padding: 0;
+    	margin:0;
+	}
+
+	select#sortColumn {
+	    background-color: #337ab7;
+	    color: white;
+	    border-radius: 10px;
+	    padding: 5px 10px;
+	    margin: 5px;
+	}
+	select#sortDescription{
+		background-color: #337ab7;
+	    color: white;
+	    border-radius: 10px;
+	    padding: 5px 10px;
+	    margin: 5px;
+	}
+	.orangebtn{
+		background-color: #ff6b0b;
+		margin-right: 11px;
+	}
+	.whitebtn{
+		background-color: #fff !important;
+		color:#ff6b0b;
+		margin: 0px;
+		padding: 0px;
+		border:0;
+	}
+	#product_detail_name.inhabilitado{
+		border: 0;
+		font-weight:bold;
+	}
+	#product_detail_name{
+		font-size:15px;
+		width:100%;
+	}
+	#detail_favorite.btn-default {
+	    background-color: #e6e6e6;
+	}
+	#detail_favorite.btn-warning {
+		 background-color:#ff6b0b;
+	}
+	ul.lista-down li span{
+		font-size: 2em;
+    	padding-bottom: 10px;
+    	color:gray !important;
+	}
+	#inventario-costo-pieza{
+		background-color:#337ab7;
+		color:#fff;
+		padding: 10px;
+		margin-bottom: 5px;
+		width: 100%;
+	}
+	#inventario-costo-pieza .row{
+		padding: 0;
+		margin:0;
+	}
+	#inventario-costo-pieza .row .col-xs-5 p:last-child{
+		font-size: 1.2em;
+		font-weight:bolder;
+	}
+	#inventario-costo-pieza .row .col-xs-5 p{
+		margin:0;
+		padding:0;
+	}
+	#inventario-costo-pieza .row .col-xs-2{
+		margin:0;
+		padding:0;
+	}
+	/**/
+
+
+	.section-up p{
+		margin:0;
+	}
+
+	.inventario-detalle{
+		font-weight: bolder;
+	}
+
+	.glyphicon.glyphicon-star.inventario-favorito.true{
+		color:orange;
+	}
+
+	ul.dropdown-menu li span{
+		color:#337ab7;
+	}
+
+
+	.inventarioRegistroResumen{
+		background: #fff;
+	    padding: 5px;
+	    color: gray;
+	    background-image: var(--css-negocio-corteCajaSectionIcon);
+	    background-repeat: no-repeat;
+	    background-position-x: right;
+	    background-position-y: bottom;
+	    background-size: 12%;
+	}
+	.inventarioRegistroResumen>div{
+		font-size: 1.5em;
+	}
+	.inventarioRegistroResumen>div:first-child span.glyphicon{
+		color:#ff6b0b;
+	}
+	.inventarioRegistroResumen>.parte2{
+		font-weight:bolder;
+		color:#000;
+		padding-top: 15px;
+	}
+	.inventarioRegistroResumen>.parte2 .registroInventarioTipo .glyphicon{
+		border-radius: 4px 0 0 4px;
+	    border: 0;
+	    padding: 5px;
+	    position: 0;
+	    position: static;
+	}
+	.inventarioRegistroResumen>.parte2 .registroInventarioTipo .rojo{
+		background: red;
+	}
+	.inventarioRegistroResumen>.parte2 .registroInventarioTipo .verde{
+		background: green;
+	}
+	.inventarioRegistroResumen>.parte2 .registroInventarioTipo .naranja{
+		background: #ff6b0b;
+	}
+	.inventarioRegistroResumen>.parte2 .registroInventarioTipo{
+		/*border: 1px solid gray;
+	    border-radius: 5px;*/
+	    margin: 5px;
+	    width: 100%;
+	}
+	.inventarioRegistroResumen>.parte2 span.azul{
+		font-size:1.7em;
+	}
+	.inventarioRegistroResumen>.parte2 span.glyphicon{
+		background: #ff6b0b;
+	    color: #fff;
+	    border-radius: 10px;
+	    border: 2px solid #ff6b0b;
+	    font-weight: lighter;
+	}
+	.inventarioRegistroDetalle{
+		font-weight:bolder;
+		color:#000;
+		font-size: 1.5em;
+	}
+	.inventarioRegistroDetalle>div>div:first-child{
+		font-size: 1.5em;
+	    color: gray;
+	    font-weight: lighter;
+	}
+	.inventarioRegistroDetalle>div>div{
+		padding: 0 5px;
+		font-weight:bolder;
+	}
+	.inventarioRegistroDetalle span.azul{
+		font-size:1.7em;
+	}
+	.inventarioRegistroDetalle{
+		display:none;
+	}
+
+	#encabezadoHistorial{
+		background-image: url("./img/back_corte_caja.png");
+        color: #fff;
+        text-align: center;
+        margin-top: 0;
+        padding-top: 5px;
+        font-size: 3em;
+        padding-bottom: 5px;
+	}
+
+	.filtro-ajustes{
+		background-image: url(./img/selector.svg);
+    background-repeat: no-repeat;
+    background-position-x: right;
+    background-position-y: bottom;
+    background-size: 10%;
+		width: 100%;
+	}
+</style>
+
+ <div ng-if='respSearchProductShow == true' id="buscador-input_dropdown" class="angucomplete-dropdown ng-scope" style="height: {{heightScroll}}px;">
+    <div class="search-results" id="search-results">
+        <div ng-if="msgRespSearchProd!=''"  class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" style="opacity: 0.6;color:#b0b0b0;font-size: 1.1em;">{{msgRespSearchProd}}<hr></div>
+        <div ng-repeat="objSearch in objSearchResult" class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" ng-click="selectedObjectAction({{objSearch}});$event.stopPropagation();$event.preventDefault();" style="color:#b0b0b0;font-size: 1.1em;">{{objSearch.nombre}}<hr></div>
+    </div>
+</div>
+
+<div style="position:fixed;overflow:hidden;width:100%;background-color:#EDEDED;">
+
+	<!-- Buscador -->
+
+		<!-- <div id="inventario-filtros">
+			  <div class="row">
+				<div class="col-xs-4 filtro-ajustes" onclick="showModalAjuste();" id="filtroInventario-btn">
+					<p><span class="glyphicon glyphicon-filter"></span> Filtro</p>
+				</div>
+
+			</div>
+		</div> -->
+	<div class="search-pop" id="search-pop">
+		<div class="center-block">
+			<div class="input-search-box">
+				<!--input placeholder="Buscar producto por nombre, SKU" id="ventas-search" class="ventas-search" ng-model="searchWord" auto-complete ui-items="names"-->
+				<angucomplete id="buscador-input"
+	              placeholder="Buscar producto por nombre, SKU"
+	              pause="100"
+	              selectedobject="selectedObject"
+	              localdata="productos"
+	              searchfields="name,barcode"
+	              titlefield="name"
+	              minlength="1"
+	              inputclass="ventas-search"
+	              on-select-object-do="selectedObjectAction(event, selectedObject)"/>
+			</div>
+			<div class="submit-search-box">
+				<button class="btn submit-search-button vm-btn-blue barcode-search" ng-click="agregarProductoVenta(selectedObject.originalObject);">
+					<i class="fa fa-barcode"></i>
+				</button>
+			</div>
+			<div class="search-results" id="search-results">
+
+
+
+
+			</div>
+		</div>
+	</div>
+
+
+	<!-- /Buscador -->
+
+	<div ng-class="($root.isTPV || $root.isGhia) ?  'aux-porFechaTPV' : 'aux-porFecha'" class="registroInventario">
+		<label> De </label>
+		<input type="text" ng-class="($root.isTPV || $root.isGhia)  ?  'form-control tpv-input-historial' : 'form-control'" class="datepicker" ng-init="$root.fechaSelectDateIni=''" id="fechaInicio-registroInventario" ng-model="$root.fechaSelectDateIni" max="{{$root.fechaLimitFin | date:'yyyy-MM-dd'}}" min="{{$root.fechaLimitIni | date:'yyyy-MM-dd'}}" ng-change="$root.validaFechasFiltro(true)" placeholder="dd/mm/yyyy" style="padding: 0px 0px 0px 0px;"/>
+		<label> al </label>
+		<input type="text"  ng-class="($root.isTPV || $root.isGhia)  ?  'form-control tpv-input-historial' : 'form-control'" class="datepicker"  ng-init="$root.fechaSelectDateFin=''" id="fechaFin-registroInventario" ng-model="$root.fechaSelectDateFin" max="{{$root.fechaLimitFin | date:'yyyy-MM-dd'}}" min="{{$root.fechaLimitIni | date:'yyyy-MM-dd'}}" ng-change="$root.validaFechasFiltro(false)" placeholder="dd/mm/yyyy" style="padding: 0px 0px 0px 0px;"/>
+		<button  ng-class="($root.isTPV || $root.isGhia)  ?  'btn-vm-new ligth-blue-aqua tpv-button-historial' : 'btn-vm-new ligth-blue-aqua'"  id="bucar-registros">  <img src="img/{{$root.proyect}}/header/lupa_icon.svg" alt=""> </button>
+	</div>
+
+	<!--BluetoothSubscribe-->
+	<button id="bluetoothSubscribe" style="display:none;" ng-click="salesBluetoothSubscribe();">BluetoothSubscribe</button>
+
+    <div class="center-block cn_graficas3" id="inventario_tabla_container" style="overflow-y: scroll;background-color: #ecedef;height:70vh;">
+    <center>
+        <table id="tableti" ng-table="tablaInventario" class="table tabla-productos table-responsive" style="border: none;margin-bottom: 0;-webkit-overflow-scrolling: touch; overflow-y: scroll;background:#EDEDED;">
+            <tbody id="inventario_tabla" >
+            <tr class="tr-inventario" ng-repeat="registro in registrosArr" style="border-bottom:0;" ng-init="registroIndex = $index">
+                <td class="inventario-td1" style="border: none;padding:0 8px !important;"  ng-click="mostrarDetalleRegistroInventario({{registroIndex}})">
+                 <div  style="box-shadow: 2px 4px 5px #888888;margin-bottom: 9px;">
+
+                 	<div class="inventarioRegistroResumen">
+                		<div>
+                			<div class="col-xs-6">
+                				<div class="col-xs-3">
+													<img src="img/{{$root.proyect}}/negocio/calendario_icon.svg"  class="img-hist-icon">
+                				</div>
+                				<div class="col-xs-9 registro-date">
+                					<p>{{registro.fecha}}</p>
+                				</div>
+
+                			</div>
+                			<div class="col-xs-6">
+												<div class="col-xs-3">
+													<img src="img/{{$root.proyect}}/negocio/reloj_icon.svg"  class="img-hist-icon">
+                				</div>
+                				<div class="col-xs-9 registro-date">
+                					<p>{{registro.hora}}</p>
+                				</div>
+
+                			</div>
+                			<div class="col-xs-4">
+                				<!--span class="glyphicon glyphicon-user"></span-->
+                			</div>
+                		</div>
+                		<div style="clear: both"></div>
+                		<div class="parte2">
+                			<div class="col-xs-2">
+                				<div ng-if="registro.tipo=='entrada'" class="registroInventarioTipo">
+                					<!-- span class="glyphicon glyphicon-arrow-up verde"></span> &nbsp; Entrada -->
+                					<img src="img/{{$root.proyect}}/Inventory/arrowup.svg" class="img-ajustes-desc">
+                				</div>
+                				<div ng-if="registro.tipo=='salida'" class="registroInventarioTipo">
+                					<!-- span class="glyphicon glyphicon-arrow-down rojo"></span> &nbsp; Salida -->
+													<img src="img/{{$root.proyect}}/Inventory/arrowdown.svg" class="img-ajustes-desc">
+                 				</div>
+                				<div ng-if="registro.tipo=='ajuste'" class="registroInventarioTipo">
+                					<!--span class="glyphicon glyphicon-wrench naranja"></span> &nbsp; Ajuste -->
+													<img src="img/{{$root.proyect}}/Inventory/tool.svg">
+                				</div>
+                			</div>
+							<div class="col-xs-3 colorGeneral">
+	                				<center>{{registro.tipoMov}}</center>
+                			</div>
+                			<div class="col-xs-3 colorGeneral" style="padding: 0;"  ng-if="registro.tipo=='entrada'||registro.tipo=='salida'">
+                				<center>
+                					PRODUCTOS<br /><span class="azul">{{registro.totalGeneral}}</span>
+                				</center>
+                			</div>
+                			<div class="col-xs-3 colorGeneral" style="padding: 0;" ng-if="registro.tipo=='entrada'||registro.tipo=='salida'">
+                				<center>
+                					COSTO<br /><span class="azul">$ {{registro.costoProductos}}</span>
+                				</center>
+                			</div>
+                			<div class="col-xs-6 colorGeneral" style="padding: 0;" ng-if="registro.tipo=='ajuste'">
+                				<center>
+                					{{registro.antes.nombre}}
+                				</center>
+                			</div>
+                			<div class="col-xs-1">
+                				<!--span class="glyphicon glyphicon-plus"></span-->
+                			</div>
+                		</div>
+                		<div style="clear: both"></div>
+                	</div>
+
+                	<div class="inventarioRegistroDetalle" id="inventarioRegistroDetalle{{registroIndex}}"  ng-if="registro.tipo=='entrada'||registro.tipo=='salida'">
+                		<div>
+	                		<div class="col-xs-6">
+
+	                		</div>
+	                		<div class="col-xs-3 colorGeneral">
+	                			HAB&Iacute;A
+	                		</div>
+	                		<div class="col-xs-3 colorGeneral">
+	                			TIENES
+	                		</div>
+	                	</div>
+
+                		<div ng-repeat="producto in registro.productos">
+	                		<div class="col-xs-6">
+	                			{{producto.nombreProducto}}
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul">
+									<span ng-if="producto.isAgranel == false || producto.isAgranel == 'false'">
+										{{ (producto.existenciaAnterior > 0 ) ? producto.existenciaAnterior : 0}}
+									</span>
+
+									<span ng-if="producto.isAgranel == true || producto.isAgranel == 'true'">
+										{{ (producto.existenciaAnterior/1000 > 0) ? producto.existenciaAnterior/1000 : 0 | number:2}}
+									</span>
+								</span>
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul"  ng-if="registro.tipo=='entrada'">
+									<span ng-if="producto.isAgranel == false || producto.isAgranel == 'false'">
+										{{ (producto.existenciaAnterior+producto.numPiezas > 0 ) ? producto.existenciaAnterior+producto.numPiezas : 0}}
+									</span>
+
+									<span ng-if="producto.isAgranel == true || producto.isAgranel == 'true'">
+										{{ ((producto.existenciaAnterior+producto.numPiezas)/1000 > 0) ? (producto.existenciaAnterior+producto.numPiezas)/1000 : 0 | number:2}}
+									</span>
+								</span>
+
+	                			<span class="azul"  ng-if="registro.tipo=='salida'">
+									<span ng-if="producto.isAgranel == false || producto.isAgranel == 'false'">
+										{{ (producto.existenciaAnterior-producto.numPiezas > 0 ) ? producto.existenciaAnterior-producto.numPiezas : 0}}
+									</span>
+
+									<span ng-if="producto.isAgranel == true || producto.isAgranel == 'true'">
+										{{ ((producto.existenciaAnterior-producto.numPiezas)/1000 > 0) ? (producto.existenciaAnterior-producto.numPiezas)/1000 : 0 | number:2}}
+									</span>
+								</span>
+
+	                		</div>
+	                		<div style="clear: both; border-bottom:1px solid lightgray;"></div>
+	                	</div>
+	                	<div style="clear: both"></div>
+                	</div>
+
+                	<div class="inventarioRegistroDetalle" id="inventarioRegistroDetalle{{registroIndex}}"  ng-if="registro.tipo=='ajuste'">
+
+                		<div>
+                			<div class="col-xs-6"></div>
+                			<div class="col-xs-3">
+	                			ANTES
+	                		</div>
+	                		<div class="col-xs-3">
+	                			AHORA
+	                		</div>
+                		</div>
+
+                		<div ng-if="registro.antes.precioCompra!=registro.despues.precioCompra">
+	                		<div class="col-xs-6">
+	                			PRECIO COMPRA
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul">$ {{registro.antes.precioCompra | number:2}}</span>
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul">$ {{registro.despues.precioCompra | number:2}}</span>
+	                		</div>
+	                	</div>
+	                	<div ng-if="registro.antes.precioVenta!=registro.despues.precioVenta">
+	                		<div class="col-xs-6">
+	                			PRECIO VENTA
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul">$ {{registro.antes.precioVenta | number:2}}</span>
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul">$ {{registro.despues.precioVenta | number:2}}</span>
+	                		</div>
+	                	</div>
+	                	<!--div ng-if="registro.antes.numProdExistencia!=registro.despues.numProdExistencia" data-granel="registro.antes.isAgranel"  data-granel="registro.despues.isAgranel">
+	                		<div class="col-xs-6">
+	                			EXISTENCIA
+	                		</div>
+	                		<div class="col-xs-3">
+	                			<span class="azul">
+									<span ng-if="registro.antes.isAgranel === false || registro.antes.isAgranel == 'false'">
+										{{ (registro.antes.numProdExistencia > 0 ) ? registro.antes.numProdExistencia : 0}}
+									</span>
+
+									<span ng-if="registro.antes.isAgranel === true || registro.antes.isAgranel == 'true' || registro.antes.isAgranel == undefined">
+										{{ (registro.antes.numProdExistencia/1000 > 0) ? registro.antes.numProdExistencia/1000 : 0 | number:2}}
+									</span>
+
+
+								</span>
+	                		</div>
+	                		<div class="col-xs-3">
+
+	                			<span class="azul">
+									<span ng-if="registro.antes.isAgranel == false || registro.antes.isAgranel == 'false'">
+										{{ (registro.despues.numProdExistencia > 0 )? registro.despues.numProdExistencia : 0 }}
+									</span>
+
+									<span ng-if="registro.antes.isAgranel == true || registro.antes.isAgranel == 'true' || registro.antes.isAgranel == undefined">
+										{{ (registro.despues.numProdExistencia/1000 > 0) ? registro.despues.numProdExistencia/1000 : 0 | number:2}}
+									</span>
+
+								</span>
+
+	                		</div>
+	                	</div-->
+	                	<div style="clear: both"></div>
+                	</div>
+                 </div>
+
+                 </td>
+                </tr>
+            </tbody>
+        </table>
+        </center>
+    </div>
+
+</div>
+
+
+
+
+<div class="modal fade" id="modal-filtroajustes">
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="mod_header">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title ta_text" id=" ">Filtrar por</h4>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="row row-inventario-menu" ng-click=" ">
+              <div class="col-xs-3 ">
+                <center><span  class = "glyphicon glyphicon-chevron-right"  style ="color:#ff6c02; line-height: 3em;"></span></center>
+              </div>
+              <div class="col-xs-9">
+               <p style ="line-height: 3em; color: gray;">Entrada</p>
+              </div>
+
+            </div>
+            <div style="clear:both">
+
+            </div>
+            <div class="row row-inventario-menu" ng-click=" ">
+              <div class="col-xs-3">
+              <center><span  class = "glyphicon glyphicon-chevron-right"  style ="color:#ff6c02; line-height: 3em;"></span></center>
+              </div>
+              <div class="col-xs-9">
+               <p  style ="line-height: 3em; color: gray;">Salida</p>
+              </div>
+            </div>
+            <div style="clear:both">
+
+            </div>
+            <div class="row row-inventario-menu" ng-click=" ">
+              <div class="col-xs-3">
+                <center><span  class = "glyphicon glyphicon-chevron-right"  style ="color:#ff6c02; line-height: 3em;"></span></center>
+              </div>
+              <div class="col-xs-9 ">
+                 <p style ="line-height: 3em;  color: gray;">Ajuste</p>
+              </div>
+            </div>
+            <div style="clear:both">
+
+            </div>
+
+    		</div>
+		<div class="modal-footer" style="background-color: #E1E1E1;">
+		<div class="row">
+      <div class="row col-xs-12">
+      <center>  <button type="button" name="button" class = "btn btn-danger"  data-dismiss="modal">Cancelar</button></center>
+      </div>
+      <div style="clear:both">
+
+      </div>
+		</div>
+	</div>
+    </div>
+</div>
+</div>
+
+<script type="text/javascript">
+function showModalAjuste(){
+	$('#modal-filtroajustes').modal('show');
+}
+</script>

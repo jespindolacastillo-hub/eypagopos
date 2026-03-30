@@ -1,0 +1,1001 @@
+ #retoVenta_icono{
+  text-align: right;
+  padding: 0;
+ }
+ @media only screen and (min-width: 1010px) {
+  #retoVenta_icono{
+    padding: 35px;
+  }
+ }
+
+ .container-filtro{
+   background: white;
+   padding-top: 5%;
+   padding-bottom: 5%;
+ }
+.imgTReto{
+  /*width: 138px;
+  height: 130px;*/
+  max-width: 90%;
+}
+.imgTRetoFab{
+  /*width: 82px;
+  height: 90px;*/
+  max-width: 100%;
+
+}
+.barraTreto{
+  width: 100%;
+  height: 100%;
+  background: red;
+}
+
+.tarjeta-reto-container{
+    border-left: solid 3px red;
+    margin: 4%;
+    /* border-radius: 10px 2px 6px 11px; */
+    box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+    position: relative;
+}
+
+#general-retos{
+  background: white;
+      /*position: relative;*/
+}
+
+.headerTarjetaCompra{
+    border-left: solid 10px ;
+    margin: 4%;
+    border-radius: 10px 2px 6px 11px;
+    box-shadow: 13px 6px 22px lightgray;
+    border-image: linear-gradient(to top, #006fb9, #562e90) 1 100%;
+}
+.headerTarjetaEjecucion{
+    border-left: solid 10px ;
+    margin: 4%;
+    border-radius: 10px 2px 6px 11px;
+    box-shadow: 13px 6px 22px lightgray;
+    border-image: linear-gradient(to top, #006fb9, #562e90) 1 100%;
+}
+.headerTarjetaVenta{
+    border-left: solid 10px ;
+    margin: 4%;
+    border-radius: 10px 2px 6px 11px;
+    box-shadow: 13px 6px 22px lightgray;
+    border-image: linear-gradient(to top, #006fb9, #562e90) 1 100%;
+}
+.headerTarjetaGrupo{
+    border-left: solid 10px ;
+    margin: 4%;
+    border-radius: 10px 2px 6px 11px;
+    box-shadow: 13px 6px 22px lightgray;
+    border-image: linear-gradient(to top, #006fb9, #562e90) 1 100%;
+}
+.tipo-reto {
+  font-size: 1.39em;
+  font-weight: bolder;
+}
+.tipo-reto-color-compra{
+  color: #589FFB;
+  font-size: 1em !important;
+}
+
+.tipo-reto-color-ejecucion{
+  color:#7052C8;
+  font-size: 1em !important;
+
+}
+
+.tipo-reto-color-neutral-azul{
+  color:#262c65;
+  font-size: 1em !important;
+}
+
+.tipo-reto-color-venta{
+  color:#43B570;
+  font-size: 1em !important;
+
+}
+
+.tipo-reto-color-grupo{
+  color: #ff751a;
+}
+
+#div-tabRetos .tabRetos {
+    color: white;
+    width: 49%;
+    display: inline-block;
+    padding: 1%;
+    text-align: center;
+     font-weight: bolder;
+     margin: 0%;
+
+}
+div#div-tabRetos {
+  background: linear-gradient(132.5deg, rgb(26, 35, 58) 24%, rgb(1, 64, 93) 47%);
+
+}
+.progressBarContainer{
+  margin-bottom: 10%;
+  margin-top: 10%;
+  width: 85%;
+}
+
+.descripcion-reto{
+  font-size: 1em;
+  line-height: 1;
+  margin-left: 2%;
+
+ }
+
+.align-title{
+  margin-left: 2%;
+  margin-bottom = 0;
+}
+
+.has-ganado-info{
+  text-align: center;
+  /* margin-left: 30%; */
+  color: gray;
+  font-weight: bolder;
+  font-size: .8em;
+}
+
+.detalle-reto-check{
+  color: #4545ab;
+  font-weight: bolder;
+  text-decoration: underline;
+}
+
+.terminos-tit{
+  text-align: left;
+  margin-left: 7%;
+  font-weight: bold;
+  color: #01405D;
+}
+
+.tarjeta-acumulados{
+  border: solid 1px lightgray;
+  margin: 2%;
+  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+   /* border-radius: 10px 2px 6px 11px; */
+}
+.title-acumulados{
+  background: lightgray;
+  text-align: center;
+  margin: 0;
+  border-radius: 8px 1px 0 0;
+  color: #01405D;
+  font-weight: bolder;
+  font-size: 1.5em;
+}
+
+.div-radio-green{
+  width: 10px;
+  height: 10px;
+  background: #71E374;
+  border-radius: 10px 10px 10px 10px;
+  border: 2px solid white;
+  float: left;
+  margin-left: 15%;
+      margin-right: 0%;
+  margin-top: 3%;
+}
+
+.div-radio-red{
+  width: 10px;
+    height: 10px;
+    background: #c42360;
+    border-radius: 10px 10px 10px 10px;
+    border: 2px solid white;
+    float: left;
+    margin-left: 5%;
+    margin-top: 3%;
+    margin-right: 0%;
+}
+
+.bar-style{
+  margin-top: 10%;
+}
+
+.button-go-retos{
+ background-image: linear-gradient(to right, #006eb7, #1162af 14%, #36469d 51%, #4d3492 81%, #562e8e);
+   width: 60%;
+  color: white;
+   border-radius: 4px 4px 4px 4px;
+  box-shadow: 2px 2px 2px lightgray;
+  margin-top: 4%;
+  margin-bottom: 4%;
+  font-weight: bolder;
+  font-size: 1.45em;
+  height: 33%;
+}
+.monto-ganado{
+    color: #c42360;
+}
+
+.white-section{
+  background: #f6f7f7;
+  margin: 0px;
+border-radius: 0px 0px 6px 12px;
+position: relative;
+}
+
+.hrActiveAvances{
+  padding: 0;
+  margin: 0;
+  width: 85%;
+  display:none;
+}
+
+.hrActiveRetos{
+  padding: 0;
+  margin: 0;
+  width: 85%;
+  display: block;
+
+}
+
+#div-tabRetos .tabRetos.activo {
+    color: white !important;
+}
+
+#div-tabRetos .tabRetos.borderRight {
+    border-right: 1px solid transparent;
+}
+
+.number-init {
+    margin-top: -6px !important;
+    margin-right: 7px;
+    font-weight: bold;
+}
+.monto-ganado-container{
+  margin-top: 3%;
+      line-height: 1;
+      font-weight: bold;
+      color: gray;
+      border-left: dotted 1px #c42360;
+    }
+
+.sliderv2{
+  width: 100%
+}
+
+.img-validation-container {
+  text-align: left;
+  width: 90%;
+  background: #f0f0f1;
+  padding-left: 2%;
+  color: gray;
+}
+
+.aplicados-bar{
+      margin-top: 10% !important;
+}
+.arrow-180{
+  transform: rotate(180deg);
+    margin-bottom: 30px;
+}
+.circle-180{
+      background: white;
+      color: #71E374;
+      border: 1px solid #71E374;
+      border-radius: 12px 12px 12px 12px;
+      margin-top: 8px;
+}
+
+.circle-red-180 {
+    background: white;
+    color: #c42360;
+    border: 1px solid #c42360;
+    border-radius: 12px 12px 12px 12px;
+    margin-top: 8px;
+}
+
+.container-retos{
+  overflow-y: scroll;
+}
+
+.img-validacion {
+  width: 50px !important;
+  height: 50px !important;
+
+}
+
+.validacion-container{
+  background: #F0F0F1;
+  margin: 4.1% 2%;
+      padding-top: 2%;
+}
+
+.validacion-color-1{
+  color: #FF751A;
+}
+.validacion-color-2{
+  color: #71E374;
+}
+.validacion-color-3{
+  color: #c42360;
+}
+
+
+.text-validacion{
+  text-align: left;
+}
+
+.separador-validacion{
+  width: 90%;
+  border: solid 1px lightgray;
+      margin-bottom: 1%;
+}
+
+.imgen-upload{
+    max-width: 100%;
+    margin-top: 10px;
+}
+
+.upload-photo-container{
+  padding-bottom: 6%;
+  /*margin: 4.1%;*/
+  margin-right: 0%;
+}
+
+
+.modalFiltro-generalContent{
+  padding: 0;
+  color:#5e5e5f;
+}
+.modalFiltro-header{
+  background-color: #e4e4e4;
+  padding: 10px;
+  margin-bottom: 0;
+  font-size: 1.5em;
+  font-weight: bolder;
+  height: 10vh;
+}
+.modalFiltro-body{
+  background-color: #f0f0f1;
+  padding: 10px 0px;
+  margin-top: 0;
+  overflow: auto;
+  height: 90vh;
+}
+
+.modalFiltro-body h3{
+  font-size: 1.2em;
+  font-weight: bolder;
+}
+.modalFiltro-header img{
+  height: 30px;
+}
+.container-filtros{
+  font-size: 1em;
+  font-weight: bold;
+
+  border-radius: solid 1px #000;
+  margin:5px;
+  padding:5px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px #ccc;
+}
+
+.container-filtros .selected{
+  color:#2d7db7;
+}
+
+.container-filtros p{
+  font-size: .9em;
+  font-weight: bold;
+}
+
+.container-filtros img{
+  width: 40%;
+}
+
+img.imgFiltro-fabricante{
+  width: auto;
+  height: 60px;
+}
+
+.container-filtros>div.con-imagen{
+  height: 70px;
+}
+
+.container-filtros input[type=radio] {
+  background-color: red;
+}
+
+.container-filtros input[type=radio]:checked {
+  background-color: green;
+}
+
+.filtroIzquierda{
+  float: left;
+  padding: 0;
+  margin: 0;
+  width: 89%;
+}
+
+.filtroDerecha{
+  float: right;
+  padding: 0;
+  margin: 0;
+  width: 9%;
+}
+
+.container-filtros>div.conBorder{
+  border-bottom: 1px solid #b0b0b1;
+}
+.container-filtros>div:nth-child(odd){
+  border-right: 1px solid #b0b0b1;
+}
+.container-filtros>div.sinBorder{
+  border-bottom: none;
+}
+
+.modalFiltro-header .close{
+  padding: 5px 0;
+}
+
+.position-mask-img{
+	max-width: 50px;
+    position: absolute;
+  }
+
+
+.btn-vmFiltro {
+    padding: 1.4vh;
+    background: #FF6B0B;
+    background: -webkit-linear-gradient(-45deg,#1A233A 20%,#01405D 20%);
+    color: #FFF;
+    font-size: 1.5em;
+    font-weight: normal;
+    border-radius: 10px;
+    margin-top: 5px;
+    outline: none;
+    width:80%;
+
+    /*background-image: url(../img/retos/icono_filtro.svg);
+    background-repeat: no-repeat;*/
+}
+.btn-vmFiltro img{
+  height: 25px;
+  display: inline-block;
+  float:left;
+}
+
+.nuevo-reto{
+  position: absolute;
+  /* background: rgba(255, 117, 26, 0.15); */
+  /* background-image: linear-gradient(to top, rgba(240,92,48,0.2), rgba(198,35,96,0.7)); */
+/* linear-gradient(to top, rgba(240,92,48,0.2), rgba(198,35,96,0.6)) */
+background-image: linear-gradient(to right, rgba(240,92,48,0.2), rgba(198,35,96,0.2));
+
+  width: 100%;
+  height: 100%;
+  border-radius: 0px 4px 6px 0px;
+  z-index: 100000;
+}
+
+.validacion-container-compra{
+    background: #F0F0F1;
+    margin: -15px 4.1%;
+}
+
+
+.nuevo-reto-banda{
+  max-width: 50% ;
+}
+
+.terminos-cont{
+  margin: 5%;
+      text-align: center;
+}
+
+.container-ofertas {
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: solid 1px #000;
+    margin: 5px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px #ccc;
+	border: 1px solid #b0b0b1;
+}
+
+.filtroOfertaTodos{
+	border: 0px;
+    border-bottom: 1px solid #b0b0b1;
+    padding: 10px;
+}
+
+.filtroOfertaActivo{
+	border: 0px;
+    padding: 10px;
+}
+
+.filtroOfertaDesactivado{
+	border: 0px;
+	border-left: 1px solid #b0b0b1;
+    padding: 10px;
+}
+
+.filtroFondoTodos
+{
+    height: 100%;
+    -webkit-background-size: contain;
+    -moz-background-size: contain;
+    -o-background-size: contain;
+    background-size: 70% 70%;
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-image: url('../img/arcus/retos/todos.svg');
+    position: relative;
+}
+
+.filtroFondo
+{
+    height: 100%;
+    -webkit-background-size: contain;
+    -moz-background-size: contain;
+    -o-background-size: contain;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.contentFiltroFabricante
+{
+	height: 15vh;
+    padding: 5px 0px;
+    border-right: 1px solid #b0b0b1;
+    border-bottom: 1px solid #b0b0b1;
+}
+
+.container-ofertas .selected{
+  color:#2d7db7;
+}
+
+  @media only screen and (min-width: 1010px) {
+    #div-retos {
+          margin-top: 0% !important;
+    }
+
+    .container-filtro {
+    background: white;
+    padding-top: 1%;
+    padding-bottom: 1%;
+  }
+
+
+  .aplicados-bar {
+      margin-top: 3% !important;
+  }
+
+  .div-radio-red {
+    width: 15px;
+  height: 15px;
+  background: #c42360;
+  border-radius: 10px 10px 10px 10px;
+  border: 2px solid white;
+  float: left;
+  margin-left: 11%;
+  margin-right: -78%;
+  margin-top: 0;
+}
+
+.div-radio-green {
+  width: 15px;
+  height: 15px;
+  background: #71E374;
+  border-radius: 10px 10px 10px 10px;
+  border: 2px solid white;
+  float: left;
+  margin-left: 50%;
+  margin-right: -21%;
+  margin-top: 0;
+
+}
+
+.tpv-style-nog{
+  margin-left: -45%;
+}
+.tpv-style-rpc{
+  margin-right: 42%;
+}
+
+  .tarjetaRetos{
+    float: left;
+    width:49%;
+    padding: 10px;
+  }
+
+  #modal-reto-ventas .tarjetaRetos{
+    width:100%;
+  }
+
+  div#div-tabRetos {
+    background: linear-gradient(132.5deg, rgb(26, 35, 58) 35%, rgb(1, 64, 93) 53%);
+}
+.tpv-in{
+  left: -9% !important;
+}
+
+
+
+
+  .burbuja-ganar{
+      margin-top: 3%;
+      width: 9% !important;
+      left: 74% !important;
+      border-radius: 15px !important;
+    }
+  .ver-bolsa-tpv{
+        padding-top: 2% !important;
+  }
+  .headerTarjetaGrupo{
+    margin-bottom: 20% !important;
+  }
+ .retos-internos-tpv {
+    width: 98%;
+  }
+}
+
+
+.haz-ganado-bolsa{
+	color: gray;
+	font-weight: bolder;
+	font-size: 1.3em;
+}
+
+
+.info-ganado-bolsa{
+	color: #01405D;
+	font-weight: bolder;
+	font-size: 0.8em;
+	margin-left: 22%;
+}
+
+
+.fecha-ganado-bolsa{
+	color: gray;
+	font-weight: normal;
+	font-size: 0.5em;
+	margin-left: 75%;
+}
+
+.noretos-title{
+	font-size: 2em;
+	font-weight: bold;
+	color: #01405D;
+}
+
+.noretos-cont{
+	font-size: 1em;
+	font-weight: normal;
+	color: lightgray;
+	text-align: center;
+}
+.noretos{
+	padding-top: 7%;
+	background: white;
+}
+
+#div-retos {
+	background-color: white !important;
+}
+
+
+  .img-det{
+    max-width: 50%;
+
+  }
+  .vid-det{
+    max-width: 50%;
+  }
+
+  .desc-reto{
+    font-size: 1em;
+    color: #01405D;
+    font-weight: bold;
+    margin: 5%;
+  }
+
+  .desc-extra{
+    font-size: 1em;
+    text-align: left;
+  }
+
+  .titulo-extra{
+    font-size: 1.3em;
+    text-align: left;
+    color: #01405D;
+    font-weight: bold;
+  }
+
+  .hr-detalle{
+    max-width: 100%;
+    border: 1px solid lightgray;
+  }
+.label-filtro-orden{
+  width: 100%;
+  background-color: #f5f6f6;
+  height: 8.9vh;
+  padding-top: 3vh;
+	box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+}
+
+.label-filtro{
+  width: 100%;
+  height: 15vh;
+  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+}
+
+.label-filtro-fab{
+  width: 100%;
+  height: 15vh;
+  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44);
+  padding: 0 10vw;
+}
+
+.label-filtro-orden.selected{
+  border: 4px solid transparent;
+  -moz-border-image: -moz-linear-gradient(right, #f05c30 0%, #c62360 100%);
+  -webkit-border-image: -webkit-linear-gradient(right, #f05c30 0%, #c62360 100%);
+  border-image: linear-gradient(to right, #f05c30 0%, #c62360 100%);
+  border-image-slice: 1;
+  padding-top: 2vh;
+}
+
+.label-filtro-fab.selected,
+.label-filtro.selected{
+  border: 4px solid transparent;
+  -moz-border-image: -moz-linear-gradient(right, #f05c30 0%, #c62360 100%);
+  -webkit-border-image: -webkit-linear-gradient(right, #f05c30 0%, #c62360 100%);
+  border-image: linear-gradient(to right, #f05c30 0%, #c62360 100%);
+  border-image-slice: 1;
+}
+
+.title-retos-orden{
+	font-size:1.1em;
+	color:#4A4A4B;
+	margin-bottom:0px;
+}
+
+.title-retos{
+	font-size: 0.8em;
+	color:#4A4A4B;
+}
+
+.img-filtro{
+	width: auto;
+  height: 70%;
+}
+
+.img-filtro-tipo
+{
+  width: auto;
+  height: 80%;
+  margin-top: 5%;
+}
+
+.img-filtro-fab{
+	width: 100%;
+  height: auto;
+}
+
+.header-filtro{
+	font-size:1.3em;
+	color:#4A4A4B;
+	margin-bottom:1.4vh;
+	margin-top: 1vh;
+}
+
+.title-retos-history{
+	font-size:1.1em;
+	color:#4A4A4B;
+	margin-bottom:0px;
+}
+
+.btnFl {
+	background: transparent;
+	color: inherit;
+	text-decoration: none;
+	border: 0;
+	transition: all 200ms ease-in;
+	display: inline-block;
+}
+.btnFl-skew
+{
+	/* transform: skew(-20deg); */
+}
+.btnFl-skew>span,.btnFl-skew>img {
+	/* transform: skew(20deg); */
+	display: inline-block;
+}
+.btn-filtro
+{
+	padding: 1vh 1vw;
+ background-image:-webkit-linear-gradient(to right, rgb(240, 92, 48), rgb(198, 35, 96));
+     background-image: linear-gradient(to right, rgb(240, 92, 48), rgb(198, 35, 96));
+    color: #b2ddcf;
+    font-size: 1em;
+    font-weight: bold;
+	border-radius:5px;
+	margin-top:2.5vh;
+	outline: none;
+}
+
+  .burbuja-ganar{
+    background:#7ce063;
+    width: 20%;
+    border-radius: 10px;
+    color: white;
+    font-weight: bolder;
+    position: absolute;
+    border: 1px solid white;
+     left: 70%;
+    text-align: center;
+  }
+  .bubuca-cont{
+    margin-top: 3%;
+margin-bottom: 4%;
+  }
+
+
+  .modalV2-generalContent {
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    max-height: 680px;
+    overflow-y: scroll;
+}
+
+.modal-dialog-TPV
+{
+	width:50vw!important;
+}
+
+
+.tarjeta-reto-muestra {
+  width: 25%;
+  margin: 1% !important;
+  float: left;
+  /* border-radius: 7px; */
+  padding: 0;
+  left: 4%;
+  background: #f5f6f6;
+  box-shadow: 4px 4px 10px 0 #777;
+}
+  .imgTRetoMuestraAbsolute{
+    max-width: 65%;
+    height: 53px;
+    position: absolute;
+  }
+  .imgTRetoMuestra{
+    max-width: 65%;
+    height: 53px;
+   }
+
+  .imgCumRetoMuestra{
+     max-width: 65%;
+     height: 53px;
+    position: relative;
+  }
+
+
+
+.tarjeta-muestra-compra{
+  /* border: 2px solid #589FFB; */
+}
+.tarjeta-muestra-venta{
+  /* border: 2px solid #43B570; */
+}
+.tarjeta-muestra-ejecucion{
+  /* border: 2px solid #7052C8; */
+}
+.title-muestra{
+   color: #262c65;
+   margin-bottom: 0;
+   margin-top: 0;
+  font-size: 1em;
+}
+
+.header-muestra-compra{
+   /* background: #589FFB; */
+   /* border-radius: 4px 4px 0px 0px; */
+}
+.header-muestra-venta{
+   /* background: #43B570;
+       border-radius: 4px 4px 0px 0px; */
+}
+.header-muestra-ejecucion{
+   /* background: #7052C8;
+       border-radius: 4px 4px 0px 0px; */
+}
+.header-muestra-container{
+  max-width: 80%;
+
+}
+
+.detalle-retos-grupo-container{
+  display: none;
+      /*margin-top: 50%;*/
+}
+
+.headerTarjetaInternos{
+  margin-left: 1.3% !important;
+      margin-bottom: 0% !important;
+}
+.img-validation-container-interno{
+  margin-left: 4.5%;
+  width: 91% !important;
+
+}
+.footer-container{
+  margin-top: 15%;
+}
+
+.opacity-selection{
+  border-color: #ff751a;
+}
+
+.tipo-reto-color-bono {
+    color: #ff751a;
+    margin-left: 2%;
+    font-size: 1.39em;
+    font-weight: bolder;
+}
+
+
+
+/*Rediseñoo*/
+
+.tab-retos {
+    left: 15px;
+    margin-left: 3px;
+    margin-top: 10px;
+}
+
+.container-retos{
+  background: #f6f7f7;
+}
+
+.backgroud-card{
+  background: #f6f7f7;
+}
+
+
+.title-acumulados {
+    background: #f5f6f6;
+    border-radius:  0;
+    color: #262c65;
+}
+
+.bar-width{
+  width: 100%;
+  margin-left: initial;
+}
+
+.color-hard-blue{
+  color: #03405d;
+}
+
+
+
+.custom-detail{
+  width: 80px;
+  height: 30px;
+  border-radius: 10px !important;
+  color: white !important;
+  margin-right: 3%;
+  margin-bottom: 5%;
+  font-size: 1em;
+
+}
+
+.custom-detail-group{
+  float: right;
+  margin-right: 8% !important;
+}

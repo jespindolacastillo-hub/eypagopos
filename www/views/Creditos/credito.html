@@ -1,0 +1,1052 @@
+<style>
+    div.desplegable{
+		background-image: url("img/selector.svg");
+		background-repeat: no-repeat;
+	    background-position: bottom right;
+	    background-size: 10%;
+	}
+
+    div.logo_kubo{
+       background-image: url("img/creditos/elemento_credito/logo_kubo.png");
+       background-size: 85%;
+       background-repeat: no-repeat;
+       background-position-x: 40%;
+       background-position-y: 40%;
+       border-right: 1px solid #ccc;
+    }
+
+   div.logo_fincaja{
+       background-image: url("img/creditos/elemento_credito/logo_fincaja1.jpg");
+       background-size: 100%;
+       background-repeat: no-repeat;
+       background-position-x: 40%;
+       background-position-y: 40%;
+       border-right: 1px solid #ccc;
+    }
+
+    .credito_contenido{
+    background: #fff;
+    border: solid 1px #ccc;
+    width: 100%;
+    height: 100%;
+    margin: 2% 0 0 0;
+    padding: 1% 1% 2% 1%;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-box-shadow: 0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    -moz-box-shadow:    0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+    box-shadow:         0px 3px 9px 0px rgba(50, 50, 50, 0.13);
+   }
+
+   div.bodyCredito{
+       background: #E1E1E1;
+       width: 100%;
+       height: 100%;
+       overflow-y: scroll;
+    }
+
+ div.tituloCredito{
+       width:100%;
+       padding-top: 3%;
+       text-align: left;
+    }
+
+     div.descripcionCredito{
+      width:100%;
+    }
+
+    div.footerCredito{
+      background-color: transparent;
+        color: #abd5c8;
+        margin-top: 3px;
+        border-color: #abd5c8;
+        padding: 4px;
+        border-radius: 0px;
+    }
+
+    div.modal-footer-creditos{
+            padding: 2%;
+            text-align: right;
+            border-top: 1px solid #e5e5e5;
+    }
+
+     .financieraUno{
+       height: 25%;
+       margin-top: 60px;
+      margin-bottom: 30px;
+     }
+
+     .descripcionCredit{
+       height: 100%;
+       text-align: center;
+     }
+
+     .buttonArea{
+       height: 35px;
+       background-repeat: no-repeat;
+     }
+
+     .infoCredit{
+       height: 100%;
+       background-color: white;
+       margin-top: 3%;
+     }
+
+     .espacioM{
+       margin-top: 60px;
+     }
+
+     .espacioFC{
+       margin-top: 50%;
+     }
+
+     .iconCredito{
+        width:5vw;
+     }
+
+    @media only screen and (min-width: 1010px) {
+      .barraTPV{
+        width: 70%;
+        margin-left: 15%;
+      }
+
+      .iconCredito{
+         width:2vw;
+      }
+      .financieraUno{
+       height: 25%;
+       margin-top: 80px;
+      }
+
+      .descripcionCredit{
+       height: 100%;
+       text-align: center;
+       font-size: large;
+     }
+
+     div.desplegable{
+		background-image: url("img/selector.svg");
+		background-repeat: no-repeat;
+	    background-position: bottom right;
+	    background-size: 8%;
+	   }
+
+     .infoCredit{
+       height: 100%;
+       background-color: white;
+       margin-top: 2%;
+       font-size: large;
+     }
+
+     div.logo_kubo{
+       background-image: url("img/creditos/elemento_credito/logo_kubo.png");
+       background-size: 45%;
+       background-repeat: no-repeat;
+       background-position-x: 40%;
+       background-position-y: 40%;
+       border-right: 1px solid #ccc;
+       border-bottom: 1px solid #ccc;
+    }
+
+    .espacioM{
+       margin-top: 80px;
+     }
+
+     .espacioFC{
+       margin-top: 20%;
+     }
+    }
+</style>
+
+<!--MODAL CONFIRMAR-->
+  <div class="modal fade" id="contactarModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+      <div class="modal-dialog" role="document">
+          <div id="impreTPV" class="modal-content">
+            <div class="">
+              <div class="modal-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+              </div>
+            </div>
+              <div class="fuente_modelo">
+                  <div style="padding: 15px;">
+                    <h6 ng-if="!$root.isTPV" class="modal-title textoTitulo " id="myModalLabel">LLAMAR</h6>
+                    <h6 ng-if="$root.isTPV" class="modal-title textoTitulo " id="myModalLabel">CONTACTO</h6>
+                      <br>
+                      <h6 ng-if="!$root.isTPV"  class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">Confirme si desea realizar la llamada.</h6>
+                      <h6 ng-if="$root.isTPV" class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">El número de la financiera es {{phoneNumber}}.</h6>
+                  </div>
+              </div>
+              <br>
+              <div  class="row" style="text-align: center;">
+                    <div ng-if="!$root.isTPV" class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                            <div class="col-xs-6">
+                                  <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+                              </div>
+                              <div class="col-xs-6">
+                                  <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="callClientFunction();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                              </div>
+                    </div>
+                    <div ng-if="$root.isTPV" class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                              <div class="col-xs-6 col-xs-offset-3">
+                                  <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" data-dismiss="modal">ACEPTAR</button>
+                              </div>
+                    </div>
+              </div>
+          </div>
+      </div>
+  </div>
+  <!-- TERMINA MODAL CONFIRMAR-->
+
+   <!--MODAL CONFIRMAR-->
+
+   <div class="modal fade" id="solicitar" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="text-align: center;">
+       <div class="modal-dialog" role="document">
+           <div id="impreTPV" class="modal-content">
+             <div class="">
+               <div class="modal-header text-center">
+                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+               </div>
+             </div>
+               <div class="fuente_modelo">
+                   <div style="padding: 15px;">
+                     <h6 class="modal-title textoTitulo " id="myModalLabel">SOLICITAR CRÉDITO</h6>
+                       <br>
+                       <div class="modal-body animate-switch-container" ng-switch on="idCredito">
+                         <div class="animate-switch" ng-switch-when="1"><h5>¿Quieres pedir un crédito a Kubo Financiero?<h5></div>
+                         <div class="animate-switch" ng-switch-when="2"><h5>Estimado {{nombreCredito}}, FinCaja te ha pre-autorizado un crédito por {{montoCredito | currency :undefined:2}}, ¿Deseas Aceptarlo?<h5></div>
+                         <div class="animate-switch" ng-switch-when="2" style="padding: inherit;border: solid 1px gray;text-align: justify;overflow: scroll;height: 20vh;">
+                           <h5 style="text-align: center;">Aviso de Privacidad</h5>
+
+               FINCAJA S.A.P.I. DE C.V., con domicilio en Bosques de Cidros #54 int. 302-B, Col. Bosques de las Lomas,
+
+               Cuajimalpa, 05120, CDMX es responsable de recabar sus datos personales, del uso que se le dé a los
+
+               mismos y de su protección.
+
+               Su información personal será utilizada para proveer los servicios y/o productos que usted ha solicitado,
+
+               informarle sobre cambios en los mismos, evaluar la calidad del servicio que le brindamos, para mercadeo
+
+               telefónico y/o publicaciones a través de cualquier otro medio electrónico existente; para verificar la viabilidad e
+
+               idoneidad de su trámite de crédito, así como para fines de cobranza extrajudicial y/o judicial al (la) Titular; para
+
+               la prevención y/o detección de fraudes u otros ilícitos en agravio del Responsable y/o del (la) Titular, la
+
+               contratación de seguros por el Responsable y/o por el (la) Titular que sean obligatorios y/o relacionados con el
+
+               Contrato y/o que sean independientes y/o adicionales a éstos, así como para fines estadísticos, entre otros.
+
+               Es por eso que la información que recabamos de usted de manera enunciativa, más no limitativa es la
+
+               siguiente: identificación oficial o pasaporte vigente, identificación de su trabajo, edad, estado civil, afiliación
+
+               sindical (únicamente en este caso para verificar que usted se encuentre en el supuesto de acceder a los
+
+               beneficios de nuestros esquemas de financiamiento derivados de los convenios de colaboración que la
+
+               empresa ha suscrito con las diferentes entidades gubernamentales y organizaciones sindicales), domicilio
+
+               particular, domicilio de su empleo, ocupación, percepciones salariales entre otras.
+
+               En virtud de que transferimos datos personales sensibles, requerimos de su consentimiento expreso, de
+
+               conformidad con lo que establece el artículo 9 de la Ley Federal de Protección de Datos en Posesión de
+
+               Particulares, por lo que solicitamos indique si acepta esta transferencia:
+
+               Consiento que mis datos personales sensibles sean transferidos conforme a los términos y condiciones del
+
+               presente aviso de privacidad.
+
+               Usted tiene derecho a acceder, rectificar y cancelar sus datos personales, así como de oponerse al
+
+               tratamiento de los mismos o revocar el consentimiento que para tal fin no haya otorgado, a través de los
+
+               procedimientos que hemos implementado. Para conocer dichos procedimientos, los requisitos y plazos, se
+
+               puede poner en contacto con nuestro Departamento de Operaciones, el cual está ubicado en Bosques de
+
+               Cidros #54 int. 302-B, Col. Bosques de las Lomas, Cuajimalpa, 05120, CDMX, o visitar nuestra página de
+
+               internet www.fincaja.com.mx
+
+               Así mismo le informamos que sus datos personales pueden ser transferidos y tratados dentro y fuera del país,
+
+               por personas distintas a esta empresa. En este sentido, su información puede ser compartida con filiales,
+
+               subsidiarias, empresas controladoras del grupo, o aquellas empresas a las que el Responsable (i) ceda,
+
+               transmita, transfiera, afecte, grave y/o negocie en cualquier forma, los derechos de crédito del Contrato y/o del
+
+               pagaré que sea suscrito por el (la) Titular al amparo del mismo (los “Derechos de Crédito”); (ii) dichos terceros
+
+               sean causahabientes y/o beneficiarios de los Derechos de Crédito; (iii) dicha transferencia sea obligatoria,
+
+               necesaria y/o conveniente en relación con y/o, con respecto a, los Derechos de Crédito y/o el Contrato; y/o,
+
+               (iv) se requiera por y/o sea conveniente para el Responsable por las relaciones comerciales y/o de negocio
+
+               que detente con dichos terceros.
+
+               Así mismo, nos comprometemos a no transferir su información personal a terceros, salvo las excepciones
+
+               previstas en el artículo 37 de la Ley Federal de Protección de Datos en Posesión de Particulares. Si usted no
+
+               manifiesta su oposición para que sus datos personales, y los mencionados anteriormente sean transferidos,
+
+               se entenderá que ha otorgado su consentimiento para ello.
+
+               Nos reservamos el derecho de efectuar en cualquier momento modificaciones o actualizaciones al presente
+
+               aviso de privacidad, para la atención de novedades legislativas, cambios en la legislación vigente, o
+
+               disposiciones legales aplicables, políticas internas o nuevos requerimientos para la prestación u ofrecimiento
+
+               de nuestros servicios o productos.
+
+               Estas modificaciones estarán disponibles al público a través de nuestra página de internet en la sección “Aviso
+
+               de privacidad”, por lo que le sugerimos visitarla periódicamente para obtener mayor información.
+
+               Si usted considera que su derecho de protección de datos personales ha sido lesionado por alguna conducta
+
+               de nuestros empleados o de nuestras actuaciones o respuestas, presume que en el tratamiento de sus datos
+
+               personales existe alguna violación a las disposiciones previstas en la Ley Federal de Protección de Datos
+
+               Personales en Posesión de Particulares, podrá interponer la queja o denuncia correspondiente ante el IFAI,
+
+               para mayor información visite www.inai.gob.mx. <br>
+
+               Nombre del Titular: {{nombreCredito}} <br>
+
+               SOLICITUD - CONTRATO DE APERTURA DE CREDITO QUE CELEBRAN POR UNA PARTE “FINCAJA, SOCIEDAD ANONIMA
+
+               PROMOTORA DE INVERSION DE CAPITAL VARIABLE” REPRESENTADA EN ESTE ACTO POR LA PERSONA QUE SE
+
+               ESTABLECE AL FINAL DEL PRESENTE CONTRATO, Y QUE EN LO SUCESIVO SE DENOMINARÁ COMO (“FINCAJA”) Y POR LA
+
+               OTRA PARTE POR SU PROPIO DERECHO LA PERSONA CUYO NOMBRE APARECE EN LA SOLICITUD QUE ANTECEDE CON
+
+               EL CARÁCTER DE SOLICITANTE Y QUE EN LO SUCESIVO SE DENOMINARÁ COMO LA (“ACREDITADA”), AL TENOR DE LAS
+
+               SIGUIENTES DECLARACIONES Y CLÁUSULAS:
+
+               DECLARACIONES
+
+               1. FINCAJA declara, por conducto de su representante legal, que:
+
+               a) Es una Sociedad Anónima Promotora de Inversión de Capital Variable,, misma que fue legalmente constituida conforme a las leyes
+
+               de los Estados Unidos Mexicanos (en lo sucesivo “México”), debidamente autorizada para constituirse y operar como sociedad
+
+               financiera de objeto múltiple, entidad no regulada.
+
+               b) El representante legal de FINCAJA se encuentra debidamente facultado para celebrar el presente Contrato en nombre y
+
+               representación de FINCAJA; y que dichas facultades no le han sido revocadas, modificadas o restringidas a esta fecha.
+
+               c) FINCAJA está interesado en celebrar el presente Contrato con la Acreditada, sujeto a los términos y condiciones que aquí se
+
+               señalan.
+
+               2. Declara la Acreditada, por su propio derecho, que:
+
+               a) Es una persona física de nacionalidad Mexicana y que tiene la capacidad suficiente para obligarse en los términos de este
+
+               Contrato.
+
+               b) Considera suficiente el valor de los bienes que integran los activos de su propiedad para hacer frente y cumplir debidamente con
+
+               las obligaciones que se derivan del presente Contrato.
+
+               c) Conoce los efectos legales y las obligaciones que adquiere en virtud de la celebración de este Contrato así como de la suscripción
+
+               del pagaré en los términos que se establecen en el mismo.
+
+               d) El presente Contrato y el pagaré que sea suscrito en los términos del mismo, constituyen obligaciones válidas y exigibles a su
+
+               cargo.
+
+               e) A la fecha no existe juicio o procedimiento alguno, pendiente de resolución o en trámite ante las autoridades judiciales y
+
+               administrativas competentes, que pudiera afectar en forma adversa o importante la situación financiera de la Acreditada o de sus
+
+               operaciones.
+
+               f) La información financiera, contable y jurídica que ha proporcionado a FINCAJA, en su caso, refleja de manera fiel y exacta su
+
+               situación a la fecha de firma del presente Contrato.
+
+               3.- Declaran las partes, a través de sus representantes y por su propio derecho;
+
+               A.- Que reconocen que FINCAJA una vez aceptado a la acreditada como sujeto de la transferencia de las cantidades que
+
+               corresponden al préstamo y los gastos y realizara los pagos mediante el sistema de pagos Fincaja-VM, pagos y cantidades que LA
+
+               ACREDITADA cubrirán a FINCAJA por devolución del préstamo, el pago de intereses y penas por falta de pago en los términos
+
+               establecidos en este contrato.
+
+               EN VIRTUD DE LAS DECLARACIONES ANTERIORES, FINCAJA y la Acreditada están de acuerdo en obligarse de acuerdo a lo
+
+               establecido y expresamente pactado en las siguientes:
+
+               CLÁUSULAS
+
+               1. Definiciones.
+
+               FINCAJA y la Acreditada convienen que los términos que se utilicen en el presente Contrato con inicial mayúscula tendrán el
+
+               significado que se les atribuye en las definiciones siguientes, en el entendido que dichas definiciones aplicarán para el género
+
+               masculino o femenino y para la forma singular o plural:
+
+               “Acreditada” significa la persona referida en el preámbulo del presente Contrato.
+
+               “Contrato” significa la presente Solicitud - Contrato de Apertura de Crédito, en el entendido que la misma incluye los términos y
+
+               condiciones que se señalan en el presente clausulado.
+
+               “Desembolso” significa cada desembolso realizado por la Acreditada bajo la Línea de Crédito conforme a lo señalado en el presente
+
+               Contrato.
+
+               “Día Hábil” significa cualquier día excepto sábados y domingos, en el cual las instituciones de crédito se encuentren obligadas a
+
+               permanecer abiertas para realizar operaciones con el público en México, según lo determine la Comisión Nacional Bancaria y de
+
+               Valores o cualquier otra autoridad competente.
+
+               “Día Natural” significa cualquier día que no sea un Día Hábil.
+
+               “Expediente de Crédito” significa el expediente de crédito que FINCAJA ha creado, conservará y actualizar con respecto a la
+
+               Acreditada.
+
+               “Horas Hábiles” significa las horas que transcurran de las 9:00 a.m. a las 14:00 p.m. durante cualquier Día Hábil.
+
+               “Impuestos” significa cualquier impuesto, derecho, aportación, contribución o carga de cualquier tipo que pueda ser impuesta por el
+
+               gobierno de, cualquier autoridad en, u organización de la cual sea parte, México o cualquier otro país a través del cual o en el cual se
+
+               realice el pago de cualquier cantidad adeudada bajo el presente Contrato.
+
+               “Línea de Crédito” significa la línea de crédito otorgada por FINCAJA y acordada con la Acreditada bajo los términos y condiciones
+
+               del presente Contrato.
+
+               “México” significa los Estados Unidos Mexicanos.
+
+               “Pagaré” significa el pagaré a suscribirse y emitirse por la Acreditada conforme a lo señalado en el presente Contrato.
+
+               “Solicitud” significa la solicitud de línea de crédito incluida en la primera página del presente Contrato.
+
+               “Tasa de Interés Ordinario” significa la tasa de interés mensual que se señale en el presente Contrato.
+
+               “Tasa de Interés Moratorio” significa la tasa mensual que resulte de multiplicar la Tasa de Interés Ordinario vigente en el momento en
+
+               que ocurra el incumplimiento de pago respectivo por 2 (dos).
+
+               2. Crédito.
+
+               FINCAJA abre a LA ACREDITADA una línea de crédito hasta por una cantidad igual a la señalada como Línea autorizada en la
+
+               Solicitud y en la que no quedan comprendidos los intereses, comisiones, impuestos, gastos y demás accesorios que se causen en los
+
+               términos de este contrato. El monto del crédito autorizado podrá ser diferente al monto del crédito solicitado por la acreditada de
+
+               acuerdo al análisis crediticio de la acreditada.
+
+               El presente contrato tendrá como plazo máximo el señalado como plazo autorizado en la solicitud. El plazo autorizado no es
+
+               prorrogable y será contado a partir de la fecha de disposición del crédito dentro del cual la acreditada deberá liquidar a FINCAJA el
+
+               crédito y sus accesorios o antes del plazo si incurre en cualquiera de las causas de vencimiento anticipado
+
+               3. Destino de la Línea de Crédito.
+
+               La Acreditada podrá libremente ejercer la Línea de Crédito.
+
+               4. Desembolsos.
+
+               La Acreditada podrá hacer uso del crédito concedido por FINCAJA en un Desembolso, a partir de la fecha de firma del presente
+
+               Contrato y hasta por la totalidad de la Línea de Crédito.
+
+               La Acreditada podrá disponer de la Línea de Crédito mediante la suscripción previa de un pagaré a la orden de FINCAJA con base en
+
+               el formato adjunto al presente Contrato como Anexo “A”. El pagaré que sea suscrito por la Acreditada reunirán las características a
+
+               que se refiere el artículo 170 de la Ley General de Títulos y Operaciones de Crédito.
+
+               La Acreditada faculta expresamente a FINCAJA para endosar, ceder, descontar o negociar en cualquier forma el pagaré a que se
+
+               refiere la presente cláusula, en cuyo evento subsistirán las obligaciones asumidas por la Acreditada, sin que por ello la Línea de
+
+               Crédito se entienda renovada en la parte del crédito cedida o descontada.
+
+               5. Estado de Cuenta.
+
+               Para efectos informativos y sin obligación alguna, FINCAJA proporcionará a la Acreditada un estado de cuenta indicando las
+
+               cantidades cargadas y/o abonadas durante cada periodo, previa solicitud y le será enviado a la Acreditada por correo electrónico.
+
+               6. Pagos.
+
+               La Acreditada se obliga a pagar a FINCAJA el importe del crédito conforme al plazo acordado, en la forma y términos establecidos en
+
+               la tabla de amortización que se adjunta al presente contrato.
+
+               7. Forma alternativa de Pago.
+
+               En este acto, la Acreditada se obliga a cubrir a FINCAJA todos los pagos que se generen en virtud de este Contrato mediante la
+
+               realización del pago en la siguiente cuenta Bancaria:
+
+               Titular.- FINCAJA, S.A.P.I. DE C.V.
+
+                Banco.-  Scotiabank Inverlat, S.A.
+
+               Cuenta número 00105499595
+
+               Clabe Interbancaria. 044180001054995952
+
+               Las partes convienen en que el sistema de pago antes mencionado es el único reconocido por las partes para demostrar los pagos
+
+               de todas las cantidades que la Acreditada deba pagar conforme a lo estipulado en este Contrato, constituyendo el comprobante del
+
+               depósito correspondiente el único documento probatorio del pago respectivo, en el entendido de que si no fuera así FINCAJA estará
+
+               facultada para ejercer cualesquiera de las acciones conforme a este Contrato y la legislación aplicable en contra de la Acreditada
+
+               para cubrir la totalidad de las obligaciones que se generen en los términos de este Contrato.
+
+               8. Intereses Ordinarios.
+
+               La Acreditada pagará a FINCAJA intereses ordinarios sobre las cantidades de principal bajo cada uno de los Desembolsos realizados
+
+               al amparo de la Línea de Crédito, los cuales se generarán a una tasa de interés ordinario mensual ,establecido en la caratula de la
+
+               solicitud de crédito, desde la fecha del Desembolso respectivo hasta la fecha en que los mismos se cubran en su totalidad. Dichos
+
+               intereses se calcularán sobre la base de un año de 360 (trescientos sesenta) días, de acuerdo al número de días del período de
+
+               intereses que realmente transcurran.
+
+               9. Pena convencional por falta de pago
+
+               En caso que la Acreditada incumpla total o parcialmente con cualquiera de sus obligaciones de pago derivadas del presente Contrato,
+
+               incluyendo de manera enunciativa más no limitativa, las obligaciones de pago de principal bajo cada uno de las retenciones y el pago
+
+               de los intereses ordinarios, la Acreditada pagará a FINCAJA intereses moratorios sobre los montos respectivos que no hayan sido
+
+               cubiertos en la fecha de pago establecida bajo el presente Contrato, los cuales se generarán a una tasa mensual igual a la Tasa
+
+               de Interés Moratorio la cual será 2 veces la tasa de interés ordinario, desde la fecha de pago en que dichas cantidades debieron
+
+               cubrirse hasta la fecha en que las mismas se cubran en su totalidad, sin perjuicio de cualquier otra acción o derecho que FINCAJA
+
+               tenga bajo el presente Contrato. Dichos intereses moratorios se calcularán y pagarán sobre la base de 1 (un) año de 360 (trescientos
+
+               sesenta días) y el número de días efectivamente transcurridos.
+
+               10. Prepago.
+
+               LA ACREDITADA estará en facultades de “prepagar” la totalidad del crédito después de que transcurra una semana del crédito, en la
+
+               inteligencia de que dicho prepago única y exclusivamente se podrá realizar si se cubre de manera total el importe dl saldo del crédito,
+
+               admitiéndose realizar pago o adelantos parciales.
+
+
+
+               11. Impuestos.
+
+               La Acreditada pagará a FINCAJA todas las cantidades de principal, interese y de cualquier otro tipo pagaderas conforme al presente
+
+               Contrato libres de, y sin deducción alguna por concepto o a cuenta de, Impuestos.
+
+               Si por cualquier motivo se impone, carga o cobra cualquier Impuesto con relación al presente Contrato o los pagos a realizarse bajo
+
+               el mismo, la Acreditada: (i) pagará oportunamente el importe de dichos Impuestos a las autoridades fiscales correspondientes; (ii)
+
+               pagará a FINCAJA las cantidades adicionales necesarias para que FINCAJA reciba el importe íntegro que FINCAJA habría recibido si
+
+               no se hubiesen pagado tales Impuestos; y (iii) entregará a FINCAJA el recibo o constancia original a satisfacción de FINCAJA en
+
+               relación con el pago de tales Impuestos, en un plazo de 10 (diez) Días Naturales siguientes a la fecha en que venzan y deban
+
+               liquidarse tales Impuestos conforme a disposiciones legales aplicables.
+
+               Las obligaciones de la Acreditada que se establecen en esta Cláusula 11 (Impuestos) continuarán en vigor no obstante que todas las
+
+               demás obligaciones bajo este Contrato hayan sido liquidadas, o se hayan extinguido o terminado.
+
+               12. Costo Anual Total.
+
+               Asimismo y de conformidad con lo establecido por los artículos 8 y 15 de Ley para la Transparencia y Ordenamiento de los Servicios
+
+               Financieros se indica que el Costo Anual Total de financiamiento en relación a la operación materia de este Contrato es el
+
+               mencionado en la caratula de la solicitud de crédito.
+
+               13. Certificaciones.
+
+               En los términos de la Ley General de Organizaciones y Actividades Auxiliares del Crédito, las partes acuerdan que el presente
+
+               Contrato junto con el estado de cuenta certificado por contador o funcionario facultado por FINCAJA será título ejecutivo sin
+
+               necesidad de reconocimiento de firma o de otro requisito, pudiendo FINCAJA ejercitar sus acciones en contra de la Acreditada en los
+
+               términos de dicho ordenamiento legal. Asimismo, en términos de la Ley General de Organizaciones y Actividades Auxiliares del
+
+               Crédito, el estado de cuenta debidamente certificado hará fe, salvo prueba en contrario, respecto de los saldos resultantes a cargo
+
+               del Acreditado.
+
+               14. Prelación de Pagos.
+
+               La aplicación de todo pago recibido será en el siguiente orden: saldo vencido compuesto por intereses, impuestos, comisiones y
+
+               capital no cubiertos en tiempo.
+
+               15. Autorización.
+
+               La Acreditada autoriza a FINCAJA a proporcionar información contenida en el presente Contrato y la Solicitud con el objeto entre
+
+               otros, de evaluar su historial crediticio y su solvencia como sujeto de crédito. La Acreditada autoriza a FINCAJA a proporcionar y
+
+               solicitar información sobre operaciones crediticias a sociedades de información crediticia autorizadas.
+
+               16. Aceptación de la Acreditada a nuevas Condiciones.
+
+               En caso de que FINCAJA modifique las condiciones del Contrato, enviará a la Acreditada con (30) treinta Días Naturales de
+
+               anticipación las nuevas condiciones del Contrato. Si la Acreditada no aceptara los cambios a las condiciones del crédito, deberá
+
+               comunicarlo por escrito a FINCAJA en un plazo de (15) quince Días Naturales a partir de la fecha de modificación, quedando obligado
+
+               al pago de crédito bajo las condiciones inicialmente pactadas. En caso de que la Acreditada no notificare por escrito a FINCAJA en el
+
+               plazo estipulado, se tendrá por aceptado el Contrato.
+
+               17. Causas de Vencimiento Anticipado.
+
+               a) FINCAJA podrá dar por vencido anticipadamente este Contrato, el plazo para el reembolso o pago de la totalidad de las cantidades
+
+               adeudadas por la Acreditada y exigir su entrega inmediata, en caso que ocurra cualquiera de los siguientes eventos (las “Causas de
+
+               Vencimiento Anticipado”).
+
+               i) Si la Acreditada incumple con el pago de cualquier cantidad que adeude a FINCAJA bajo el presente Contrato, o bajo cualquier otro
+
+               contrato que haya celebrado con FINCAJA; o
+
+               ii) Si la Acreditada incumple cualquiera de sus obligaciones derivadas del presente Contrato, o bajo cualquier otro contrato que haya
+
+               celebrado con FINCAJA, distintas a las obligaciones de pago referidas en el párrafo i) anterior; o
+
+               iii) Si cualquiera de las Declaraciones efectuadas por la Acreditada en este Contrato o en cualquier documento que se requiera
+
+               conforme al mismo resulta ser falsa o induce a error en algún aspecto importante en el momento en que se haga; o
+
+               iv) Si ocurre cualquier incumplimiento o vencimiento anticipado bajo algún contrato en el que la Acreditada sea parte, si dicho
+
+               incumplimiento consiste en la falta de pago de alguna cantidad adeudada, o si dicho incumplimiento causa o permite (o mediante el
+
+               transcurso del tiempo o alguna notificación o ambos causa o permite) el vencimiento anticipado de alguna obligación de pago o la
+
+               terminación de alguna obligación de mantener un crédito; o
+
+               v) Si se dictan en contra de la Acreditada una o varias sentencias derivadas de una responsabilidad o responsabilidades con respecto
+
+               a las cuales no se cuente con seguro adecuado y suficiente, y las cantidades debidas bajo dichas sentencias no se pagan por la
+
+               Acreditada dentro de 30 (treinta) Días Naturales siguientes a haberse dictado; o
+
+               vi) Si la Acreditada incumple en el pago de sus obligaciones en el momento en que éstas se vuelvan exigibles, incluyendo de manera
+
+               enunciativa más no limitativa el pago de los Impuestos que deba cubrir conforme a disposiciones legales aplicables; o
+
+               vii) Si se promulga o emite alguna ley, modificación a la misma, reglamento o interpretación administrativa, que haga ilegal el
+
+               presente Contrato o algún aspecto sustancial de las obligaciones de pago de la Acreditada bajo el presente Contrato; o
+
+               viii) Si existe cualquier situación que a juicio de FINCAJA afecte de manera sustancial la situación financiera de la Acreditada; o
+
+               ix) Si se presenta cualquier situación de hecho o de derecho que hiciere imposible la ejecución de este Contrato.
+
+               b) En caso de ocurrir cualquiera de las Causas de Vencimiento Anticipado referidas en el párrafo a) inmediato anterior, FINCAJA
+
+               podrá dar por terminado el presente Contrato en forma anticipada, el plazo para el reembolso o pago de la totalidad de las cantidades
+
+               adeudadas por la Acreditada y exigir su entrega inmediata, sin requerir orden o resolución judicial alguna, mediante la entrega de una
+
+               notificación escrita a la Acreditada, en cuyo caso, el presente Contrato se dará por terminado en forma inmediata y la Acreditada
+
+               inmediatamente cubrirá a FINCAJA la totalidad de las cantidades adeudadas bajo el presente Contrato.
+
+               18. Vigencia.
+
+               La vigencia de este Contrato será la establecida como plazo del crédito señalado en la solicitud e inicia en la fecha de la Solicitud y
+
+               concluye en la fecha del año calendario posterior a la fecha de firma, en el entendido que FINCAJA o LA ACREDITADA podrá dar por
+
+               terminado el mismo mediante la entrega de un aviso escrito original con 10 (diez) Días Naturales de anticipación.
+
+               No obstante lo anterior, (i) la Acreditada no podrá dar por terminado el Contrato mientras existan saldos insolutos a su cargo, y (ii) el
+
+               Contrato seguirá surtiendo sus efectos mientras existan saldos insolutos a cargo de la Acreditada.
+
+               19. Independencia Legal.
+
+               Este Contrato es legalmente independiente, y, por lo tanto, su cumplimiento es responsabilidad de la Acreditada, la cual no estará
+
+               facultada para oponer defensa u objeción alguna derivada de la celebración de otros contratos, o derivada de relaciones entre la
+
+               Acreditada y terceros.
+
+               20. Cesiones.
+
+               Este Contrato tendrá efectos obligatorios para las partes bajo el mismo y sus respectivos cesionarios y beneficiarios. FINCAJA podrá
+
+               transmitir o ceder todos o parte de sus derechos u obligaciones bajo el presente Contrato. La Acreditada no podrá transmitir o ceder
+
+               ninguno de sus derechos u obligaciones bajo el presente Contrato, sin el consentimiento expreso, previo y por escrito de FINCAJA.
+
+               21. Renuncia de Derechos.
+
+               Cualquier omisión o retraso en el ejercicio de los derechos y acciones de FINCAJA derivados del presente Contrato no constituirá
+
+               renuncia alguna de dichos derechos y acciones por parte de FINCAJA. En caso que FINCAJA renuncie a cualquiera de sus derechos
+
+               y acciones derivados del presente Contrato, dicha renuncia deberá constar por escrito y referirse en forma expresa a los derechos y
+
+               acciones renunciados. En tal caso, la renuncia así otorgada no se entenderá otorgada respecto a otros acciones y derechos de
+
+               FINCAJA derivados del presente Contrato que sean distintos a los antes mencionados.
+
+               22. Avisos y Comunicaciones.
+
+               Cualquier aviso o informe a entregarse por una de las partes a la otra deberá entregarse por escrito y en forma personal o enviarse
+
+               por correo de primera clase, franqueo prepagado, a la dirección que se indica para cada parte en la Solicitud, o a aquella otra
+
+               dirección que se señale por escrito por cualquiera de las partes a la otra.
+
+               23. Modificaciones.
+
+               El presente Contrato contiene el acuerdo total y único entre las partes con respecto al objeto del mismo, y reemplaza todos los
+
+               acuerdos, documentos y materiales previos relacionados con el objeto del presente Contrato. Este Contrato solamente podrá
+
+               modificarse mediante un documento escrito firmado por todas las partes que lo conforman.
+
+               24. Encabezados.
+
+               Los encabezados de las cláusulas de este Contrato son exclusivamente por conveniencia y referencia de FINCAJA y la Acreditada,
+
+               por lo que no se considerarán para efectos de interpretación o cumplimiento del mismo.
+
+               25. Gastos y Honorarios.
+
+               Todos los gastos, costos, impuestos, derechos, honorarios y en general, cualquier otra cantidad que se originen con motivo de la
+
+               celebración, cumplimiento y/o ejecución de este Contrato, serán cubiertos exclusivamente por la Acreditada, incluyendo de manera
+
+               enunciativa más no limitativa, honorarios legales y cualquier otro gasto derivado de procedimientos judiciales o extra-judiciales que se
+
+               inicien con objeto de exigir el cumplimiento forzoso de las obligaciones de la Acreditada derivadas del presente Contrato, su rescisión
+
+               o cualquier otro acto derivado de dicho incumplimiento.
+
+               26. Información de la Acreditada; Grabaciones Telefónicas.
+
+               La Acreditada expresamente autoriza a FINCAJA para que proporcione información relativa al Contrato y al cumplimiento de las
+
+               obligaciones derivadas de este Contrato a las entidades financieras que sean empresas controladoras, subsidiarias o filiales de
+
+               FINCAJA, así como a las autoridades competentes en México conforme a la legislación aplicable.
+
+               Asimismo, la Acreditada expresamente acepta y conviene que FINCAJA podrá grabar cualquier comunicación telefónica que se
+
+               realice entre la Acreditada y FINCAJA con respecto al presente Contrato.
+
+               27. Domicilio. El domicilio del acreedor es el ubicado en Bosque de Cidros # 54 int. 302-B, Col Bosques de las Lomas, Cuajimalpa,
+
+               05120, CDMX.
+
+               28. Unidad de Atención Especializada
+
+               Alejandro Alvarez Diaz Torre
+
+               Bosque de Cidros # 54 int. 302-B, Col Bosques de las Lomas, Cuajimalpa, 05120, CDMX.
+
+               TELS:  (55) 5250 8887
+
+               contacto@fincaja.com.mx
+
+               29. CONDUSEF.
+
+               Para mayor información de los productos y/o servicios relacionados, Usted puede dirigirse a la Comisión Nacional para la Protección
+
+               y Defensa de los Usuarios de Servicios Financieros (CONDUSEF)a los números 53 400 999 o LADA sin costo al 01800 999 8080; así
+
+               como a la dirección general en Internet www.condusef.gob.mx
+
+               30. Legislación Aplicable.
+
+               Este Contrato estará regulado por, y se interpretará conforme a, las leyes de los Estados Unidos Mexicanos.
+
+               31. Jurisdicción.
+
+               Para todo lo relacionado con el cumplimiento, interpretación y ejecución del presente Contrato, las partes expresamente se someten
+
+               a la jurisdicción de los tribunales ubicados en la Ciudad de México, Ciudad de México (antes Distrito Federal), expresamente
+
+               renunciando en este acto a cualquier otra jurisdicción a la cual puedan tener derecho por razón de sus domicilios o cualquier otra
+
+               causa.
+
+               Las partes convienen en que el sistema de pago antes mencionado es el único reconocido para las partes para demostrar los
+
+               PAGOS FINALES y los pagos de las PENAS POR FALTA DE PAGO en su caso, constituyendo el comprobante del depósito
+
+               correspondiente el único documento probatorio del pago respectivo, en el entendido de que si no fuera así FINCAJA estará facultada
+
+               para ejercer cualesquiera acciones conforme a este contrato y la legislación aplicable en contra de LA ACREDITADA para cubrir la
+
+               totalidad de las obligaciones que se generen en los términos de este contrato.
+
+               A fin de estar en posibilidades de realizar los actos mencionados en esta cláusula, el DEUDOR otorga a favor del patrón un poder
+
+               especial irrevocable pero tan amplio como en derecho se requiera en los términos del artículo 2554 del Código Civil para el Distrito
+
+               Federal y sus correlativos y concordantes del Código Civil Federal y de los códigos civiles de los estados de la república Mexicana
+
+               para llevar a cabo los actos mencionados anteriormente en esta cláusula, siendo este sistema el único reconocido para las partes
+
+               para demostrar los PAGOS FINALES en su caso, constituyendo el comprobante del depósito correspondiente el único documento
+
+               probatorio del pago correspondiente.
+
+               El DEUDOR otorga el poder a que se refiere la presente cláusula de manera irrevocable toda vez que existe una obligación pendiente
+
+               de satisfacerse consistente en el cumplimiento de sus obligaciones estipuladas en el presente contrato por lo que LA EMPRESA al
+
+               patrón, reconoce que la facultad que se le otorga le da la suficiente capacidad para cumplir la obligación de retención y pago a que se
+
+               refiere el primer párrafo de la presente cláusula durante la vigencia de este instrumento.
+
+               EN TESTIMONIO DE LO ANTERIOR, las partes se han encargado de que el presente Contrato sea aprobado y entregado por sus
+
+               representantes debidamente autorizados en la fecha que se menciona en la Solicitud.
+
+               FINCAJA SAPI de CV
+               </div>
+               <div style="text-align: left;" class="animate-switch" ng-switch-when="2"><input type="checkbox" ng-model="checkbox.terminos"></input> Acepto los Terminos y Condiciones </div>
+                       </div>
+                   </div>
+               </div>
+               <br>
+               <div  class="row" style="text-align: center;">
+                     <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                             <div class="col-xs-6">
+                                   <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+                               </div>
+                               <div class="col-xs-6">
+                                   <button ng-if="idCredito != 2" class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="solicitarCredito();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                                    <button ng-if="idCredito == 2" ng-disabled="!checkbox.terminos" class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="solicitarCredito();$event.stopPropagation();$event.preventDefault();">ACEPTAR</button>
+                               </div>
+                     </div>
+               </div>
+           </div>
+       </div>
+   </div>
+  <!-- TERMINA MODAL CONFIRMAR-->
+
+   <!--MODAL CONFIRMAR-->
+   <div class="modal fade" id="succesMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+       <div class="modal-dialog" role="document">
+           <div id="impreTPV" class="modal-content">
+             <div class="">
+               <div class="modal-header text-center">
+                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+               </div>
+             </div>
+               <div class="fuente_modelo">
+                   <div style="padding: 15px;">
+                     <h6 class="modal-title textoTitulo " id="myModalLabel">SOLICITUD ENVIADA</h6>
+                       <br>
+                       <div class="modal-body animate-switch-container" ng-switch on="idCredito">
+                         <div class="animate-switch" ng-switch-when="1"><h6  class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">Kubo ya ha sido notificado de tu interés por el crédito y se pondrán en contacto contigo.</h6></div>
+                         <div class="animate-switch" ng-switch-when="2"><h6 class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">Para poder activar tu crédito, manda una foto de tu credencial INE o IFE por Whatsapp al numero 5512996106 o al correo antonio.bobadilla@fincaja.com.mx</h6></div>
+                         <div class="animate-switch" ng-switch-default><h6 class="modal-title ta_text " id="myModalLabel" style="color: #262c65;text-align: center;font-size:1.8125rem;">La Financiera ya ha sido notificada de tu interés por el crédito y se pondrán en contacto contigo.</h6></div>
+                       </div>
+                   </div>
+               </div>
+               <br>
+               <div  class="row" style="text-align: center;">
+                     <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+                               <div class="col-xs-6 col-xs-offset-3">
+                                   <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;">ACEPTAR</button>
+                               </div>
+                     </div>
+               </div>
+           </div>
+       </div>
+   </div>
+  <!-- TERMINA MODAL CONFIRMAR-->
+
+<!--BODY-->
+<div class="ng-scope bodyCredito">
+
+<div ng-if="sincredito" class="col-xs-12 text-center" Style="padding-top: 20vh;">
+	<h3>No hay créditos disponibles</h3>
+</div>
+
+<!--FinCaja-->
+   <div ng-if="fincaja" class="col-xs-12 financieraUno" id="fincaja">
+      <div class="credito_contenido" style="height: 100%;background-image:{{backColorFC}};">
+
+         <div class="col-xs-6 logo_fincaja" style="height: 100%;" ></div>
+
+         <div class="col-xs-6 descripcionCredit" >
+            <div class="tituloCredito" style="color: #01405D;"><b>FinCaja</b></div>
+
+            <div class="descripcionCredito">
+                <p align="justify"><small style="font-size:65%">
+                    Ofrece créditos inmediatos para la compra de tiempo aire y pago de servicios.
+                </small></p></div>
+            <center><div ng-if="fincaja" ng-click="csk(2)" style="width: 70%;background-image: linear-gradient(to right, #e15b33, #b8255b);color: #abd5c8;">Mi Crédito</div></center>
+         </div>
+      </div>
+      <div class="col-xs-12 barraTPV" style=" background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);padding: 0;">
+        <div class="btn btn-primary btn-xs col-xs-4 col-xs-offset-1 footerCredito" ng-click="confirmar(2)">
+           <img src="img/creditos/call_icon.svg" class="iconCredito"> LLAMAR
+        </div>
+        <div class="btn btn-primary btn-xs col-xs-4 col-xs-offset-1 footerCredito" ng-click="mensajes()">
+            <img src="img/creditos/notificacion_icon.svg" class="iconCredito"> NOTIFICAR
+        </div>
+
+        <div class="col-xs-2 buttonArea" ng-click="verMas(2)" style="background-image: url(img/selector.svg);background-position: bottom right;"></div>
+      </div>
+   </div>
+    <div class="row" style="margin-top: 5px;" ng-if="verMas.fincaja">
+       <div class="col-xs-1 col-md-2 " style="height: 100%;"></div>
+       <div class="col-xs-10 col-md-8 infoCredit" >
+           <div class="textoAzul" style="margin-top: 3%;"><b>Descripción de prestamo</b></div>
+           <div>
+             <p align="justify"><small style="font-size:65%">
+               *Créditos inmediatos a corto plazo para compra de tiempo aire y pago de servicios. <br>
+               *Créditos a 16 semanas.
+             </small></p>
+          </div>
+          <div class="textoAzul" style="margin-top: 3%;"><b>Preguntas Frecuentes</b></div>
+          <div>
+             <p align="justify"><small style="font-size:65%">
+               <b>¿Que es FinCaja?</b><br> Financiera que ofrece préstamos para la compra de tiempo aire y pago de servicios en las tiendas.<br>
+               <b>¿Como se solicitan los prestamos?</b><br> Los prestamos siempre deben ser solicitados vía el sistema de EyPago.<br>
+               <b>¿El préstamo puede ser en efectivo o para urgencias personales?</b><br> No, los créditos solamente pueden ser usados en monedero virtual para la compra de tiempo aire y pago de servicios en las tiendas.<br>
+               <b>¿Piden buró de crédito, aval o garantías para los prestamos?</b><br>No, no se verifica buró de crédito, ni se solicitan aval o garantías para los prestamos. <br>
+               <b>¿Cuál es la duración de un crédito?</b><br>Los créditos se otorgan a un plazo de 16 semanas siempre.<br>
+                <b>¿Se pueden pre pagar los créditos?</b><br>Si se pueden pre pagar, después de realizar el pago de la primera semana<br>
+                <b>¿Como se hacen los pagos del crédito?</b><br>Los días Lunes, EyPago debitará del saldo virtual el pago semanal. Los prestamos son a 16 semanas, por lo cual serian 16 descuentos.<br>
+                <b>¿Se puede solicitar un segundo crédito?</b><br>Solamente al concluir el crédito vigente. Ningún Macario tendrá dos créditos activos por política de FinCaja<br>
+                <b>¿En que se basaron los créditos pre aprobados?</b><br>Los créditos pre aprobados se realizaron en un análisis por las ventas registradas de las tiendas.<br>
+                <b>¿Cuál es el monto de los créditos?</b><br>Por el momento FinCaja a pre aprobado créditos por $5,000 o $10,000 o $15,000 o $20,000 o $25,000 dependiendo de las ventas de cada tienda<br>
+                <b>¿Un Macario puede solicitar un monto menor al que tiene pre aprobado?</b><br>Si, pero debe ser en múltiplos de $5,000. Ejemplo: tiene pre aprobado $20,000, pero requiere $10,000 por lo cual si se puede dar $10,000 <br>
+                <b>¿Se puede dar un préstamo mayor al que se tiene pre aprobado?</b><br>No, debido al análisis por el momento, el monto máximo del préstamo es el que se tiene pre aprobado. <br>
+                <b>¿Cuánto pagará cada Macario de manera semanal dependiendo su crédito?</b><br>
+
+                <table style="border: solid 1px black;text-align: center;width: 100%;">
+<tr style="border: solid 1px black;">
+  <td><strong>Crédito</strong></td>
+  <td><strong>Pago Semanal</strong></td>
+</tr>
+
+<tr>
+  <td>$5,000.00</td>
+  <td>$370.19</td>
+</tr>
+<tr>
+  <td>$10,000.00</td>
+  <td>$740.38</td>
+</tr>
+ <tr>
+  <td>$15,000.00</td>
+  <td>$1,110.58</td>
+</tr>
+ <tr>
+  <td>$20,000.00</td>
+  <td>$1,480.77</td>
+</tr>
+<tr>
+   <td>$25,000.00</td>
+   <td>$1,850.96</td>
+</tr>
+
+</table>
+                <br>
+                <b>¿Cuál es la tasa del préstamo?</b><br>La tasa de los préstamos con FinCaja es de 1.15% semanal<br>
+                <b>¿Cuándo es el primer descuento del préstamo?</b><br>Los préstamos serán debitados los días Lunes vía el monedero virtual, si un crédito se solicita entre Martes a Domingo, será debitado al Lunes subsecuente, por lo cual la duración será de más de 16 semanas, pero no se cobrará interés por la fracción de la primera semana. Solamente se debitarán por las semanas completas. <br>
+                <b>¿Cuál es el propósito de los créditos?</b><br>Los Macarios cuenten con suficiente saldo para la venta siempre de tiempo aire, y el pago de servicio de los clientes.<br>
+                <b>¿En cuánto tiempo se abona el préstamo?</b><br>En 24 horas, posterior a aceptar los procesos vía la aplicación de EyPago y el envió de la identificación oficial por correo, celular o WhatsApp.<br>
+                <b>¿Que documentos se requieren para el préstamo?</b><br>Solamente IFE / INE, para poder otorgar los préstamos<br>
+                <b>¿Teléfono de contacto de FinCaja para mayores dudas?</b><br>En la Ciudad de México: 5250 8887<br>Número de Celular: 5215 5475 71824<br>Desde el interior de la Republica: 0155 5250 8887<br>Adicionalmente en el corto plazo se anunciará un teléfono 01800 para que no tengan gastos los Macarios al realizar llamadas. <br>
+             </small></p>
+          </div>
+
+       </div>
+       <div class="col-xs-1 col-md-2 " style="height: 100%;"></div>
+   </div>
+<!--TERMINA FinCaja-->
+<div ng-if="!fincaja" class="espacioM"></div>
+<!--KUBO-->
+   <div ng-if="kubo" class="col-xs-12" style="height: 30%;margin-top: 5%;" id="kubo">
+      <div class="credito_contenido" style="height: 100%;">
+          <!--LOGO-->
+          <!--<a href="#/pagoConsulta-kubo">
+         <div class="col-xs-5 logo_kubo" style="height: 85%;"></div></a>-->
+         <div class="col-xs-6 logo_kubo" style="height: 100%;" ></div>
+         <!--TERMINA LOGO-->
+         <!--TITULO Y DESCRIPCION-->
+
+         <div class="col-xs-6 descripcionCredit" >
+
+            <div class="tituloCredito" style="color: #004C13;"><b>Kubo Financiero</b></div>
+            <div class="descripcionCredito">
+                <p align="justify"><small style="font-size:65%">
+                    Nuestro objetivo es impulsar el desarrollo de las familias mexicanas a través de servicios éticos y responsables.
+                </small></p></div>
+            <center><div ng-if="kubo" ng-click="csk(1)" style="width: 70%;background-image: linear-gradient(to right, #e15b33, #b8255b);color: #abd5c8;">Mi Crédito</div></center>
+         </div>
+         <!--TERMINA TITULO Y DESCRIPCION-->
+         <!--ICONOS-->
+
+         <!--ICONOS-->
+      </div>
+      <div class="col-xs-12 barraTPV" style=" background-image: linear-gradient(to right, #0268ab, #0c61a6 9%, #314494 48%, #483289 80%, #512b85);padding: 0;">
+        <div class="btn btn-primary btn-xs col-xs-4 col-xs-offset-1 footerCredito" ng-click="confirmar(1)">
+           <img src="img/creditos/call_icon.svg" class="iconCredito"> Llamar
+        </div>
+        <div class="btn btn-primary btn-xs col-xs-4 col-xs-offset-1 footerCredito" ng-click="mensajes()">
+            <img src="img/creditos/notificacion_icon.svg" class="iconCredito"> Notificar
+        </div>
+
+        <div class="col-xs-2"></div>
+      </div>
+   </div>
+   <div class="row" style="margin-top: 5px;height: 15%;" ng-if="verMas.kubo">
+       <div class="col-xs-1 " style="height: 100%;"></div>
+       <div class="col-xs-10" style="height: 100%;background-color: white;"></div>
+       <div class="col-xs-1 " style="height: 100%;"></div>
+   </div>
+<!--TERMINA KUBO-->
+</div>
+<!--head-tools settings="settings" class="navbar-fixed-bottom wrapper-header-tools"></head-tools-->
+<!--TERMINA BODY-->

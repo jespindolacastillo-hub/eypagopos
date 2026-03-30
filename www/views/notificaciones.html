@@ -1,0 +1,57 @@
+<div id="mainNotificaciones">
+	<!-- <h3 data-mostrar="notificacionesTodo" class="tituloNotificaciones"><img src="img/{{$root.proyect}}/notificaciones/notificaciones.svg" alt=""> NOTIFICACIONES</h3> -->
+
+	<!-- todo:[],imagenes:[],videos:[],enlace:[],texto:[] -->
+	<div id="contenedorNotificaciones"  style="height: {{heightScroll}}px;">
+		<div id="notificacionesDiv" class="fondo-gris scroller">
+		</div>
+	</div>
+
+	<!-- FOOTER INICIO-->
+	<ul id="ul-notificaciones" class="nav nav-tabs">
+	 <li data-mostrar="notificacionesImagenes" class="tituloNotificaciones">
+	 	<img src="img/{{$root.proyect}}/notificaciones/notificacionesImagenes.svg" />
+	 </li>
+	 <li data-mostrar="notificacionesEnlace" class="tituloNotificaciones">
+	 	<img src="img/{{$root.proyect}}/notificaciones/notificacionesEnlace.svg" />
+	 </li>
+	 <li data-mostrar="notificacionesVideos" class="tituloNotificaciones">
+	 	<img src="img/{{$root.proyect}}/notificaciones/notificacionesVideos.svg" />
+	 </li>
+	 <li data-mostrar="notificacionesTexto" class="tituloNotificaciones">
+	 	<img src="img/{{$root.proyect}}/notificaciones/notificacionesTexto.svg" />
+	 </li>
+	</ul>
+	<!-- FOOTER FIN-->
+</div>
+
+
+<script>
+	$(".tituloNotificaciones").click(function(){
+
+		$(".tituloNotificaciones").removeClass("activa");
+		$(this).addClass("activa");
+
+		/*$("li.tituloNotificaciones").each(function(){
+			var src="img/"+$(this).data("mostrar");
+			if($(this).hasClass("activa")){
+				src+="_activa";
+			}
+			src+=".png";
+			$(this).children("img").attr('src',src);
+		});*/
+
+		var mostrar=$(this).data("mostrar");
+		mostrar=mostrar.substring(14).toLowerCase();
+
+		if(mostrar=="todo"){
+			$(".notificacion").show();
+		}else{
+			$(".notificacion").hide();
+			$(".notificacion."+mostrar).show();
+			if(mostrar=="enlace"){
+				$(".notificacion.modulo").show();
+			}
+		}
+	});
+</script>

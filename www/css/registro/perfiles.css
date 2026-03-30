@@ -1,0 +1,344 @@
+.fondoPerfil
+{
+  background-color: var(--css-login-bgLogin);
+	padding: 0 2%;
+}
+
+.fondoLogin
+{
+  background-color: var(--css-login-bgLogin);
+	padding: 0 5vw;
+  min-height: 100vh;
+}
+
+.bienvenidoLogin
+{
+  font-weight: bold;
+	font-size: 1.5em;
+    color: #ffffff;
+	  padding: 7% 0 7%;
+}
+
+.recuperaLogin
+{
+	color: #FFFFFF;
+	font-size: small;
+	font-weight: bold;
+	padding-top: 17px;
+}
+
+.labelLogin
+{
+  color: #FFF;    
+  font-size: 1em;
+  font-weight: normal;
+	padding-bottom: 1.4%;
+}
+
+.inputLogin
+{
+	padding-bottom: 2%;
+	outline:none;
+}
+
+.negocioPerfil
+{
+	color: white;
+    font-size: 1em;
+    padding-left: 15px;
+}
+
+.fondo_header_perfil
+{
+  max-height: 22%;
+  min-height: 22%;
+}
+
+.logo-perfil
+{
+  width: auto;
+  max-height: 9.9vh;
+}
+
+.titulo_editar_perfil
+{
+  color: #242C61;
+  font-size: 2em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  padding: 5vh 0 0;
+}
+
+.content-scroll-perfil
+{
+  color: #242C61 !important;
+  overflow-y: auto;
+  max-height: 85vh;
+  min-height: 85vh;
+}
+
+.back-perfil
+{
+  min-height: 8.2vh;
+  max-height: 8.2vh;
+  padding: 2.9vh 6.5vh;
+}
+
+.txt-obligatorio-perfil
+{
+  color: #FFFFFF;
+  font-size: 1.09em;
+  padding: 0.4vh 0;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.36;
+  letter-spacing: normal;
+}
+
+.obligatorio-perfil
+{
+  color: #c62360;
+}
+
+.img-back-perfil
+{
+  min-height: 2.5vh;
+  max-height: 2.5vh;
+}
+
+.fondo_foto_perfil_form
+{
+  font-size: 1.3em;
+  margin-bottom: 0px;
+  height: 20vh;
+  width: 20vh;
+  border: 2px solid #FFF;
+  color: #FFF;
+  border-radius: 10px;
+  display: inline-block;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.preview_foto_perfil_form
+{
+	-webkit-background-size: contain;
+    -moz-background-size: contain;
+    -o-background-size: contain;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    margin-bottom: 0px;
+    height: 20vh;
+    width: 20vh;
+    border: 2px solid #262c65;
+    color: #262c65;
+    border-radius: 10px;
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    border: solid 2px #262c65;
+}
+
+.btn-cambiar
+{
+  padding: 4.7% 8.5vw;
+  background: #FF6B0B;
+  color: #FFF;
+  font-size: 0.8em;
+  font-weight: bold;
+  margin-top: 17.5px;
+  outline: none;
+  border-radius: 0;
+  background-image: linear-gradient(to right, #e15b33, #b8255b) !important;
+}
+
+.input-bienvenido{
+	width: 100%;
+  padding: 5px 5vw;
+  border-radius: 10px;
+  outline: none;
+	margin-top:1vh;
+  font-size: 1em;
+}
+
+.input-ubicacion{
+	width: 100%;
+  padding: 5px 5vw;
+  border-radius: 10px;
+  outline: none;
+	font-size:1em;
+	height:25px!important;
+}
+
+.input-ubicacion::-webkit-input-placeholder {
+   text-align:center;
+}
+.input-ubicacion:-moz-placeholder { /* Firefox 18- */
+   text-align:center;
+}
+
+.input-ubicacion::-moz-placeholder {  /* Firefox 19+ */
+  text-align:center;
+}
+
+.input-ubicacion:-ms-input-placeholder {
+   text-align:center;
+}
+
+.fondo_foto_perfil
+{
+	-webkit-background-size: contain;
+	-moz-background-size: contain;
+	-o-background-size: contain;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: 50% 75%;
+	background-size:50% 50%!important;
+	background-image:url('../img/perfil/camera_blanco.svg');
+	margin-bottom:-8px;
+	height: 22vw;
+	width:100%;
+	border: 2px solid #231f20;
+	/* color:#FFF; */
+	border-radius: 10px;
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.preview_foto_perfil
+{
+    -webkit-background-size: contain;
+    -moz-background-size: contain;
+    -o-background-size: contain;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    margin-bottom: -5px;
+    height: 70px;
+    width: 70px;
+    border: 2px solid #FFF;
+    color: #FFF;
+    border-radius: 10px;
+    display: inline-block;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    border: solid 2px #FFF;
+}
+
+.img-perfil-logo
+{
+  position: absolute;
+  bottom: -2vh;
+}
+
+.point_vm_pantalla
+{
+	width: 10px;
+  height: 10px;
+  background-color: #231f20;
+  border-radius: 50%;
+	margin: 0px 1px 0px 1px;
+}
+
+.point_vm_pantalla.active
+{
+  background-image: linear-gradient(to right, var(--css-color-princilarDos), var(--css-color-princilarDos));
+}
+
+.text-bienvenido-titulo
+{
+  font-size: 2.6em !important;
+  line-height: 1.2;
+  letter-spacing: normal;
+  font-weight: bold;
+}
+
+.text-bienvenido
+{
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.text-direccion
+{
+  font-size: 2em;
+  line-height: 1.2;
+}
+
+.circle-bienvenido
+{
+	height:25px;
+	width:25px;
+	border-radius:50%;
+	background-image: linear-gradient(to right, #e36324, #be135a);
+	color: #FFF;
+	font-size: 1.3em;
+}
+
+.logo-bienvenido
+{
+  width:22.5vw;
+}
+
+.content-map
+{
+  height: 24vh;
+  margin-top: 3vh;
+  margin-bottom: 3vh;
+}
+
+.label-modal-perfil
+{
+  font-size: 1.2em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  padding-left: 10px;
+  color: #262c65;
+}
+
+.content-labelPerfil
+{
+  padding: 0px 0 0 15vw;
+  margin-top: 2vh;
+}
+
+@media (min-width: 768px) {
+  .logo-bienvenido
+  {
+    width:10vw;
+  }
+  .fondo_foto_perfil
+  {
+    height: 14.9vw;
+  }
+
+  .content-map
+  {
+    height: 29vh;
+  }
+
+  .content-labelPerfil
+  {
+    padding: 0px 0 0 5vw;
+  }
+}
+
+@media (width: 1280px) {
+  .bienvenidoLogin
+  {
+    font-weight: bold;
+  	font-size: 1.5em;
+      color: #ffffff;
+  	  padding: 2% 0 2%;
+  }
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11412.288 10700.315 386.513 254.128">
+    <defs>
+        <style>
+            .cls-1{fill:none;stroke:#333}.cls-2{opacity:.284;fill:url(#linear-gradient)}.cls-3,.cls-4{fill:#333}.cls-3{opacity:.219}.cls-4{opacity:.18}.cls-5{filter:url(#Rectangle_1020)}
+        </style>
+        <linearGradient id="linear-gradient" x1=".133" x2=".727" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#666"/>
+            <stop offset=".118" stop-color="#666"/>
+            <stop offset=".429" stop-color="#d7d7d7"/>
+            <stop offset=".502" stop-color="#fff"/>
+            <stop offset="1" stop-color="#666"/>
+        </linearGradient>
+        <filter id="Rectangle_1020" width="386.513" height="254.128" x="11412.288" y="10700.315" filterUnits="userSpaceOnUse">
+            <feOffset dx="1" dy="1"/>
+            <feGaussianBlur result="blur" stdDeviation="10"/>
+            <feFlood flood-opacity=".439"/>
+            <feComposite in2="blur" operator="in"/>
+            <feComposite in="SourceGraphic"/>
+        </filter>
+    </defs>
+    <g id="Group_1987" data-name="Group 1987" transform="translate(11349 9919)">
+        <g id="Group_1776" data-name="Group 1776" transform="translate(-7426.542 -9909.174)">
+            <rect id="Rectangle_1021" width="325.221" height="193.811" class="cls-1" data-name="Rectangle 1021" rx="9" transform="translate(7518.649 10720.007)"/>
+            <g id="Group_1733" data-name="Group 1733" transform="translate(7518.83 10719.489)">
+                <g id="Group_1732" data-name="Group 1732">
+                    <g class="cls-5" transform="translate(-11441.29 -10729.32)">
+                        <rect id="Rectangle_1020-2" width="326.513" height="194.128" class="cls-2" data-name="Rectangle 1020" rx="9" transform="translate(11441.29 10729.32)"/>
+                    </g>
+                    <rect id="Rectangle_1022" width="66.084" height="50.892" class="cls-3" data-name="Rectangle 1022" rx="9" transform="translate(225.706 28.213)"/>
+                    <path id="Rectangle_1026" d="M0 0h53.171v10.851H0z" class="cls-4" data-name="Rectangle 1026" transform="translate(32.011 42.642)"/>
+                    <path id="Rectangle_1025" d="M0 0h91.15v10.851H0z" class="cls-4" data-name="Rectangle 1025" transform="translate(32.011 114.26)"/>
+                    <path id="Rectangle_1023" d="M0 0h91.15v10.851H0z" class="cls-4" data-name="Rectangle 1023" transform="translate(130.756 114.26)"/>
+                    <path id="Rectangle_1024" d="M0 0h65.107v10.851H0z" class="cls-4" data-name="Rectangle 1024" transform="translate(229.503 114.26)"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

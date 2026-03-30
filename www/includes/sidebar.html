@@ -1,0 +1,397 @@
+<!-- mp-menu -->
+<nav id="mp-menu" class="mp-menu">
+  <!-- overflow-y -->
+  <div class="mp-level">
+    <div class="head_push ligth-blue-aqua row quitarmargen" ng-class="isTPV ? 'tamanioBanerTPV' : 'tamanioBanerMovil'">
+
+      <div class="row quitarmargen margenBanner">
+        <div class="col-xs-10">
+          <h2 ng-if="nombreMacario==''" class="icon icon-world nombreTienda_menu quitarPadding">Miselánea
+          </h2>
+          <h2 ng-if="nombreMacario!=''" class="icon icon-world nombreTienda_menu quitarPadding">
+            {{nombreMacario | uppercase}}</h2>
+        </div>
+        <div class="col-xs-1">
+          <img width="21" height="21" src="img/{{$root.proyect}}/menu/editarPerfil.svg" ng-click="editarPerfilRegistro();$event.stopPropagation();$event.preventDefault();">
+        </div>
+      </div>
+      <div class="row quitarmargen">
+        <div class="col-xs-10">
+          <h2 ng-if="nombreMacario!=''" class="icon icon-world nombreTienda_menu quitarPadding">
+            No. Tienda: <span>{{aliasDispositivoMacario}}</span>
+          </h2>
+        </div>
+      </div>
+      <div class="row quitarmargen">
+        <div class="col-xs-10 texto-izq">
+          <label ng-if="lastDateSynchronized != ''" class="fecha_sincronizacion quitarmargen">Sincronizado:
+            {{getFechaSynchronized(lastDateSynchronized)}}</label>
+        </div>
+        <div class="col-xs-1">
+          <img width="21" height="21" src="img/{{$root.proyect}}/menu/descargaCatalogos.svg" ng-click="downloadCatalogs();$event.stopPropagation();$event.preventDefault();">
+        </div>
+      </div>
+    </div>
+    <div class="row quitarmargen tamanioOptionsMenu">
+      <ul>
+        <li class="icon icon-arrow-left optionMenu" id="home-icon"
+          ng-click="redirectMain('/home', 'HOME', 8);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/inicio.svg" class="size-icon-menu iconoMenu" style="width: 6vw;margin-left: 2px;">
+            </div>
+            <div class="col-xs-9">
+              {{"Inicio"|translate}}
+            </div>
+          </a>
+
+        </li>        
+        <li class="icon icon-arrow-left optionMenu" id="sales-icon"
+          ng-click="redirectMain('/recargaTA', 'TIEMPO AIRE', 1);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/recargarTA.svg" class="size-icon-menu iconoMenuVentas" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Tiempo Aire"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="sales-icon"
+          ng-click="redirectMain('/pagoServicio', 'Pago de servicios', 1);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/ps_menu.svg" class="size-icon-menu iconoMenuVentas" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Pago de servicios"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="sales-icon"
+          ng-click="redirectMain('/tarjetas-electronicas', 'Tarjetas electrónicas', 1);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/recargarTA.svg" class="size-icon-menu iconoMenuVentas" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Tarjetas electrónicas"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="sales-icon"
+          ng-click="redirectMain('/sales', 'VENTAS', 1);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/ventas_menu.svg" class="size-icon-menu iconoMenuVentas" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Ventas"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="inventario-icon"
+          ng-click="redirectMain('/inventario_menu', 'INVENTARIO', 2);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/inventario_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Inventario"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="negocio-icon"
+          ng-click="redirectMain('/mi-negocio-mosaico', 'MI NEGOCIO', 9);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/te_menu.svg" class="size-icon-menu iconoMenuNegocio" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Mi negocio"|translate}}
+            </div>
+          </a>
+        </li>        
+        <li class="icon icon-arrow-left optionMenu" id="notificaciones-icon" ng-show="$root.retosFlag == 'true' || $root.retosFlag == true"
+          ng-click="redirectMain('/retos', 'RETOS', 7);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/retos_menu.svg" class="size-icon-menu iconoMenu" id="imgCouponeIcon" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Retos"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="ofertas-icon" ng-show="$root.ofertasFlag == 'true' || $root.ofertasFlag == true"
+          ng-click="redirectMain('/ofertas', 'OFERTAS', 5);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/ofertas_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Ofertas"|translate}}
+            </div>
+          </a>
+
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="bolsa-icon"
+          ng-click="redirectMain('/pedidos', 'Pedidos', 4);$event.stopPropagation();$event.preventDefault();" ng-show="$root.pedidos">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/recargarTA.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              <!-- {{"Monedero"|translate}} -->
+              Pedidos
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="bolsa-icon" ng-show="$root.telepeajeFlag == 'true' || $root.telepeajeFlag == true"
+          ng-click="redirectMain('/telepeajes', 'Telepeajes', 1);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/telepeajes.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              Telepeaje
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="bolsa-icon"
+          ng-click="redirectMain('/shareAppO2go', 'Invitar', 4);$event.stopPropagation();$event.preventDefault();" ng-show="$root.pedidos">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/order/iconOrder.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              Invitación a o2go
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="bolsa-icon"
+          ng-click="redirectMain('/bolsa_fabricante', 'BOLSA ELECTRONICA', 4);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display" style="height:12vh">
+            <div class="col-xs-3 textoDosRenglones">
+              <img src="img/{{$root.proyect}}/menu/monedero_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Monedero"|translate}}<br>
+              {{"Electrónico"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="bolsa-icon"
+          ng-click="redirectMain('/shareApp', 'Invitar', 4);$event.stopPropagation();$event.preventDefault();" ng-show="($root.configRedNivel && $root.configRedNivel.moduloInvitacion==true)">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/invitation.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              <!-- {{"Monedero"|translate}} -->
+              Mi red
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="redSocial" ng-if="$root.redSocialFlag"
+          ng-click="redirectMain('/red-vm', 'RED SOCIAL', 6);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/red-social_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Red Social"|translate}}
+            </div>
+          </a>
+        </li>
+
+        <li class="icon icon-arrow-left optionMenu" id="creditos" ng-if="$root.creditosFlag"
+          ng-click="redirectMain('/credito', 'CREDITOS', 11);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/creditos_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Créditos"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="creditos" ng-if="$root.planesTelcelFlag"
+          ng-click="redirectMain('/planesPreferenciales', 'PLANES TELCEL', 12);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/planes_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Planes Telcel"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="creditos" ng-if="$root.compraLectorFlag"
+          ng-click="redirectMain('/compraLector', 'COMPRA TU LECTOR', 13);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display" style="height:12vh">
+            <div class="col-xs-3 textoDosRenglones">
+              <img src="img/{{$root.proyect}}/menu/compra-lector_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Compra tu lector de tarjeta"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu" id="barabaras" ng-if="$root.barabarasFlag"
+          ng-click="redirectMain('/barabaras', 'BARABARAS', 13);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display" style="height:12vh">
+            <div class="col-xs-3 textoDosRenglones">
+              <img src="img/{{$root.proyect}}/menu/compra-lector_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Barabaras"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu background-menu" id="notificaciones-icon" ng-show="$root.youtubeFlag"
+          ng-click="redirectMain('/videoTutoriales', 'VIDEO TUTORIALES', 14);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display" style="box-shadow: none !important;">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/videotutorialesicon.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Tutoriales Youtube"|translate}}
+            </div>
+          </a>
+        </li>
+
+        <li class="icon icon-arrow-left optionMenu background-menu" id="notificaciones-icon" ng-if="verSuscripcion"
+          ng-click="redirectMain('/suscripcion_vigencia', 'SUSCRIPCION', 20);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display" style="box-shadow: none !important;">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/membership.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Suscripción"|translate}}
+            </div>
+          </a>
+        </li>
+
+        <li class="icon icon-arrow-left optionMenu background-menu" id="notificaciones-icon" ng-show="$root.notificacionesFlag"
+          ng-click="redirectMain('/notificaciones', 'NOTIFICACIONES', 15);$event.stopPropagation();$event.preventDefault();">
+          <a class="icon icon-display" style="box-shadow: none !important;">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/notificaciones_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Notificaciones"|translate}}
+            </div>
+          </a>
+        </li>
+        <li class="icon icon-arrow-left optionMenu background-menu">
+          <a class="icon icon-display optionMenu" ng-click="closeSession()" class="size-icon-menu">
+            <div class="col-xs-3 textoUnRenglon">
+              <img src="img/{{$root.proyect}}/menu/cerrar_menu.svg" class="size-icon-menu iconoMenu" style="width:60%!important;">
+            </div>
+            <div class="col-xs-9">
+              {{"Cerrar sesión"|translate}}
+            </div>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+<!-- /mp-menu -->
+
+
+<script src="js/sidebar.js"></script>
+<script>
+  $("#log-out").click(function () {
+
+    // window.location.href="#/";
+    navigator.vibrate(50);
+  });
+  $("#home-icon").click(function () {
+    console.log("menu home");
+
+    // window.location.href="#/sales";
+    navigator.vibrate(50);
+  });
+  $("#sales-icon").click(function () {
+
+    // window.location.href="#/sales";
+    navigator.vibrate(50);
+  });
+  $("#inventario-icon").click(function () {
+
+    // window.location.href="#/inventario";
+    navigator.vibrate(50);
+  });
+  $("#compras-icon").click(function () {
+    // window.location.href="#/compras";
+  });
+  $("#negocio-icon").click(function () {
+
+    // window.location.href="#/mi-negocio";
+    navigator.vibrate(50);
+  });
+  $("#bolsa-icon").click(function () {
+
+    //window.location.href="#/bolsa-electronica";
+    navigator.vibrate(50);
+  });
+  $("#redSocial").click(function () {
+
+    //window.location.href="#/bolsa-electronica";
+    navigator.vibrate(50);
+  });
+
+  $("#tarjeta-icon").click(function () {
+
+    //window.location.href="#/bolsa-electronica";
+    navigator.vibrate(50);
+  });
+  $("#clientes-icon").click(function () {
+
+    //window.location.href="#/fiado";
+    navigator.vibrate(50);
+  });
+  $("#notificaciones-icon").click(function () {
+    //window.location.href="#/bolsa-electronica";
+    navigator.vibrate(50);
+  });
+
+  $("#configuraciones-icon").click(function () {
+
+    //window.location.href="#/bolsa-electronica";
+    navigator.vibrate(50);
+  });
+
+  $("#offers-icon").click(function () {
+
+    // window.location.href="#/ofertas";
+  });
+  $("#academia-icon").click(function () {
+
+    // window.location.href="#/academia-vm";
+    navigator.vibrate(50);
+  });
+  $("#notifications-user-icon").click(function () {
+
+    $('#modal-notifications').modal('show');
+  });
+
+  $("#perfil-icon").click(function () {
+    console.log("entra perfil");
+    setTimeout(function () {
+      menuPrincipal._resetMenu();
+    }, 100);
+  });
+
+  var resetMenu = function () {
+    setTimeout(function () {
+      menuPrincipal._resetMenu();
+      $(".tamanioOptionsMenu").scrollTop(0)
+    }, 100);
+  };
+  $(".optionMenu").click(resetMenu);
+</script>

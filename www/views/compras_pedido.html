@@ -1,0 +1,195 @@
+<style>
+@media (min-width: 768px) {
+	.btn-compras {
+		font-size: 14px;
+		line-height: 1.42857143;
+		padding: 6px 12px;
+		border-radius: 4px;
+	}
+}
+</style>
+<div class="modal fade" id="modal-compras">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-xs-12">
+						<h3 class="text-center">Seleccione al proveedor.</h3>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+					<div class="col-xs-4">
+						<img src="images/bimbo.png" alt="Imagen" class="img-responsive" ng-click="modalComprasClose();">
+					</div>
+				</div>
+				<br>
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<button class="btn btn-danger" ng-click="modalComprasClose();">Cancelar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container container-compras">
+	<div class="row titulos-compras text-center vcenter">
+
+		<div class="col-xs-3">
+			Producto
+		</div>
+		<div class="col-xs-3">
+			Precio de compra
+		</div>
+		<div class="col-xs-2">
+			Cantidad
+		</div>
+		<div class="col-xs-3">
+			Oferta
+		</div>
+		<div class="col-xs-1">
+			<span style="font-size: 180%; opacity: 0;" class="glyphicon glyphicon-remove"></span>
+		</div>
+
+	</div>
+	<div ng-repeat="proveedor in productosPedido">
+		<div class="row text-center barra-compras vcenter" ng-click="detallePedido($index);">
+			<div class="col-xs-3">
+				<span class="marca">{{proveedor.proveedor}}</span>
+			</div>
+			<div class="col-xs-3">
+				Costo de entrega <br>
+				$0.00
+			</div>
+			<div class="col-xs-2">
+				Cancelación <br>
+				No permitido
+			</div>
+			<div class="col-xs-3">
+				Monto mínimo <br>
+				$100.00
+			</div>
+			<div class="col-xs-1">
+				<span style="color: red; font-size: 180%" class="glyphicon glyphicon-remove"></span>
+			</div>
+		</div>
+		<div id="bimbo{{$index}}">
+
+			<div class="row filas-compras text-center vcenter" ng-repeat="producto in proveedor.productos">
+				<div class="col-xs-3 columnas">
+					{{producto.producto}}
+				</div>
+				<div class="col-xs-3 columnas">
+					{{producto.precio}}
+				</div>
+				<div class="col-xs-2 columnas">
+					<img src="images/substract.svg" class="operation-icon" ng-click="producto.cantidad=producto.cantidad-1">
+					{{producto.cantidad}}
+					<img src="images/add.svg" class="operation-icon" ng-click="producto.cantidad=producto.cantidad+1">
+				</div>
+				<div class="col-xs-3 columnas">
+					Rebaja
+				</div>
+				<div class="col-xs-1 columnas">
+					<span style="color: red; font-size: 180%" class="glyphicon glyphicon-remove"></span>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<div class="footer-compras">
+		<div class="row margen">
+			<div class="col-xs-12">
+				<span class="total-text center-block">
+					<img src="images/cart.svg" class="operation-icon">
+					<span class="total-indicator">
+						<span class="indicator-number"> 10</span>
+					</span>
+					Total de la venta: $500.00
+				</span>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 text-center">
+				<button class="btn btn-info btn-sm btn-compras" ng-click="modalCompras();">Nuevo Proveedor</button>
+				<button class="btn btn-success btn-sm btn-compras" ng-click="modalConfirmar();">Enviar pedido</button>
+				<button class="btn btn-info btn-sm btn-compras" ng-click="modalAgregar();"><span class="fa fa-barcode"></span></button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modal-confirmar">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<h4>Confirmar Compra</h4>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<p>¿Quieres confirmar la compra por un total de $500.00 pesos?</p>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<button class="btn btn-danger" ng-click="modalConfirmarClose();">Cancelar</button>
+						<button class="btn btn-success" ng-click="modalExito();">Aceptar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modal-exito" data-keyboard="false" data-backdrop="static" ng-click="cerrar();">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<h4>Transacción Exitosa</h4>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 text-center">
+						<span class="glyphicon glyphicon-ok-sign exxito"></span><br>
+						<p>Tu pedido ha sido enviado</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

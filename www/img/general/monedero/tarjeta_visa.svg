@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17352.281 8280.062 262.188 168.048">
+    <defs>
+        <style>
+            .cls-1,.cls-3{fill:none}.cls-2{fill:url(#linear-gradient)}.cls-3{stroke:#333;opacity:.169}.cls-4,.cls-6{fill:#e4e4e4}.cls-4{opacity:.938}.cls-5{fill:#e3d4c7;opacity:.827}.cls-7{clip-path:url(#clip-path)}.cls-8{fill:#fff}.cls-9{filter:url(#Rectangle_1053)}
+        </style>
+        <linearGradient id="linear-gradient" x1=".173" x2=".857" y2="1.068" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#0a65b3"/>
+            <stop offset=".324" stop-color="#659dd0"/>
+            <stop offset=".448" stop-color="#85b7e5"/>
+            <stop offset="1" stop-color="#0554a2"/>
+        </linearGradient>
+        <filter id="Rectangle_1053" width="262.188" height="168.048" x="17352.281" y="8280.062" filterUnits="userSpaceOnUse">
+            <feOffset dx="1" dy="1"/>
+            <feGaussianBlur result="blur" stdDeviation="5"/>
+            <feFlood flood-opacity=".439"/>
+            <feComposite in2="blur" operator="in"/>
+            <feComposite in="SourceGraphic"/>
+        </filter>
+        <clipPath id="clip-path">
+            <path id="Path_938" d="M0-93.914h69.645v24.366H0z" class="cls-1" data-name="Path 938" transform="translate(0 93.914)"/>
+        </clipPath>
+    </defs>
+    <g id="Group_1831" data-name="Group 1831" transform="translate(17274.281 7433.324)">
+        <g class="cls-9" transform="translate(-17274.28 -7433.32)">
+            <rect id="Rectangle_1053-2" width="232.188" height="138.048" class="cls-2" data-name="Rectangle 1053" rx="9" transform="translate(17366.28 8294.06)"/>
+        </g>
+        <rect id="Rectangle_1054" width="231.269" height="137.822" class="cls-3" data-name="Rectangle 1054" rx="9" transform="translate(92.97 860.595)"/>
+        <rect id="Rectangle_1055" width="46.993" height="36.19" class="cls-4" data-name="Rectangle 1055" rx="9" transform="translate(252.503 880.29)"/>
+        <path id="Rectangle_1059" d="M0 0h37.811v7.716H0z" class="cls-5" data-name="Rectangle 1059" transform="translate(114.763 890.55)"/>
+        <path id="Rectangle_1060" d="M0 0h41.491v7.716H0z" class="cls-6" data-name="Rectangle 1060" transform="translate(114.763 941.479)"/>
+        <path id="Rectangle_1056" d="M0 0h41.491v7.716H0z" class="cls-6" data-name="Rectangle 1056" transform="translate(163.282 941.479)"/>
+        <path id="Rectangle_1057" d="M0 0h41.491v7.716H0z" class="cls-6" data-name="Rectangle 1057" transform="translate(210.402 941.479)"/>
+        <path id="Rectangle_1058" d="M0 0h41.491v7.716H0z" class="cls-6" data-name="Rectangle 1058" transform="translate(257.988 941.479)"/>
+        <g id="Group_1699" data-name="Group 1699" transform="translate(229.834 962.415)">
+            <g id="Group_1423" class="cls-7" data-name="Group 1423">
+                <g id="Group_1422" data-name="Group 1422">
+                    <path id="Path_937" d="M-54.734-2.783l.138.733-9.172 14.056a.153.153 0 0 0-.121-.028l-.058-14.712h-9.963q.174.176.958.792A6.2 6.2 0 0 1-71.645-.6 3.66 3.66 0 0 1-70.88.96l.056 18.714 7.224.052L-47.935-2.77zm50.469 22.315l-.184-1.432-1.365-20.954-7.03.009-.085.572-13.212 21.863 6.283-.019a1.655 1.655 0 0 1-.079-1.318l2.641-4.281 6.255-.106q0 .156.12 3.811a6.4 6.4 0 0 1-.139 1.882l6.795-.027zm-22.258-1.916q5-5.227-.7-9.707-.258-.2-3.308-2.176c-1.842-1.192-2.643-1.843-2.676-2.845C-33.253 1.5-31.453.377-28.374.855a10.153 10.153 0 0 1 5 2.478l.184-.018.885-4.75a12.8 12.8 0 0 0-4.261-2.008c-5.125-1.152-13.821.746-13.6 7.628q.112 3.456 3.777 5.154l.623.288c1.875.867 4.556 2.216 4.479 4.312-.11 2.961-6.486 2.454-10.006-.1l-1.494-1.173-.105 4.836c-.021.719 1.876 1.729 2.925 2.112 4.553 1.658 10.186 1.411 13.446-2zm-19.93 1.957q-.323-.358 0-1.3l7.339-20.6.427-.468-.01-.078-8.012-.02c0 .024-.013.038-.041.043a3.451 3.451 0 0 1-.209 1.734l-6.655 19.166a3.343 3.343 0 0 1-.939 1.53zm34.959-9.459l.01.078-3.584.011 3.178-5.389z" class="cls-8" data-name="Path 937" transform="translate(73.91 3.757)"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

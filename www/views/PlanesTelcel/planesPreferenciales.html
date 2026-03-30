@@ -1,0 +1,29 @@
+<style>
+    .marginView{
+        margin-top: 65px;
+    }
+
+    @media only screen and (min-width: 1010px) {
+        .marginView{
+           margin-top: 100px;
+        }
+    }
+
+    </style>
+<div style="overflow-y: hidden;height: 100%;overflow-x: hidden;">
+    <div class="row">
+        <div class="col-xs-10 col-xs-offset-1 marginView" style="font-size:1.35em;text-align:center;color:#145798;padding-top: 3vh;color: #222a61;"></div>
+    </div>
+    <div class="row" style="font-size:1.3em;text-align:center;color:#1A233A;margin-top:20%;" ng-if="!showProx">
+            <div class="col-xs-10 col-xs-offset-1" style="color: #222a61;"><b>¿De qué estado nos visitas?</b><br><br>
+                 <select ng-model="selected.idEstado" ng-options="item as item.estado for item in ciudades" ng-change="validarEstado();" style="width: 100%;text-align-last:center;height: 2em;border-radius: 5px;background: #b2ddcf;color: #262c65;">
+                       <option value="">-Seleccionar-</option>
+                 </select>
+            </div>
+     </div>
+     <div class="row" style="font-size:1.4em;text-align:center;color:#1A233A;margin-top:20%;" ng-if="showProx">
+            <div class="col-xs-10 col-xs-offset-1">
+                    <img src="img/telcel/mapa_telcel.svg">
+            </div>
+     </div>
+</div>

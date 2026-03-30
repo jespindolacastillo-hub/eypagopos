@@ -1,0 +1,174 @@
+<Style>
+.fondoLogin
+{
+	color: #231f20;
+}
+input[type="file"] {
+    display: none;
+}
+#map{ height: 100%; }
+</Style>
+
+<div class="row fondoLogin" Style="margin:0px;">
+	<section class="main">
+		<div class="col-xs-12 pantallas" Style="height: 80vh;">
+		</div>
+		<div class="col-xs-12 pantallas animated fadeInRight" id="bienvenidoPerfil" Style="display:none;">
+      <div class="col-xs-12 text-center" style="margin: 3.5vh 0 4vh;">
+				<img src="img/registro/logo.svg" class="logo-bienvenido">
+			</div>
+			<div class="col-xs-12 text-center text-bienvenido-titulo">
+				<span>¡Bienvenido!</span>
+			</div>
+			<div class="col-xs-8 col-xs-offset-2 text-center text-bienvenido">
+				Personaliza tu perfil
+			</div>
+			<div class="col-xs-12 content-labelPerfil">
+				<label class="circle-bienvenido text-center">1</label>
+				<label class="text-bienvenido">&nbsp;Nombre de Tienda</label>
+			</div>
+			<div class="col-xs-12" Style="padding:0px;">
+				<input type="text" class="input-bienvenido" ng-model="perfil.nombreTienda" placeholder="Nombre de Tienda"/>
+			</div>
+			<div class="col-xs-12 content-labelPerfil">
+				<label class="circle-bienvenido text-center">2</label>
+				<label class="text-bienvenido">&nbsp;Tipo de Negocio</label>
+			</div>
+			<div class="col-xs-12" Style="padding:0px;">
+				<select class="inputLogin input-bienvenido" ng-model="perfil.tipoNegocio" ng-options="option.value for option in tipoNegocios track by option.idNegocio">
+				</select>
+			</div>
+			<div ng-if="perfil.tipoNegocio.idNegocio == 'otro'" Style="padding:0px;" class="col-xs-12">
+				<input type="text" class="input-bienvenido" ng-model="perfil.tipoNegocioOtro" placeholder="Otro Tipo de Negocio"/>
+			</div>
+			<div class="col-xs-12 content-labelPerfil">
+				<label class="circle-bienvenido text-center">3</label>
+				<label class="text-bienvenido">&nbsp;Foto de Perfil (Opcional)</label>
+			</div>
+			<div class="col-xs-4 col-xs-offset-4" Style="margin-top:2vh; margin-bottom:0; padding:0 5px;">
+				<label ng-if="!perfil.previewFoto" ng-click="abriCamara()" class="fondo_foto_perfil text-center">
+					Imagen<br>
+          <img src="img/perfil/camera_blanco.svg" style="width: 10vw;margin-top: 1vh;">
+				</label>
+				<label ng-if="perfil.previewFoto" ng-click="abriCamara()" class="preview_foto_perfil text-center" ng-style="perfil.styleFotoPerfil">
+				</label>
+			</div>
+		</div>
+		<div class="col-xs-12 pantallas animated fadeInRight" id="ubicacion" Style="display:none; padding:0px 0px 10vh 0px">
+			<div class="col-xs-12 text-direccion " Style="margin: 11vh 0 0;">
+				Dirección de Tienda
+			</div>
+			<div class="col-xs-12 text-center content-map">
+				<div ng-if="viewMapa" id="map"></div>
+				<div ng-if="!viewMapa" class="text-center col-xs-12">
+					<h3 Style="color:#FFF">No se pudo encontrar la geolocalización</h3>
+					<button class="btn btn-md btn-info" ng-click="recargaMapa()">Reintentar</button>
+				</div>
+			</div>
+			<div class="col-xs-6" Style="padding:0px; margin-top:2vh;font-size: 0.8em;">
+				<div class="form-group" id="content-direccion">
+					<label class="control-label col-xs-4" Style="margin-top:3.3vh" for="calle">Calle:</label>
+					<div class="col-xs-8" Style="padding-right:0px; margin-top:3vh">
+						<input type="text" ng-model="direccionTienda.calle" name="calle" ng-focus="scrollTopInput('direccion')" class="input-ubicacion text-center" placeholder="Calle" />
+					</div>
+					<label class="control-label col-xs-4" Style="margin-top:3.3vh" for="numero">Número:</label>
+					<div class="col-xs-8" Style="padding-right:0px; margin-top:3vh">
+						<input type="text" ng-model="direccionTienda.numeroExt" name="numero" ng-focus="scrollTopInput('direccion')" class="input-ubicacion text-center" placeholder="Número" />
+					</div>
+					<label class="control-label col-xs-4" Style="margin-top:3.3vh" for="colonia">Colonia:</label>
+					<div class="col-xs-8" Style="padding-right:0px; margin-top:3vh">
+						<input type="text" ng-model="direccionTienda.colonia" name="colonia" ng-focus="scrollTopInput('direccion')" class="input-ubicacion text-center" placeholder="Colonia" />
+					</div>
+				</div>
+			</div>
+			<div class="col-xs-6" Style="padding:0px; margin-top:2vh;font-size: 0.8em;">					<div class="form-group">
+					<label class="control-label col-xs-4" Style="padding-left:5px; margin-top:3.3vh" for="cp">CP:</label>
+					<div class="col-xs-8" Style="padding-left:0px; margin-top:3vh">
+						<input type="number" ng-model="direccionTienda.cp" name="cp" ng-focus="scrollTopInput('direccion')" class="form-control input-ubicacion text-center" placeholder="Código Postal" />
+					</div>
+					<label class="control-label col-xs-4" Style="padding-left:5px; margin-top:3.3vh" for="ciudad">Ciudad:</label>
+					<div class="col-xs-8" Style="padding-left:0px; margin-top:3vh">
+						<input type="text" ng-model="direccionTienda.ciudad" name="ciudad" ng-focus="scrollTopInput('direccion')" class="form-control input-ubicacion text-center" placeholder="Ciudad" />
+					</div>
+					<label class="control-label col-xs-4" Style="padding-left:5px; margin-top:3.3vh" for="estado">Estado:</label>
+					<div class="col-xs-8" Style="padding-left:0px; margin-top:3vh">
+						<input type="text" ng-model="direccionTienda.estado" name="estado" ng-focus="scrollTopInput('direccion')" class="form-control input-ubicacion text-center" placeholder="Estado" />
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xs-12" Style="height: 3vh; margin-top:2vh;">
+			<div class="col-xs-2 col-md-1">
+				<!-- <img src="img/registro/logo_nuevo.svg" width="100%" class="img-perfil-logo"> -->
+			</div>
+			<div class="col-xs-4 col-xs-offset-2 col-md-4 col-md-offset-3 text-center">
+				<label class="point_vm_pantalla" ng-repeat="pantalla in pantallas" ng-class="(pointPantalla == $index )?'active':''"></label>
+			</div>
+		</div>
+		<div class="col-xs-12" Style="bottom: 0px; position: inherit; height: 14vh; padding-top:8px;">
+			<div class="col-xs-5 col-xs-offset-1 button-cancel-modal" ng-if="activeMasTarde">
+				<button type="button" ng-click="masTarde()" class="btn btn-block btn-cancel-modal" Style="height:7vh;">MAS TARDE</button>
+			</div>
+			<div class="button-success-modal" ng-class="activeMasTarde?'col-xs-5':'col-xs-6 col-xs-offset-3'">
+				<button type="button" class="btn btn-success-modal btn-block" ng-click="guardarDatos()" Style="height:7vh;">{{textoGuardarFinalizar}}</button>
+			</div>
+		</div>
+	</section>
+</div>
+
+<div class="modal fade" id="modal-descargarApp" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div id="impreTPV" class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+        </div>
+      </div>
+      <div>
+      <div style="padding: 15px;">
+        <h6 class="modal-title textoTitulo " id="myModalLabel">BAJA LA APLICACIÓN EN TU</h6>
+        <h6 class="modal-title textoTitulo " id="myModalLabel">TELÉFONO PARA CAMBIAR</h6>
+        <h6 class="modal-title textoTitulo " id="myModalLabel">LA FOTO DE PERFIL</h6>
+      </div>
+      <div class="modal-header text-center">
+        <button type="button" class="close"><img src="img/{{$root.proyect}}/iconos_header/descarga_icon.svg" width="60"></button>
+      </div>
+      <br>
+      <div class="form-group">
+        <div class="col-xs-10 col-xs-offset-1">
+        <input type="number" ng-model="numeroDescargaApp" class="form-control inputsCierraVenta" placeholder="Número de celular"/>
+        </div>
+      </div>
+            <br>
+            <br>
+        <div  class="row" style="text-align: center;">
+          <div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+            <div class="col-xs-6">
+                <button class="btn btn-primary blue" data-dismiss="modal" style="height: 35px;width: 100%; margin: 10px 0 0 0; background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;border-color: #be1e2d;letter-spacing: 2px;">CANCELAR</button>
+            </div>
+            <div class="col-xs-6">
+                <button class="btn btn-primary blue" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;letter-spacing: 2px;" ng-click="solicitarDescargaApp();$event.stopPropagation();$event.preventDefault();">ENVIAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var market;
+var map;
+function initMap() {
+	console.log("INICIALIZA MAPA");
+	var myOptions = {
+		zoom: 10,
+		mapTypeId: google.maps.MapTypeId.ROADMAP,
+		center: {lat: 59.327, lng: 18.067},
+		scrollwheel:false
+    }
+
+	map = new google.maps.Map(
+			document.getElementById('map'), myOptions);
+}
+</script>

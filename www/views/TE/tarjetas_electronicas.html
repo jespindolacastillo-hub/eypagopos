@@ -1,0 +1,74 @@
+<style>
+.PsPlaceholder {
+    background-color: #ffffff;
+    color: var(--css-color-princilarDos);
+    text-align: left !important;
+}::-webkit-input-placeholder{
+    text-align: left !important;
+}
+.referenciaInput {
+    border-radius: 4px;
+    height: 45px;
+}
+</style>
+
+<div ng-if="viewFormTE" ng-init="getHeightFormulario();" class="col-xs-12 content-generalTA" style="background-color: #f2f2f6;padding: 0;overflow-x: hidden;overflow-y: auto;padding-bottom: 25px;" ng-style="{'height':heightFormulario}">
+    <ng-include src="'includes/bannerSaldos.html'"></ng-include>
+
+    <div class="row" style="background-color: #fff;">
+      <div class="col-xs-4 col-xs-offset-4" style="padding: 0.5vh 1vw;">
+              <img src="{{imgCarrier}}" style="max-height:13vh;">
+      </div>
+    </div>
+    <div class="col-xs-12 content-FormTA" ng-style="$root.publicidadActiva ? {'height':'59vh'}:{'height':'63vh'}">
+      <div class="col-xs-12" style="margin-top:3vh;text-align: center;">
+        <div class="col-xs-6" style="border-right: solid 0.5px;">Total
+          <span style="font-size: x-large;" class="colorGeneralTerciario">{{objTarjeta.Costo | currency}}</span>
+        </div>
+        <div class="col-xs-6">Comisión
+          <span style="font-size: x-large;" class="colorGeneralTerciario">{{objTarjeta.Comision | currency}}</span>
+        </div>
+      </div>
+      <div class="col-xs-12" style="margin-top:3vh;">
+        <input maxlength="10" ng-maxlength="10" confirminput="false" returnvalue="true" bencriptado="false" type="tel" ng-model="ventaTE.phoneTE" class="PsPlaceholder input-te form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput" placeholder="Número de celular" my-enter="positionId('phoneConfirm')" onkeypress="return ((event.charCode >= 48 && event.charCode <= 57) && ( this.value.length < 10 ))"
+        style="text-align: left;padding-left: 14px;height: 40px;">
+      </div>
+      <div class="col-xs-12" style="margin-top:3vh;">
+            <input maxlength="10" ng-maxlength="10" confirminput="false" returnvalue="true" bencriptado="false" type="tel" ng-model="ventaTE.phoneConfirmTE" class="PsPlaceholder input-te form-control ng-untouched ng-valid ng-dirty ng-valid-number ng-pristine referenciaInput" id="phoneConfirm" my-enter="positionId('selectMonto')" placeholder="Confirmar celular" onkeypress="return ((event.charCode >= 48 && event.charCode <= 57) && ( this.value.length < 10 ))"
+            style="text-align: left;padding-left: 14px;height: 40px;">
+      </div>
+      
+      <div class="col-xs-12" style="margin-top:3vh;">
+        <input confirminput="false" returnvalue="true" bencriptado="false" type="email" ng-model="ventaTE.email"
+          class="PsPlaceholder input-te form-control ng-untouched ng-valid ng-dirty ng-valid-email ng-pristine referenciaInput"
+          placeholder="Email"
+          style="text-align: left;padding-left: 14px;height: 40px;">
+      </div>
+      <div class="col-xs-12" style="margin-top:3vh;">
+        <input confirminput="false" returnvalue="true" bencriptado="false" type="email" ng-model="ventaTE.confirmEmail"
+          class="PsPlaceholder input-te form-control ng-untouched ng-valid ng-dirty ng-valid-email ng-pristine referenciaInput"
+          placeholder="Confirmar email"
+          style="text-align: left;padding-left: 14px;height: 40px;">
+      </div>
+    </div>
+  </div>
+  <div ng-if="viewFormTE" class="col-xs-12 text-center botonesTE" style="padding: 0px;background-color: #f2f2f6;">
+    <div class="col-xs-6" style="padding: 5px;">
+        <button class="btn btnCancelarRojo blue btnEstiloServicioTEPSTA" ng-click="goMosaicoTE()" ng-disabled="disabledTE" >Cancelar</button>
+    </div>
+    <div class="col-xs-6" style="padding: 5px;">
+        <button class="btn btnAceptarAzul blue btnEstiloServicioTEPSTA" ng-disabled="disabledTE" ng-click="generatePaymentElectronicCards();$event.stopPropagation();$event.preventDefault();">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<!--Mosaico-->
+<div ng-if="!viewFormTE" class="row" style="margin-top:1vh;height: 86vh;overflow-y: scroll;padding: 15px;">
+  <ng-include src="'includes/bannerSaldos.html'"></ng-include>
+  <div class="col-xs-4" style="padding: 0;text-align: center;padding: 10px;border: 1px solid #E4E4E4;" ng-repeat="catalogTarjeta in $root.carte_electronic">
+    <img class="img-responsive center-block" style="height:13vh;" src="img/general/te/{{catalogTarjeta.SKU}}.svg" ng-click="addToSaleTarjetaE({{catalogTarjeta}});$event.stopPropagation();$event.preventDefault();">
+    <span style="font-size: small;">{{catalogTarjeta.Costo | currency}}</span>
+  </div>
+</div>
+
+<ng-include src="'modal/catalogoTA.html'"></ng-include>

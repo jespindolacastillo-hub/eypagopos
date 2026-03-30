@@ -1,0 +1,150 @@
+<style>
+.labelLogin, .bienvenidoLogin, .recuperaLogin
+{
+	color: #231f20;
+}
+.container{
+	top:0;
+}
+
+::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+    font-style: italic;
+}
+:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+   font-style: italic;
+}
+::-moz-placeholder { /* Mozilla Firefox 19+ */
+   font-style: italic;
+}
+:-ms-input-placeholder { /* Internet Explorer 10-11 */
+   font-style: italic;
+}
+::-ms-input-placeholder { /* Microsoft Edge */
+   font-style: italic;
+}
+.containerHeaderSecond
+{
+	background-color: var(--css-color-princilarDos);
+}
+</style>
+
+<div class="fondoLogin" Style="min-height: 100vh; padding:0;">
+	<div class="row" Style="padding: 5% 0;">
+		<div class="col-xs-3 col-xs-offset-1 col-md-2 centrado_vertical">
+			<img src="img/registro/logo.svg" class="img-responsive">
+		</div>
+		<div class="col-xs-5 text-center titulo_registro">
+			Registro
+		</div>
+	</div>
+	<section class="main container">
+		<div class="col-xs-12 containerHeaderSecond" Style="min-height: 10vh;">
+			<div class="col-xs-1 col-xs-offset-1 back-registro text-right" ng-click="cancelServiceRegister();$event.stopPropagation();$event.preventDefault();">
+				<img src="img/registro/back_registro.svg" style="height:3vh">
+			</div>
+			<div class="col-xs-6 col-xs-offset-4 header_registro1">
+				<span>* Campos obligatorios</span>
+			</div>
+		</div>
+			<div class="col-xs-12" ng-class="isTPV ?'registro_margen_tpv':'registro_margen'" ng-show="validatePhone">
+				<div class="col-xs-12 col-sm-6" ng-class="isTPV ?'':'content_input_registro'">
+					<label  class="label_registro">Celular (10 Dígitos)<span class="obligatorio_form">*</span></label>
+					<input ng-model="registro.celular" id="celular" ng-focus="scrollTopRegistro('celular')" type="tel" class="form-control input_registro" placeholder="10 Dígitos" />
+				</div>
+				<div class="col-xs-12 text-center" style="padding: 0 10vw;">
+					<div class="col-xs-12 col-sm-6 col-sm-offset-3">
+						<button class="btn btn-block btn-success-arcus" ng-click="validateInvitation(); $event.stopPropagation(); $event.preventDefault();">CONTINUAR</button>
+					</div>
+				</div>
+			</div>
+			<div class="col-xs-12" ng-class="isTPV ?'registro_margen_tpv':'registro_margen'" ng-show="!validatePhone">
+				<div class="col-xs-12 col-sm-6" ng-class="isTPV ?'':'content_input_registro'">
+					<label class="label_registro">Usuario<span class="obligatorio_form">*</span></label>
+					<input ng-model="registro.usuario" id="usuario" ng-focus="scrollTopRegistro('usuario')" class="form-control input_registro" placeholder="Usuario" />
+				</div>
+				<div class="col-xs-12 col-sm-6" ng-class="isTPV ?'':'content_input_registro'">
+					<label  class="label_registro">Contraseña<span class="obligatorio_form">*</span></label>
+					<input ng-if="!registro.viewPass" ng-model="registro.pass" id="password" ng-focus="scrollTopRegistro('password')" type="password" class="form-control input_registro" placeholder="Mínimo 6 caracteres" />
+					<input ng-if="registro.viewPass" ng-model="registro.pass" id="password" ng-focus="scrollTopRegistro('password')" type="text" class="form-control input_registro" placeholder="Mínimo 6 caracteres" />
+					<img ng-if="registro.viewPass" ng-click="verPasswordRegistro(false)" src="img/registro/hide_password.svg" class="view-password" width="20px" height="auto" />
+					<img ng-if="!registro.viewPass" ng-click="verPasswordRegistro(true)" src="img/registro/show_password.svg" class="view-password" width="20px" height="auto" />
+				</div>
+				<div class="col-xs-12 col-sm-6" ng-class="isTPV ?'':'content_input_registro'">
+					<label  class="label_registro">Correo Electrónico<span class="obligatorio_form">*</span></label>
+					<input ng-model="registro.email" id="email" ng-focus="scrollTopRegistro('email')" type="text" class="form-control input_registro" placeholder="correo@example.com" />
+				</div>
+				<div class="col-xs-12 col-sm-6" ng-class="isTPV ?'':'content_input_registro'" ng-show="showinputInvitacion">
+					<label  class="label_registro">Código de invitación</label>
+					<input ng-model="registro.invitacion" id="invitacion" ng-focus="scrollTopRegistro('invitacion')" type="text" class="form-control input_registro" placeholder="Código de invitación" />
+				</div>
+				<div class="col-xs-12 text-center" style="margin-top: 5%;">
+					<div class="col-xs-12 col-sm-6 col-sm-offset-3 footer_registro">
+						<input type="checkbox" id="terminos" name="terminos" ng-model="registro.terminos"/> Acepto los <a href="javascript:void(0)" ng-click="modalTerminosCondiciones();" Style="text-decoration: underline; color: #000;">Términos y Condiciones</a> de <span Style="font-weight:bold">EyPago Pos</span>
+					</div>
+				</div>
+				<div class="col-xs-12 text-center" style="padding: 0 10vw;">
+					<div class="col-xs-12 col-sm-6 col-sm-offset-3">
+						<button class="btn btn-block btn-success-arcus" ng-click="getTokenRegister(); $event.stopPropagation(); $event.preventDefault();">CREAR USUARIO</button>
+					</div>
+				</div>
+			</div>
+	</section>
+</div>
+
+
+<!-- Modal de validación por sms-->
+<div class="modal fade" id="verificacionSMS" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" style="z-index: 1000!important;" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="row" Style="margin:0; padding:17px">
+				<div class="col-xs-12" >
+					<button type="button" class="btn-cancel-validar pull-left" data-dismiss="modal" aria-label="Close"><span aria-hidden="true" Style="color:#01405D; font-size:1em">Cancelar</span></button>
+				</div>
+				<div class="col-xs-4 col-xs-offset-4" Style="margin-top:2vh; padding:0">
+					<img src="./img/header_movil/conformacion_mensaje.svg" class="img-responsive">
+				</div>
+				<div class="col-xs-12 text-center" Style="margin-top:2vh">
+					<p Style="font-size: 1.4em; color:#01405D; display:inline-block">Se ha enviado un código por SMS y correo electrónico para confirmar tu cuenta</p>
+				</div>
+				<div class="col-xs-6 col-xs-offset-3 text-center" Style="margin-top:1.4vh">
+					<span Style="font-size: 1.8em; color:#AFAFB0; display:inline-block;">{{registro.celular}}</span>
+				</div>
+				<div class="col-xs-10 col-xs-offset-1" Style="margin-top:2vh; margin-bottom:3vh;">
+					<input type="number" ng-model="registro.codigo" class="form-control input_registro" Style="text-align: center;" placeholder="Introduce Código" />
+				</div>
+				<div class="col-xs-6 col-xs-offset-3 text-center" Style="margin-bottom:2vh; padding:0;">
+					<span Style="font-size: 1.1em; color:#2196F3" ng-click="getTokenRegister(true);$event.stopPropagation();$event.preventDefault();">¿No te llegó el código?</span>
+				</div>
+				<div class="col-xs-10 col-xs-offset-1" Style="margin-bottom:2vh">
+					<button ng-show="!isVerificate" class="btn btn-block btn-vm-valida" ng-click="sendServiceRegister();$event.stopPropagation();$event.preventDefault();">CONFIRMAR</button>
+					<button ng-show="isVerificate" class="btn btn-block btn-vm-valida" disabled="disabled">VERIFICANDO</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade in" id="modal-errorRegistro" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static" style="z-index: 1000;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="fuente_modelo">
+                <div style="padding: 15px;">
+
+                    <img src="img/general/restriccion.svg" class="img-responsive center-block " style="max-width: 25vw;margin-top: 2px;">
+                    <h6 class="modal-title ta_text " style="color: #6b6666;text-align: center;margin-top: 2px;font-size: 1.45em;">{{mensajeError}}</h6>
+                </div>
+            </div>
+
+            <div class="row" style="text-align: center;">
+				<div class="col-xs-12 text-center" style="margin-top: 10px; margin-bottom: 10px;">
+					<div class="col-xs-6 col-xs-offset-3">
+						<button class="btn btn-success-arcus" style="font-size: 1.45em;" data-dismiss="modal">ACEPTAR</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<ng-include src="'modal/general.html'"></ng-include>
+<ng-include src="'modal/registro.html'"></ng-include>

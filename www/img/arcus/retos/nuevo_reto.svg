@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8420.052 5520.3 353.801 211.9">
+    <defs>
+        <style>
+            .cls-1{clip-path:url(#clip-path)}.cls-2{fill:url(#linear-gradient)}.cls-3{fill:#f0f0f1;font-size:34px;font-family:NexaBold,Nexa Bold}
+        </style>
+        <clipPath id="clip-path">
+            <path id="Rectangle_427" d="M0 0h353.8v211.9H0z" data-name="Rectangle 427" transform="translate(96.6 738.3)"/>
+        </clipPath>
+        <linearGradient id="linear-gradient" x1=".566" x2="1.628" y1=".893" y2=".893" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#f05c30"/>
+            <stop offset=".165" stop-color="#e24a3f"/>
+            <stop offset=".292" stop-color="#d83c4b"/>
+            <stop offset="1" stop-color="#c62360"/>
+        </linearGradient>
+    </defs>
+    <g id="Group_642" data-name="Group 642" transform="translate(8324 4808)">
+        <g id="Group_639" class="cls-1" data-name="Group 639" transform="translate(-.548 -26)">
+            <path id="Path_303" d="M501.8 697.7L67.3 948.6l-38-65.8 434.5-250.9z" class="cls-2" data-name="Path 303" transform="translate(-71 37)"/>
+        </g>
+        <g id="Group_641" data-name="Group 641" transform="translate(-15.548 -20)">
+            <text id="NUEVO_RETO" class="cls-3" data-name="NUEVO RETO" transform="rotate(-30 1697.289 180.527)">
+                <tspan x="0" y="0">NUEVO RETO</tspan>
+            </text>
+        </g>
+    </g>
+</svg>

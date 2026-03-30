@@ -1,0 +1,111 @@
+<style>
+    .swiper-containerAyudaVentas {
+      width: 100%;
+      height: 100%;
+    }
+    .swiper-containerAyudaVentas .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      /* Center slide text vertically */
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      -webkit-align-items: center;
+      align-items: center;
+
+      /*height:200px;*/
+    }
+    .swiper-containerAyudaVentas .swiper-slide img{
+    	max-height:98%;
+    	max-width:98%;
+    }
+</style>
+<div class="modal fade" id="modalAyudaVentas" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+	<div class="modal-dialog modalAyuda" role="document" style="height:95%;">
+		<div id="modalAyudaContent" style="overflow:hidden;" class="text-center">
+
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close" style="opacity:1;font-size:30px;color:#fff;" onclick="swiperAyudaVentas.init();" ><img src="./img/ayuda/cerrar.svg" style="height: 30px;" /></button>
+
+			<div class="swiper-containerAyudaVentas">
+				<div class="swiper-wrapper">
+					<div class="swiper-slide ayudaSlide" >
+						<img ng-if="!isTPV" src="./img/ayuda/ventas/ventas1.png" />
+						<img ng-if="isTPV" src="./img/ayuda/ventas/ventas1_tpv.jpg" />
+					</div>
+					<div class="swiper-slide ayudaSlide">
+						<img ng-if="!isTPV" src="./img/ayuda/ventas/ventas2.png" />
+						<img ng-if="isTPV" src="./img/ayuda/ventas/ventas2_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide">
+						<img ng-if="!isTPV" src="./img/ayuda/ventas/ventas3.png" />
+						<img ng-if="isTPV" src="./img/ayuda/ventas/ventas3_tpv.png" />
+					</div>
+					<div class="swiper-slide ayudaSlide">
+						<img ng-if="!isTPV" src="./img/ayuda/ventas/ventas4.png" />
+						<img ng-if="isTPV" src="./img/ayuda/ventas/ventas4_tpv.png" />
+					</div>
+					<div ng-if="!isTPV" class="swiper-slide ayudaSlide">
+						<img ng-if="!isTPV" src="./img/ayuda/ventas/ventas5.png" />
+					</div>
+				</div>
+				<div class="paginacionNaranja swiper-paginationVentas"></div>
+				<div class="anteriorPaginacion" onClick="anteriorAyudaVentas()">Anterior</div>
+				<div class="siguientePaginacion" onClick="siguienteAyudaVentas()">Siguiente</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	var swiperAyudaVentas=null;
+
+	//$('#myModal').on('show.bs.modal',pintarAyuda);
+
+	function pintarAyudaVentas(){
+		if(swiperAyudaVentas==null){
+			setTimeout(function(){
+	            swiperAyudaVentas = new Swiper('.swiper-containerAyudaVentas', {
+	                pagination: '.swiper-paginationVentas',
+	                slidesPerView: 'auto',
+	                paginationClickable: true
+	            });
+	        },1000);
+		}else{
+			//swiperAyudaVentas.init();
+		}
+	}
+
+	function anteriorAyudaVentas(){
+		var i=indexAyudaVentas();
+		if(i>0){
+			$(".swiper-paginationVentas span").eq(i-1).trigger( "click" );
+		}
+	}
+
+	function siguienteAyudaVentas(){
+		var i=indexAyudaVentas();
+		if(i<$(".swiper-paginationVentas span").length-1){
+			$(".swiper-paginationVentas span").eq(i+1).trigger( "click" );
+		}else{
+			$("#modalAyudaVentas").modal("hide");
+			swiperAyudaVentas.init();
+		}
+	}
+
+	function indexAyudaVentas(){
+		var i=null;
+		$(".swiper-paginationVentas span").each(function( index ) {
+			if($( this ).hasClass("swiper-pagination-bullet-active")){
+				i=index;
+			}
+		});
+		return i;
+	}
+</script>

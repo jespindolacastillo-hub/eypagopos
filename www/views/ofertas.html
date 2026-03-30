@@ -1,0 +1,168 @@
+<!--INICIA WRAPPER-->
+<div class="wrapper">
+  <div class="contenido-ofertas wow fadeInUp topOfert cont-oferta" style="visibility: visible; animation-name: fadeInUp;">
+    <div class="row">
+		    <div class="col-xs-12">
+  			  <button class="btn btn-degrade btn-filtro-oferta pull-right" type="button" name="button" ng-click="openFiltroOferta()">
+            <img src="img/ofertas/icono-filtro.svg" class="pull-left"/>
+            <span class="pull-left">Filtros</span>
+          </button>
+			   </div>
+		</div>
+		<div class="container-fluid">
+      <div class="row">
+        <div id="cuponesc" class="col-xs-12">
+          <div class="col-xs-12 text-center" ng-show="arrayOfertas === null || arrayOfertas === undefined || arrayOfertas.length === 0">
+              <span class="sin-oferta">¡No se encontraron ofertas!</span>
+          </div>
+          <div class="col-xs-12 col-sm-6 marginOferta" ng-repeat="obj in arrayOfertas">
+            <div class="col-xs-12 container_oferta">
+              <div class="row" style="margin:0px;">
+    						<div class="col-xs-12" style="padding:0px">
+    							<img id="imgofer" class="img-responsive center-block"
+                    ng-src="{{dataDirectory + obj.ofertaDetallistaBean.ArchivoSmallBanner}}"
+                    onerror="var src=''+this.src;angular.element(this).scope().downloadImageOferta(src.substr(src.indexOf('ofertas')));this.src='images/no_encontrado.svg'">
+    						</div>
+  							<div class="col-xs-12 content-titulo-oferta">
+                  <span class="titulo-oferta">{{obj.ofertaDetallistaBean.cadena}}</span>
+                </div>
+                <div class="col-xs-12 content-descripcion-oferta">
+                  <span class="descripcion-oferta">{{obj.ofertaDetallistaBean.descripcion}}</span>
+                </div>
+                <div class="col-xs-12 contect-txt-oferta">
+                    <span class="txt-oferta pull-left">Válido hasta el {{obj.ofertaDetallistaBean.fechaFin}}</span>
+                    <span class="txt-oferta pull-right">Disponibles <strong class="txt-disponibles">{{obj.ofertaDetallistaBean.promociones.ofertasRestantes}}</strong></span>
+                </div>
+  						</div>
+              <div class="col-xs-5 text-center content-btn-oferta">
+                <label class="switch">
+                  <input type="checkbox" ng-model="obj.ofertaDetallistaBean.promociones.st"
+                    ng-true-value="4" ng-false-value="2"
+                    ng-change="changeEstatusOferta(obj)"
+                    ng-disabled="obj.ofertaDetallistaBean.promociones.st === 5 ||
+                    obj.ofertaDetallistaBean.promociones.st === 2 && obj.ofertaDetallistaBean.obligado === 1">
+                  <div class="slider-oferta round" ng-if="obj.ofertaDetallistaBean.promociones.st !== 5">
+                      {{obj.ofertaDetallistaBean.promociones.st | estatusLabel}}
+                  </div>
+                  <div class="slider-oferta round switch-disabled" ng-if="obj.ofertaDetallistaBean.promociones.st === 5">
+                      {{obj.ofertaDetallistaBean.promociones.st | estatusLabel}}
+                  </div>
+                </label>
+              </div>
+              <div class="col-xs-6 text-center content-btn-oferta pull-right">
+  							<button class="btn btn-mas-informacion" ng-click="openModalDetalleOferta(obj)">
+                  <span class="pull-left" aria-hidden="true" style="font-size: 1.5em;">?</span>
+                  <span class="pull-left txt-mas-informacion">Más información</span>
+                </button>
+              </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <!--TERMINA CONTENIDO-->
+
+    <!--COMIENZA FOOTER-->
+	<div class="footer-oferta hidden">
+		<div class="container">
+			<div class="row">
+				<div class="col-xs-4 text-center" ng-click="changeSectionOferta()">
+					<img src="img/ofertas/footer-icon-oferta.svg" class="img-footer"/>
+					<p class="txt-footer">Ofertas</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--TERMINA FOOTER-->
+</div>
+<!--TERMINA WRAPPER-->
+
+<!-- MENU LATERAL -->
+<div class="modal right fade" id="modal-filtroOferta" >
+    <div class="modal-dialog" ng-class="isTPV ? 'modal-dialog-TPV' : ''">
+        <div class="modalFiltro-generalContent">
+            <div class="modalFiltro-header">
+				<center>
+					<img src="img/{{$root.proyect}}/retos/icono_filtro.svg" />
+					Filtros
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				</center>
+            </div>
+
+            <div class="modalFiltro-body text-center" >
+				<div class="col-xs-10 col-xs-offset-1" Style="margin-bottom:1vh; padding: 0 1vw 1vh 1vw;">
+					<label class="label-filtro-orden" ng-class="(filtro.estado == 0)?'selected':''">
+						<p class="title-retos-orden">Todas</p>
+						<input type="radio" class="hidden" ng-model="filtro.estado" value="0" />
+					</label>
+				</div>
+				<div class="col-xs-5 col-xs-offset-1" Style="margin-bottom:1vh; padding: 0 1vw 1vh 1vw;">
+					<label class="label-filtro-orden" ng-class="(filtro.estado == 2)?'selected':''">
+						<p class="title-retos-orden">Activadas</p>
+						<input type="radio" class="hidden" ng-model="filtro.estado" value="2" />
+					</label>
+				</div>
+				<div class="col-xs-5" Style="margin-bottom:1vh; padding: 0 1vw 1vh 1vw;">
+					<label class="label-filtro-orden" ng-class="(filtro.estado == 4)?'selected':''">
+						<p class="title-retos-orden">Desactivadas</p>
+						<input type="radio" class="hidden" ng-model="filtro.estado" value="4" />
+					</label>
+				</div>
+
+				<div class="col-xs-12 text-center header-filtro">Fabricantes</div>
+				<div class="col-xs-5 col-xs-offset-1" Style="padding: 0 1vw 1vh 1vw;">
+					<label class="label-filtro" ng-class="(filtro.fabricante[0])?'selected':''">
+						<img src="img/{{$root.proyect}}/retos/todos.svg" class="img-filtro"/>
+						<p class="title-retos">Todos</p>
+						<input type="checkbox" class="hidden" ng-model="filtro.fabricante[0]" ng-change="selectAllFilter(2)"/>
+					</label>
+					<div style="clear:both;"></div>
+				</div>
+
+				<div class="col-xs-5" Style="padding: 0 1vw 1vh 1vw;" ng-repeat="fabricante in filtroFabricante" ng-class="(($index+1)%2 ==0)?'col-xs-offset-1':''">
+					<label class="label-filtro-fab" ng-class="(filtro.fabricante[fabricante.idFab])?'selected':''">
+						<img ng-src="{{fabricante.imgFab}}" class="img-filtro-fab"/>
+						<input type="checkbox" class="hidden" ng-model="filtro.fabricante[fabricante.idFab]" ng-change="checkFilterFab();" />
+					</label>
+					<div style="clear:both;"></div>
+				</div>
+
+                <div class="col-xs-10 col-xs-offset-1" style="padding: 5vh 0px 3vh 0px;">
+					<button class="btn btn-block btn-vm-valida"  ng-click="realizarFiltros();" >ACEPTAR</button>
+				</div>
+            </div>
+        </div></li></ul>
+    </div>
+</div>
+
+<!--MODAL DETALLE OFERTA-->
+<div class="modal fade" id="modal-detalle-oferta">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="mod_header">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title ta_text" id="myModalLabel" style="font-weight: bold;">Información de oferta</h4>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="row text-center">
+                    <div class="col-xs-12">
+                        <div class="row" style="margin: 1%;">
+                            <img class="img-responsive center-block"
+                                ng-src="{{dataDirectory + oferta.ofertaDetallistaBean.ArchivoTPV}}"
+                                onerror="var src=''+this.src;PluginOfertas.descargaImagenes(src.substr(src.indexOf('ofertas')),s3Config.bucket);this.src='images/no_encontrado.svg'" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--MODAL DETALLE OFERTA-->
+
+<ng-include src="'modal/general.html'"></ng-include>
+<ng-include src="'modal/ofertas.html'"></ng-include>

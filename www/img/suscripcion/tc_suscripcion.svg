@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185.235 185.235">
+    <defs>
+        <style>
+            .cls-1{fill:#242c61}.cls-2{fill:#fff}.cls-3{fill:#242c61}
+        </style>
+    </defs>
+    <g id="Group_14047" data-name="Group 14047" transform="translate(-437.383 -157.383)">
+        <circle id="Ellipse_118" cx="92.617" cy="92.617" r="92.617" class="cls-1" data-name="Ellipse 118" transform="translate(437.383 157.383)"/>
+        <circle id="Ellipse_119" cx="80.087" cy="80.087" r="80.087" class="cls-2" data-name="Ellipse 119" transform="translate(449.913 169.913)"/>
+        <g id="Group_14018" data-name="Group 14018" transform="translate(486.299 221.566)">
+            <path id="Path_250" d="M500.264 387.484a7.463 7.463 0 0 1-5.1-2.026l-27.013-25.6a7.383 7.383 0 1 1 10.13-10.744l21.919 20.751 40.46-39.165a7.381 7.381 0 1 1 10.253 10.621L505.42 385.4a7.188 7.188 0 0 1-5.156 2.084z" class="cls-3" data-name="Path 250" transform="translate(-465.858 -328.623)"/>
+        </g>
+    </g>
+</svg>

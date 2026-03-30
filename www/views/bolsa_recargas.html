@@ -1,0 +1,526 @@
+<div class="bolsas-container">
+  <div class="container-general-bolsa div-tabBolsa">
+      <div class="col-xs-10 col-xs-offset-1 text-center content-title-recarga">
+          <span class="title-recargas">Aquí encontrarás diferentes formas de hacer recargas a tu Monedero Electrónico</span>
+      </div>
+      <div class="col-xs-12 content-tarjetas">
+        <div ng-if="viewTarjetasMonedero && $root.sectionAddTA" class="col-xs-12 tarjeta-Addrecarga">
+          <div class="col-xs-10 text-center title-addTarjetas">
+            Agrega una tarjeta de Crédito ó Débito
+          </div>
+          <div class="col-xs-2 col-md-1" ng-click="modal_addTarjeta();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid hidden" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-12" ng-repeat="tarjeta in listTarjetas"  style="padding: 2vh 0 0 0;">
+            <div class="col-xs-5 col-md-2 col-md-offset-3 text-center" style="padding: 0; position:relative">
+              <img ng-if="tarjeta.empresa == 'Visa'" src="img/general/monedero/tarjeta_visa.svg" class="img-fluid" style="height:auto; width:100%;">
+              <img ng-if="tarjeta.empresa == 'MasterCard'" src="img/general/monedero/tarjeta_mastercard.svg" class="img-fluid" style="height:auto; width:100%;">
+              <img ng-if="tarjeta.status == 3" src="img/general/monedero/icono_validado_card.svg" class="img-fluid" style="height:30px; width:auto; position:absolute; top:-5px; right:-5px;">
+              <img ng-if="tarjeta.status == 2" src="img/general/monedero/icono_pendiente_card.svg" class="img-fluid" style="height:30px; width:auto; position:absolute; top:-5px; right:-5px;">
+              <img ng-if="tarjeta.status == 4" src="img/general/monedero/icono_rechazo_card.svg" class="img-fluid" style="height:30px; width:auto; position:absolute; top:-5px; right:-5px;">
+              <img ng-if="tarjeta.status == 5" src="img/general/monedero/icono_bloqueo_card.svg" class="img-fluid" style="height:30px; width:auto; position:absolute; top:-5px; right:-5px;">
+            </div>
+            <div class="col-xs-7" style="padding: 10px 0 10px 0;">
+              <div class="col-xs-10">
+                  <span class="text-sinTarjeta">{{tarjeta.alias}}</span>
+                  <span class="text-sinTarjeta">{{tarjeta.numTarjeta}}</span>
+              </div>
+              <div class="col-xs-12" >
+                <span ng-if="tarjeta.status == 3" class="text-status1Tarjeta">Tarjeta Verificada</span>
+                <span ng-if="tarjeta.status == 2" class="text-status2Tarjeta">Esperando Aprobación</span>
+                <a href="javascript:void(0)" ng-click="verRechazo(tarjeta.motivo)"><span ng-if="tarjeta.status == 4" class="text-status3Tarjeta">Rechazado</span></a>
+                <span ng-if="tarjeta.status == 5" class="text-status3Tarjeta">Bloqueado</span>
+              </div>
+            </div>
+          </div>
+          <div ng-if="viewAddCard && permisoMonedero" class="col-xs-12" style="padding: 0;">
+            <div class="col-xs-5 col-md-2 col-md-offset-3 text-center" style="padding: 0;">
+              <img src="img/monedero/icono-tarjeta.svg" class="img-fluid" style="height:auto; width:100%;">
+            </div>
+            <div class="col-xs-7" style="padding: 10px 0 10px 0;">
+              <div class="col-xs-10">
+                  <span class="text-sinTarjeta" ng-if="listTarjetas.length == 0">No tienes tarjetas asociadas</span>
+              </div>
+              <div class="col-xs-12" ng-click="$root.permisosSMSReceive(openAddCard);">
+                  <img src="img/monedero/icono-addTarjeta.svg" class="img-fluid" style="height:5vh; width:auto;"><span class="text-addTarjeta">Agregar tarjeta</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-md-6 col-md-offset-3 text-center" ng-if="permisoMonedero">
+            <button class="btn-recargaTarjeta btn btn-block" ng-disabled="disabledRecargaTarjeta" ng-click="recargaTarjeta()">RECARGA CON TU TARJETA</button>
+          </div>
+        </div>
+
+        <div ng-if="!viewTarjetasMonedero && $root.sectionAddTA" class="col-xs-12 tarjeta-Addrecarga">
+          <div class="col-xs-10 text-center title-addTarjetas">
+            Agrega una tarjeta de Crédito ó Débito
+          </div>
+          <div class="col-xs-2 col-md-1" ng-click="modal_addTarjeta();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid hidden" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1" style="padding: 0;">
+            <h3 class="text-center title-modal-monedero">Asegúrate de tener internet para poder usar esta opción y recargar tu monedero.</h3>
+          </div>
+        </div>
+
+        <div ng-if="$root.sectionPayNet" class="col-xs-12 col-md-6 tarjeta-recarga">
+          <div class="col-xs-10">
+              <img src="img/general/monedero/paynetOpenpay.svg" class="img-responsive" alt="Paynet" style="height:6vh; width:auto;"/>
+          </div>
+          <div class="col-xs-2" ng-click="modal_barreCode();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-12 text-center">
+            <h5 class="text-center acude-payNet" style="font-size: 1.0em;">Acude a cualquier:</h5>
+          </div>
+          <div class="col-xs-12 text-center containerReferenciasPaynet" style="margin-bottom: 1vh;">
+            <div class="col-xs-3 payNetOption seven">
+              <img src="img/general/monedero/referenciaPaynet/seven.svg" class="img-fluid" style="height:80%; width:80%;margin-top:6%;">
+            </div>
+            <div class="col-xs-3 payNetOption extra">
+              <img src="img/general/monedero/referenciaPaynet/extra.svg" class="img-fluid" style="height:100%; width:80%;margin-top:2%;">
+            </div>
+            <div class="col-xs-3 payNetOption ahorro">
+              <img src="img/general/monedero/referenciaPaynet/ahorro.svg" class="img-fluid" style="height:100%; width:100%;">
+            </div>
+            <div class="col-xs-3 payNetOption benavides">
+              <img src="img/general/monedero/referenciaPaynet/benavides.svg" class="img-fluid" style="height:100%; width:100%;">
+            </div>
+          </div>
+          <!--div class="col-xs-12 text-center containerReferenciasPaynet" style="margin-bottom: 3vh;">
+            <div class="col-xs-12 payNetOption">
+              <img src="img/general/monedero/referenciaPaynet/walmart.svg" class="img-fluid" style="height:100%; width:90%;padding-top:2%;padding-bottom:2%;">
+            </div>
+          </div-->
+          <div class="col-xs-12 text-center" style="margin-bottom: 1vh;">
+            <span class="refPaynet">Menciona el tipo de pago:
+              <p>"Paynet Openpay"</p>
+            </span>
+          </div>
+          <div class="col-xs-12 text-center">
+            <span class="refPaynet">*Referencia:</span>
+          </div>
+          <div class="col-xs-12 text-center">
+            <div id="bcTarget" class="hide" style="" ng-click="modal_barreCode();generate_barcode();$event.stopPropagation();$event.preventDefault();"></div>
+            <htmldiv content="bardCodeReference" class="col-centered" ng-click="generate_barcode();$event.stopPropagation();$event.preventDefault();" ></htmldiv>
+          </div>
+        </div>
+
+        <div ng-if="$root.sectionBancomer" class="col-xs-12 col-md-6 tarjeta-recarga">
+          <div class="col-xs-10">
+              <img src="img/logos_bancomer.svg" class="img-responsive" alt="Bancomer" style="height:6vh; width:auto;"/>
+          </div>
+          <div class="col-xs-2" ng-click="modal_Bancomer();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-12 text-center" ng-if="registroResp">
+            <h5 class="text-center num-ref">Número de  Referencia</h5>
+            <span class="refBBVA">{{registroResp}}</span>
+          </div>
+          <div class="col-xs-12 text-center">
+            <button class="btn-referenciaBBVA btn btn-block" ng-click="reference_deposito()">GENERAR REFERENCIA</button>
+          </div>
+        </div>
+
+         <!--Tarjeta Oxxo-->
+        <div ng-if="$root.sectionOxxo" class="col-xs-12 col-md-6 tarjeta-recarga">
+          <div class="col-xs-10">
+              <img src="img/oxxo_logo.svg" class="img-responsive" alt="oxxo" style="height:6vh; width:auto;"/>
+          </div>
+          <div class="col-xs-2" ng-click="modal_Oxxo();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 text-left" style="margin-top: 2vh;">
+            <p><span class="title-refBanorte">Datos para déposito: </span><br><span class="text-refBanorte"> {{cuentaOxxo.cuenta}}</span></p>
+          </div>
+          <div class="col-xs-12 text-center">
+            <button class="btn-referenciaBBVA btn btn-block" ng-click="goToReporteDepositoOxxo()">REPORTAR DEPÓSITO</button>
+          </div>
+        </div>
+
+        <!--Depositos Banorte-->
+        <div ng-if="$root.sectionBanorte" class="col-xs-12 col-md-6 tarjeta-recarga">
+          <div class="col-xs-10">
+              <img src="img/general/monedero/banortenew.svg" class="img-responsive" alt="Banorte" style="height:6vh; width:auto;"/>
+          </div>
+          <div class="col-xs-2" ng-click="modal_Banorte();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 text-left" style="margin-top: 2vh;">
+            <p><span class="title-refBanorte">*Cuenta: </span><span class="text-refBanorte"> {{$root.accountBanorte}}</span></p>
+            <p><span class="title-refBanorte">*CLABE: </span><span class="text-refBanorte"> {{$root.clabeBanorte}}</span></p>
+            <p><span class="title-refBanorte">*A Nombre de: </span><span class="text-refBanorte"> {{$root.accountBanorteName}}</span></p>
+            <p><span class="title-refBanorte">*Referencia: </span><span class="text-refBanorte"> {{$root.aliasDispositivoMacario}}</span></p>
+          </div>
+          <div class="col-xs-12 text-center">
+            <button class="btn-referenciaBBVA btn btn-block" ng-click="goToReporteDeposito()">REPORTAR DEPÓSITO</button>
+          </div>
+        </div>
+
+        <!--Depositos Bancomer Transferencias-->
+        <div ng-if="$root.sectionBancomerTransferencias" class="col-xs-12 col-md-6 tarjeta-recarga">
+          <div class="col-xs-10">
+              <img src="img/monedero/bancomer.svg" class="img-responsive" alt="BancomerTransferencias" style="height:6vh; width:auto;"/>
+          </div>
+          <div class="col-xs-2" ng-click="modal_BBVA();">
+            <img src="img/{{$root.proyect}}/header/ayuda_brocheta.svg" class="img-fluid" style="height:5vh; width:auto;">
+          </div>
+          <div class="col-xs-10 col-xs-offset-1 text-center" style="margin-top: 2vh;">
+            <p><span class="title-refBanorte">*Cuenta: </span><span class="text-refBanorte"> {{$root.accountBBVA}}</span></p>
+            <p><span class="title-refBanorte">*CLABE: </span><span class="text-refBanorte"> {{$root.clabeBBVA}}</span></p>
+            <p><span class="title-refBanorte">*A Nombre de: </span><span class="text-refBanorte"> {{$root.accountBBVAName}}</span></p>
+            <p><span class="title-refBanorte">*Referencia: </span><span class="text-refBanorte"> {{$root.aliasDispositivoMacario}}</span></p>
+          </div>
+          <div class="col-xs-12 text-center content-btnRef">
+            <button class="btn-referenciaBBVA btn btn-block" ng-click="goToReporteDeposito()">REPORTAR DEPÓSITO</button>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </div>
+
+    <!-- MODAL OXXO -->
+      <div class="modal fade" id="Help_Oxxo" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+        <div class="modal-content modal-dialog">
+          <div class="modalV2-generalContent">
+            <div class="modalV2-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+
+            <div class="modalV2-body modalPayNet" id="alertModalContent">
+               <div class="row text-center">
+                 <div class="col-xs-12">
+                     <img src="img/general/monedero/saldo_be_vm.svg" alt="Responsive image" height="80vh">
+                 </div>
+               </div>
+               <br>
+              <div class="row">
+                  <div class="col-xs-12">
+                      <ul style="list-style-type: none; padding-left:10%;">
+                        <li><span class="badge-vm">1. </span><strong> Acude a cualquier:</li>
+                      </ul>
+                      <div class="row text-center">
+                         <div class="col-xs-12">
+                           <img src="img/oxxo_logo.svg" alt="Responsive image" height="40vh">
+                         </div>
+                      </div>
+                    <br>
+                      <ul style="list-style-type: none; padding-left:10%;">
+                        <li><span class="badge-vm">2. </span> <strong> Indica al cajero que realizarás un depósito a tarjeta Banorte.</li>
+                        <li><span class="badge-vm">3. </span> <strong> Proporciona los 16 dígitos de la tarjeta: <b style="color:#222a61;">{{cuentaOxxo.cuenta}}</b> A NOMBRE DE {{cuentaOxxo.nombre}} y la REFERENCIA {{idTienda}}.</li>
+                        <li><span class="badge-vm">4. </span> <strong> Indica el monto a recargar en tu monedero.</li>
+                        <li><span class="badge-vm">5. </span> <strong> La operación tiene una comisión  operada por Oxxo, ajena a VM de <b style="color:#222a61;">$10.00</b> (Sujeta a cambios).</li>
+                        <li><span class="badge-vm">6. </span> <strong> Pide tu ticket y verifica que el monto sea correcto, también verifica que contenga el número de autorización.</li>
+                        <li><span class="badge-vm">7. </span> <strong> Regresa a VM Móvil y <b style="color:#222a61;">reporta tu depósito Oxxo</b>, ingresando el monto y número de autorización.</li>
+                        <li><span class="badge-vm">8. </span> <strong> Horario de aplicación VM: Cada 30 minutos de 8:00 a 19:00 hrs.</li>
+                        <li><span class="badge-vm">9. </span> <strong> Horario de recepción en Oxxo: Lun-Dom de 8am a 8pm.</li>
+                      </ul>
+                      <h3 style="padding-left:5%;font-weight:bold;">Nota:</h3>
+                      <p class="colorGeneral" style="padding-left:5%; ">La referencia es válida para un solo ticket/depósito.</p><hr><br>
+                      <p class="colorGeneral" style="padding-left:5%; ">Gracias  por usar {{$root.nameCompany}}. Para cualquier duda favor de comunicarse al  {{$root.numberCompany}} </p>
+                  </div>
+              </div>
+            </div>
+
+            <div class="modalV2-footer" style="text-align:center;">
+                  <div ng-show="!isTPV" class="chat-button">
+                    <center>
+                        <button class="btn  btn-primary" style="height: 35px;width: 100%;background-color: #be1e2d;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;border-color: #be1e2d;letter-spacing: 2px;" data-dismiss="modal">CERRAR</button>
+                    </center>
+                  </div>
+                  <div ng-show="isTPV" class="chat-button">
+                    <center>
+                        <button class="btn  btn-primary btnAceptarAzul" data-dismiss="modal" style="margin-bottom:10px;">CERRAR</button>
+                        <button class="btn btnCancelarRojo btn-block margin-bottom-0" ng-click="referenciaOxxo()" style="font-weight:bold;"><i class="fa fa-file" aria-hidden="true"></i> <span> IMPRIMIR </span></button>
+                    </center>
+                  </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL BANORTE -->
+        <div class="modal fade" id="Help_Banorte" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+          <div class="modal-content modal-dialog">
+            <div class="modalV2-generalContent">
+              <div class="modalV2-header text-center">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+              </div>
+
+              <div class="modalV2-body modalPayNet" id="alertModalContent">
+                 <div class="row text-center">
+                   <div class="col-xs-12">
+                       <p>REFERENCIA DE PAGO</p>
+                       <img src="img/general/monedero/saldo_be_vm.svg" alt="Responsive image" height="80vh">
+                   </div>
+                 </div>
+                 <br>
+                 <div class="row text-center">
+                    <div class="col-xs-12">
+                      <img src="img/general/monedero/banortenew.svg" alt="Responsive image" height="50vh">
+                    </div>
+                 </div>
+               <hr><br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <ul style="list-style-type: none; padding-left:10%;">
+                          <li><span class="badge-vm">1. </span><strong> Imprime el Ticket si es posible.</li>
+                          <li><span class="badge-vm">2. </span> <strong> Entrega al cajero el ticket ó la siguiente información: CUENTA: {{$root.accountBanorte}}, A NOMBRE DE {{$root.accountBanorteName}} y la REFERENCIA {{idTienda}}.</li>
+                          <li><span class="badge-vm">3. </span> <strong> Realiza tu depósito en efectivo.</li>
+                          <li><span class="badge-vm">4. </span> <strong> Reporta tu depósito.</li>
+                          <li><span class="badge-vm">5. </span> <strong> Horario de aplicación VM: Cada 30 minutos de 8:00 a 19:00 hrs.</li>
+                          <li><span class="badge-vm">6. </span> <strong> Se descontará la comisión bancaria.</li>
+                          <li><span class="badge-vm">7. </span> <strong> Conserva tu comprobante </li>
+                        </ul>
+                        <p class="colorGeneral" style="padding-left:5%; ">Gracias  por usar {{$root.nameCompany}}. Para cualquier duda favor de comunicarse al  {{$root.numberCompany}} </p>
+                    </div>
+                </div>
+              </div>
+
+              <div class="modalV2-footer" style="text-align:center;">
+                    <div class="chat-button">
+                      <center>
+                          <button class="btn  btn-primary btnAceptarAzul" style="margin-bottom:10px;" ng-click="impBanSmart();$event.stopPropagation();$event.preventDefault();">Imprimir</button>
+                          <br>
+                          <button class="btn  btn-primary btnAceptarAzul" style="margin-bottom:10px;" data-dismiss="modal">CERRAR</button>
+                          <button ng-show="isTPV" class="btn btnCancelarRojo btn-block margin-bottom-0" ng-click="referenciaBanorte()" style="font-weight:bold;"><i class="fa fa-file" aria-hidden="true"></i> <span> IMPRIMIR </span></button>
+
+                      </center>
+                    </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL BBVA -->
+        <div class="modal fade" id="Help_BBVA" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+          <div class="modal-content modal-dialog">
+            <div class="modalV2-generalContent">
+              <div class="modalV2-header text-center">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+              </div>
+
+              <div class="modalV2-body modalPayNet" id="alertModalContent">
+                 <div class="row text-center">
+                   <div class="col-xs-12">
+                       <p>REFERENCIA DE PAGO</p>
+                       <img src="img/general/monedero/saldo_be_vm.svg" alt="Responsive image" height="80vh">
+                   </div>
+                 </div>
+                 <br>
+                 <div class="row text-center">
+                    <div class="col-xs-12">
+                      <img src="img/monedero/bancomer.svg" alt="Responsive image" height="50vh">
+                    </div>
+                 </div>
+               <hr><br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <ul style="list-style-type: none; padding-left:10%;">
+                          <li><span class="badge-vm">1. </span><strong> Imprime el Ticket si es posible.</li>
+                          <li><span class="badge-vm">2. </span> <strong> Entrega al cajero el ticket ó la siguiente información: CUENTA: {{$root.accountBBVA}}, A NOMBRE DE {{$root.accountBBVAName}} y la REFERENCIA {{idTienda}}.</li>
+                          <li><span class="badge-vm">3. </span> <strong> Realiza tu depósito en efectivo.</li>
+                          <li><span class="badge-vm">4. </span> <strong> Reporta tu depósito.</li>
+                          <li><span class="badge-vm">5. </span> <strong> Horario de aplicación VM: Cada 30 minutos de 8:00 a 19:00 hrs.</li>
+                          <li><span class="badge-vm">6. </span> <strong> Se descontará la comisión bancaria.</li>
+                          <li><span class="badge-vm">7. </span> <strong> Conserva tu comprobante </li>
+                        </ul>
+                        <p class="colorGeneral" style="padding-left:5%; ">Gracias  por usar {{$root.nameCompany}}. Para cualquier duda favor de comunicarse al  {{$root.numberCompany}} </p>
+                    </div>
+                </div>
+              </div>
+
+              <div class="modalV2-footer" style="text-align:center;">
+                    <div class="chat-button">
+                      <center>
+
+                          <button class="btn  btn-primary btnAceptarAzul" style="margin-bottom:10px;" data-dismiss="modal">CERRAR</button>
+                          <button ng-show="isTPV" class="btn btnCancelarRojo btn-block margin-bottom-0" ng-click="referenciaBBVA()" style="font-weight:bold;"><i class="fa fa-file" aria-hidden="true"></i> <span> IMPRIMIR </span></button>
+
+                      </center>
+                    </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    <!-- MODAL BANCOMER -->
+      <div class="modal fade" id="Help_Bancomer" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+        <div class="modal-content modal-dialog">
+          <div class="modalV2-generalContent">
+            <div class="modalV2-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+
+            <div class="modalV2-body modalPayNet" id="alertModalContent">
+               <div class="row text-center">
+                 <div class="col-xs-12">
+                     <p>REFERENCIA VALIDA PARA UN SOLO DEPOSITO</p>
+                     <img src="img/general/monedero/saldo_be_vm.svg" alt="Responsive image" height="80vh">
+                 </div>
+               </div>
+               <br>
+               <div class="row text-center">
+                  <div class="col-xs-12">
+                    <P>PAGO REFERENCIADO</P>
+                    <img src="img/logos_bancomer.svg" alt="Responsive image" height="50vh">
+                  </div>
+               </div>
+             <hr><br>
+              <div class="row">
+                  <div class="col-xs-12">
+                      <ul style="list-style-type: none; padding-left:10%;">
+                        <li><span class="badge-vm">1. </span><strong> Acude a cualquier Bancomer</li>
+                        <li><span class="badge-vm">2. </span> <strong> Menciona al cajero que realizaras un pago de convenio CIE 1260812</li>
+                      </ul>
+
+                     <!--  <P ng-model="model_Bank.sheetbank" style="padding-left: 10%;" value="{{option.id=1}}" >A NOMBRE DE: VM VENTURE,SAPI de cv</P> -->
+                        <p style="padding-left: 10%;">A NOMBRE DE: VM Ventures, SAPI de CV</p>
+                        <p   style="padding-left: 10%;" ng-click="reference_deposito();$event.stopPropagation();$event.preventDefault();"><i class="fa fa-arrow-right" aria-hidden="true" style="color:#0268aa;"></i> REFERENCIA: {{registroResp}}<strong style="color:#FF680B;"> </strong></p>
+                      <ul style="list-style-type: none; padding-left:10%;">
+                        <li><span class="badge-vm">3. </span> <strong> Realiza tu depósito en efectivo</li>
+                        <li><span class="badge-vm">4. </span> <strong> Se descontará  la comisión bancaria de $9.16 IVA includo de tu bolsa electrónica </li>
+                        <li><span class="badge-vm">5. </span> <strong>No necesitas reportar el depósito en la terminal</li>
+                        <li><span class="badge-vm">6. </span> <strong> Horario de aplicación VM: Cada 30 minutos de 8:00 a 19:00 hrs.</li>
+                        <li><span class="badge-vm">7. </span> <strong> Conserva tu comprobante </li>
+                      </ul>
+                      <h3 style="padding-left:5%;font-weight:bold;">Nota:</h3>
+                      <p class="colorGeneral" style="padding-left:5%; ">Referencia valida para un sólo depósito.Si requieres realizar un nuevo depósito imprime otro ticket.</p><hr><br>
+                      <p class="colorGeneral" style="padding-left:5%; ">Gracias  por usar {{$root.nameCompany}}.Para cualquier duda favor de comunicarse al  {{$root.numberCompany}} </p>
+                  </div>
+              </div>
+            </div>
+
+            <div class="modalV2-footer" style="text-align:center;">
+                  <div class="row chat-button"  ng-if="validarTerminalAzul()">
+                    <div class="col-xs-1"></div>
+                    <div class="col-xs-10">
+                      <button class="col-xs-10 btn btn-danger" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" id="imprimirBancomer" ng-click="reference_deposito(true);"  >Imprimir</button>
+                    </div>
+
+                  </div>
+                  <div class="chat-button">
+                    <center>
+
+                        <button class="btn  btn-primary btnAceptarAzul" style="margin-bottom:10px;" data-dismiss="modal">CERRAR</button>
+                        <button ng-show="isTPV" class="btn btnCancelarRojo btn-block margin-bottom-0" ng-click="referenciaBancomer()" style="font-weight:bold;"><i class="fa fa-file" aria-hidden="true"></i> <span> IMPRIMIR </span></button>
+
+                    </center>
+                  </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL PAYNET-->
+      <div class="modal fade" id="code_barre" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+        <div class="modal-content modal-dialog">
+          <div class="modalV2-generalContent">
+            <div class="modalV2-header text-center">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+            <div class="modalV2-body modalPayNet" id="alertModalContent">
+             <div class="row text-center">
+               <div class="col-xs-12">
+                   <img  src="img/general/monedero/paynet.svg" height="50vh" alt="Responsive image" />
+                   <p style="padding-left: 10%;text-align:-webkit-center;">REFERENCIA DE PAGO</p>
+               </div>
+             </div>
+
+             <div class="row text-center">
+                <div class="col-xs-12">
+                  <img src="img/general/monedero/saldo_be_vm.svg" alt="Responsive image" height="80vh">
+                </div>
+             </div>
+             <br><br>
+
+            <div class="row">
+                    <p style=" margin-left: 9%;"><span class="badge-vm">1. </span><strong> Acude a calquier </p>
+
+                    <div class="row">
+                        <div class="col-xs-6" >
+                          <img class="imgmitad left_cuatro"  src="img/general/monedero/referenciaPaynet/seven.svg" class="img-responsive" alt="Responsive image">
+                        </div>
+
+
+                        <div class="col-xs-6">
+                           <img  class="imgmitad" src="img/general/monedero/referenciaPaynet/ahorroModal.svg" class="img-responsive" alt="Responsive image">
+                        </div>
+                    </div>
+
+                     <div class="row text-center">
+
+                            <div class="col-xs-6">
+                              <img class="imgmitad left_cuatro" src="img/general/monedero/referenciaPaynet/benavidesModal.svg" class="img-responsive" alt="Responsive image">
+                            </div>
+
+                            <div class="col-xs-6">
+                              <img class="imgmitad" src="img/general/monedero/referenciaPaynet/extraModal.svg" class="img-responsive" alt="Responsive image">
+                            </div>
+                       </div>
+
+
+                  <ul style="list-style-type: none; padding-left:10%;">
+                    <li><span class="badge-vm">2. </span><strong>Menciona al cajero que realizaras un pago de servicio PAYNET, con el tipo de pago: "Paynet Openpay"</li>
+                    <li><span class="badge-vm">3. </span><strong>Muestra este código para que sea identificada tu referencia </li>
+                  </ul>
+
+                        <div class="row row-centered">
+                        <htmldiv content="bardCodeReference" class="col-centered" ng-click="generate_barcode();$event.stopPropagation();$event.preventDefault();" style=""></htmldiv>
+
+                           <br>
+
+                        </div>
+
+                    <ul style="list-style-type: none; padding-left:10%;">
+
+
+                       <li><span class="badge-vm">4. </span><strong > Realiza el pago en efectivo </li>
+                      <li><span class="badge-vm">5. </span><strong>Guardar tu comprobante tu saldo sera abonado automaticamente </li>
+
+
+                    </ul>
+
+
+                    <hr><br>
+                    <p class="colorGeneral" style="padding-left:5%;">Gracias por pertenecer a la red {{$root.nameCompany}} para cualquier duda o aclaracion llamar a : {{$root.numberCompany}} </p>
+             </div>
+            </div>
+            <div class="modalV2-footer" style="text-align:center;">
+              <div class="row chat-button"  ng-if="validarTerminalAzul()">
+                  <div class="col-xs-1"></div>
+                  <div class="col-xs-10">
+                    <button class="col-xs-10 btn btn-danger" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" id="imprimirPaynet" onClick="impPay();"  id="refBanorte">Imprimir</button>
+                  </div>
+              </div>
+              <div class="chat-button">
+                <center>
+                  <button class="btn  btn-primary btnAceptarAzul" style="width:80%;margin-bottom: 3%;" ng-click="impPaySmart();$event.stopPropagation();$event.preventDefault();" ng-if="$root.isTPVSmartPOS">Imprimir</button>
+                  <br>
+                  <button class="btn  btn-primary btnAceptarAzul" data-dismiss="modal" style="width:80%">CERRAR</button>
+
+                      <button type="button" ng-show="isTPV" class="btn btn-block btnCancelarRojo margin-bottom-0" ng-click="referenciaPaynet()" style="width:80%">
+                          <i class="fa fa-file" aria-hidden="true"></i> <span> IMPRIMIR </span>
+                      </button>
+
+                </center>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+<ng-include src="'modal/monedero.html'"></ng-include>
+<div class="modal fade" id="modalLoadingS3" data-backdrop="static">
+  <div class="modal-dialog modalCenter">
+    <h1 class="download_textS3" Style="text-align: center;color: white;font-weight: bolder;">Procesando Información</h1>
+    <div id="icon_download" class="" style="">
+      <div class="">
+        <div class="circulo_download">
+          <img width="100%" height="100%" src="img/arcus/home/circle_download.svg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,267 @@
+ <style>
+ 	input#nombreNuevaLista {
+	    width: 100%;
+	    margin-top: 10px;
+	    border-radius: 5px;
+	    padding: 5px;
+	    border: 1px solid lightgray;
+	}
+	label[for=nombreNuevaLista]{
+		text-align: center;
+		font-weight: bolder;
+	}
+
+		#inventario-filtros{
+		background-color: #fff;
+		color:gray;
+		width: 100%;
+	}
+	#inventario-filtros span{
+		color:#ff6b0b;
+	}
+
+	#inventario-filtros p{
+	    text-align: center;
+	    vertical-align: middle;
+	    margin: 0;
+	    padding: 5px;
+	}
+
+	#inventario-filtros .row{
+		margin:0;
+		width:100%;
+	}
+
+	#inventario-filtros .row>div{
+		border-right:1px solid #EDEDED;
+		border-left:1px solid #EDEDED;
+	}
+
+
+	#inventario-filtros .row>div.filtro{
+		background-image: url("./img/selector.svg");
+		background-repeat: no-repeat;
+    	background-position-x: right;
+    	background-position-y: bottom;
+    	background-size: 18%;
+	}
+
+	#header-lista{
+		background-image: url("./img/back_corte_caja.png");
+	    color: #fff;
+	    text-align: center;
+	    padding: 15px;
+	    font-size: 1.2em;
+	    font-weight: bolder;
+	}
+
+	#modal-ordenarLista .modal-body input[type=radio]{
+		margin-left: 25px;
+	    font-weight: bolder;
+	    margin-top: 0px;
+	}
+	#modal-ordenarLista .modal-body div {
+	    border-bottom: 1px solid lightgray;
+	    padding: 10px 0px 10px;
+	}
+ </style>
+
+ <div ng-if='respSearchProductShow == true' id="buscador-input_dropdown" class="angucomplete-dropdown ng-scope" style="height: {{heightScroll}}px;">
+    <div class="search-results" id="search-results">
+        <div ng-if="msgRespSearchProd!=''"  class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" style="opacity: 0.6;color:#b0b0b0;font-size: 1.1em;">{{msgRespSearchProd}}<hr></div>
+        <div ng-repeat="objSearch in objSearchResult" class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" ng-click="selectedObjectAction({{objSearch}});$event.stopPropagation();$event.preventDefault();" style="color:#b0b0b0;font-size: 1.1em;">{{objSearch.nombre}}<hr></div>
+
+        <div class="angucomplete-title productsProducts ng-binding ng-scope col-xs-12" style="height: 50px;font-weight: bold;font-size: larger;margin-bottom: 20px;margin-top: 15px;">
+        	<div style="color:#fff;position:absolute;top: 50%;transform: translateY(-50%);margin-left: 19%;">Productos Sugeridos</div>
+         </div>
+       <div ng-if="msgRespSearchProd!=''"  class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" style="opacity: 0.6;color:#b0b0b0;font-size: 1.1em;">{{msgRespSearchProd2}}<hr></div>
+
+        <div ng-repeat="objSearch in objSearchResultSecond" class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" ng-click="selectedObjectAction({{objSearch}}, true);$event.stopPropagation();$event.preventDefault();" style="color:#b0b0b0;font-size: 1.1em;">{{objSearch.nombre}}<hr></div>
+    </div>
+</div>
+
+<div style="position:fixed;overflow:hidden;width:100%;">
+
+	<!-- Buscador -->
+	<div class="search-pop" id="search-pop">
+		<div class="center-block">
+			<div class="input-search-box">
+				<!--input placeholder="Buscar producto por nombre, SKU" id="ventas-search" class="ventas-search" ng-model="searchWord" auto-complete ui-items="names"-->
+				<angucomplete id="buscador-input"
+	              placeholder="Buscar producto por nombre, SKU"
+	              pause="100"
+	              selectedobject="selectedObject"
+	              localdata="productos"
+	              searchfields="name,barcode"
+	              titlefield="name"
+	              minlength="1"
+	              inputclass="ventas-search"
+	              on-select-object-do="selectedObjectAction(event, selectedObject)"/>
+			</div>
+			<div class="submit-search-box">
+				<button class="btn submit-search-button vm-btn-blue barcode-search" ng-click="agregarProductoVenta(selectedObject.originalObject);">
+					<i class="fa fa-barcode"></i>
+				</button>
+			</div>
+			<div class="search-results" id="search-results">
+
+
+
+
+			</div>
+		</div>
+	</div>
+	<!-- /Buscador -->
+	<div id="header-lista">
+		Mis Listas
+	</div>
+
+
+	<div id="inventario-filtros">
+		<div class="row">
+			<div class="col-xs-6 filtro" onclick="$('#modal-ordenarLista').modal('show');">
+				<p><span class="glyphicon glyphicon-sort"></span> Ordenar</p>
+			</div>
+			<div class="col-xs-6" onclick="$('#modal-nuevaLista').modal('show');">
+				<p><span class="glyphicon glyphicon-plus" id="agregarProducto"></span> Nuevo</p>
+			</div>
+		</div>
+	</div>
+
+	    <div class="center-block cn_graficas3" id="lista_tabla_container" style="overflow-y: scroll;background-color: #ecedef;">
+        <table  ng-table="tablaInventario" class="table tabla-productos table-responsive" style="border: none;margin-bottom: 0;-webkit-overflow-scrolling: touch; overflow-y: scroll;background:#EDEDED;">
+            <tbody id="inventario_tabla" >
+            <tr class="tr-inventario" ng-repeat="lista in listas">
+                <td class="inventario-td1" style="border: none;">
+
+                	<div class="inventarioRegistroResumen">
+                		<div>
+                			<div class="col-xs-4">
+                				<span class="glyphicon glyphicon-time"></span>
+                				{{registro.fecha}}
+                			</div>
+                			<div class="col-xs-4">
+                				<span class="glyphicon glyphicon-calendar"></span>
+                				{{registro.hora}}
+                			</div>
+                			<div class="col-xs-4">
+                				<!--span class="glyphicon glyphicon-user"></span-->
+                			</div>
+                		</div>
+                		<div style="clear: both"></div>
+                		<div class="parte2">
+                			<div class="col-xs-4">
+                				<div ng-if="registro.tipo=='entrada'" class="registroInventarioTipo">
+                					<span class="glyphicon glyphicon-arrow-up verde"></span> &nbsp; Entrada
+                				</div>
+                				<div ng-if="registro.tipo=='salida'" class="registroInventarioTipo">
+                					<span class="glyphicon glyphicon-arrow-down rojo"></span> &nbsp; Salida
+                				</div>
+                				<div ng-if="registro.tipo=='ajuste'" class="registroInventarioTipo">
+                					<span class="glyphicon glyphicon-wrench naranja"></span> &nbsp; Ajuste
+                				</div>
+                			</div>
+                			<div class="col-xs-3" style="padding: 0">
+                				<center>
+                					PRODUCTOS<br /><span class="azul">{{registro.totalProductos}}</span>
+                				</center>
+                			</div>
+                			<div class="col-xs-3" style="padding: 0">
+                				<center>
+                					COSTO<br /><span class="azul">$ {{registro.costoProductos}}</span>
+                				</center>
+                			</div>
+                			<div class="col-xs-2" ng-click="mostrarDetalleRegistroInventario({{$index}})">
+                				<span class="glyphicon glyphicon-plus"></span>
+                			</div>
+                		</div>
+                		<div style="clear: both"></div>
+                	</div>
+
+                	<div class="inventarioRegistroDetalle" id="inventarioRegistroDetalle{{$index}}">
+                		<div ng-repeat="producto in registro.productos">
+	                		<div class="col-xs-6">
+	                			{{producto.nombreProducto}}
+	                		</div>
+	                		<div class="col-xs-3">
+	                			HAB&Iacute;A <span class="azul">{{producto.existenciaAnterior}}</span>
+	                		</div>
+	                		<div class="col-xs-3">
+	                			TIENES <span class="azul"  ng-if="registro.tipo=='entrada'">{{producto.existenciaAnterior+producto.numPiezas}}</span>
+	                			<span class="azul"  ng-if="registro.tipo=='salida'">{{producto.existenciaAnterior-producto.numPiezas}}</span>
+	                		</div>
+	                	</div>
+	                	<div style="clear: both"></div>
+                	</div>
+
+                </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- Modal nueva lista -->
+<div class="modal fade" id="modal-nuevaLista">
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="mod_header">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title ta_text" id="myModalLabel">Nueva Lista</h4>
+            </div>
+        </div>
+        <div class="modal-body" style="padding: 30px;text-align: center;" >
+			<label for="nombreNuevaLista">Nombra tu nueva lista</label>
+			<input type="text" name="nombreNuevaLista" id="nombreNuevaLista" />
+		</div>
+		<div class="modal-footer" style="background-color: #E1E1E1;">
+		<div class="row">
+			<div class="col-xs-6">
+				<button class="btn btn-danger btn-block" onclick="$('#modal-nuevaLista').modal('hide');">{{"Cancelar"|translate}}</button>
+			</div>
+			<div class="col-xs-6">
+				<button class="btn btn-success btn-block" style="background-color: #147bbb;" ng-click="nuevaLista();">{{"Aceptar"|translate}}</button>
+			</div>
+		</div>
+	</div>
+    </div>
+</div>
+</div>
+
+<!-- Modal ordenarListas -->
+<div class="modal fade" id="modal-ordenarLista">
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="mod_header">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title ta_text" id="myModalLabel">Ordenar por</h4>
+            </div>
+        </div>
+        <div class="modal-body"  style="background-color: #E1E1E1;">
+			<div>
+				<input type="radio" name="ordenarListas" value="nombre" /> &nbsp; <label>Nombre</label>
+			</div>
+			<div>
+				<input type="radio" name="ordenarListas" value="favorito" /> &nbsp; <label>Favoritas</label>
+			</div>
+			<div>
+				<input type="radio" name="ordenarListas" value="fecha" /> &nbsp; <label>Fecha de creaci&oacute;n</label>
+			</div>
+		</div>
+		<div class="modal-footer" style="background-color: #E1E1E1;">
+		<div class="row">
+			<div class="col-xs-6">
+				<button class="btn btn-danger btn-block" onclick="$('#modal-ordenarLista').modal('hide');">{{"Cancelar"|translate}}</button>
+			</div>
+			<div class="col-xs-6">
+				<button class="btn btn-success btn-block" style="background-color: #147bbb;" ng-click="ordenarInventario(false);">{{"Aceptar"|translate}}</button>
+			</div>
+		</div>
+	</div>
+    </div>
+</div>
+</div>

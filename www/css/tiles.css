@@ -1,0 +1,88 @@
+
+.dynamicTile .col-sm-2.col-xs-4{
+    padding:5px;
+	padding-top: 5px;    
+}
+
+.dynamicTile .col-sm-4.col-xs-8{
+    padding:5px;
+    padding-top: 5px;
+}
+
+.tile{
+	position: relative;
+}
+.locked-item{
+	background-color: transparent; 
+	padding:0px; 
+	margin:0px; 
+	color: white; 
+	position: absolute; 
+	top:0px; 
+	width: 100%; 
+	height: 100%; 
+	font-size: 80px;
+}
+.locked-item:hover{
+	color: white; 
+}
+.locked-item-image{
+	position:relative;
+	opacity: 0.2;
+}
+.tilecaption{
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%)	 
+    margin:0!important;
+    text-align: center;
+    color:white;
+    font-family: Segoe UI;
+    font-weight: lighter;
+}
+.modal-info{
+	width: 100%; 
+	margin-top: 15px
+}
+#tile1{
+    background: rgb(0,172,238);
+}
+
+#tile2{
+    background: rgb(243,243,243);
+}
+
+#tile3{
+    background: rgb(71,193,228);
+}
+
+#tile4{
+    background-image: url('http://handsontek.net/demoimages/tiles/facebook.png');
+    background-size: cover;
+}
+
+#tile5{
+    background: rgb(175,26,63);
+}
+
+#tile6{
+    background: rgb(62,157,215);
+}
+
+#tile7{
+    background: white;
+}
+
+#tile8{
+    background: rgb(209,70,37);
+}
+
+#tile9{
+    background: rgb(0,142,0);
+}
+
+#tile10{
+    background: rgb(0,93,233);
+}

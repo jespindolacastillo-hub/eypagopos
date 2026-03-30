@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="add" width="20" height="20" viewBox="0 0 20 20">
+    <defs>
+        <style>
+            .cls-1{fill:#222755;fill-rule:evenodd}
+        </style>
+    </defs>
+    <path id="Trazado_5" d="M2 12a10 10 0 1 1 10 10A10 10 0 0 1 2 12zm10-8a8 8 0 1 0 8 8 8 8 0 0 0-8-8z" class="cls-1" transform="translate(-2 -2)"/>
+    <path id="Trazado_6" d="M13 7a1 1 0 0 0-2 0v4H7a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0v-4h4a1 1 0 0 0 0-2h-4z" class="cls-1" transform="translate(-2 -2)"/>
+</svg>

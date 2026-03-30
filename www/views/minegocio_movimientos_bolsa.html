@@ -1,0 +1,171 @@
+<style>
+	div#general-container_negocio_panel-body {
+	    /*padding-top: 60px;
+	    padding-bottom: 60px;*/
+	}
+	.detalle-actividad{
+		padding: 20px;
+		display:none;
+	}
+	.detalle-bolsaElectronica{
+		padding: 20px 40px;
+		text-align:left !important;
+	}
+    .datepicker {
+        padding: 0px 23px 0px 37px !important;
+    }
+	#lista_edoCuenta{
+		list-style: none;
+	    padding: 0;
+	    margin: 0;
+	    width: 100%;
+	    text-align: left;
+	}
+	#lista_edoCuenta li.list{
+		width: 100%;
+	    background: #fff;
+	    padding: 20px;
+	    margin: 0 0 5px 0;
+	    -webkit-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    -moz-box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	    box-shadow: 1px 3px 5px 0px rgba(50, 50, 50, 0.15);
+	}
+    input[id="fechaCuenta"]::placeholder {
+        position: fixed;
+        margin: 1vh 1vh 1vh -7vh;
+    }
+	span.cant_venta.green{
+		color:#00E570;
+	}
+	span.cant_venta.red{
+		color:#EF3732;
+		background: transparent;
+	}
+	span.cant_venta.saldoBolsa{
+		font-size:15px;
+		color:#5B5B5E;
+	}
+	span.vent_desc.nombreBolsa{
+		font-size:12px;
+	}
+	.c{
+		clear:both;
+	}
+	li.slider_menu{
+		width:33%;
+	}
+	li.option{
+		width:33%;
+	}
+
+	.lista-interna {
+		background-color:#D8D9DD;
+		height:10vh;
+		padding:2vh;
+		margin:2vh;
+	}
+
+	.list{
+	  margin-left: 2% !important;
+	  margin-right: 2% !important;
+	  margin-bottom: 2% !important;
+	  background: white !important;
+	  box-shadow: 4px 4px 10px 0 rgba(0, 0, 0, 0.44) !important;
+	  padding:2% !important;
+	 }
+
+	.wrapper-lista-interna {
+	    list-style: none !important;
+	    padding: 0;
+	    padding: 0;
+	    width: 100%;
+	    text-align: center;
+	}
+</style>
+<!--<script src="js/Charts/Chart.bundle.js"></script>-->
+
+<script src="js/jquery.endless-scroll.js"></script>
+ <script>
+	function verDetalle(id){
+        console.log("resp EL ID es: ", id);
+		$(".verDetalle").removeClass("fa-minus-circle");
+		$(".verDetalle").addClass("fa-plus-circle");
+		if($("#detalle"+id).css("display")=="block"){
+			$(".detalle-actividad").hide();
+			return;
+		}
+		$("#verDetalle"+id).removeClass("fa-plus-circle");
+		$("#verDetalle"+id).addClass("fa-minus-circle");
+		$(".detalle-actividad").hide();
+		$("#detalle"+id).empty();
+		// var sql="SELECT description,pieces,salePrice,total FROM ticketShoppingCart WHERE id_ticket=?";
+        // var sql="SELECT name, CASE WHEN bulk == 'true' THEN pieces/1000 ELSE pieces END as pieces,salePrice,total FROM tb_salidas_detalle_ventas_vm WHERE id_ticket=?";
+        var sql="SELECT det.nombre, CASE WHEN inv.isAgranel == 'true' THEN det.cantidad/1000 ELSE det.cantidad END as piezas, det.PrecioVenta as PrecioVenta, det.total as total FROM tb_salidas_detalle_ventas_vm det LEFT JOIN tb_inventario inv on det.idProd = cast(inv.id as text) WHERE det.idVenta = ?";
+        // var sql = "SELECT det.nombre as nombre, det.cantidad as piezas, det.PrecioVenta as PrecioVenta, det.total as total FROM tb_salidas_detalle_ventas_vm det LEFT JOIN tb_inventario inv on det.idProd = inv.id  WHERE det.idVenta = ?";
+		$.get("includes/mi-negocio/detalle-actividad.html",function(htmlOriginal){
+			dbSql.makeInDB(
+				sql,
+				[String(id)],
+				function(tx, rs) {
+                    $("#detalle"+id).html("");
+					for (var i = 0; i < rs.rows.length; i++) {
+						var html=""+htmlOriginal;
+						$.each(rs.rows.item(i),function(key,value){
+                            console.log('item be', rs.rows.item(i));
+							var regExp=new RegExp("{"+key+"}","g");
+							html=html.replace(regExp,value);
+						});
+						$("#detalle"+id).append(html);
+					}
+				},
+				function(tx, err) {
+					alert("Error interno select: "+err);
+				}
+			);
+		});
+		$("#detalle"+id).show();
+	}
+
+	function verDetalleBolsaElectronica(id){
+		$(".verDetalleBolsaElectronica").removeClass("fa-minus-circle");
+		$(".verDetalleBolsaElectronica").addClass("fa-plus-circle");
+		if($("#detalle-bolsaElectronica"+id).css("display")=="block"){
+			$(".detalle-bolsaElectronica").hide();
+			return;
+		}
+		$("#verDetalleBolsaElectronica"+id).removeClass("fa-plus-circle");
+		$("#verDetalleBolsaElectronica"+id).addClass("fa-minus-circle");
+		$(".detalle-bolsaElectronica").hide();
+		$("#detalle-bolsaElectronica"+id).show();
+	}
+
+ </script>
+
+<div class="panel-body general-container_negocio scroller" id="general-container_negocio_panel-body">
+
+    <div id="edoCuenta">
+        <div class="row row-centered">
+            <div class="col-md-12">
+                <center>
+                    <input type="text" class="inputSearchActivity datepickerMovimientos" id="fechaCuenta" placeholder="dd/mm/yyyy" onchange="angular.element(this).scope().changeDate();">
+                </center>
+            </div>
+            <!--button ng-click="resumenBE()">resumenBE</button-->
+            <!-- <input type="date" id="fechaCuenta" class="form-control" style="height:0;padding:0;margin:0;border:0;font-size: 0;">
+
+            <div style="position:fixed;bottom:15px;right:20px;z-index:1;">
+                <a href="javascript:$('#fechaCuenta').trigger('click');" class="btn btn-default btn-lg btn-circle btnDateReport" id="btn-calendarioEdoCuenta" ><img src="img/general/monedero/calendar_icon.svg" class="mini-icon-calendario"  style="margin-bottom:5px;"></a>
+            </div> -->
+
+            <div  class="col-md-12">
+                <ul id="lista_edoCuenta_html" class="wrapper-lista-interna"></ul>
+            </div>
+            <div  class="col-md-offset-4 col-md-4 col-xs-offset-2 col-xs-8" style="margin-bottom: 12vh;">
+                <div>
+                    <a class="btn  btn-primary btnAceptarAzul" id="masCuenta" style="margin-top: 10px" disabled><i class="fa fa-spinner" aria-hidden="true"></i> Cargando ...</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,554 @@
+.tabRecarga{
+  background-color: var(--css-recargaTA-headerBG);
+  padding: 1.9%;
+}
+
+.tabRecarga.active
+{
+  box-shadow: inset -2px -2px 0px 2px var(--css-recargaTA-headerColor);
+}
+
+.tabRecarga>a
+{
+  font-size: 1em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: var(--css-recargaTA-headerColor);
+}
+
+.tabRecarga.active>a
+{
+  font-size: 1em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: var(--css-recargaTA-headerColor);
+}
+
+.content-tabRecarga
+{
+  background-color: white;
+  padding: 2.5% 7vw;
+}
+
+.content-bolsaTA
+{
+  padding: 0;
+  border: solid 0.5px #cccccc;
+  border-radius: 4.5px;
+  min-height: 11vh;
+  background-color: var(--css-recargaTA-btnMonederoBG);
+}
+
+.content-recargaMonederoTA
+{
+  padding: 0;
+  border: solid 0.5px #cccccc;
+  border-radius: 5px;
+  min-height: 11vh;
+  background-image: linear-gradient(to right, var(--css-recargaTA-btnRecargarMonederoBG1), var(--css-recargaTA-btnRecargarMonederoBG2));
+  color: #FFF;
+  font-size: 1em;
+  padding-top: 8%;
+}
+
+.monederoRecargaTA
+{
+  padding-top: 5px;
+  color: var(--css-recargaTA-btnsPrincipalesColor);
+  font-size: 0.7em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  margin: 0;
+}
+
+.montoRecargaTA
+{
+  font-size: 1.1em;
+  margin: 0px;
+  color: var(--css-recargaTA-btnsPrincipalesTotalesColor);
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  padding-top: 5px;
+}
+
+.mosaico-recargaTA{
+  min-height: 20vh;
+  padding-top: 5vh;
+  border: solid 0.5px #cccccc;
+  background-color:#FFF;
+}
+
+.content-generalTA{
+  height: 70vh;
+  overflow-y: auto;
+}
+
+.containerTA{
+  background-color: #f2f2f6;
+}
+
+
+.padding-telcelTA{
+  padding: 1vh 4vw;
+}
+
+.padding-telcelAmigo{
+  padding: 1.1vh 0;
+}
+
+.content-btnTA{
+  /* margin-top: 10px; */
+  margin-bottom: 10px;
+}
+
+.content-FormTA{
+  /* background-color:#FFF; */
+  padding-top:1vh;
+}
+
+.img-mosaico-ta{
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.img-title-celular-ta{
+  margin-bottom:5%;
+}
+
+.mosaico-ta{
+  overflow-y: scroll;
+  /* height: 60vh; */
+  height: 70vh;
+  padding-bottom: 50px;
+  background-color: #FFF;
+}
+
+.monedero-label
+{
+  padding: 0;
+}
+
+
+@media only screen and (min-width: 1010px) {
+
+  .content-tabRecarga
+  {
+    background-color: white;
+    padding: 2.5% 7vw;
+  }
+
+  .mosaico-recargaTA{
+     padding-top: 2vh;
+   }
+
+   .monederoRecargaTA
+   {
+     font-size: 1.8em;
+   }
+
+   .montoRecargaTA
+   {
+     font-size: 2em;
+   }
+
+   .content-recargaMonederoTA
+   {
+     font-size: 1.6em;
+     padding: 13%;
+   }
+
+   .radioCheck > label > img {
+     height: 30px !important;
+     width: 30px !important;
+     margin: 30px 0 0 10px !important;
+   }
+
+   .radioCheck > label > input:checked +img {
+     background-size:20px 20px !important;
+   }
+
+   .content-generalTA{
+     height: 85vh;
+     overflow-y: scroll;
+   }
+/*
+   .containerTA{
+     margin-top:-1.3%!important;
+   }
+*/
+   .padding-telcelTA{
+     padding: 1vh 3.6vw;
+   }
+
+   .padding-telcelAmigo{
+     padding: 0.5vh 0;
+   }
+
+   .content-btnTA{
+     margin-top: 0;
+   }
+
+   .content-FormTA{
+     /* background-color:#FFF; */
+     padding-top:0;
+   }
+
+   .img-mosaico-ta{
+     display: block;
+     max-width: 100%;
+     height: auto;
+   }
+
+   .img-title-celular-ta{
+     margin-bottom:5%;
+   }
+
+   .mosaico-ta{
+      overflow-y: scroll;
+      height: 60vh;
+      padding-bottom: 50px;
+      background-color: #FFF;
+   }
+
+   .tabRecarga>a
+   {
+     font-size: 1.5em;
+   }
+
+   .tabRecarga.active>a
+   {
+     font-size: 1.5em;
+   }
+
+}
+
+@media only screen and (width: 1280px) {
+
+  .content-tabRecarga
+  {
+    background-color: white;
+    padding: 1.5% 2vw;
+  }
+
+  .img-mosaico-ta{
+    display: block;
+    max-width: 85%;
+    height: auto;
+  }
+
+  .img-title-celular-ta{
+    margin-bottom:3%;
+  }
+
+  .mosaico-ta{
+    overflow-y: scroll;
+    height: 60vh;
+    padding-bottom: 50px;
+    background-color: #FFF;
+  }
+
+  .tabRecarga>a
+  {
+    font-size: 1.5em;
+  }
+
+  .tabRecarga.active>a
+  {
+    font-size: 1.5em;
+  }
+
+  .content-bolsaTA
+  {
+    border-radius: 10px;
+    min-height: 16vh;
+  }
+
+  .content-recargaMonederoTA
+  {
+    padding: 12%;
+    border-radius: 10px;
+    min-height: 16vh;
+  }
+
+}
+
+@media only screen and (min-width: 768px) and (orientation: portrait){
+
+  .tabRecarga>a
+  {
+    font-size: 1.2em;
+  }
+
+  .tabRecarga.active>a
+  {
+    font-size: 1.2em;
+  }
+
+  .monederoRecargaTA
+  {
+    font-size: 1.5em;
+  }
+
+  .content-tabRecarga
+  {
+    background-color: white;
+    padding: 3.5% 3vw;
+  }
+
+  .content-recargaMonederoTA
+  {
+    font-size: 1.3em;
+    min-height: 13vh;
+  }
+
+  .content-bolsaTA
+  {
+    min-height: 13vh;
+    vertical-align: middle;
+  }
+
+  .monedero-label
+  {
+    padding: 24px;
+  }
+
+  .recarga-text
+  {
+    font-size: 1.5em;
+    margin: 0px;
+  }
+
+  .title-formRecargaTA
+  {
+    font-size: 1.3em;
+  }
+
+  .input-formRecargaTA
+  {
+    font-size: 1.3em;
+  }
+
+}
+
+.text-btn-telcel
+{
+  font-size: 0.6em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  color: var(--css-recargaTA-textoBotonesColor);
+  padding: 0;
+}
+
+.btn-telcel
+{
+  padding: 0;
+  border: solid 0.5px #cccccc;
+  border-radius: 4.5px;
+  min-height: 9vh;
+}
+
+.btn-telcel.active
+{
+  padding: 0;
+  border: solid 0.5px #cccccc;
+  border-radius: 4.5px;
+  min-height: 9vh;
+  background-color: #eeeeee;
+}
+
+.recarga-text
+{
+  font-size: 1em;
+  margin: 0px;
+  color: var(--css-recargaTA-btnsPrincipalesTotalesColor);
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+  padding-top: 5px;
+}
+
+.title-formRecargaTA
+{
+  font-size: 1.1em;
+  color: var(--css-recargaTA-textoColor);
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.21;
+  letter-spacing: normal;
+}
+
+.input-formRecargaTA
+{
+  border: none;
+  outline: 0;
+  box-shadow: none!important;
+  text-align: left;
+  font-size: 1em;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  background-color: #ffffff;
+  color: var(--css-color-princilarDos);
+  border-radius: 4px;
+  height: 45px;
+  /* color: #262c65; */
+  /* border-bottom: solid 0.8px #cccccc; */
+  /* border-radius: 0; */
+}
+
+.label-envioTA
+{
+ color: var(--css-color-princilarUno);
+}
+
+.nav-envioTA > li {
+  float: left;
+  width: 50%;
+}
+.nav-envioTA > li > a {
+   border-radius: 4px;
+   color: var(--css-color-princilarUno);
+   background-color: #fff;
+   border: inset 0.5px var(--css-color-princilarTres);
+}
+.nav-envioTA > li + li {
+  color: var(--css-color-princilarTres);
+  background-color: #fff;
+}
+.nav-envioTA > li.active > a,
+.nav-envioTA > li.active > a:hover,
+.nav-envioTA > li.active > a:focus {
+    color: #fff;
+  background-color: var(--css-color-princilarTres);
+  border: inset 0.5px var(--css-color-princilarTres);
+}
+.nav-envioTA > li > a > .badge {
+  margin-left: 3px;
+}
+.nav-envioTA > .active > a > .badge {
+  color: var(--css-color-princilarUno);
+  background-color: #fff;
+}
+
+.input-formRecargaTA[disabled], .input-formRecargaTA[readonly], fieldset[disabled] .input-formRecargaTA {
+  background-color: transparent!important;
+  opacity: 1;
+}
+
+.radioCheck > label > input {
+  visibility: hidden;
+}
+
+.radioCheck > label {
+  display: block;
+  margin: 0 0 0 -10px;
+  padding: 0 0 20px 0;
+  height: 20px;
+  width: 150px;
+
+}
+
+.radioCheck > label > img {
+  display: inline-block;
+  padding: 0px;
+  height: 20px;
+  width: 20px;
+  background: none;
+  margin: -20px 0 0 10px;
+}
+
+.radioCheck > label > input:checked +img {
+  background: var(--css-recargaTA-checkedMonedero);
+  background-repeat: no-repeat;
+  background-position:center center;
+  background-size:15px 15px;
+}
+
+.boton-fecha{
+  background-color:#f5f6f6;
+  color:var(--css-recargaTA-desempenioSectionColor);
+  border: #cccccc;
+  border-bottom: 0px;
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+  padding: 8px;
+  font-weight: bolder;
+  margin: 5px 6px 10px 3px;
+  width: 100%;
+
+}
+
+.boton-fecha.activo{
+  color:#fff;
+  background-color: var(--css-recargaTA-desempenioActiveSectionBG);
+  border: none;
+}
+.containerTA .form-control:focus 
+{
+  border-color: var(--css-recargaTA-inputSelectedBoderColor);
+  outline: 0;
+  -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px var(--css-recargaTA-inputSelectedBoderColor);
+          box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px var(--css-recargaTA-inputSelectedBoderColor);
+}
+
+.detalleDesempenioTA
+{
+  border-radius:20px;
+  background-image: linear-gradient(to right, var(--css-recargaTA-calendarioBtnBG1), var(--css-recargaTA-calendarioBtnBG2) 14%, var(--css-recargaTA-calendarioBtnBG3) 51%, var(--css-recargaTA-calendarioBtnBG4) 81%, var(--css-recargaTA-calendarioBtnBG5));
+  color:#ffffff;
+}
+
+.containerTA .btn-primary:hover
+{
+  background-color: var(--css-recargaTA-desempenioActiveSectionBG);
+    border-color: var(--css-recargaTA-desempenioActiveSectionBG);
+}
+.totalesDesempenio
+{
+  font-size: 1.3em;
+  padding: 3% 1% 1% 1%;
+  text-transform: uppercase;
+  color:var(--css-recargaTA-desempenioTextTotalesColor);
+}
+
+.btnEstiloServicioTEPSTA
+{
+  height: 48px;
+  width: 100%; 
+  font-size: 1em;
+  padding-left: 0px;
+  padding-right: 0px;
+  letter-spacing: 1px;
+}
+.ganaTA{
+  font-family: 'nexa_boldregular';
+  font-size: 1em;
+  font-weight: 300;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--css-color-princilarDos);
+  margin: 0;
+  font-size: 1.3em;
+  margin-top: 1vh;
+  font-weight: bold;
+}
+.ganaTA span {
+  color:#1cc9c2;
+  font-family: 'nexa_boldregular';
+}

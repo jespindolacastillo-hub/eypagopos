@@ -1,0 +1,656 @@
+<div>
+  <div id="vventa"   ng-class="(isTPV || isGhia) ? 'cont_venta wow' : 'cont_venta   wow fadeInDownBig cont_ventaMovil'">
+    <div class="col-xs-4" ng-click="cambiarNumVenta(1);changeActiveSection('libV');">
+      <div class="venta_btn hvr-push">
+        <div class="carritoVenta">
+          <img class="compra_icon carritoVenta" src=img/{{$root.proyect}}/sales/compra.svg alt="">
+        </div>
+        <div class="numProductosVenta">
+          <div  ng-class="venta == 1 ? 'compra_circle' : 'compra_circle_inactive'" class="numProductosVenta"><p>{{venta1.length}}</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-4" ng-click="cambiarNumVenta(2);changeActiveSection('libV');">
+      <div class="venta_btn2 hvr-push">
+        <div class="carritoVenta">
+          <img class="compra_icon carritoVenta" src=img/{{$root.proyect}}/sales/compra.svg alt="">
+        </div>
+        <div class="numProductosVenta">
+          <div  ng-class="venta == 2 ? 'compra_circle' : 'compra_circle_inactive'" class="numProductosVenta"><p>{{venta2.length}}</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="col-xs-1">
+  </div> -->
+  <div class="col-xs-3" ng-click="cambiarVentaExistencia();">
+    <div class="venta_btn2 hvr-push">
+      <img ng-if="venta == 3" class="compra_icon" src="img/{{$root.proyect}}/sales/inventario_0_gris.svg" alt="" ng-style="isTPV ? {} :  { 'fmargin-left':'-25%'}" style="width:26px;">
+      <img ng-if="venta != 3" class="compra_icon" src="img/{{$root.proyect}}/sales/inventario_0_gris.svg" alt="" ng-style="isTPV ? {} :  { 'fmargin-left':'-25%'}"  style="width:26px;">
+    </div>
+  </div>
+</div>
+<div id="fontt"    ng-class="(isTPV || isGhia) ? 'cont_cantidad wow' : 'cont_cantidad  wow fadeInDownBig'">
+  <div class="col-xs-4" ng-click="cambiarNumVenta(1);">
+    <div id="ventau" class="venta_btn venta_btn2 hvr-push">
+      <h4 class="inactive_cantidad numeroTotalVenta">{{ total1 | currency }}</h4>
+    </div>
+  </div>
+  <div class="col-xs-4" ng-click="cambiarNumVenta(2);">
+    <div id="ventad" class="venta_btn venta_btn2 hvr-push">
+      <h4 class="inactive_cantidad numeroTotalVenta">
+        {{ total2 | currency }}
+      </h4>
+    </div>
+  </div>
+  <!-- <div class="col-xs-1">
+</div> -->
+<div class="col-xs-4" ng-click="cambiarVentaExistencia();">
+  <div id="existen" class="venta_btn venta_btn2 hvr-push" style="margin-left:-10%;">
+    <h3 class="tame textoTotalExistencia">
+      {{ "Existencia 0" | translate }}
+    </h3>
+  </div>
+</div>
+
+</div>
+
+
+<div ng-class="(isTPV || isGhia) ? 'cont_botones_venta_Existencia wow' : 'cont_botones_venta_Existencia   wow fadeIn'" ng-if="venta != 3">
+  <div class="container">
+    <div class="row-fluid">
+      <div class="col-xs-6" style="text-align: center;padding-right: 5px;padding-left: 5px;">
+        <div  id="back1t" class="hvr-push botones_pagos" ng-click="validateSales('cobroRapido');$event.stopPropagation();$event.preventDefault();">
+          <!-- <ul class="list-inline">
+          <li> -->
+          <!-- <img id="paim" style="margin-top: -1px;height: 1.900em;"  class="icon_rapido" src="img/rapido_icon.svg" alt=""> -->
+          <!-- </li>
+          <li> -->
+          <p id="ppa" style="font-size: 1.3125rem;margin-top: 10px;color: #FFF;">
+            {{"Pago Exacto"|translate}}
+          </p>
+          <!-- </li>
+        </ul> -->
+      </div>
+    </div>
+
+    <div class="col-xs-6" style="text-align: center;padding-right: 5px;padding-left: 5px;">
+      <div id="back2t" class="hvr-push botones_pagos" ng-click="validateSales('modalFormasPago');">
+        <center>
+          <!-- <ul class="list-inline">
+          <li> -->
+          <!-- <img id="signos" style="margin-top: -1px;height: 1.900em;" class="icon_rapido" src="img/formas2.svg" alt=""> -->
+          <!-- </li>
+          <li> -->
+          <p id="psigno" style="font-size: 1.3125rem;margin-top: 10px;color:#FFF;">
+            {{"Cobrar venta"|translate}}
+          </p>
+          <!-- </li>
+        </ul> -->
+      </center>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!--Inicia Existencia Cero-->
+<div class="" ng-if="venta == 3">
+  <div id="banner_producto_en_cero" class="" style="text-align: center;min-height: 3.3em;color:#fff;font-size: 1.3125rem;padding-top:4%;">
+    <span style="" class="">PRODUCTOS CON EXISTENCIA EN O</span>
+  </div>
+  <!-- <div id="logoa"  class="col-xs-3" style="text-align: center;background-color: #307ab7;min-height: 3.7em;">
+    <div class="hvr-push botones_pagos">
+      <img style="height: 3em;"  class="icon_rapido" src="img/inventario_0_blanco.svg" alt="">
+    </div>
+  </div>
+
+  <div id="produca" class="col-xs-9" style="text-align: center;background-color: #5ca1da;min-height: 3.7em;display: flex;align-items: center;">
+      <div class="hvr-push botones_pagos">
+        <center>
+          <p style="font-size: 1.3em;margin: 0px 0px 0px 0px;color:#FFFFFF;
+          display: flex;align-items: center;">
+          {{ "Productos con existencia 0" | translate }}
+        </p>
+      </center>
+    </div>
+  </div> -->
+</div>
+<!--Termina existencia Cero-->
+
+
+</div>
+
+<!-- <div class="fixed_barra_responsive visible-sm hidden-md visible-md visible-lg">
+    <div class="container">
+        <div  ng-class="isTPV ? 'cont_venta wow' : 'cont_venta   wow fadeInDownBig'">
+            <div class="col-xs-4" ng-click="cambiarNumVenta(1);changeActiveSection('libV');">
+                <div class="venta_btn hvr-push">
+                    <ul class="list-inline">
+                        <li>
+                            <img ng-if="venta == 1" class="compra_icon" src=img/{{$root.proyect}}/sales/compra.svg alt="">
+                            <img ng-if="venta != 1" class="compra_icon" src="img/compra_inactive.svg" alt="">
+                        </li>
+                        <li>
+                            <div ng-if="venta == 1" class="compra_circle"><p>{{venta1.length}}</p></div>
+                            <div ng-if="venta != 1" class="compra_circle_inactive"><p>{{venta1.length}}</p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xs-4" ng-click="cambiarNumVenta(2);changeActiveSection('libV');">
+                <div class="venta_btn2 hvr-push">
+                    <ul class="list-inline">
+                        <li>
+                            <img ng-if="venta == 2" class="compra_icon" src=img/{{$root.proyect}}/sales/compra.svg alt="">
+                            <img ng-if="venta != 2" class="compra_icon" src="img/compra_inactive.svg" alt="">
+                        </li>
+                        <li>
+                            <div ng-if="venta == 2" class="compra_circle"><p>{{venta2.length}}</p></div>
+                            <div ng-if="venta != 2" class="compra_circle_inactive"><p>{{venta2.length}}</p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xs-4" ng-click="cambiarNumVenta(3);changeActiveSection('libV');">
+                <div class="venta_btn3 hvr-push">
+                    <ul class="list-inline">
+                        <li>
+                            <img ng-if="venta == 3" class="compra_icon" src=img/{{$root.proyect}}/sales/compra.svg alt="">
+                            <img ng-if="venta != 3" class="compra_icon" src="img/compra_inactive.svg" alt="">
+                        </li>
+                        <li>
+                            <div ng-if="venta == 3" class="compra_circle"><p>{{venta3.length}}</p></div>
+                            <div ng-if="venta != 3" class="compra_circle_inactive"><p>{{venta3.length}}</p></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div  ng-class="isTPV ? 'cont_cantidad wow' : 'cont_cantidad   wow fadeInDownBig'">
+            <div class="col-xs-4" ng-click="cambiarNumVenta(1);">
+                <div class="venta_btn venta_btn2 hvr-push">
+                    <h3 ng-if="venta == 1" style="font-size: 130%;" >{{ total1 | currency }}</h3>
+                    <h4 ng-if="venta != 1" style="font-size: 130%;margin-top: 14px;" class="inactive_cantidad">{{ total1 | currency }}</h4>
+                </div>
+            </div>
+            <div class="col-xs-4" ng-click="cambiarNumVenta(2);">
+                <div class="venta_btn venta_btn2 hvr-push">
+                    <h3 ng-if="venta == 2" style="font-size: 130%;" >{{ total2 | currency }}</h3>
+                    <h4 ng-if="venta != 2" style="font-size: 130%;margin-top: 14px;" class="inactive_cantidad">
+                        {{ total2 | currency }}
+                    </h4>
+                </div>
+            </div>
+            <div class="col-xs-4" ng-click="cambiarNumVenta(3);">
+                <div class="venta_btn venta_btn2 hvr-push">
+                    <h3 ng-if="venta == 3" style="font-size: 130%;" >{{ total3 | currency }}</h3>
+                    <h4 ng-if="venta != 3" style="font-size: 130%;margin-top: 14px;" class="inactive_cantidad">
+                        {{ total3 | currency }}
+                    </h4>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="cont_botones_venta wow fadeIn" ng-if="venta != 3">
+            <div class="container">
+                <div class="row-fluid">
+                    <div class="col-xs-6">
+                        <div class="boton_cobros hvr-push" ng-click="validateSales('cobroRapido');$event.stopPropagation();$event.preventDefault();">
+                            <ul class="list-inline">
+                                <li>
+                                    <img class="icon_rapido" src="img/rapido_icon.svg" alt="">
+                                </li>
+                                <li>
+                                    <p>
+                                        {{"Cobro Rápido"|translate}}
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6">
+                        <div class="boton_cobros2 hvr-push" ng-click="validateSales('modalFormasPago');">
+                            <ul class="list-inline">
+                                <li>
+                                    <img class="icon_rapido" src="img/formas2.svg" alt="">
+                                </li>
+                                <li>
+                                    <p>
+                                        {{"Forma de Pago"|translate}}
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div> -->
+
+<!-- Modal formas de pago -->
+<div class="modal fade" id="modal-formasPago" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-content content_2 hidden-bocadillo ">
+        <div class="row " >
+            <div ng-class="(tpvPagoQpay) ? 'pos-btn-qPay' : (isTPV || isGhia)?'pos-btn-efectivoTPV':'pos-btn-efectivo'" class="" style="position:absolute;">
+              <button  type="button"  class="btn btn-primary formasPago " id="pagoEfectivoJourney" ng-click="$event.stopPropagation();$event.preventDefault();modalFormasPagoClose();modalEfectivo();">
+                <span class="formasPagoSpanEfectivo">{{"Efectivo"|translate}}</span>
+                  <div class="divExternoImagenFormasPago formaspago-Efectivo">
+                    <div class="divInternoImagenFormasPago"  >
+                      <img  src="img/{{$root.proyect}}/sales/formasPago-efectivo.svg" class="img-responsive divInternoImagenFormasPagomasGrande" style="height: 200% !important;width: 200% !important;margin-top: -28px;">
+                    </div>
+                  </div>
+              </button>
+            </div>
+            <button type="button" class="btn btn-primary formasPago pos-btn-tarjetas" ng-click="$event.stopPropagation();$event.preventDefault();showTypePaymentsTarget();" >
+                <span class="formasPagoSpanTarjeta">{{"Tarjetas"|translate}}</span>
+                </span>
+                <div class="divExternoImagenFormasPago formaspago-Tarjeta">
+                  <div class="divInternoImagenFormasPago">
+                    <img src="img/{{$root.proyect}}/sales/formasPago-Tarjeta.svg" class="img-responsive divInternoImagenFormasPagomasGrande">
+                  </div>
+                </div>
+            </button>
+            <!-- <div ng-class="(tpvPagoQpay) ? 'pos-btn-qPay' : (isTPV || isGhia)?'pos-btn-efectivoTPV':'pos-btn-efectivo'" class="" style="position:absolute;"> -->
+              <button type="button" class="btn btn-primary formasPago pos-btn-fiado" ng-click="$event.stopPropagation();$event.preventDefault();modalFormasPagoClose();modalFiado();">
+                  <span class ="formasPagoSpanFiado" style="margin-left: 27px;">{{"Fiado"|translate}}</span>                  
+                  <div class="divExternoImagenFormasPago formaspago-Fiados">
+                    <div class="divInternoImagenFormasPago">
+                      <img src="img/{{$root.proyect}}/sales/formasPago-fiado.svg" class="img-responsive ">
+                    </div>
+                  </div>
+                  </span>
+              </button>
+            <!-- </div> -->
+            <button type="button" class="btn btn-primary formasPago pos-btn-pagexacto" ng-click="$event.stopPropagation();$event.preventDefault();modalFormasPagoClose();pagoDevolucion();">
+                <span class="formasPagoSpanDevoluciones">{{"Devoluciones"|translate}}</span>
+                <div class="divExternoImagenFormasPago formaspago-Devoluciones">
+                  <div class="divInternoImagenFormasPago">
+                    <img src="img/{{$root.proyect}}/sales/formasPago-devoluciones.svg" class="img-responsive ">
+                  </div>
+                </div>
+                </span>
+            </button>
+            <button ng-if="tpvPagoQpay"  type="button" class="btn btn-primary formasPago pos-tarjeta-lector ng-binding ng-scope" ng-click="$event.stopPropagation();$event.preventDefault();modalFormasPagoClose();pagoConTarjetaDeCredito(true);">
+                <span class="formasPagoSpanQPayTPV ng-binding">Tarjeta con Lector</span>
+                <div class="divExternoImagenFormasPago formaspago-QPayTPV">
+                  <div class="divInternoImagenFormasPago">
+                    <img src="img/{{$root.proyect}}/sales/formasPago-devoluciones.svg" class="img-responsive ">
+                  </div>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPagoTDC" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="myModalLabel">{{"Cargo a Tarjeta de Crédito o Débito"|translate}}</h4>
+      </div>
+      <div class="modal-body" id="cuerpoPagoTDC">
+        </div>
+        <div class="row" id = "mensajesPagoTDC">
+          <div class="col-xs-6 col-sm-3">{{"Total"|translate}}:</div>
+          <div class="col-xs-6 col-sm-3" id = "totalModal"></div>
+          <br>
+          <div class="col-xs-6 col-sm-3 " id = "mensajesTDCProcess"> {{"Deslice Tarjeta"|translate}}</div>
+
+        </div>
+          <div id="progressTDC" style="position:relative;width: 100%;height: 30px;background-color: grey;">
+            <div id="barTDC" style="position: absolute;width: 1%;height: 100%;background-color: #FF6B0B;">
+             </div>
+          </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalCargaDispositivos" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="">
+            <div class="modal-header text-center">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+          </div>
+            <div class="modal-body colorGeneral">
+              <br>
+              <div class="row text-center">
+                  <div class="col-xs-12">
+                      <h3>{{"Selecciona el lector de tarjetas"|translate}}</h3>
+                  </div>
+              </div>
+              <br>
+                <div class="table-responsive" ng-show="dispositivosEncontrados.length > 0">
+                    <table>
+                        <tbody>
+                        <tr ng-click="seleccionarDispositivo(dispositivo);" ng-repeat="dispositivo in dispositivosEncontrados" class="py-2">
+                            <td style="padding:10px;">
+                                {{ dispositivo.name }}
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div ng-show="dispositivosEncontrados.length == 0" style="padding:10px;">
+                    No hay Dipositivos bluetooth
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalPagoTDCqPay" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <!-- <div class="modal-header" style="background-color:#FF680B;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="$event.stopPropagation();$event.preventDefault();desconectarQpay();"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel" style="color:white;font-weight:bold;">{{"Cargo a Tarjeta de Crédito o Débito"|translate}}</h4>
+            </div> -->
+            <div class="">
+              <div class="modal-header text-center">
+                <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="$event.stopPropagation();$event.preventDefault();desconectarQpay();"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button> -->
+              </div>
+            </div>
+            <div class="modal-body colorGeneral" id="cuerpoPagoTDC">
+              <br>
+              <h4 class="modal-title" id="myModalLabel" style="font-size:1.84375rem;">{{"Cargo a Tarjeta de Crédito o Débito"|translate}}</h4>
+                <div class="row" id = "mensajesPagoTDC">
+                    <div class="col-xs-6 col-sm-3" style="font-size:1.275rem;">{{"Total"|translate}}:</div>
+                    <div class="col-xs-6 col-sm-3" id = "totalModalqPay" style="font-size:1.8125rem;"></div>
+                    <br>
+
+                </div>
+                <div class="col-xl-12" id = "mensajesTDCProcessqPay" style="font-size:1.275rem;"> {{"Procesando... "|translate}}</div>
+                <div id="progressTDCqPay" style="position:relative;width: 100%;height: 30px;background-color: grey;">
+                    <div id="barTDCqPay" style="position: absolute;width: 1%;height: 100%;background-color: rgba(0, 0, 0, 0.7);">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- <div class="modal-footer">
+                <div class="row">
+                    <div class="col-xs-3">
+                    </div>
+                    <div class="col-xs-6">
+                        <button ng-if="!transaccionQpayEnProceso" class="btn btn-success btn-block" style="height: 35px;width: 100%; margin: 10px 0 0 0;background-color: #006fb9;border-radius: 0px;font-size: 1rem;padding-left: 0px;padding-right: 0px;margin-bottom: 10%;" ng-click="reintentarTransaccion()">
+                            {{"REINTENTAR"|translate}}
+                        </button>
+                    </div>
+                    <div class="col-xs-3">
+
+                    </div>
+                </div>
+            </div> -->
+
+
+            <div class="modal-footer" style="border:0;">
+                <div class="col-xs-6">
+                    <button ng-disabled="transaccionQpayEnProceso && !bndshowPagar" type="button" class="btn btn-danger red hvr-push btnCancelarRojo" data-dismiss="modal" ng-click="$event.stopPropagation();$event.preventDefault();desconectarQpay();$root.blockBackkeyDownImportant = false;">CANCELAR</button>
+                </div>
+                <div class="col-xs-6">
+                  <button ng-if="bndshowPagar" type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click='btnIniciaRealizaTransaccion();' >PAGAR</button>
+                  <button ng-if="!bndshowPagar" ng-disabled="transaccionQpayEnProceso" type="button" class="btn  btn-primary blue hvr-push btnAceptarAzul" data-dismiss="modal" ng-click='reintentarTransaccion();' >{{"REINTENTAR"|translate}}</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalDescripcionPagoQpay" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="">
+            <div class="modal-header text-center">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button>
+            </div>
+          </div>
+          <br>
+          <div class="modal-body">
+            <div class="row text-center">
+                <div class="col-xs-12">
+                    <h3 style="color:#262c65;">OPERACIONES EN LINEA</h3>
+                </div>
+            </div>
+            <br>
+                <div class="row" style="max-height: {{$root.app_height(60)}}px; overflow-y:scroll;color:#262c65;">
+                    <div class="col-xs-12 col-sm-12">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 text-center">
+                                <h4>BANORTE</h4>
+                                <h4>{{ ticketInfo.objTDC.Afiliacion }}</h4>
+                                <h4>{{ ticketInfo.nombreMacario }}</h4>
+                                <h4>{{ ticketInfo.objTDC.FechaTransaccion}} {{ticketInfo.objTDC.HoraTransaccion}}</h4>
+                                <h4>APROBADA {{ticketInfo.objTDC.CodigoAprobacion}}</h4>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 text-left" style="margin-top: 10px;">
+                                Número de Tarjeta: ************ {{ ticketInfo.objTDC.DigitosTarjeta }}
+                            </div>
+                            <div class="col-xs-12 col-sm-12 text-left">
+                                Vigencia {{ ticketInfo.objTDC.Vigencia }}
+                            </div>
+                            <div class="col-xs-12 col-sm-12 text-left" style="margin-bottom: 20px;">
+                                <strong>Importe</strong> {{ticketInfo.objTDC.Monto | currency :undefined:2}}
+                            </div>
+
+                                <div class="row">
+                                    <div class="col-xs-10 col-sm-10 col-xs-offset-1 col-sm-offset-1 text-left" style="margin-top: 20px;">
+                                        <strong>NÚMERO DE CONTROL: </strong>{{ticketInfo.objTDC.NumeroControl}}
+                                    </div>
+                                    <div class="col-xs-10 col-sm-10 col-xs-offset-1 col-sm-offset-1 text-left"  ng-show="totalOfertaTicket > 0">
+                                        <strong>Terminal ID:</strong> {{ ticketInfo.objTDC.TerminalID}}
+                                    </div>
+                                    <div class="col-xs-10 col-sm-10 col-xs-offset-1 col-sm-offset-1 text-left" style="margin-bottom: 20px;">
+                                        <strong>REFERENCIA:</strong> {{ ticketInfo.objTDC.Referencia}}
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="ticketInfo.objTDC.AID !== ''">
+                                  <div class="col-xs-12 col-sm-12">
+                                    <div class="col-xs-4 col-sm-4 col-xs-offset-1 col-sm-offset-1 text-left">
+                                      <strong>ARQC:</strong>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 text-left">
+                                      {{ ticketInfo.objTDC.ARQC }}
+                                    </div>
+                                  </div>
+                                  <div class="col-xs-12 col-sm-12">
+                                    <div class="col-xs-4 col-sm-4 col-xs-offset-1 col-sm-offset-1 text-left">
+                                      <strong>AID:</strong>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 text-left">
+                                      {{ ticketInfo.objTDC.AID }}
+                                    </div>
+                                  </div>
+                                  <div class="col-xs-12 col-sm-12">
+                                    <div class="col-xs-4 col-sm-4 col-xs-offset-1 col-sm-offset-1 text-left">
+                                      <strong>TVR:</strong>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 text-left">
+                                      {{ ticketInfo.objTDC.TVR }}
+                                    </div>
+                                  </div>
+                                  <div class="col-xs-12 col-sm-12">
+                                    <div class="col-xs-4 col-sm-4 col-xs-offset-1 col-sm-offset-1 text-left">
+                                      <strong>TSI:</strong>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 text-left">
+                                      {{ ticketInfo.objTDC.TSI }}
+                                    </div>
+                                  </div>
+                                  <div class="col-xs-12 col-sm-12">
+                                    <div class="col-xs-4 col-sm-4 col-xs-offset-1 col-sm-offset-1 text-left">
+                                      <strong>APN:</strong>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 text-left">
+                                      {{ ticketInfo.objTDC.APN }}
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row" ng-if="(!$root.isTPV && transaccionQpay.CVM != 'AUTORIZADO_MEDIANTE_FIRMA_ELECTRONICA') && transaccionQpay.Monto > 250">
+                                    <div class="col-xs-12 col-sm-12 text-center" style="margin-top: 20px;" id="imagenFirma">
+
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12 text-center" style="margin-top: 10px;" id="imagenFirma">
+                                        {{ ticketInfo.Titular }}
+                                    </div>
+                                </div>
+                                <div class="row" ng-if="transaccionQpay.CVM == 'AUTORIZADO_MEDIANTE_FIRMA_ELECTRONICA'">
+                                    <br>
+                                    <br>
+                                    <center>
+                                      <strong>AUTORIZADO MEDIANTE FIRMA ELECTRONICA</strong>
+                                    </center>
+                                </div>
+                                <div class="row" ng-if="(!$root.isTPV && transaccionQpay.CVM != 'AUTORIZADO_MEDIANTE_FIRMA_ELECTRONICA') && transaccionQpay.Monto <= 250">
+                                  <br>
+                                  <br>
+                                  <center>
+                                    <strong>AUTORIZADO SIN FIRMA</strong>
+                                  </center>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12 text-center" style="margin-top: 20px;">
+                                        <strong>Tipo de pago:</strong> TDC/TDD
+                                    </div>
+                                    <div class="col-xs-12 col-sm-12 text-center">
+                                        Gracias por su compra
+                                    </div>
+                                </div>
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalFirmaCliente" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="">
+            <div class="modal-header text-center">
+              <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button> -->
+            </div>
+          </div>
+          <br>
+          <div class="modal-body">
+            <div class="row text-center">
+                <div class="col-xs-12">
+                    <h3 style="color:#262c65;">{{"Favor de firmar su voucher electrónico"|translate}}</h3>
+                </div>
+            </div>
+            <br>
+                <div class="row">
+                  <canvas id="watermark" class="hide"></canvas>
+
+                    <div id="signature-pad" class="m-signature-pad">
+                        <div class="m-signature-pad--body">
+                            <div class="col-md-12 text-center wrapper-de-canvas">
+                                <canvas id="canvasFirma">
+                                </canvas>
+                                <hr style="max-width: 300px; margin-top:0px;">
+                                <h3 class="text-center" style="color:#262c65;font-size:1.46875rem;">Firma</h3>
+                            </div>
+                        </div>
+                        <div class="m-signature-pad--footer">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border: 0;">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <button class="btn btn-block btnAgregarOtroProductoVentaRapida" style="height: 35px;letter-spacing: 2px;" ng-click="borrarFirma()">{{"LIMPIAR"|translate}}</button>
+                    </div>
+                    <div class="col-xs-6">
+                        <button class="btn btn-success btn-block btnAceptarAzul" style="background-color: #147bbb; border-color: #147bbb;" ng-click="validacionEnvioDeVoucher()">{{"Aceptar"|translate}}</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalValidacionEnvioVoucher" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="">
+        <div class="modal-header text-center">
+          <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto"></button> -->
+        </div>
+      </div>
+      <!-- <div class="modal-header" style="background-color:#FF680B;">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="myModalLabel" style="color:white;font-weight:bold;">{{"¿Envio de voucher electrónico?"|translate}}</h4>
+      </div> -->
+      <br>
+      <div class="modal-body">
+        <div class="row text-center">
+            <div class="col-xs-12">
+                <h3 style="color:#262c65;">{{"¿Envio de voucher electrónico?"|translate}}</h3>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="form-group text-left" style="margin-top: 15px;">
+              <input type="email" id="correoClienteEnvioVoucher" class="form-control intpuGeneralPlaceholder" style="text-align: left;background-color: #b0dbcd;border:0;border-radius:15px;" placeholder="Email" ng-model="correoClienteEnvioVoucher">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="border: 0;">
+        <div class="row">
+          <div class="col-xs-6">
+            <button class="btn btn-danger btn-block btnCancelarRojo" data-dismiss="modal" aria-label="Close" ng-click="enviarVoucher(false)">{{"NO"|translate}}</button>
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btn-success btn-block btnAceptarAzul" ng-click="enviarVoucher(true)">{{"SI"|translate}}</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalEnvioVoucher" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <br>
+      <div class="modal-body">
+        <div class="row text-center">
+            <div class="col-xs-12">
+                <h3 style="color:#262c65;">{{"¿Desea imprimir copia del voucher?"|translate}}</h3>
+            </div>
+        </div>
+        <br>
+      </div>
+      <div class="modal-footer" style="border: 0;">
+        <div class="row">
+          <div class="col-xs-6">
+            <button class="btn btn-danger btn-block btnCancelarRojo" data-dismiss="modal" aria-label="Close" ng-click="openModalTicketTPVqpay();">{{"NO"|translate}}</button>
+          </div>
+          <div class="col-xs-6">
+            <button class="btn btn-success btn-block btnAceptarAzul" ng-click="imprimirVoucherQpay();$event.stopPropagation();$event.preventDefault();">{{"SI"|translate}}</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

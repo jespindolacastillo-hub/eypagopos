@@ -1,0 +1,272 @@
+<style type="text/css">
+
+.btn
+{
+padding: 0px 0px 0px 0px;
+
+}
+.form_register input{
+    border-radius: 3px;
+    height: 40px;
+    color: #7A7A7A;
+}
+.form_register input::-webkit-input-placeholder { color: #d6d6d6; font-weight :bold; }
+
+.body_form{
+    margin-bottom: 15px;
+}
+</style>
+
+<div class="container">
+
+    <div class="row-fluid">
+        <div class="col-xs-12 col-centered">
+            <div class="head_form row" style="border-bottom: 1px solid #B1B1B1 !important;width: initial; background-color:#FF6B0B;">
+                <br>
+                <div class="col-xs-3">
+                    <img style="width: 90%;margin-left: 100%;" class="center-block" src="img/logo_vm.svg" alt="">
+                </div>
+                <div class="col-xs-9">
+                    <h4 style="font-weight: bold; margin-top:7px;margin-top: 6%;font-size: 1.800em;font-weight:bold;">
+                        Regístrate
+                    </h4>
+                </div>
+                <br>
+            </div>
+            <br>
+
+            <div class="col-xs-1">
+                <br>
+                <br/>
+            </div>
+
+            <div class="row form_register" style="" >
+
+
+                    <!-- //acordeon 1 -->
+                <div style="margin-left: 8.33333333%;width: 83.33333333%;">
+                    <div class="btn_head cn_graficas2" numberDiv = "1" bnd="false" style="border-radius: 5px 5px 0px 0px;background-color:#C3BBBB;
+                     height: 70px;">
+                        <div class="">
+                            <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/nombre_apellidos.svg" alt=""></span>
+                            <span type="text" class="form-control2 ng-pristine ng-untouched ng-valid" ng-trim="true" style="color: #b2b2b2;"><strong>Datos personales</strong></span>
+                        </div>
+                    </div>
+
+                     <div class="body_form content_1 col-xs-12" style="display:none;background-color:#e6e6e6; padding-right: 20px !important;padding-left: 21px !important; margin-top: -5px;padding-top: 10px;">
+                        <div class="form-group">
+                             <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Nombre" ng-model="registro.nombre"
+                             ng-trim="true" style="padding: 8px 12px 8px 18px;">
+                            <div class="row" style="margin-top: 3%;">
+                                <div class="" style="width: 100%;">
+                                    <div class="col-xs-5" style="padding-right: 0px;width: 45%;">
+                                        <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" ng-model="registro.apaterno" placeholder="Apellido Paterno" ng-trim="true" style="padding:0px 0px 0px 3px;">
+                                    </div>
+                                    <div class="col-xs-5" style="padding-left:0px;margin-left: 10%;width: 45%;">
+                                         <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Apellido Materno" ng-model="registro.amaterno" ng-trim="true" style="padding:0px 0px 0px 3px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12" style="margin-top: 8px;color: #b2b2b2; margin-left:-35px;">
+                                <div class="col-xs-2">
+                                    <img class="iconimg" src="img/fecha.svg" alt="" style="width: 23px;">
+                                </div>
+                                <div class="col-xs-10">
+                                    <label style="margin-left: 7px;margin-top: 6px;" class="">
+                                        <strong style="">Fecha de cumpleaños </strong>
+                                    </label>
+                                </div>
+                            </div>
+                             <input type="date" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Fecha de nacimiento"
+                                     ng-model="registro.fnacimiento" ng-trim="true" style="width: 100%;">
+                         </div>
+                     </div>
+                 </div>
+
+
+                <!-- //acordeon 2 -->
+                <div class="row">
+                    <br/>
+                </div>
+                <div style="margin-left: 8.33333333%;width: 83.33333333%;">
+                    <div class="btn_head cn_graficas2" numberDiv = "2" bnd="false" style="border-radius: 5px 5px 0px 0px;background-color:#C3BBBB;
+                     height: 70px;">
+                        <div class="">
+                            <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/tienda.svg" alt=""></span>
+                            <span type="text" class="form-control2 ng-pristine ng-untouched ng-valid" ng-trim="true" style="color: #b2b2b2;"><strong>Datos de la Tienda</strong></span>
+                        </div>
+                    </div>
+
+                     <div class="body_form content_2 col-xs-12" style="display:none;background-color:#e6e6e6; padding-right: 20px !important;padding-left: 21px !important; margin-top: -5px;padding-top: 10px;">
+
+
+                        <div class="form-group">
+                             <span class="iconform" style="margin-left: 2%;">
+                                <img  class="iconimg" src="img/tienda.svg" alt="" style="width: 43%;">
+                             </span>
+                             <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Nombre de la tienda"
+                             ng-model="registro.tienda" ng-trim="true">
+                        </div>
+
+
+                        <div class="form-group">
+                            <span class="iconform" style="margin-left: 2%;">
+                                <img  class="iconimg" src="img/email.svg" alt="" style="width: 43%;">
+                             </span>
+                            <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Email"
+                            ng-model="registro.email" ng-trim="true">
+                        </div>
+
+                        <div class="form-group">
+                            <span class="iconform" style="margin-left: 2%;">
+                                <img  class="iconimg" src="img/celular.svg" alt="" style="width: 43%;  padding-top: 7%;">
+                            </span>
+                            <input type="tel" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Número de celular" ng-model="registro.celular" ng-trim="true" onkeypress="return ((event.charCode >= 48 && event.charCode <= 57) && ( this.value.length < 10 ))">
+                        </div>
+                     </div>
+                 </div>
+
+                 <div class="row">
+                    <br/>
+                </div>
+
+                   <!-- //acordeon 3-->
+                <div style="margin-left: 8.33333333%;width: 83.33333333%;">
+                    <div class="btn_head cn_graficas2" numberDiv = "3" bnd="false" style="border-radius: 5px 5px 0px 0px;background-color:#C3BBBB;
+                     height: 70px;">
+                        <div class="">
+                            <span class="iconform"><img style="width: 43%;padding-top: 2%;" class="iconimg" src="img/pass.svg" alt=""></span>
+                            <span type="text" class="form-control2 ng-pristine ng-untouched ng-valid" ng-trim="true" style="color: #b2b2b2;"><strong>Generar User/Password</strong></span>
+                        </div>
+                    </div>
+
+                     <div class="body_form content_3 col-xs-12" style="display:none;background-color:#e6e6e6; padding-right: 20px !important;padding-left: 21px !important; margin-top: -5px;padding-top: 10px;">
+
+
+                        <div class="form-group">
+                             <span class="iconform" style="margin-left: 2%;">
+                                <img  class="iconimg" src="img/user.svg" alt="" style="width: 43%;padding-top: 6%;">
+                             </span>
+                             <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Usuario"
+                             ng-model="registro.usuario" ng-trim="true">
+                        </div>
+
+
+                        <div class="form-group">
+                            <span class="iconform" style="margin-left: 2%;">
+                                <img  class="iconimg" src="img/pass.svg" alt="" style="width: 43%;padding-top: 9%;">
+                             </span>
+                            <input type="password" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Contraseña"
+                            ng-model="registro.pass" ng-trim="true">
+                        </div>
+
+                        <div class="form-group">
+                            <span class="iconform" style="margin-left: 2%;">
+                                <img  class="iconimg" src="img/pass.svg" alt="" style="width: 43%;padding-top:9%;">
+                            </span>
+                            <input type="password" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Confirmar contraseña" ng-model="registro.pass2" ng-trim="true">
+                        </div>
+                     </div>
+                 </div>
+
+                 <div class="row">
+                    <br/>
+                </div>
+
+
+
+                 <div class="form-group">
+                   <div class="">
+                        <button style="font-size: x-large;font-weight: bold;width: 70%; margin-left: 14%;background-color:#FF6B0B;" id="btnLoginIngresar" ng-click="sendServiceRegister();$event.stopPropagation();$event.preventDefault();" class="btn  btn-block">
+                            <div class="col-xs-1"><span class="glyphicon glyphicon-arrow-right" style="color:#fff;"></span></div>
+                            <div class="col-xs-10" style="font-weight: bold;color:#fff;" >Enviar</div>
+                            <div class="col-xs-1"></div>
+                        </button>
+                    </div>
+                 </div>
+
+                <div class="form-group">
+                   <div class="">
+                        <button style="font-size: x-large;font-weight: bold;width: 70%; margin-left: 14%;" id="btnLoginIngresar" ng-click="cancelServiceRegister();$event.stopPropagation();$event.preventDefault();" class="btn btn-danger btn-block">
+                            <div class="col-xs-1"><span class="glyphicon glyphicon-arrow-right" style="color:#fff;"></span></div>
+                            <div class="col-xs-10">Cancelar</div>
+                            <div class="col-xs-1"></div>
+                        </button>
+                    </div>
+                </div>
+
+
+<!--
+            <div class="col-xs-10 column-center">
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/nombre_apellidos.svg" alt=""></span>
+                    <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Nombre" ng-model="registro.nombre" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/nombre_apellidos.svg" alt=""></span>
+                    <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" ng-model="registro.apaterno" placeholder="A. Paterno" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/nombre_apellidos.svg" alt=""></span>
+                    <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="A. Materno" ng-model="registro.amaterno" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/email.svg" alt=""></span>
+                    <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Email" ng-model="registro.email" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/tienda.svg" alt=""></span>
+                    <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Nombre de tienda" ng-model="registro.tienda" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/celular.svg" alt=""></span>
+                    <input type="tel" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Celular" ng-model="registro.celular" ng-trim="true" onkeypress="return ( this.value.length < 10 )">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/fecha.svg" alt=""></span>
+    <input type="date" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Fecha de nacimiento" ng-model="registro.fnacimiento" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/user.svg" alt=""></span>
+                    <input type="text" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Usuario" ng-model="registro.usuario" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                    <span class="iconform"><img style="width: 43%;" class="iconimg" src="img/pass.svg" alt=""></span>
+                    <input type="password" class="form-control2 ng-pristine ng-untouched ng-valid" placeholder="Contraseña" ng-model="registro.pass" ng-trim="true">
+                </div>
+
+                <div class="form-group">
+                   <div class="">
+                    <button style="font-size: x-large;font-weight: bold;" id="btnLoginIngresar" ng-click="sendServiceRegister();$event.stopPropagation();$event.preventDefault();" class="btn btn-primary btn-block">
+                        <div class="col-xs-1"><span class="glyphicon glyphicon-arrow-right" style="color:#fff;"></span></div>
+                        <div class="col-xs-10">Enviar</div>
+                        <div class="col-xs-1"></div>
+                    </button>
+                </div>
+                </div>
+            </div> -->
+
+            <div class="col-xs-1">
+                <br>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<div class="hide" id="inactivar_modalTA">
+    <h1 class="text_loadingPS">Procesando</h1>
+    <div class="sk-chasing-dots">
+        <div class="sk-child sk-dot1"></div>
+        <div class="sk-child sk-dot2"></div>
+    </div>
+</div>
+<ng-include class="hide" src="views/sales.html"></ng-include>

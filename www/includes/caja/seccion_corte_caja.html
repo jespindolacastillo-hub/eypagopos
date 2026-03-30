@@ -1,0 +1,151 @@
+<!-- VENTAS TOTALES -->
+<div class="corteCaja-seccion desplegable-corteCaja" id="corteCaja-ventasTotales">
+	<div class="descripcion-corteCaja">
+		<span class="textoAzul" style="font-family:corte_caja_icons">A &nbsp;</span>
+		Venta Total
+	</div>
+	<div class="total-corteCaja">$ {{corteMostrado["Ventas Totales"].total || "0.00"}}</div>
+	<div style="clear:both"></div>
+</div>
+<div class="corteCaja-detalle" id="detalleCorteCaja-ventasTotales">
+	<ul>
+		<li>
+			<span class="descripcion-corteCaja">Efectivo</span>
+			<span class="total-corteCaja"> $ {{corteMostrado["Ventas Totales"].detalle["En efectivo"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Tarjeta Cr&eacute;dito</span>
+			<span class="total-corteCaja">$ {{corteMostrado["Ventas Totales"].detalle["Con tarjeta"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Vales</span>
+			<span class="total-corteCaja">$ 0.00</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Fiado</span>
+			<span class="total-corteCaja"> $ {{corteMostrado["Ventas Totales"].detalle["Fiado"] || "0.00"}}</span>
+		</li>
+	</ul>
+</div>
+
+<!-- GANANCIA -->
+<div class="corteCaja-seccion" id="corteCaja-ganancia">
+	<div class="descripcion-corteCaja">
+		<span class="textoAzul" style="font-family:corte_caja_icons">F &nbsp;</span>
+		Ganancia
+	</div>
+	<div class="total-corteCaja">$ {{corteMostrado.ganancia || "0.00" }}</div>
+	<div style="clear:both"></div>
+</div>
+
+<!-- DINERO EN CAJA -->
+<div class="corteCaja-seccion desplegable-corteCaja" id="corteCaja-dineroCaja">
+	<div class="descripcion-corteCaja">
+		<span class="textoAzul" style="font-family:corte_caja_icons">D &nbsp;</span>
+		Dinero en Caja
+	</div>
+	<div class="total-corteCaja">$ {{valorDineroEnCaja || "0.00"}}</div>
+	<div style="clear:both"></div>
+</div>
+<div class="corteCaja-detalle" id="detalleCorteCaja-dineroCaja">
+	<ul>
+		<li>
+			<span class="descripcion-corteCaja">Fondo Inicial</span>
+			<span class="total-corteCaja"> $ {{corteMostrado["Dinero en Caja"].detalle["Fondo"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Ventas en efectivo</span>
+			<span class="total-corteCaja textoVerde">+$ {{corteMostrado["Ventas Totales"].detalle["En efectivo"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Abonos en efectivo</span>
+			<span class="total-corteCaja textoVerde">+$ {{corteMostrado["Dinero en Caja"].detalle["Abonos en Efectivo"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Entradas</span>
+			<span class="total-corteCaja textoVerde">+$ {{corteMostrado["Dinero en Caja"].detalle["Entradas"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Salidas</span>
+			<span class="total-corteCaja textoRojo">-$ {{corteMostrado["Dinero en Caja"].detalle["Salidas"] || "0.00"}}</span>
+		</li>
+	</ul>
+</div>
+
+<!-- CLIENTES ATENDIDOS -->
+<div class="corteCaja-seccion desplegable-corteCaja" id="corteCaja-clientesAtendidos">
+	<div class="descripcion-corteCaja">
+		<span class="textoAzul" style="font-family:corte_caja_icons">E &nbsp;</span>
+		Clientes Atendidos
+	</div>
+	<div class="total-corteCaja">{{corteMostrado["No. Totales"].total || 0 }}</div>
+	<div style="clear:both"></div>
+</div>
+<div class="corteCaja-detalle" id="detalleCorteCaja-clientesAtendidos">
+	<ul>
+		<li>
+			<span class="descripcion-corteCaja">Efectivo</span>
+			<span class="total-corteCaja">{{corteMostrado["No. Totales"].detalle["No. Ventas Efectivo"] || 0}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Tarjeta</span>
+			<span class="total-corteCaja">{{corteMostrado["No. Totales"].detalle["No. Ventas Tarjeta"] || 0}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Vales</span>
+			<span class="total-corteCaja">0</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Fiado</span>
+			<span class="total-corteCaja">{{corteMostrado["No. Totales"].detalle["No. Ventas Fiado"] || 0}}</span>
+		</li>
+	</ul>
+</div>
+
+<!-- DETALLE -->
+<div class="corteCaja-seccion desplegable-corteCaja" id="corteCaja-detalle">
+	<div class="descripcion-corteCaja">
+		<span  class="textoAzul" style="font-family:corte_caja_icons">C &nbsp;</span>
+		Detalle
+	</div>
+	<div class="total-corteCaja"></div>
+	<div style="clear:both"></div>
+</div>
+<div class="corteCaja-detalle" id="detalleCorteCaja-detalle">
+	<ul>
+		<li>
+			<span class="descripcion-corteCaja">Tiempo Aire</span>
+			<span class="total-corteCaja">$ {{corteMostrado["Dinero en Caja"].detalle["Tiempo Aire"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Pago de Servicio</span>
+			<span class="total-corteCaja">$ {{corteMostrado["Dinero en Caja"].detalle["Pago de Servicios"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">C&oacute;digo de recarga</span>
+			<span class="total-corteCaja">$ {{corteMostrado["Dinero en Caja"].detalle["Tarjetas Virtuales"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">S&uacute;per Multiplicador</span>
+			<span class="total-corteCaja">$ {{corteMostrado["Dinero en Caja"].detalle["Ventas Super Multiplicador"] || "0.00"}}</span>
+		</li>
+		<li>
+			<span class="descripcion-corteCaja">Ganagol</span>
+			<span class="total-corteCaja">$ {{corteMostrado["Dinero en Caja"].detalle["Ventas Gana Gol"] || "0.00"}}</span>
+		</li>
+		<li class="corteCaja-submenu">
+			Ventas por Subcategor&iacute;a
+		</li>
+		<li ng-repeat="(key, value) in corteMostrado['Ventas por Subcategoria'].detalle">
+			<span class="descripcion-corteCaja">{{key}}</span>
+			<span class="total-corteCaja">$ {{value||"0.00"}}</span>
+		</li>
+		<li class="corteCaja-submenu">
+			Ventas por Fabricante
+		</li>
+		<li ng-repeat="(key, value) in corteMostrado['Ventas por Fabricante'].detalle">
+			<span class="descripcion-corteCaja">{{key}}</span>
+			<span class="total-corteCaja">$ {{value||"0.00"}}</span>
+		</li>
+	</ul>
+</div>

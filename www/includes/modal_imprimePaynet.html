@@ -1,0 +1,152 @@
+
+<!-- //Modal paynet codigo de barras -->
+
+
+
+<div class="modal fade" id="code_barre" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header modalPayNetImprimirNumero" >
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="" style="color:white;" >Referencia</h4>
+      </div>
+      <div class="modal-body modalPayNet" id="alertModalContent">
+
+
+
+
+       <div class="row">
+         <div class="col-xs-10">
+
+             <img class="imgmitad" src="img/general/monedero/paynet.svg" class="img-responsive" alt="Responsive image" />
+          <p style="padding-left: 10%;text-align:-webkit-center;">REFERENCIA DE PAGO</p>
+
+         </div>
+
+       </div>
+
+       <div class="row">
+          <div class="col-xs-10">
+
+            <img class="imgmitad" src="img/logo_working.png" class="img-responsive" alt="Responsive image">
+
+          </div>
+
+       </div><hr><br>
+
+      <div class="row">
+          <div class="">
+
+              <p style=" margin-left: 9%;"><span class="badge modalPayNetImprimirNumero">1</span><strong > Acude a calquier </p>
+
+              <div class="row">
+                  <div class="col-xs-6" >
+                    <img class="imgmitad left_cuatro"  src="img/general/monedero/referenciaPaynet/seven.svg" class="img-responsive" alt="Responsive image">
+                  </div>
+
+
+                  <div class="col-xs-6">
+                     <img  class="imgmitad" src="img/general/monedero/referenciaPaynet/ahorroModal.svg" class="img-responsive" alt="Responsive image">
+                  </div>
+              </div>
+
+               <div class="row">
+
+                      <div class="col-xs-6">
+                        <img class="imgmitad left_cuatro" src="img/general/monedero/referenciaPaynet/benavidesModal.svg" class="img-responsive" alt="Responsive image">
+                      </div>
+
+                      <div class="col-xs-6">
+                        <img class="imgmitad" src="img/general/monedero/referenciaPaynet/extraModal.svg" class="img-responsive" alt="Responsive image">
+                      </div>
+                 </div>
+
+
+            <ul style="list-style-type: none; padding-left:10%;">
+
+
+
+
+
+
+              <li><span class="badge modalPayNetImprimirNumero">2</span><strong>  Menciona al cajero que realizaras un pago de servicio PAYNET</li>
+
+                     <li><span class="badge modalPayNetImprimirNumero">3</span><strong>Muestra este código para que sea identificada tu referencia </li>
+
+            </ul>
+
+
+
+                  <div class="row row-centered">
+                  <htmldiv content="bardCodeReference" class="col-centered" ng-click="generate_barcode();$event.stopPropagation();$event.preventDefault();" style=""></htmldiv>
+
+                     <br>
+
+
+
+
+                  </div>
+
+
+
+              <ul style="list-style-type: none; padding-left:10%;">
+
+
+                 <li><span class="badge modalPayNetImprimirNumero">4</span><strong> Realiza el pago en efectivo </li>
+                <li><span class="badge modalPayNetImprimirNumero">5</span><strong>Guardar tu comprobante tu saldo sera abonado automaticamente </li>
+
+
+              </ul>
+
+
+              <hr><br>
+
+              <p class="colorGeneral" style="padding-left:5%;">Gracias por pertenecer a la red EyPago para cualquier duda o aclaración llamar a : 5547743334 </p>
+
+
+          </div>
+
+      </div>
+
+
+
+
+
+
+
+
+      </div>
+      <div class="modal-footer" style="text-align:center;background-color:#E1E1E1;">
+            <div class="row chat-button"  ng-if="validarTerminalAzul()">
+              <div class="col-xs-1"></div>
+              <div class="col-xs-10">
+                <button class="col-xs-10 btn btn-danger" data-dismiss="modal" style="width: 100%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" id="imprimirPaynet" onClick="impPay();"  >Imprimir</button>
+              </div>
+
+            </div>
+            <div class="row chat-button">
+              <div class="col-xs-1"></div>
+              <!-- <button class="col-xs-1 btn btn-danger" ng-if="validarTerminalAzul()"  data-dismiss="modal" style="width: 80%; margin-left: 5%; margin-bottom:5%;font-weight:bold;" id="imprimirPaynet" onClick="impPay();"  >Imprimir</button> -->
+              <div class="col-xs-10">
+                  <button class="btn btn-block btn-danger" data-dismiss="modal"> Cancelar </button>
+
+                  <button type="button" ng-show="isTPV" class="btn btn-block btn-primary" ng-click="referenciaPaynet()">
+                      <i class="fa fa-file" aria-hidden="true"></i> <span> Imprimir </span>
+                  </button>
+
+              </div>
+            </div>
+
+      </div>
+    </div>
+<!-- ajustar este escript no puede venir aqui -->
+    <script>
+
+
+
+      function impPay(){
+      	var objRefeferencia = {};
+      	objRefeferencia.numPay = $("htmldiv div:last-child").html()//infoService.idUsuarioOrigen;
+      	PluginsVM.imprimirReferenciaBanco(function(data){console.log(data)},function(data){console.log(data)},['Paynet',objRefeferencia]);
+      }
+    </script>

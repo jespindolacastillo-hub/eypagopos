@@ -1,0 +1,92 @@
+.btnCorteCaja
+{
+   background: var(--css-negocio-corteCajaImage);
+}
+
+.btnCorteCaja:active
+{
+  background: var(--css-negocio-corteCajaImageActive);
+}
+
+.btnReportes
+{
+   background: var(--css-negocio-reportesImage);
+}
+
+.btnReportes:active
+{
+  background: var(--css-negocio-reportesImageActive);
+}
+
+.btnTransaccionesTC
+{
+   background: var(--css-negocio-tcImage);
+}
+
+.btnTransaccionesTC:active
+{
+  background: var(--css-negocio-tcImageActive);
+}
+
+.btnCajeros
+{
+   background: var(--css-negocio-cajerosImage);
+}
+
+.btnCajeros:active
+{
+  background: var(--css-negocio-cajerosImageActive);
+}
+
+.btnClientes
+{
+   background: var(--css-negocio-clientImage);
+}
+
+.btnClientes:active
+{
+  background: var(--css-negocio-clientImageActive);
+}
+
+.titulos_mosaico{
+   font-size: 0.9em;
+   font-weight: bold;
+   font-style: normal;
+   font-stretch: normal;
+   line-height: 1.2;
+   letter-spacing: normal;
+   text-align: center;
+}
+
+.mini-icon-reportes{
+  width: 4vw;
+}
+
+.mini-icon-calendario{
+  width: 6vw;
+}
+
+.btn-degrade-miNegocio
+{
+  background-image: linear-gradient(to right,#ee5c30,#c42360);
+  color: #b0dbcd;
+  height: 6.7vh;
+  border-radius: 0;
+}
+
+.contentMosaicoNeogocio
+{
+  width: 100%;
+  height: 100%;
+  position: fixed;
+}
+
+@media only screen and (min-width: 1010px) {
+.mini-icon-reportes{
+  width: 2vw;
+}
+
+.mini-icon-calendario{
+  width: 2.5vw;
+}
+}

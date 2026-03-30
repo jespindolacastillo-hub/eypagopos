@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12435 -22186.629 187.1 225.557">
+    <defs>
+        <style>
+            .cls-1{fill:url(#linear-gradient)}.cls-2{fill:url(#linear-gradient-2)}.cls-3{fill:url(#linear-gradient-3)}.cls-4{fill:#4d4d4d}.cls-5{fill:url(#linear-gradient-4)}.cls-6{fill:none}
+        </style>
+        <linearGradient id="linear-gradient" x2="1" y1=".5" y2=".5" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#242c61"/>
+            <stop offset="1" stop-color="#242c61"/>
+        </linearGradient>
+        <linearGradient id="linear-gradient-2" x1="-.001" x2="1" y1=".505" y2=".505" xlink:href="#linear-gradient"/>
+        <linearGradient id="linear-gradient-3" x1="-.001" x2=".999" y1=".505" y2=".505" xlink:href="#linear-gradient"/>
+        <linearGradient id="linear-gradient-4" x2="1" y1=".5" y2=".5" xlink:href="#linear-gradient"/>
+    </defs>
+    <g id="Group_10482" data-name="Group 10482" transform="translate(-12881.4 -22503)">
+        <g id="Group_10481" data-name="Group 10481" transform="translate(446.4 316.372)">
+            <path id="Path_10729" d="M67.875 74.349h77.673a4.175 4.175 0 0 0 0-8.349H67.875a4.175 4.175 0 0 0 0 8.349zm0 0" class="cls-1" data-name="Path 10729" transform="translate(16.883 17.493)"/>
+            <path id="Path_10730" d="M67.875 91.849H124.3a4.175 4.175 0 0 0 0-8.349H67.875a4.212 4.212 0 0 0-4.175 4.175 4.131 4.131 0 0 0 4.175 4.175zm0 0" class="cls-2" data-name="Path 10730" transform="translate(16.883 22.131)"/>
+            <path id="Path_10731" d="M67.357 110.849h36.053c1.518 0 2.657-1.9 2.657-4.175s-1.139-4.175-2.657-4.175H67.357c-1.518 0-2.657 1.9-2.657 4.175 0 2.4 1.139 4.175 2.657 4.175zm0 0" class="cls-3" data-name="Path 10731" transform="translate(17.148 27.166)"/>
+            <path id="Path_10733" d="M137.257 223.679a4.048 4.048 0 0 0 5.819 0l14.168-14.168 14.168 14.168a4.041 4.041 0 0 0 2.91 1.265 3.844 3.844 0 0 0 2.91-1.265l8.6-8.6a4.359 4.359 0 0 0 1.265-2.91V70.357a18.95 18.95 0 0 0-18.976-18.976h-31.876V4.575A4.212 4.212 0 0 0 132.07.4H4.175A4.212 4.212 0 0 0 0 4.575v141.81a18.95 18.95 0 0 0 18.976 18.976h24.035a4.175 4.175 0 0 0 0-8.349h-8.349a19.194 19.194 0 0 0 3.289-10.626V70.357a10.626 10.626 0 0 1 21.253 0v141.81a2.47 2.47 0 0 0 .126.886c0 .127.127.38.127.506s0 .127.127.253.127.38.253.506a.124.124 0 0 0 .126.127 2.76 2.76 0 0 0 .506.633l8.6 8.6a4.048 4.048 0 0 0 5.819 0l14.168-14.168 14.168 14.168a4.048 4.048 0 0 0 5.819 0l14.168-14.168zM29.728 70.357v76.029a10.626 10.626 0 1 1-21.253 0V8.623h119.547v42.632H48.577a19.115 19.115 0 0 0-18.849 19.1zm76.408 144.467l-14.168-14.168a4.041 4.041 0 0 0-2.91-1.265 3.844 3.844 0 0 0-2.91 1.265l-14.167 14.168-4.3-4.3V70.357a8.352 8.352 0 0 0-.126-1.771v-.506c0-.38-.127-.886-.127-1.265a.761.761 0 0 0-.127-.506l-.38-1.518v-.127a7.738 7.738 0 0 0-.633-1.518c0-.127-.127-.253-.127-.506-.127-.38-.38-.759-.506-1.139-.126-.127-.126-.253-.253-.506-.253-.38-.506-.886-.759-1.265a.124.124 0 0 0-.127-.127H168.25a10.69 10.69 0 0 1 10.626 10.627V210.4l-4.3 4.3-14.168-14.168a4.048 4.048 0 0 0-5.819 0l-14.17 14.168-14.042-14.042a4.048 4.048 0 0 0-5.819 0zm0 0" class="cls-5" data-name="Path 10733" transform="translate(0 .106)"/>
+            <path id="Rectangle_7185" d="M0 0h187.099v225.556H0z" class="cls-6" data-name="Rectangle 7185"/>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,230 @@
+<style type="text/css">
+	.small-btn {
+		width: 20%;
+	}
+	.auto-height {
+		height: auto;
+	}
+	.row {
+		margin-top: 5px;
+    	margin-bottom: 5px;
+	}
+
+	.inventario-td1{
+		width:19%;
+	}
+	.inventario-td3{
+		width:34%;
+	}
+	.inventario-td3{
+		width:44%;
+	}
+	.tr-inventario{
+	    border-bottom: 7px solid #ecedef;
+	}
+	#botonMasInventario{
+		background-color: #ff6b0b;
+		border-color: #ff6b0b;
+		float:right;
+		margin-right:10px;
+	}
+    #botonRefreshInventario{
+		background-color: #ff6b0b;
+		border-color: #ff6b0b;
+		float:right;
+		margin-right:10px;
+	}
+
+	select#sortColumn {
+	    color: white;
+	    border-radius: 10px;
+	    padding: 5px 10px;
+	    margin: 5px;
+	}
+	select#sortDescription{
+	    color: white;
+	    border-radius: 10px;
+	    padding: 5px 10px;
+	    margin: 5px;
+	}
+	.orangebtn{
+		background-color: #ff6b0b;
+		margin-right: 11px;
+	}
+	#product_detail_name.inhabilitado{
+		border: 0;
+		font-weight: bold;
+		background-color: white;
+		font-size: 1.5em;
+	}
+	#product_detail_name{
+		font-size:15px;
+		width:100%;
+	}
+	#detail_favorite.btn-default {
+	    background-color: #e6e6e6;
+	}
+	#detail_favorite.btn-warning {
+		 background-color:#ff6b0b;
+	}
+	#indicador_inventario img{
+		width: 20%;
+		float:right;
+
+	}
+	p#descRegistroInventario{
+		color: #272c59;
+        font-weight: bolder;
+        font-size: 1.6em;
+        margin: 0 10%;
+        text-align: center;
+		    margin-top: 10%;
+	}
+    #indicador_inventario{
+        background-image: url("./img/back_corte_caja.png");
+        color: #fff;
+        text-align: center;
+        margin-top: 0;
+        padding-top: 5px;
+        font-size: 3em;
+        padding-left: 20%;
+        padding-bottom: 5px;
+        margin-bottom: 60px;
+    }
+    @media only screen and (min-width: 1010px) {
+        #indicador_inventario {
+            font-size: 6em !important;
+            background-size: 150% !important;
+            padding-right: 17% !important;
+
+        }
+        p#descRegistroInventario {
+        font-size: 2em;
+    }
+
+    }
+
+
+
+
+</style>
+
+ <div ng-if='respSearchProductShow == true' id="buscador-input_dropdown" class="angucomplete-dropdown ng-scope" style="height: {{heightScroll}}px;">
+    <div class="search-results" id="search-results">
+        <div ng-if="msgRespSearchProd!=''"  class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" style="opacity: 0.6;color:#b0b0b0;font-size: 1.1em;">{{msgRespSearchProd}}<hr></div>
+        <div ng-repeat="objSearch in objSearchResult" class="angucomplete-title ng-binding ng-scope" ng-if="!matchClass" ng-click="selectedObjectAction({{objSearch}});$event.stopPropagation();$event.preventDefault();" style="color:#b0b0b0;font-size: 1.1em;">{{objSearch.nombre}}<hr></div>
+    </div>
+</div>
+
+<div style=" height:100%;width:100%; position: fixed; background-color: #ededed;">
+
+	<!-- Buscador -->
+	<div class="search-pop" id="search-pop">
+		<div class="center-block">
+			<div class="input-search-box">
+				<angucomplete id="buscador-input"
+	              placeholder="Buscar producto por nombre, SKU"
+	              pause="100"
+	              selectedobject="selectedObject"
+	              localdata="productos"
+	              searchfields="name,barcode"
+	              titlefield="name"
+	              minlength="1"
+	              inputclass="ventas-search"
+	              on-select-object-do="selectedObjectAction(event, selectedObject)"/>
+			</div>
+			<div class="submit-search-box">
+				<button class="btn submit-search-button vm-btn-blue barcode-search" ng-click="agregarProductoVenta(selectedObject.originalObject);">
+					<i class="fa fa-barcode"></i>
+				</button>
+			</div>
+			<div class="search-results" id="search-results">
+
+			</div>
+		</div>
+	</div>
+	<!-- /Buscador -->
+
+
+
+		<div class="row" style="background-color:#FFF">
+		  <div class="col-xs-12" style="padding-top: 2.5vh;padding-bottom:2.5vh;">
+		    <div class="col-xs-7 text-center col-xs-offset-2 titulo-entradaInv">
+		      AJUSTES
+		    </div>
+		    <div class="col-xs-1" style="padding: 2px;">
+		      <img src="img/{{$root.proyect}}/Inventory/rowup.svg" style="width: 100%;height: auto;">
+		    </div>
+		  </div>
+		</div>
+
+		<div class="row" style="padding-top: 20vh;">
+			<div class="col-xs-12 text-desc" id="mensaje-inst">
+				<p class="subtitulo-salida">Escanea el código de barras</p>
+				<p class="subtitulo-salida">o escribe el nombre del</p>
+				<p class="subtitulo-salida">producto que deseas ajustar</p>
+			</div>
+		</div>
+</div>
+
+
+<!-- Modal Detalle -->
+<div class="modal fade" id="modal-detalle">
+	<div class="modal-dialog">
+    <div class="modal-content">
+			<div class="mod_header">
+				<div class="modal-header text-center">
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><img src="img/{{$root.proyect}}/header/closeModal.svg" width="20vw" height="auto" /></button>
+				</div>
+			</div>
+      <div class="modal-body">
+				<div class="row paddinFooter-modal">
+          <div class="col-xs-12">
+            <h3 class="text-center title-modal-general">DETALLE DEL PRODUCTO</h3>
+          </div>
+          <div class="col-xs-12">
+        		<p id="product_detail_id" style="display:none"></p>
+            <img src="img/general/inventory/productos_1.png" class="img-responsive center-block modal-product-new" id="img_product_modal" onerror="this.src='img/general/inventory/productos_1.png'">
+          </div>
+					<div class="col-xs-12">
+            <textarea rows="2" class="nombre_producto inhabilitado text-center" id="product_detail_name" ng-model="editarProducto.nombre" disabled="disabled">
+                {{"Nombre de Producto"|translate}}
+            </textarea>
+        	</div>
+          <div class="col-xs-6">
+              <div class="form-grop colorGeneral" style="text-align: center;">
+                  <label><strong>PRECIO COMPRA</strong></label>
+                  <div class="input-group">
+                   <input ng-disabled="productEditPriceBloqued"   id="product_detail_buy_price" type="number" class="form-control input-new" 	 placeholder="$0.00"  step="0.01"  min="0" style="color: #272c59;" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 " >
+                  </div>
+              </div>
+          </div>
+	        <div class="col-xs-6">
+            <div class="form-grop colorGeneral" style="text-align: center;">
+              <label><strong>PRECIO VENTA</strong></label>
+              <div class="input-group">
+								<input ng-disabled="productEditPriceBloqued" id="product_detail_sell_price" type="number" class="form-control input-new" placeholder="$0.00"  step="0.01" min="0" style="color: #272c59;" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 46 || event.charCode == 0 " >
+              </div>
+            </div>
+        	</div>
+          <ng-include src="'includes/sales/inventorySection.html'"></ng-include>
+          <div class="col-xs-6">
+          	<button class="btn btn-block btn-cancel-modal"  style="width:100%;"  ng-click="modalDetalleClose();"> CANCELAR</button>
+          </div>
+          <div class="col-xs-6">
+            <button  class="btn btn-block btn-success-modal" ng-click="actualizarDetalle();">GUARDAR</button>
+         </div>
+        </div>
+      </div>
+    </div>
+</div>
+</div>
+<!-- Modal Detalle -->
+
+<div class="row col-xs-12" style=" position: absolute;  z-index: 10001; top: 80%; margin: 0;">
+	<div class="div_error col-xs-10 col-xs-offset-1 content-message-error-app" style="display: none;" id="ajustesToast">
+	  <div class="div_error_message alert  alert-dismissable text-center message-error-app">
+		<h4 class="text-center title-modal-general" style="font-size:0.9em">¡Cambios guardados exitosamente!</h4>
+	  </div>
+	</div>
+  </div>

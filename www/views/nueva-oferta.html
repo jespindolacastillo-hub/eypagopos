@@ -1,0 +1,64 @@
+<div class="wrapper newOfert cont-oferta">
+    <div class="contenido wow fadeInUp" Style="padding:5px">
+		<div class="row" Style="margin-bottom:15px">
+			<div class="col-xs-6">
+				<select ng-model="model_new_Oferta.tipo" class="form-control" placeholder="Seleccione un tipo" > 
+					<option  value="1" required >Mismo producto regalo</option>
+					<option  value="3" required >Producto Descuento</option>
+					<option  value="5" required >Combo</option>
+				</select>
+			</div>
+			<div class="col-xs-6">
+				
+			</div>
+		</div>
+		<div ng-if="model_new_Oferta.tipo == 1" class="row" id="content-regalo" Style="margin-bottom:15px">
+			<div class="row">
+				<div class="col-xs-8 col-xs-offset-2">
+					<input type="text" ng-click="scanCode(true);" class="form-control" placeholder="Producto">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-6 text-center">
+					<div ng-if="getImageNotFund(0)=='true'" style="font-size: 0.400em; background-image: url(img/arcus/sales/productos_imgdefault.svg); background-repeat: no-repeat; background-position: center center; padding: 4px 4px 4px 4px; line-height: initial; color:#FF6B0B; height: auto; width:100%" >{{producto_regalo.nombre}}</div>
+                    
+                    <img ng-if="getImageNotFund(0)!='true'" id="pr1" ng-src="{{producto_regalo.path}}" class="img-responsive center-block image_1" style="height: auto; width:100%" alt="{{producto_regalo.nombre | limitTo: 20}}" onerror="this.src='img/general/inventory/productos_1.png'">
+				</div>
+				<div class="col-xs-6 text-center" id="imagen2">
+					<div ng-if="getImageNotFund(0)=='true'" style="font-size: 0.400em; background-image: url(img/arcus/sales/productos_imgdefault.svg); background-repeat: no-repeat; background-position: center center; padding: 4px 4px 4px 4px; line-height: initial; color:#FF6B0B; height: auto; width:100%" >{{producto_regalo.nombre}}</div>
+                    
+                    <img ng-if="getImageNotFund(0)!='true'" id="pr1" ng-src="{{producto_regalo.path}}" class="img-responsive center-block image_1" style="height: auto; width:100%" alt="{{producto_regalo.nombre | limitTo: 20}}" onerror="this.src='img/general/inventory/productos_1.png'">
+				</div>
+			</div>
+		</div>
+		
+		<div ng-if="model_new_Oferta.tipo == 3" id="content-descuento" Style="margin-bottom:15px">
+			<div class="col-xs-8 col-xs-offset-2">
+				<input type="text" ng-click="scanCode(true);" class="form-control" placeholder="Producto">
+			</div>
+		</div>
+		
+		<div ng-if="model_new_Oferta.tipo == 5" id="content-combo" Style="margin-bottom:15px">
+			<div class="col-xs-6">
+				<input type="text" ng-click="scanCode(true);" class="form-control" placeholder="Producto A">
+			</div>
+			<div class="col-xs-6">
+				<input type="text" ng-click="scanCode(true);" class="form-control" placeholder="Producto Combo">
+			</div>
+		</div>
+	</div>
+	<div class="footer">
+		<div class="container">
+			<div class="row">
+				<div class="col-xs-4 hvr-push buttonOfer" ng-click="changeSectionOferta('ofertas')">
+					<P class="iconos_txt">G</P>
+					<p class="txt">Ofertas</p>
+				</div>
+				<div class="col-xs-4 hvr-push buttonOfer" ng-click="changeSectionOferta('nueva-oferta')">
+					<P class="iconos_txt_select">I</P>
+					<p class="txt">Nueva oferta</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
